@@ -1,0 +1,480 @@
+$engine: 3
+$onesync: on
+name: SRP Qbox P0 Foundation (Pinned)
+version: 0.1.0
+author: Jeremi / ChatGPT / Google Antigravity
+description: Version-pinned Qbox Lean + promoted P0 resources (NPWD 3.16.0, trucker/garbage/taxi, pillbox, qbx_invimages). Generated 2026-12-06T22:41:58Z.
+
+tasks:
+  # ---------------------------------------------------------------------------
+  # Base Qbox recipe config files & seed SQL (pinned to 0a12aa7c3e02)
+  # ---------------------------------------------------------------------------
+  - action: download_github
+    src: https://github.com/Qbox-project/txAdminRecipe
+    ref: 0a12aa7c3e023b9d22264db4fb200d5183321b56
+    dest: ./tmp/qbox
+
+  - action: move_path
+    src: ./tmp/qbox/server.cfg
+    dest: ./server.cfg
+  - action: move_path
+    src: ./tmp/qbox/permissions.cfg
+    dest: ./permissions.cfg
+  - action: move_path
+    src: ./tmp/qbox/ox.cfg
+    dest: ./ox.cfg
+  - action: move_path
+    src: ./tmp/qbox/voice.cfg
+    dest: ./voice.cfg
+  - action: move_path
+    src: ./tmp/qbox/misc.cfg
+    dest: ./misc.cfg
+  - action: move_path
+    src: ./tmp/qbox/myLogo.png
+    dest: ./myLogo.png
+
+  # Ensure custom srp_* modules load after npwd in generated server.cfg
+  - action: replace_string
+    file: ./server.cfg
+    search: "ensure npwd"
+    replace: "ensure npwd\n\n# Custom original modules (copy from repo resources/[custom])\n# ensure srp_config\n# ensure srp_security\n# ensure srp_onboarding"
+
+  # Prepare Database (MariaDB >= 10.9.0 / 12.3 LTS required)
+  - action: connect_database
+  - action: query_database
+    file: ./tmp/qbox/qbox.sql
+
+  # ---------------------------------------------------------------------------
+  # CFX Default Resources
+  # ---------------------------------------------------------------------------
+  # cfx-server-data | qbox-lean | license=MISSING | sha256=5f1b6d1196577e16...
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: bb4991a608977650e59c647961dcf39d7ea98599
+    subpath: resources
+    dest: ./resources/[cfx-default]
+  - action: remove_path
+    path: ./resources/[cfx-default]/[gameplay]/chat
+
+  # ---------------------------------------------------------------------------
+  # Standalone Utilities
+  # ---------------------------------------------------------------------------
+  # bob74_ipl | qbox-lean | license=MIT | sha256=dd588fd5c549dbe6...
+  - action: download_github
+    src: https://github.com/Bob74/bob74_ipl
+    ref: 037dd6c71f6894be771e9343008223d7a3305d79
+    dest: ./resources/[standalone]/bob74_ipl
+
+  # safecracker | qbox-lean | license=MISSING | sha256=7ae9219f4e3ce519...
+  - action: download_github
+    src: https://github.com/Qbox-project/safecracker
+    ref: 9252ee803fbc7efd834e14d1b4334f6c3db084ee
+    dest: ./resources/[standalone]/safecracker
+
+  # screencapture | qbox-lean | license=AGPL-3.0 | sha256=108b4e5c617ce27c...
+  - action: download_file
+    path: ./tmp/screencapture.zip
+    url: https://github.com/itschip/screencapture/releases/download/v0.17.3/screencapture.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/screencapture.zip
+
+  # mhacking | qbox-lean | license=MISSING | sha256=dc689a1a1678b5d9...
+  - action: download_github
+    src: https://github.com/Qbox-project/mhacking
+    ref: 3b7013a1063a5acce7f3a19b66fcd8451d007223
+    dest: ./resources/[standalone]/mhacking
+
+  # scully_emotemenu | qbox-lean | license=GPL-3.0 | sha256=29766db4e5a8d169...
+  - action: download_github
+    src: https://github.com/Scullyy/scully_emotemenu
+    ref: 494cd18b8a381ff12fc603a0aae8a3968667177a
+    dest: ./resources/[standalone]/scully_emotemenu
+
+  # ultra-voltlab | qbox-lean | license=NOASSERTION | sha256=29de27037645bc38...
+  - action: download_github
+    src: https://github.com/ultrahacx/ultra-voltlab
+    ref: f673755f710f6b1d3ef392979b0c71b98825de76
+    dest: ./resources/[standalone]/ultra-voltlab
+
+  # Renewed-Banking | qbox-lean | license=NOASSERTION | sha256=6bd212b31018e880...
+  - action: download_file
+    path: ./tmp/Renewed-Banking.zip
+    url: https://github.com/Renewed-Scripts/Renewed-Banking/releases/download/v2.1.4/Renewed-Banking.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/Renewed-Banking.zip
+
+  # illenium-appearance | qbox-lean | license=MIT | sha256=947ba68aada743db...
+  - action: download_file
+    path: ./tmp/illenium-appearance.zip
+    url: https://github.com/iLLeniumStudios/illenium-appearance/releases/download/v5.7.0/illenium-appearance.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/illenium-appearance.zip
+
+  # MugShotBase64 | qbox-lean | license=MIT | sha256=ee46292e184f5967...
+  - action: download_github
+    src: https://github.com/BaziForYou/MugShotBase64
+    ref: 9fac1e8783f447666710a6518d4adef08f9cf300
+    subpath: MugShotBase64
+    dest: ./resources/[standalone]/MugShotBase64
+  - action: download_file
+    url: https://raw.githubusercontent.com/BaziForYou/MugShotBase64/9fac1e8783f447666710a6518d4adef08f9cf300/README.md
+    path: ./resources/[standalone]/MugShotBase64/README.md
+  - action: download_file
+    url: https://raw.githubusercontent.com/BaziForYou/MugShotBase64/9fac1e8783f447666710a6518d4adef08f9cf300/LICENSE.md
+    path: ./resources/[standalone]/MugShotBase64/LICENSE.md
+
+  # Renewed-Weathersync | qbox-lean | license=GPL-3.0 | sha256=76584ceb9fc10a97...
+  - action: download_file
+    path: ./tmp/Renewed-Weathersync.zip
+    url: https://github.com/Renewed-Scripts/Renewed-Weathersync/releases/download/v1.1.8/Renewed-Weathersync.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/Renewed-Weathersync.zip
+
+  # xt-prison | qbox-lean | license=MISSING | sha256=2e0ecbf995023c85...
+  - action: download_file
+    path: ./tmp/xt-prison.zip
+    url: https://github.com/xT-Development/xt-prison/releases/download/v1.4.9/xt-prison.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/xt-prison.zip
+
+  # vehiclehandler | qbox-lean | license=GPL-3.0 | sha256=893562a206c0d87f...
+  - action: download_file
+    path: ./tmp/vehiclehandler.zip
+    url: https://github.com/QuantumMalice/vehiclehandler/releases/download/v1.4.7/vehiclehandler.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/vehiclehandler.zip
+
+  # loadscreen | qbox-lean | license=MIT | sha256=ca2d76d3c1efb1fa...
+  - action: download_file
+    path: ./tmp/loadscreen.zip
+    url: https://github.com/D4isDAVID/loadscreen/releases/download/v2.2.1/loadscreen.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/loadscreen.zip
+  - action: move_path
+    src: ./myLogo.png
+    dest: ./resources/[standalone]/loadscreen/html/assets/logo.png
+
+  # mana_audio | qbox-lean | license=GPL-3.0 | sha256=0270309de5910115...
+  - action: download_file
+    path: ./tmp/mana_audio.zip
+    url: https://github.com/Manason/mana_audio/releases/download/v1.1.1/mana_audio.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/mana_audio.zip
+
+  # ---------------------------------------------------------------------------
+  # Voice & Radio
+  # ---------------------------------------------------------------------------
+  # pma-voice | qbox-lean | license=MIT | sha256=8d94ecb34bf98056...
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: 6c9d96ed7a02e30912f1a0ce92629bf9afbbca8c
+    dest: ./resources/[voice]/pma-voice
+
+  # mm_radio | promoted (qbox.yaml) | license=GPL-3.0 | sha256=bba3140b1af8a9cc...
+  - action: download_file
+    path: ./tmp/mm_radio.zip
+    url: https://github.com/Qbox-project/mm_radio/releases/download/v0.2.1/mm_radio.zip
+  - action: unzip
+    dest: ./resources/[voice]
+    src: ./tmp/mm_radio.zip
+
+  # ---------------------------------------------------------------------------
+  # Overextended [ox] Ecosystem
+  # ---------------------------------------------------------------------------
+  # ox_lib | qbox-lean | license=LGPL-3.0 | sha256=aa0cc388bcab2cda...
+  - action: download_file
+    path: ./tmp/ox_lib.zip
+    url: https://github.com/overextended/ox/releases/download/v3.43.0/ox_lib.zip
+  - action: unzip
+    dest: ./resources/[ox]
+    src: ./tmp/ox_lib.zip
+
+  # ox_target | qbox-lean | license=MIT | sha256=c404463199f55633...
+  - action: download_file
+    path: ./tmp/ox_target.zip
+    url: https://github.com/overextended/ox_target/releases/download/v1.18.1/ox_target.zip
+  - action: unzip
+    dest: ./resources/[ox]
+    src: ./tmp/ox_target.zip
+
+  # oxmysql | qbox-lean | license=LGPL-3.0 | sha256=cd09d05a203943f3...
+  - action: download_file
+    path: ./tmp/oxmysql.zip
+    url: https://github.com/overextended/oxmysql/releases/download/v2.14.4/oxmysql.zip
+  - action: unzip
+    dest: ./resources/[ox]
+    src: ./tmp/oxmysql.zip
+
+  # ox_doorlock | qbox-lean | license=GPL-3.0 | sha256=4061b5cdf12057fb...
+  - action: download_file
+    path: ./tmp/ox_doorlock.zip
+    url: https://github.com/overextended/ox_doorlock/releases/download/v1.23.0/ox_doorlock.zip
+  - action: unzip
+    dest: ./resources/[ox]
+    src: ./tmp/ox_doorlock.zip
+
+  # ox_inventory | qbox-lean | license=GPL-3.0 | sha256=c1e571b6e8af7530...
+  - action: download_file
+    path: ./tmp/ox_inventory.zip
+    url: https://github.com/overextended/ox_inventory/releases/download/v2.48.2/ox_inventory.zip
+  - action: unzip
+    dest: ./resources/[ox]
+    src: ./tmp/ox_inventory.zip
+  - action: move_path
+    src: ./tmp/qbox/items.lua
+    dest: ./resources/[ox]/ox_inventory/data/items.lua
+
+  # qbx_invimages | promoted (qbox.yaml) | license=MISSING | sha256=5ce146f9f47f4707...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_invimages
+    ref: 817472083aca92bd21145eec4a78f6b5052f07a1
+    dest: ./tmp/qbx_invimages
+  - action: move_path
+    src: ./tmp/qbx_invimages/images
+    dest: ./resources/[ox]/ox_inventory/web/images
+
+  # ox_fuel | qbox-lean | license=GPL-3.0 | sha256=c3c514aaadaa9ac7...
+  - action: download_github
+    src: https://github.com/overextended/ox_fuel
+    ref: 84f93ba2a3e24a663514c65cb9b3965c703ffed1
+    dest: ./resources/[ox]/ox_fuel
+
+  # ---------------------------------------------------------------------------
+  # Qbox Core & P0 Modules [qbx]
+  # ---------------------------------------------------------------------------
+  # qbx_core | qbox-lean | license=GPL-3.0 | sha256=5d0aec887c598a96...
+  - action: download_file
+    path: ./tmp/qbx_core.zip
+    url: https://github.com/Qbox-project/qbx_core/releases/download/v1.24.1/qbx_core.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_core.zip
+  - action: query_database
+    file: ./resources/[qbx]/qbx_core/qbx_core.sql
+
+  # qbx_vehicles | qbox-lean | license=GPL-3.0 | sha256=24b1c364aeb71b58...
+  - action: download_file
+    path: ./tmp/qbx_vehicles.zip
+    url: https://github.com/Qbox-project/qbx_vehicles/releases/download/v1.4.2/qbx_vehicles.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_vehicles.zip
+  - action: query_database
+    file: ./resources/[qbx]/qbx_vehicles/vehicles.sql
+
+  # qbx_scoreboard | qbox-lean | license=GPL-3.0 | sha256=4805077e5a83aed9...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_scoreboard
+    ref: 7fe041f64039ce5dd8baa3afea8d5424836ecc89
+    dest: ./resources/[qbx]/qbx_scoreboard
+
+  # qbx_adminmenu | qbox-lean | license=GPL-3.0 | sha256=3cfbe9b01032353a...
+  - action: download_file
+    path: ./tmp/qbx_adminmenu.zip
+    url: https://github.com/Qbox-project/qbx_adminmenu/releases/download/v0.1.0/qbx_adminmenu.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_adminmenu.zip
+
+  # qbx_vehicleshop | qbox-lean | license=GPL-3.0 | sha256=9a24e31b0d84f2b9...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_vehicleshop
+    ref: 9502c6494ccd5385d9043ff094973a3ccfeca96c
+    dest: ./resources/[qbx]/qbx_vehicleshop
+  - action: query_database
+    file: ./resources/[qbx]/qbx_vehicleshop/vehshop.sql
+
+  # qbx_hud | qbox-lean | license=MISSING | sha256=11c37219d71b31fb...
+  - action: download_file
+    path: ./tmp/qbx_hud.zip
+    url: https://github.com/Qbox-project/qbx_hud/releases/download/v0.1.0/qbx_hud.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_hud.zip
+
+  # qbx_seatbelt | qbox-lean | license=GPL-3.0 | sha256=5413f77716797e87...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_seatbelt
+    ref: 05d4d47a23c92f594efba0d43b2b87777fbf7d73
+    dest: ./resources/[qbx]/qbx_seatbelt
+
+  # qbx_management | qbox-lean | license=GPL-3.0 | sha256=366b307bc280efba...
+  - action: download_file
+    path: ./tmp/qbx_management.zip
+    url: https://github.com/Qbox-project/qbx_management/releases/download/v1.4.0/qbx_management.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_management.zip
+
+  # qbx_garages | qbox-lean | license=GPL-3.0 | sha256=c4f57ee7b41792d7...
+  - action: download_file
+    path: ./tmp/qbx_garages.zip
+    url: https://github.com/Qbox-project/qbx_garages/releases/download/v1.1.4/qbx_garages.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_garages.zip
+
+  # qbx_ambulancejob | qbox-lean | license=GPL-3.0 | sha256=2759f73f9d953fb9...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_ambulancejob
+    ref: 0c2ca3c291300f2d171049742dcf515df6b01415
+    dest: ./resources/[qbx]/qbx_ambulancejob
+
+  # qbx_medical | qbox-lean | license=GPL-3.0 | sha256=e9d11f105b4babe6...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_medical
+    ref: b5649d28c9faa162bb4c524134688052ea6d8c15
+    dest: ./resources/[qbx]/qbx_medical
+
+  # qbx_radialmenu | qbox-lean | license=GPL-3.0 | sha256=e223482fb100ddab...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_radialmenu
+    ref: f7ef3aa8c069e5f060299d5317637c34f63511cc
+    dest: ./resources/[qbx]/qbx_radialmenu
+
+  # qbx_police | qbox-lean | license=GPL-3.0 | sha256=6005cca9cff8b493...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_police
+    ref: 7fa438fc175443692e87739a9140f0c6b770f98f
+    dest: ./resources/[qbx]/qbx_police
+
+  # qbx_vehiclekeys | qbox-lean | license=GPL-3.0 | sha256=fa2a2c473ca77d4c...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_vehiclekeys
+    ref: 898783c67611a1ae529a3e2f6c850361aef7e4cb
+    dest: ./resources/[qbx]/qbx_vehiclekeys
+
+  # qbx_smallresources | qbox-lean | license=GPL-3.0 | sha256=a27650d0afd0a2a8...
+  - action: download_file
+    path: ./tmp/qbx_smallresources.zip
+    url: https://github.com/Qbox-project/qbx_smallresources/releases/download/v0.2.0/qbx_smallresources.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_smallresources.zip
+
+  # qbx_density | qbox-lean | license=GPL-3.0 | sha256=27954a6319dedffb...
+  - action: download_file
+    path: ./tmp/qbx_density.zip
+    url: https://github.com/Qbox-project/qbx_density/releases/download/v1.0.1/qbx_density.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_density.zip
+
+  # qbx_cityhall | qbox-lean | license=GPL-3.0 | sha256=3b7d29b2f44ec844...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_cityhall
+    ref: 9c1cd7aefdc65c844b3b97199398f0e73bdbc644
+    dest: ./resources/[qbx]/qbx_cityhall
+
+  # qbx_idcard | qbox-lean | license=GPL-3.0 | sha256=ddc1b40e7492779f...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_idcard
+    ref: 6462f332b939800c9c45855814b54af3529597ae
+    dest: ./resources/[qbx]/qbx_idcard
+
+  # qbx_spawn | qbox-lean | license=GPL-3.0 | sha256=b466d83e7ee4b8b0...
+  - action: download_file
+    path: ./tmp/qbx_spawn.zip
+    url: https://github.com/Qbox-project/qbx_spawn/releases/download/v0.1.1/qbx_spawn.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_spawn.zip
+
+  # qbx_customs | qbox-lean | license=GPL-3.0 | sha256=f038f5cade99c0c5...
+  - action: download_file
+    path: ./tmp/qbx_customs.zip
+    url: https://github.com/Qbox-project/qbx_customs/releases/download/v0.1.0/qbx_customs.zip
+  - action: unzip
+    dest: ./resources/[qbx]
+    src: ./tmp/qbx_customs.zip
+
+  # qbx_chat_theme | promoted (qbox.yaml) | license=GPL-3.0 | sha256=976e22fead62a224...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_chat_theme
+    ref: 2be7c7a8e1449a82880ce37a3e84ac88149d232e
+    dest: ./resources/[qbx]/qbx_chat_theme
+
+  # ---------------------------------------------------------------------------
+  # Promoted P0 Starter Legal Jobs
+  # ---------------------------------------------------------------------------
+  # qbx_truckerjob | promoted P0 | license=GPL-3.0 | sha256=434eb390525354f0...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_truckerjob
+    ref: 305ab83c507e8c5fc91f7ecc6d95f6082418b422
+    dest: ./resources/[qbx]/qbx_truckerjob
+
+  # qbx_garbagejob | promoted P0 | license=GPL-3.0 | sha256=38951e7dbef54c32...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_garbagejob
+    ref: 0702c5dc2f8676e0a141de5bf275279d6bedae80
+    dest: ./resources/[qbx]/qbx_garbagejob
+
+  # qbx_taxijob | promoted P0 | license=GPL-3.0 | sha256=ba569169b4298b1b...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_taxijob
+    ref: f386f56bd3e07e1dd0123dd2fd3e476726513919
+    dest: ./resources/[qbx]/qbx_taxijob
+
+  # ---------------------------------------------------------------------------
+  # Phone [npwd] (3.16.0 Pinned)
+  # ---------------------------------------------------------------------------
+  # npwd | promoted P0 (3.16.0) | license=NOASSERTION | sha256=9f3d01a564d231d1...
+  - action: download_file
+    path: ./tmp/npwd.zip
+    url: https://github.com/project-error/npwd/releases/download/3.16.0/npwd.zip
+  - action: unzip
+    dest: ./resources/[npwd]/
+    src: ./tmp/npwd.zip
+  - action: query_database
+    file: ./resources/[npwd]/npwd/import.sql
+
+  # qbx_npwd | qbox-lean | license=GPL-3.0 | sha256=5ffddb1709d5c199...
+  - action: download_github
+    src: https://github.com/Qbox-project/qbx_npwd
+    ref: c0e54a8560b26256b55e010b6ea71dcf003192c7
+    dest: ./resources/[npwd]/qbx_npwd
+  - action: move_path
+    src: ./resources/[npwd]/qbx_npwd/config.json
+    dest: ./resources/[npwd]/npwd/config.json
+
+  # ---------------------------------------------------------------------------
+  # Phone Apps [npwd-apps]
+  # ---------------------------------------------------------------------------
+  # npwd_qbx_garages | qbox-lean | license=MISSING | sha256=b36a8dcb0e359776...
+  - action: download_file
+    path: ./tmp/npwd_qbx_garages.zip
+    url: https://github.com/Qbox-project/npwd_qbx_garages/releases/download/v1.1.0/npwd_qbx_garages.zip
+  - action: unzip
+    dest: ./resources/[npwd-apps]
+    src: ./tmp/npwd_qbx_garages.zip
+
+  # npwd_qbx_mail | qbox-lean | license=MISSING | sha256=4be251509f6fdc35...
+  - action: download_file
+    path: ./tmp/npwd_qbx_mail.zip
+    url: https://github.com/Qbox-project/npwd_qbx_mail/releases/download/v1.0.0/npwd_qbx_mail.zip
+  - action: unzip
+    dest: ./resources/[npwd-apps]
+    src: ./tmp/npwd_qbx_mail.zip
+
+  # ---------------------------------------------------------------------------
+  # Curated Map Assets [assets]
+  # ---------------------------------------------------------------------------
+  # pillbox | promoted (qbox.yaml) | license=NOASSERTION | sha256=a5ba177a35225467...
+  - action: download_github
+    src: https://github.com/Lorenc95/pillbox
+    ref: 8b0f64cd64e86d1d0f4d48f96d74b8a74724a1fd
+    dest: ./resources/[assets]/pillbox
+
+  # ---------------------------------------------------------------------------
+  # Cleanup temporary download artifacts
+  # ---------------------------------------------------------------------------
+  - action: remove_path
+    path: ./tmp

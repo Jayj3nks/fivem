@@ -1,0 +1,140 @@
+-- Centralized, data-driven gameplay & economy profiles.
+-- Design hypotheses (pressure economy, music industry, civic reputation) are kept
+-- strictly configurable so live tuning never requires rewriting business logic.
+-- Approved Phase 1 default: 'balanced_community' (1.00x solo, 1.25x trial on eligible co-op).
+
+SRPProfiles = {
+    defaultProfile = 'balanced_community',
+
+    -- Free Cfx.re OneSync tier ceiling (48 slots; stock GTA V outfits at launch)
+    serverDefaults = {
+        maxSlotsFreeTier = 48,
+        currencySymbol = '$',
+        starterJobs = { 'trucker', 'garbage', 'taxi' },
+    },
+
+    -- Global feature flags (override cleanly via ConVar srp_flag_<name> = "true"|"false")
+    featureFlags = {
+        coopTrialEnabled = true,       -- Apply 1.25x bonus ONLY on eligible co-op completions
+        onboardingEnabled = true,      -- Enable srp_onboarding guided beginner checklist
+        simple911Enabled = true,       -- P0 staffed 911/radio interim flow
+        knbCadTrialEnabled = false,    -- P1 ONLY (disposable DB trial first!)
+        customEupStreaming = false,    -- Outside free launch scope (requires Element Club Argentum+)
+        musicIndustry = false,         -- P2 hypothesis — deferred pending player demand
+        civicReputation = false,       -- P2 hypothesis — deferred pending player demand
+        telemetryEnabled = false,      -- P1/P2 srp_telemetry activation flag
+    },
+
+    profiles = {
+        -- Evidence-backed starting default: rewarding progression without excessive grind.
+        balanced_community = {
+            economy = {
+                starterCash = 2500,
+                starterBank = 12500,
+                legalPayMultiplier = 1.00,
+                coopBonusMultiplier = 1.25, -- Trial ONLY on eligible co-op job completions
+                essentialCostMultiplier = 1.00,
+                vehiclePriceMultiplier = 1.00,
+                housingRentMultiplier = 1.00,
+                crimeRewardMultiplier = 1.35,
+                taxRatePercent = 6.0,
+                paycheckIntervalMinutes = 15,
+                skillXpMultiplier = 1.00,
+            },
+            crime = {
+                cooldownMinutes = 20,
+                weaponScarcity = 'moderate', -- 'low' | 'moderate' | 'high'
+                ammoCraftCostMultiplier = 1.00,
+                minPolice = {
+                    store = 1,
+                    house = 1,
+                    truck = 2,
+                    jewelry = 3,
+                    bank = 4,
+                },
+            },
+            onboarding = {
+                completionRewardBank = 1000,
+                showOnFirstSpawn = true,
+                allowSkip = true,
+            },
+            civic = {
+                hiddenBonusChance = 0.08,
+            },
+        },
+
+        -- Original hypothesis: tighter living costs, sharper crime risk/reward, scarce weapons.
+        pressure_economy = {
+            economy = {
+                starterCash = 1000,
+                starterBank = 4000,
+                legalPayMultiplier = 0.75,
+                coopBonusMultiplier = 1.20,
+                essentialCostMultiplier = 1.25,
+                vehiclePriceMultiplier = 1.35,
+                housingRentMultiplier = 1.30,
+                crimeRewardMultiplier = 1.80,
+                taxRatePercent = 10.0,
+                paycheckIntervalMinutes = 20,
+                skillXpMultiplier = 0.85,
+            },
+            crime = {
+                cooldownMinutes = 35,
+                weaponScarcity = 'high',
+                ammoCraftCostMultiplier = 2.00,
+                minPolice = {
+                    store = 2,
+                    house = 2,
+                    truck = 3,
+                    jewelry = 4,
+                    bank = 5,
+                },
+            },
+            onboarding = {
+                completionRewardBank = 500,
+                showOnFirstSpawn = true,
+                allowSkip = true,
+            },
+            civic = {
+                hiddenBonusChance = 0.12,
+            },
+        },
+
+        -- Low-friction social/event-oriented profile for community playtests.
+        casual_social = {
+            economy = {
+                starterCash = 5000,
+                starterBank = 25000,
+                legalPayMultiplier = 1.35,
+                coopBonusMultiplier = 1.35,
+                essentialCostMultiplier = 0.80,
+                vehiclePriceMultiplier = 0.85,
+                housingRentMultiplier = 0.85,
+                crimeRewardMultiplier = 1.25,
+                taxRatePercent = 4.0,
+                paycheckIntervalMinutes = 15,
+                skillXpMultiplier = 1.25,
+            },
+            crime = {
+                cooldownMinutes = 15,
+                weaponScarcity = 'low',
+                ammoCraftCostMultiplier = 0.75,
+                minPolice = {
+                    store = 0,
+                    house = 1,
+                    truck = 1,
+                    jewelry = 2,
+                    bank = 3,
+                },
+            },
+            onboarding = {
+                completionRewardBank = 2000,
+                showOnFirstSpawn = true,
+                allowSkip = true,
+            },
+            civic = {
+                hiddenBonusChance = 0.10,
+            },
+        },
+    },
+}

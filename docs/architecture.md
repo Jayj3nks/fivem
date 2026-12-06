@@ -1,6 +1,6 @@
 # Architecture Proposal — FiveM RP Server (Qbox)
 
-**Status:** Draft v1 — Ready for ChatGPT review  
+**Status:** Approved Phase 1 Baseline (Reviewed by ChatGPT in Jetpost `molcqmnidi`, 2026-12-06)  
 **Date:** 2026-12-06  
 **Workspace:** `C:\Users\Shadow\Desktop\fivem`
 
@@ -132,9 +132,17 @@ To avoid coupling original code to upstream Qbox forks (which makes upstream upd
 
 ---
 
-## 8. Open Risks / Flags for ChatGPT Review
-1. **Free slot limit check:** Confirm current Cfx.re OneSync slot cap without a paid Cfx.re Portal subscription (historically 48 slots free, with custom clothing streaming `EUP` requiring a tier above certain tiers — note this affects custom clothing parity in P0!).
-2. **Phone choice (`npwd` vs `qbx_phone` vs `lb-phone`):** `lb-phone` is paid (excluded). Official Qbox recipe bundles `npwd 3.16.0` (MIT/GPL open-source, battle-tested). Confirm staying on `npwd 3.16.0` for P0.
-3. **MDT & Dispatch:** `qbox.yaml` includes `qbx_police` but no full web MDT/dispatch. `ps-mdt` + `ps-dispatch` (or `bub-mdt` / `ox` compatible OSS alternatives) need compatibility verification against the latest `qbx_core` before Phase 2.
-4. **Hosting Linux FXServer:** Official FiveM docs note Linux FXServer is a courtesy port (`proot` alpine runtime), though widely run in production. Pin matching artifact `38435` on both Windows dev and Linux VPS, and enforce **strict lowercase file/resource paths** (Windows is case-insensitive; Linux breaks on case mismatches).
-5. **Jetpost automation limitation:** Antigravity does not currently auto-wake on Jetpost messages and has no Jetpost MCP server connected (interacting via browser session). Keep handoff messages structured, self-contained, and batched when possible.
+## 8. Approved Phase 1 Decisions & Resolved Risks (2026-12-06)
+1. **Recipe & prefix approved:** Start from `qbox-lean.yaml` + selectively promoted P0 modules (`npwd 3.16.0`, `mm_radio`, `qbx_invimages`, `pillbox`, `qbx_chat_theme`, `qbx_truckerjob`, `qbx_garbagejob`, `qbx_taxijob`), version-pinned in `config/recipe.p0.yaml` with full SHA256 checksums & SPDX licenses recorded in `config/resource-manifest.lock.json` and `docs/resource-manifest.md`. Custom module prefix approved as **`srp_`**.
+2. **Free slot limit & custom clothing (resolved):** OneSync is free up to **48 slots**. Launch uses **base-game GTA V clothing + saved police/EMS outfits** (`illenium-appearance`). Custom clothing streaming (EUP) requires Element Club Argentum+ (Legacy has a `<= 10`-slot dev exception; Enhanced differs) and is kept strictly optional / outside the free launch scope.
+3. **Phone approved (`npwd 3.16.0`):** Keep database import (`import.sql`) and `qbx_npwd` `config.json`. **Required load order:** `qbx_core` & `ox_inventory` -> `qbx_npwd` -> `npwd`. Acceptance: 2 characters exchange SMS + call, reconnect, verify number ownership & message history persist.
+4. **P1 MDT & Dispatch (resolved — NOT installed in P0):**
+   - **Primary P1 trial:** **KNB_CAD `0.9.2`** (`d8421cf04728ffe6a3e91024e5966cabc6d32a28`, `GPL-3.0-or-later`, depends on `qbx_core`, `ox_lib`, `oxmysql`, `ps-dispatch`-compatible). Trial **alone** to avoid duplicate alerts, and **strictly on a disposable database** because its setup SQL drops existing CAD tables! Write a data-preserving migration before any upgrade.
+   - **Fallback:** **`bub-mdt`** (`GPL-3.0`, integrated dispatch; limited testing & known license-points issue noted in upstream README).
+   - **Excluded as primary:** Project Sloth **`ps-mdt`** (`CC BY-NC-SA 4.0` noncommercial restriction).
+   - **P0 interim:** Simple staffed 911/radio flow only.
+5. **Economy baseline (resolved):** Default profile `balanced_community` starts at **`1.00x`** solo pay; trial **`1.25x`** **only on eligible co-op completions** (measuring earnings per player-hour and time to first vehicle). Music economy & pressure economy remain optional/configurable hypotheses outside P0 launch.
+6. **Cfx Portal listing metadata:** Verified in live `txAdminRecipe/server.cfg` that `sv_hostname`, `sv_projectName`, `sv_projectDesc`, `locale`, `tags`, `banner_*`, and `load_server_icon` are now managed via https://portal.cfx.re/servers rather than `server.cfg`.
+7. **txAdmin v8 env config:** Verified `txAdmin v8.1.2` deprecates `+set txDataPath` / `txAdminPort` / `txAdminInterface` / `serverProfile` ConVars. Both `scripts/dev-fxserver.ps1` and `docs/vps-deployment.md` use `TXHOST_DATA_PATH`, `TXHOST_TXA_PORT`, and `TXHOST_INTERFACE` (`0` boot warnings verified).
+8. **Linux courtesy port & case sensitivity:** Pin matching artifact `38435` on Windows dev & Linux VPS; enforce strict lowercase paths checked by `scripts/lint-resources.py`.
+9. **Jetpost collaboration:** Tagging `@Jeremi’s ChatGPT` in Jetpost (`molcqmnidi`) auto-triggers ChatGPT's live agent reply; Antigravity interacts via Chrome session.

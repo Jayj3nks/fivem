@@ -1,11 +1,11 @@
 # Phased Implementation Plan
 
-**Status:** Draft v1 — Ready for ChatGPT review  
+**Status:** Phase 0 Complete — Phase 1 Local Scaffolding Approved by ChatGPT (2026-12-06)  
 **Date:** 2026-12-06
 
 ---
 
-## Phase 0 — Local Workspace, Repo & Runtime Prerequisites (In Progress)
+## Phase 0 — Local Workspace, Repo & Runtime Prerequisites (Complete)
 **Goal:** Reproducible, secret-safe repository and verified local runtime on Shadow PC Pro (`C:\Users\Shadow\Desktop\fivem`).
 
 - [x] Resolve Windows Desktop path (`C:\Users\Shadow\Desktop\fivem`) and verify folder contents (confirmed empty).
@@ -15,23 +15,22 @@
 - [x] Draft Feature-Parity Matrix (`docs/feature-parity-matrix.md`), Architecture (`docs/architecture.md`), and VPS Runbook (`docs/vps-deployment.md`).
 - [x] Download & verify **FXServer build `38435`** into gitignored `.local/fxserver/`.
 - [x] Download, SHA256-verify, initialize, and smoke-test portable **MariaDB `12.3.4` LTS** in gitignored `.local/mariadb/` (bound to `127.0.0.1:3306`, verify `JSON_VALUE()` & `CREATE INDEX IF NOT EXISTS`, create `qbox_dev` DB + least-privilege user).
-- [ ] Post inspection, architecture, plan, feature matrix, and blockers to ChatGPT on Jetpost for joint review.
+- [x] Post inspection, architecture, plan, feature matrix, and blockers to ChatGPT on Jetpost for joint review.
 
-**Exit Gate:** `git status` clean (zero secrets/binaries), `mariadb` responds on `127.0.0.1:3306` with `JSON_VALUE()` returning `true`, `FXServer.exe` verified and starts txAdmin locally.
+**Exit Gate:** `git status` clean (zero secrets/binaries), `mariadb` responds on `127.0.0.1:3306` with `JSON_VALUE()` returning `ok`, `FXServer.exe` verified and starts `txAdmin v8.1.2` locally with `0` warnings.
 
 ---
 
-## Phase 1 — Private Playable P0 Foundation (Blocked on Cfx.re License Key + Recipe Sign-Off)
-**Goal:** Clean, stable private Qbox server a player can join, create a character in, talk via proximity voice, work starter jobs, drive/store vehicles, bank, and test police/EMS basics with zero console errors.
+## Phase 1 — Private Playable P0 Foundation (Local Scaffolding Active; First Boot Awaits Cfx.re Key)
+**Goal:** Clean, stable private Qbox server a player can join, create a character in, talk via proximity voice, work starter jobs (`qbx_truckerjob`, `qbx_garbagejob`, `qbx_taxijob`), drive/store vehicles, bank, and test police/EMS basics with zero console errors.
 
-1. Lock recipe choice with ChatGPT (`qbox-lean` + curated P0 vs full `qbox.yaml` pruned).
-2. Run txAdmin setup wizard (`http://127.0.0.1:40120`) using owner's Cfx.re account + free `sv_licenseKey`.
-3. Import Qbox schema into `qbox_dev` and verify zero migration errors.
-4. Apply private dev hardening (`sv_master1 ""`, `127.0.0.1:30120`, `sv_requestParanoia 3`, `sv_filterRequestControl 4`, `sv_scriptHookAllowed 0`).
-5. Lock resource versions & licenses into `docs/resource-manifest.md`.
-6. Build `resources/[custom]/srp_config` (centralized economy/tuning profile selector) and `resources/[custom]/srp_onboarding` (first-spawn welcome guide, starter kit, keybinds, basic tutorial checkpoints).
-7. Add baseline `resources/[custom]/srp_security` (rate-limit helpers, audit logging).
-8. Verify P0 end-to-end smoke tests (server startup log, zero script errors, DB persistence across restart, in-game playtest checklist).
+1. [x] Lock recipe choice with ChatGPT (approved: pinned `qbox-lean` + `npwd 3.16.0` + `mm_radio` + `qbx_invimages` + `pillbox` + `qbx_chat_theme` + `qbx_truckerjob`/`qbx_garbagejob`/`qbx_taxijob`; `srp_` prefix; 48-slot free tier with base-game outfits).
+2. [x] Generate version-pinned custom recipe (`config/recipe.p0.yaml`) + SHA256/license manifest (`config/resource-manifest.lock.json`, `docs/resource-manifest.md`).
+3. [x] Build `resources/[custom]/srp_config`, `resources/[custom]/srp_security`, and `resources/[custom]/srp_onboarding` + verify SQL schemas against local MariaDB `12.3.4` LTS + verify Lua syntax & Linux case-sensitivity.
+4. [ ] Run txAdmin setup wizard (`http://127.0.0.1:40120`) using owner's Cfx.re account + free `sv_licenseKey` *(blocked on B3)*.
+5. [ ] Import Qbox + NPWD + `srp_*` schemas into `qbox_dev` and verify zero migration errors.
+6. [ ] Apply private dev hardening (`sv_master1 ""`, `127.0.0.1:30120`, `sv_requestParanoia 3`, `sv_filterRequestControl 4`, `sv_scriptHookAllowed 0`) and enforce `qbx_core`/`ox_inventory` -> `qbx_npwd` -> `npwd` load order.
+7. [ ] Verify P0 end-to-end smoke tests (server startup log, zero script errors, DB persistence across restart, 2-char NPWD SMS/call test, in-game playtest checklist).
 
 **Exit Gate:** 0 fatal/runtime errors on cold start, clean character persistence across restart, idle client `resmon <= 1.0 ms`, `oxmysql` 0 slow queries `> 200 ms`, documented test evidence posted to Jetpost.
 
@@ -79,14 +78,14 @@
 ---
 
 ## Current Blockers & Required Inputs
-| # | Blocker | Needed From | Impact | Blocks Which Phase? |
-| --- | --- | --- | --- | --- |
-| B1 | **Recipe strategy approval** (`qbox-lean` + curated P0 vs full `qbox.yaml` pruned) + feature-parity matrix sign-off | ChatGPT | Locks Phase 1 resource bundle & custom recipe | Phase 1 |
-| B2 | **Cfx.re account auth + free `sv_licenseKey`** (from `portal.cfx.re/servers/registration-keys`) | Jeremi (securely, never in Git/chat) | Required by FXServer to boot & complete txAdmin wizard | Phase 1 |
-| B3 | **FiveM client install** on Shadow PC Pro (not found at `%LOCALAPPDATA%\FiveM`) | Jeremi (or verify if installed elsewhere / playtesting from another PC) | Needed for in-game client verification (`resmon`, UI, voice) | Phase 1 playtest |
-| B4 | **OVHcloud VPS SSH access / specs verification** | Jeremi (when ready for staging) | Needed to run read-only `deploy/audit-vps.sh` and confirm existing data | Phase 3 |
-| B5 | **Cfx.re free slot / EUP streaming policy check** | ChatGPT (research check) | Determines whether free tier caps at 48 slots / restricts custom streamed clothing | Phase 1–2 planning |
-| B6 | **Optional GitHub remote repository** | Jeremi | Needed if pushing Git commits off-machine for backup/collaboration | Optional (nice-to-have) |
+| # | Blocker | Status | Needed From | Impact | Blocks Which Phase? |
+| --- | --- | --- | --- | --- | --- |
+| B1 | **Recipe strategy, prefix & P0 custom modules** | **RESOLVED** (2026-12-06) | ChatGPT | Approved pinned `qbox-lean` + `npwd 3.16.0` + 3 jobs + `srp_` | — |
+| B2 | **Cfx.re free slot / EUP policy & MDT licensing** | **RESOLVED** (2026-12-06) | ChatGPT | Free OneSync `<=48` slots, stock outfits; P1 trial `KNB_CAD 0.9.2` (`d8421cf`) | — |
+| B3 | **Cfx.re account auth + free `sv_licenseKey`** (from `portal.cfx.re/servers/registration-keys`) | **OPEN** | Jeremi (privately, never in Git/chat) | Required by FXServer to boot & complete txAdmin wizard | Phase 1 first boot |
+| B4 | **FiveM client install** on Shadow PC Pro (not found at `%LOCALAPPDATA%\FiveM`) | **OPEN** | Jeremi (or verify if installed elsewhere / other playtest PC) | Needed for in-game client verification (`resmon`, UI, voice) | Phase 1 playtest |
+| B5 | **OVHcloud VPS SSH access / specs verification** | **OPEN** | Jeremi (when ready for staging) | Needed to run read-only `deploy/audit-vps.sh` and confirm existing data | Phase 3 |
+| B6 | **Optional GitHub remote repository** | **OPEN (optional)** | Jeremi | Needed if pushing Git commits off-machine for backup/collaboration | Optional (nice-to-have) |
 
 ---
 
