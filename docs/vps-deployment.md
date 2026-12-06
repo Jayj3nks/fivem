@@ -78,14 +78,42 @@ rm -f /tmp/fx.tar.xz
 
 ---
 
-## Step 5 — Run FXServer + txAdmin via `systemd`
-Create `/etc/systemd/system/fivem-txadmin.service`:
+## Step 5 — Run FXServer via `systemd` (Verified Live on Ubuntu 26.04 LTS)
+> **Important Linux note:** Running FXServer directly under `systemd` with default `StandardInput=null` sends immediate `EOF` on stdin, which FXServer interprets as `"Ctrl-C pressed in server console"` and exits. Use a read-write FIFO (`RuntimeDirectory=fivem` -> `/run/fivem/console.fifo`) with `exec` so FXServer stays direct `MainPID` with zero wrapper overhead.
+
+Deployed unit `/etc/systemd/system/fivem.service` (direct boot with `server.cfg`):
 ```ini
 [Unit]
-Description=FiveM FXServer (txAdmin)
+Description=FiveM Qbox RP Server (FXServer b38435)
 After=network-online.target mariadb.service
 Wants=network-online.target
+Requires=mariadb.service
 
+[Service]
+Type=simple
+User=fivem
+Group=fivem
+WorkingDirectory=/opt/fivem/server-data
+RuntimeDirectory=fivem
+RuntimeDirectoryMode=0750
+ExecStart=/bin/bash -c 'rm -f /run/fivem/console.fifo && mkfifo -m 600 /run/fivem/console.fifo && exec 3<>/run/fivem/console.fifo && exec /opt/fivem/server/run.sh +exec server.cfg <&3'
+KillSignal=SIGINT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fivem
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Optional: to switch to **txAdmin** web UI later, create/use `fivem-txadmin.service` with `TXHOST_*` env vars (bound strictly to `127.0.0.1:40120`):
+```ini
 [Service]
 Type=simple
 User=fivem
@@ -96,13 +124,6 @@ Environment=TXHOST_TXA_PORT=40120
 Environment=TXHOST_INTERFACE=127.0.0.1
 ExecStart=/opt/fivem/server/run.sh
 Restart=on-failure
-RestartSec=10
-LimitNOFILE=65536
-StandardOutput=journal
-StandardError=journal
-
-[Install]
-WantedBy=multi-user.target
 ```
 Enable & inspect logs:
 ```bash

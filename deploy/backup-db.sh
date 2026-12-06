@@ -66,7 +66,8 @@ gzip -t "$TMP_FILE"
 mv "$TMP_FILE" "$OUT_FILE"
 chmod 600 "$OUT_FILE"
 
-# Prune backups older than RETENTION_DAYS
+# Prune backups older than RETENTION_DAYS (cd first so unprivileged cwd is always readable)
+cd "$BACKUP_DIR"
 find "$BACKUP_DIR" -maxdepth 1 -type f -name "${DB_NAME}_*.sql.gz" -mtime +"${RETENTION_DAYS}" -delete
 
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] OK: Created $OUT_FILE ($(du -h "$OUT_FILE" | cut -f1))"
