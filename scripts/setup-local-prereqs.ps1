@@ -50,11 +50,14 @@ if ($Force -or -not (Test-Path $fxExe)) {
 $mariadbExe = Join-Path $MariaDir 'bin\mariadbd.exe'
 if ($Force -or -not (Test-Path $mariadbExe)) {
     Write-Host "[2/2] Fetching official MariaDB $MariaDbVersion metadata & SHA256..."
-    $metaUrl = "https://downloads.mariadb.org/rest-api/mariadb/$MariaDbVersion/"
+    $seriesParts = $MariaDbVersion.Split('.')
+    $mariaSeries = "$($seriesParts[0]).$($seriesParts[1])"
+    $metaUrl = "https://downloads.mariadb.org/rest-api/mariadb/$mariaSeries/"
     $metaJson = & curl.exe -fsSL $metaUrl
     if ($LASTEXITCODE -ne 0) { throw "Failed to fetch MariaDB metadata from $metaUrl." }
     $meta = $metaJson | ConvertFrom-Json
     $release = $meta.releases.$MariaDbVersion
+    if (-not $release) { throw "Release $MariaDbVersion not found in MariaDB $mariaSeries series API." }
     $fileEntry = $release.files | Where-Object { $_.file_name -eq "mariadb-$MariaDbVersion-winx64.zip" } | Select-Object -First 1
     if (-not $fileEntry) { throw "Could not find mariadb-$MariaDbVersion-winx64.zip in MariaDB release API." }
 

@@ -13,8 +13,8 @@
 - [x] Verify live FXServer recommended artifact (`38435` / txAdmin `8.1.2`), official Qbox recipe variants, and MariaDB `12.3.4` LTS.
 - [x] Initialize Git repository with `.gitignore`, `.gitattributes`, `.editorconfig`, `README.md`, sanitized config templates, docs, and helper scripts.
 - [x] Draft Feature-Parity Matrix (`docs/feature-parity-matrix.md`), Architecture (`docs/architecture.md`), and VPS Runbook (`docs/vps-deployment.md`).
-- [ ] Download & verify **FXServer build `38435`** into gitignored `.local/fxserver/`.
-- [ ] Download, SHA256-verify, initialize, and smoke-test portable **MariaDB `12.3.4` LTS** in gitignored `.local/mariadb/` (bound to `127.0.0.1:3306`, verify `JSON_VALUE()` & `CREATE INDEX IF NOT EXISTS`, create `qbox_dev` DB + least-privilege user).
+- [x] Download & verify **FXServer build `38435`** into gitignored `.local/fxserver/`.
+- [x] Download, SHA256-verify, initialize, and smoke-test portable **MariaDB `12.3.4` LTS** in gitignored `.local/mariadb/` (bound to `127.0.0.1:3306`, verify `JSON_VALUE()` & `CREATE INDEX IF NOT EXISTS`, create `qbox_dev` DB + least-privilege user).
 - [ ] Post inspection, architecture, plan, feature matrix, and blockers to ChatGPT on Jetpost for joint review.
 
 **Exit Gate:** `git status` clean (zero secrets/binaries), `mariadb` responds on `127.0.0.1:3306` with `JSON_VALUE()` returning `true`, `FXServer.exe` verified and starts txAdmin locally.

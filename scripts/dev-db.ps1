@@ -237,7 +237,7 @@ FLUSH PRIVILEGES;
         if (-not (Test-DbListening -Port $dbPort)) {
             throw "MariaDB is not running on 127.0.0.1:$dbPort. Run -Action start first."
         }
-        $res = Invoke-SqlWithDefaults -User $dbUser -Password $dbPass -Database $dbName -Port $dbPort -Sql "SELECT VERSION() AS mariadb_version, DATABASE() AS active_db, JSON_VALUE('{""qbox_compat"":true}', '$.qbox_compat') AS json_value_ok;"
+        $res = Invoke-SqlWithDefaults -User $dbUser -Password $dbPass -Database $dbName -Port $dbPort -Sql "SELECT VERSION() AS mariadb_version, DATABASE() AS active_db, JSON_VALUE(JSON_OBJECT('qbox_compat', 'ok'), '$.qbox_compat') AS json_value_ok;"
         $res | ForEach-Object { Write-Output $_ }
     }
 }
