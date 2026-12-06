@@ -1,0 +1,146 @@
+# OVHcloud Linux VPS Deployment & Hardening Runbook
+
+**Target Host:** Existing OVHcloud VPS-3 2027 (Linux, automated backup option)  
+**Catalog Specs (unverified live):** 6 vCores, 12 GB RAM, 100 GB NVMe SSD, 2 Gbps bandwidth  
+**Rule:** **NEVER** overwrite existing VPS data, containers, databases, or firewall rules without completing Step 1 and confirming a fresh backup snapshot.
+
+---
+
+## Step 1 — Non-Destructive Pre-Flight Audit (Mandatory)
+Copy and run `deploy/audit-vps.sh` (strictly read-only) over SSH:
+```bash
+scp deploy/audit-vps.sh <user>@<vps-ip>:/tmp/audit-vps.sh
+ssh <user>@<vps-ip> "chmod +x /tmp/audit-vps.sh && /tmp/audit-vps.sh"
+```
+Confirm:
+- Exact Linux distro & kernel version (Debian 12/13 or Ubuntu 22.04/24.04 LTS expected)
+- Actual CPU cores, RAM, and free disk space (`>= 30 GB` free recommended for FXServer + assets + DB + backups)
+- Whether ports `30120` (TCP/UDP), `40120` (TCP), or `3306` (TCP) are already in use
+- Whether MariaDB/MySQL, Docker, Nginx, or another game server is already running
+- Confirm OVHcloud automated backup snapshot is enabled and recent in the OVHcloud console
+
+---
+
+## Step 2 — Base Security & Dedicated User
+```bash
+sudo adduser --system --group --home /opt/fivem --shell /bin/bash fivem
+sudo apt-get update && sudo apt-get install -y git curl xz-utils tar ufw fail2ban screen
+```
+SSH hygiene (only **after** verifying SSH key login works in a second terminal!):
+- Disable root password login (`PermitRootLogin prohibit-password` or `no`)
+- Disable password auth (`PasswordAuthentication no`)
+
+Firewall (UFW — verify SSH port first so you don't lock yourself out!):
+```bash
+sudo ufw allow OpenSSH
+sudo ufw allow 30120/tcp comment 'FiveM FXServer TCP'
+sudo ufw allow 30120/udp comment 'FiveM FXServer UDP'
+# DO NOT allow 3306 (MariaDB stays localhost-only)
+# DO NOT allow 40120 publicly (use SSH tunnel below!)
+sudo ufw enable
+sudo ufw status verbose
+```
+
+---
+
+## Step 3 — Install MariaDB 12.3 LTS (Localhost-Only)
+Verify if MariaDB is already installed before running! If installing fresh, follow the official MariaDB Foundation repository setup for your exact Debian/Ubuntu codename targeting `12.3` LTS:
+- Reference: https://mariadb.org/download/?t=repo-config
+- Confirm `bind-address = 127.0.0.1` in `/etc/mysql/mariadb.conf.d/50-server.cnf`.
+- Create a **new** isolated database and least-privilege user (never touch existing databases):
+```sql
+CREATE DATABASE IF NOT EXISTS qbox_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'qbox_prod'@'127.0.0.1' IDENTIFIED BY 'STRONG_RANDOM_PASSWORD';
+GRANT ALL PRIVILEGES ON qbox_prod.* TO 'qbox_prod'@'127.0.0.1';
+FLUSH PRIVILEGES;
+SELECT VERSION(), JSON_VALUE('{"ok":true}', '$.ok');
+```
+- Suggested tuning (dedicated 12 GB host only — adjust if sharing VPS!):
+  - `innodb_buffer_pool_size = 3G`
+  - `innodb_log_file_size = 512M`
+  - `max_connections = 150`
+  - `slow_query_log = 1`, `long_query_time = 0.2`
+
+---
+
+## Step 4 — Install FXServer Linux Artifact (Matched to Dev Build `38435`)
+Verify current recommended build before deploying:
+```bash
+curl -fsSL https://changelogs-live.fivem.net/api/changelog/versions/linux/server
+```
+Install under `/opt/fivem/server` as the `fivem` user:
+```bash
+sudo -u fivem mkdir -p /opt/fivem/{server,txData,backups}
+sudo -u fivem curl -fL "https://cfx-downloads.akamaized.net/prod/01a23105-a67f-78e3-9b08-b9484342f464/fx.tar.xz" -o /tmp/fx.tar.xz
+sudo -u fivem tar -xf /tmp/fx.tar.xz -C /opt/fivem/server
+rm -f /tmp/fx.tar.xz
+```
+
+---
+
+## Step 5 — Run FXServer + txAdmin via `systemd`
+Create `/etc/systemd/system/fivem-txadmin.service`:
+```ini
+[Unit]
+Description=FiveM FXServer (txAdmin)
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fivem
+Group=fivem
+WorkingDirectory=/opt/fivem
+ExecStart=/opt/fivem/server/run.sh +set txDataPath /opt/fivem/txData +set txAdminPort 40120 +set txAdminInterface 127.0.0.1
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+```
+Enable & inspect logs:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now fivem-txadmin
+sudo journalctl -u fivem-txadmin -f
+```
+
+### Accessing txAdmin Securely (No Public Port 40120)
+From your local machine:
+```powershell
+ssh -N -L 40120:127.0.0.1:40120 <user>@<vps-ip>
+```
+Then open `http://127.0.0.1:40120` in your local browser.
+
+---
+
+## Step 6 — Automated Rotating Database Backups
+OVHcloud's built-in automated backup keeps only 24 hours. Layer `deploy/backup-db.sh` on top (14-day rolling retention, credentials loaded from a `chmod 600` file `/opt/fivem/.db-backup.env`):
+```bash
+sudo install -m 750 -o fivem -g fivem deploy/backup-db.sh /opt/fivem/backup-db.sh
+# Create /opt/fivem/.db-backup.env (chmod 600, owned by fivem):
+# DB_NAME=qbox_prod
+# DB_USER=qbox_prod
+# DB_PASS=...
+# BACKUP_DIR=/opt/fivem/backups
+# RETENTION_DAYS=14
+```
+Schedule daily at 04:15 UTC via `fivem`'s crontab (`crontab -e`):
+```cron
+15 4 * * * /opt/fivem/backup-db.sh >> /opt/fivem/backups/backup.log 2>&1
+```
+**Always run a restore drill** into a scratch database before going live!
+
+---
+
+## Step 7 — Windows-to-Linux Pre-Deploy Checklist
+- [ ] All resource names, `fxmanifest.lua` entries, and `require`/`ensure` paths use exact matching case (Linux filesystem is case-sensitive).
+- [ ] All `.sh` scripts use `LF` line endings (enforced by `.gitattributes`).
+- [ ] Live `server.cfg` secrets are never stored in Git (`chmod 600 server.cfg`).
+- [ ] `sv_licenseKey` matches the production host's IP/policy if applicable.
+- [ ] `txAdmin` listening exclusively on `127.0.0.1:40120` (`ss -tulpn | grep 40120`).
+- [ ] `mariadb` listening exclusively on `127.0.0.1:3306` (`ss -tulpn | grep 3306`).
+- [ ] Verified clean boot with 0 fatal errors + verified backup restore drill.

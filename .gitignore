@@ -1,0 +1,51 @@
+# Local runtime, binaries, database data, and secrets (never commit)
+.local/
+server/
+server-data/cache/
+server-data/citizen/
+server-data/alpine/
+txData/
+
+# Secrets and real configuration files
+*.env
+.env
+.env.*
+!.env.example
+!*.env.example
+secrets/
+*.key
+*.pem
+*.p12
+server.cfg
+server.local.cfg
+permissions.local.cfg
+
+# Backups, database dumps, archives, and logs
+backups/
+*.sql
+!sql/migrations/*.sql
+!sql/seed/*.sql
+*.sql.gz
+*.zip
+*.7z
+*.tar.gz
+*.tar.xz
+*.log
+logs/
+tmp/
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Node / web build artifacts (for custom NUI resources)
+node_modules/
+dist/
+.turbo/

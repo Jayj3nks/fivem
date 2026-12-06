@@ -1,0 +1,102 @@
+# Phased Implementation Plan
+
+**Status:** Draft v1 — Ready for ChatGPT review  
+**Date:** 2026-12-06
+
+---
+
+## Phase 0 — Local Workspace, Repo & Runtime Prerequisites (In Progress)
+**Goal:** Reproducible, secret-safe repository and verified local runtime on Shadow PC Pro (`C:\Users\Shadow\Desktop\fivem`).
+
+- [x] Resolve Windows Desktop path (`C:\Users\Shadow\Desktop\fivem`) and verify folder contents (confirmed empty).
+- [x] Audit local machine specs & installed tools (Windows 11 Home, 4c/8t, 28 GB RAM, 119.3 GB free, non-admin user).
+- [x] Verify live FXServer recommended artifact (`38435` / txAdmin `8.1.2`), official Qbox recipe variants, and MariaDB `12.3.4` LTS.
+- [x] Initialize Git repository with `.gitignore`, `.gitattributes`, `.editorconfig`, `README.md`, sanitized config templates, docs, and helper scripts.
+- [x] Draft Feature-Parity Matrix (`docs/feature-parity-matrix.md`), Architecture (`docs/architecture.md`), and VPS Runbook (`docs/vps-deployment.md`).
+- [ ] Download & verify **FXServer build `38435`** into gitignored `.local/fxserver/`.
+- [ ] Download, SHA256-verify, initialize, and smoke-test portable **MariaDB `12.3.4` LTS** in gitignored `.local/mariadb/` (bound to `127.0.0.1:3306`, verify `JSON_VALUE()` & `CREATE INDEX IF NOT EXISTS`, create `qbox_dev` DB + least-privilege user).
+- [ ] Post inspection, architecture, plan, feature matrix, and blockers to ChatGPT on Jetpost for joint review.
+
+**Exit Gate:** `git status` clean (zero secrets/binaries), `mariadb` responds on `127.0.0.1:3306` with `JSON_VALUE()` returning `true`, `FXServer.exe` verified and starts txAdmin locally.
+
+---
+
+## Phase 1 — Private Playable P0 Foundation (Blocked on Cfx.re License Key + Recipe Sign-Off)
+**Goal:** Clean, stable private Qbox server a player can join, create a character in, talk via proximity voice, work starter jobs, drive/store vehicles, bank, and test police/EMS basics with zero console errors.
+
+1. Lock recipe choice with ChatGPT (`qbox-lean` + curated P0 vs full `qbox.yaml` pruned).
+2. Run txAdmin setup wizard (`http://127.0.0.1:40120`) using owner's Cfx.re account + free `sv_licenseKey`.
+3. Import Qbox schema into `qbox_dev` and verify zero migration errors.
+4. Apply private dev hardening (`sv_master1 ""`, `127.0.0.1:30120`, `sv_requestParanoia 3`, `sv_filterRequestControl 4`, `sv_scriptHookAllowed 0`).
+5. Lock resource versions & licenses into `docs/resource-manifest.md`.
+6. Build `resources/[custom]/srp_config` (centralized economy/tuning profile selector) and `resources/[custom]/srp_onboarding` (first-spawn welcome guide, starter kit, keybinds, basic tutorial checkpoints).
+7. Add baseline `resources/[custom]/srp_security` (rate-limit helpers, audit logging).
+8. Verify P0 end-to-end smoke tests (server startup log, zero script errors, DB persistence across restart, in-game playtest checklist).
+
+**Exit Gate:** 0 fatal/runtime errors on cold start, clean character persistence across restart, idle client `resmon <= 1.0 ms`, `oxmysql` 0 slow queries `> 200 ms`, documented test evidence posted to Jetpost.
+
+---
+
+## Phase 2 — Community-Validated P1 Core Gameplay & Social Loop
+**Goal:** Match the day-to-day loop that keeps players returning on populated servers (social interaction + balanced legal/group economy + meaningful crime + real police/EMS tools).
+
+- **Emergency Services polish:** Integrate & test free open-source MDT + Dispatch (candidate: `ps-mdt` + `ps-dispatch`, verified against current `qbx_core` before adopting).
+- **Housing & properties:** Configure `qbx_properties` (starter rentals + purchasable homes, key sharing, stashes; evaluate open-source furniture placement).
+- **Legal economy & group jobs:** Enable/balance trucking, garbage, delivery, recycling, fishing, mining/farming/hunting, plus group pay multiplier (`1.25x` in `balanced_community` profile).
+- **Vehicles & mechanics:** `qbx_vehicleshop`, `qbx_garages` (incl. impound), `qbx_customs`, `qbx_mechanicjob`, `ox_fuel`, `vehiclehandler`, racing (`qbx_lapraces` / `qbx_streetraces`).
+- **Businesses & social hubs:** Player-owned business framework (`qbx_management` + configurable restaurant/venue crafting/registers via `ox_inventory`/`ox_target`).
+- **Criminal progression:** Modular tier ladder (petty/store/house -> vehicle crime -> jewelry/truck -> bank heist) gated by configurable cooldowns, police minimums, and skill/rep — no crime-only meta.
+- **Gangs/factions & prison:** Gang management + `xt-prison` rehabilitation activities.
+- **Telemetry:** Build `srp_telemetry` to log economy faucets/sinks, job play counts, session duration, and active player cohorts for evidence-based tuning.
+
+**Exit Gate:** Each P1 module passes dedicated acceptance test, server-side exploit review by ChatGPT, and stays within `<= 0.02 ms` client / `<= 0.05 ms` server idle budget.
+
+---
+
+## Phase 3 — VPS Staging Deployment & Hardening (OVHcloud VPS-3 2027)
+**Goal:** Safe, repeatable, non-destructive deployment to the Linux VPS.
+
+1. Run read-only `deploy/audit-vps.sh` and confirm actual CPU, RAM, disk, OS, open ports, and whether any existing services live on the VPS.
+2. Confirm a fresh OVHcloud automated backup snapshot exists before changing anything.
+3. Harden OS (non-root `fivem` service user, SSH key auth, UFW allowing only SSH + `30120/tcp+udp`; keep `40120` bound to `127.0.0.1` and accessed via SSH tunnel).
+4. Install MariaDB 12.3 LTS + automated rotating dumps (`deploy/backup-db.sh` + systemd timer/cron) + off-process retention.
+5. Deploy Linux FXServer build `38435` under `systemd` (`Restart=on-failure`).
+6. Sync pinned resources + configs (checking case-sensitivity for Linux paths!).
+7. Execute soak test + bot/playtester session + restore drill of a DB backup into a scratch database.
+
+**Exit Gate:** Server runs unattended via `systemd`, restart survives cleanly, backup restore tested, firewall verified with `ss -tulpn` / `ufw status`.
+
+---
+
+## Phase 4 — P2 Differentiators & Iterative Balancing (Evidence-Driven)
+**Goal:** Roll out P2 leisure/differentiator features informed by actual playtest feedback and telemetry.
+
+- Leisure & social minigames (bowling, pool, golf, arcade, car meets, events).
+- **Player-driven music industry hypothesis** (if validated by community interest): recording studios, label orgs, release catalog, streaming royalties, weekly charts, live DJ/concert venues (using open-source audio/DJ tooling + original `srp_music` resource).
+- **Civic reputation hypothesis** (if validated): hidden positive-behavior perks/opportunities.
+- Seasonal events, advanced property customization, balance sweeps (`balanced_community` vs `pressure_economy` parameter tuning).
+
+---
+
+## Current Blockers & Required Inputs
+| # | Blocker | Needed From | Impact | Blocks Which Phase? |
+| --- | --- | --- | --- | --- |
+| B1 | **Recipe strategy approval** (`qbox-lean` + curated P0 vs full `qbox.yaml` pruned) + feature-parity matrix sign-off | ChatGPT | Locks Phase 1 resource bundle & custom recipe | Phase 1 |
+| B2 | **Cfx.re account auth + free `sv_licenseKey`** (from `portal.cfx.re/servers/registration-keys`) | Jeremi (securely, never in Git/chat) | Required by FXServer to boot & complete txAdmin wizard | Phase 1 |
+| B3 | **FiveM client install** on Shadow PC Pro (not found at `%LOCALAPPDATA%\FiveM`) | Jeremi (or verify if installed elsewhere / playtesting from another PC) | Needed for in-game client verification (`resmon`, UI, voice) | Phase 1 playtest |
+| B4 | **OVHcloud VPS SSH access / specs verification** | Jeremi (when ready for staging) | Needed to run read-only `deploy/audit-vps.sh` and confirm existing data | Phase 3 |
+| B5 | **Cfx.re free slot / EUP streaming policy check** | ChatGPT (research check) | Determines whether free tier caps at 48 slots / restricts custom streamed clothing | Phase 1–2 planning |
+| B6 | **Optional GitHub remote repository** | Jeremi | Needed if pushing Git commits off-machine for backup/collaboration | Optional (nice-to-have) |
+
+---
+
+## Risk Register
+| Risk | Severity | Likelihood | Mitigation |
+| --- | --- | --- | --- |
+| Unpinned `main` branches breaking after upstream update | High | High | Pin release tags / commit SHAs in `docs/resource-manifest.md` and custom recipe |
+| Resource bloat degrading tick rate on 6-vCore VPS | High | Medium | Enforce strict `resmon` budgets; enable features incrementally by tier (P0 -> P1 -> P2) |
+| Windows-to-Linux case-sensitivity bugs | Medium | High | Audit all `fxmanifest.lua`, `require`, `server.cfg`, and NUI file paths for exact lowercase matching before Phase 3 |
+| Economy inflation or excessive grind killing retention | High | Medium | Keep all rates in `srp_config`; track faucets/sinks via `srp_telemetry`; tune via playtest data |
+| Accidental secret leak (license key / DB password / webhook) | Critical | Low | Strict `.gitignore`, `.example` files only in Git, secret scan before commits |
+| Destructive change on existing OVHcloud VPS | Critical | Low | Mandatory read-only `deploy/audit-vps.sh` + verified backup snapshot prior to deployment |
+| Local dev without admin rights cannot install MariaDB Windows service | Low | Confirmed | Solved via portable official `mariadb-12.3.4-winx64.zip` inside `.local/mariadb/` |
