@@ -1,13 +1,13 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Starts local FXServer with txAdmin bound strictly to 127.0.0.1:40120.
+    Starts local FXServer with txAdmin v8+ bound strictly to 127.0.0.1:40120
+    using TXHOST_* environment variables (replaces deprecated +set ConVars).
     Data persists inside gitignored .local/txData.
 #>
 [CmdletBinding()]
 param(
-    [int]$TxAdminPort = 40120,
-    [string]$TxProfile = 'qbox_dev'
+    [int]$TxAdminPort = 40120
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,14 +22,14 @@ if (-not (Test-Path $FxExe)) {
 
 New-Item -ItemType Directory -Force -Path $TxDataDir | Out-Null
 
-Write-Host "Launching FXServer + txAdmin..."
-Write-Host "  txAdmin URL : http://127.0.0.1:$TxAdminPort"
-Write-Host "  txDataPath  : $TxDataDir"
-Write-Host "  txProfile   : $TxProfile"
+$env:TXHOST_DATA_PATH = $TxDataDir
+$env:TXHOST_TXA_PORT = "$TxAdminPort"
+$env:TXHOST_INTERFACE = '127.0.0.1'
+
+Write-Host "Launching FXServer + txAdmin (v8+ env config)..."
+Write-Host "  txAdmin URL      : http://127.0.0.1:$TxAdminPort"
+Write-Host "  TXHOST_DATA_PATH : $TxDataDir"
+Write-Host "  TXHOST_INTERFACE : 127.0.0.1"
 Write-Host "  Press Ctrl+C to stop."
 
-& $FxExe `
-    +set txDataPath "$TxDataDir" `
-    +set txAdminPort $TxAdminPort `
-    +set txAdminInterface 127.0.0.1 `
-    +set serverProfile $TxProfile
+& $FxExe

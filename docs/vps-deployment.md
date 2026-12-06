@@ -91,7 +91,10 @@ Type=simple
 User=fivem
 Group=fivem
 WorkingDirectory=/opt/fivem
-ExecStart=/opt/fivem/server/run.sh +set txDataPath /opt/fivem/txData +set txAdminPort 40120 +set txAdminInterface 127.0.0.1
+Environment=TXHOST_DATA_PATH=/opt/fivem/txData
+Environment=TXHOST_TXA_PORT=40120
+Environment=TXHOST_INTERFACE=127.0.0.1
+ExecStart=/opt/fivem/server/run.sh
 Restart=on-failure
 RestartSec=10
 LimitNOFILE=65536
