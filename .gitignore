@@ -1,10 +1,10 @@
 # Local runtime, binaries, database data, and secrets (never commit)
-.local/
-server/
-server-data/cache/
-server-data/citizen/
-server-data/alpine/
-txData/
+/.local/
+/server/
+/server-data/cache/
+/server-data/citizen/
+/server-data/alpine/
+/txData/
 
 # Secrets and real configuration files
 *.env
@@ -21,10 +21,11 @@ server.local.cfg
 permissions.local.cfg
 
 # Backups, database dumps, archives, and logs
-backups/
+/backups/
 *.sql
 !sql/migrations/*.sql
 !sql/seed/*.sql
+!resources/**/sql/*.sql
 *.sql.gz
 *.zip
 *.7z
