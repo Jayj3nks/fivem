@@ -31,34 +31,53 @@ Coordination hub: [Jetpost — FiveM RP Server (Antigravity Development)](https:
 ## Repository Layout
 ```text
 fivem/
-├── config/                   # Sanitized example configs & tuning profiles (NO secrets)
-├── deploy/                   # Non-destructive Linux VPS audit & backup scripts
+├── config/
+│   ├── economy-tuning.example.lua   # Standalone profile tuning example
+│   ├── recipe.p0.yaml               # Version-pinned txAdmin v3 recipe (51 P0 entries, 99 tasks)
+│   ├── resource-manifest.lock.json  # Machine-readable SHA256 & SPDX license lockfile
+│   ├── server.dev.cfg.example       # Private localhost server.cfg template (NO secrets)
+│   └── server.env.example           # Local environment template (NO secrets)
+├── deploy/                          # Non-destructive Linux VPS audit & rotating DB backup scripts
 ├── docs/
-│   ├── architecture.md       # System architecture, recipe trade-offs, security, budgets
-│   ├── feature-parity-matrix.md # P0/P1/P2 & 73-item competitive parity tracker
-│   ├── implementation-plan.md   # Phased build plan, gates, blockers, risks
-│   └── vps-deployment.md     # Secure OVHcloud Linux VPS deployment runbook
+│   ├── architecture.md              # Approved stack, recipe trade-offs, security, budgets
+│   ├── feature-parity-matrix.md     # P0/P1/P2 & 73-item competitive parity tracker
+│   ├── implementation-plan.md       # Phased build plan, gates, blockers, risks
+│   ├── knb-cad-trial-notes.md       # Isolated KNB_CAD 0.9.2 SQL audit & staged config notes
+│   ├── phase1-acceptance-checklist.md # End-to-end Gate A-D playtest protocol
+│   ├── resource-manifest.md         # Human-readable SHA256 & license audit table
+│   └── vps-deployment.md            # Secure OVHcloud Linux VPS deployment runbook
 ├── resources/
-│   └── [custom]/             # Original custom modular resources (version controlled)
-├── scripts/                  # Windows PowerShell helpers for local dev runtime
-└── .local/                   # GITIGNORED: fxserver/, mariadb/, txData/, .env.local
+│   └── [custom]/                    # Original GPL-3.0-or-later modular Lua 5.4 resources
+│       ├── srp_config/              # Profile-driven economy & feature-flag config
+│       ├── srp_security/            # Rate limits, validators, distance/duty checks, DB audit
+│       ├── srp_onboarding/          # Skippable 5-step beginner guide (0.00 ms idle)
+│       └── srp_dispatch_lite/       # Interim P0 /911 & /311 flow (auto-yields to KNB_CAD)
+├── scripts/                         # Local runtime, staging, DB import, KNB_CAD audit & lint tools
+├── tests/
+│   └── run_lua_tests.lua            # 61-assertion Lua 5.3 VM unit test suite
+└── .local/                          # GITIGNORED: fxserver/, mariadb/, server-data/, txData/, .env.local
 ```
 
 ## Local Dev Quickstart (Windows — Non-Admin Portable)
 1. **Install/verify local prerequisites** (FXServer `38435` + portable MariaDB `12.3.4` LTS):
    ```powershell
-   .\scripts\setup-local-prereqs.ps1
+   powershell -ExecutionPolicy Bypass -File .\scripts\setup-local-prereqs.ps1
    ```
 2. **Initialize, start & verify local MariaDB** (bound strictly to `127.0.0.1:3306`; credentials stored in gitignored `.local/.env.local`):
    ```powershell
-   .\scripts\dev-db.ps1 -Action init
-   .\scripts\dev-db.ps1 -Action test
+   powershell -ExecutionPolicy Bypass -File .\scripts\dev-db.ps1 -Action init
+   powershell -ExecutionPolicy Bypass -File .\scripts\dev-db.ps1 -Action test
    ```
-3. **Start FXServer + txAdmin** (bound to localhost on port `40120`):
+3. **Stage SHA256-verified P0 resources & import all 32 Qbox + NPWD + `srp_*` tables** *(optional offline pre-stage; already completed on this machine)*:
    ```powershell
-   .\scripts\dev-fxserver.ps1
+   python .\scripts\stage-local-p0.py
+   powershell -ExecutionPolicy Bypass -File .\scripts\import-staged-db.ps1 -FreshDevDb
    ```
-4. **Complete txAdmin recipe wizard** at `http://127.0.0.1:40120` using your Cfx.re account and registration key from https://portal.cfx.re/servers/registration-keys.
+4. **Start FXServer + txAdmin** (v8 `TXHOST_*` env vars, bound strictly to `127.0.0.1:40120`):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\dev-fxserver.ps1
+   ```
+5. **Complete txAdmin setup wizard** at `http://127.0.0.1:40120` using your Cfx.re account, `config/recipe.p0.yaml` (or point to existing `.local/server-data`), and your free registration key from https://portal.cfx.re/servers/registration-keys.
 
 ## Security Rules
 - Never commit `server.cfg` containing real keys, `.local/.env.local`, database dumps, or SSH private keys.

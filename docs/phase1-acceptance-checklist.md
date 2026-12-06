@@ -6,11 +6,14 @@
 ---
 
 ## Gate A — Local Pre-Boot Checks (Already Automated / Verified 2026-12-06)
-- [x] `python scripts/lint-resources.py` returns `0` errors, `0` warnings (strict lowercase paths, exact-case `fxmanifest.lua`, secret scan, pinned recipe SHAs/URLs).
-- [x] `PyYAML safe_load` validates `config/recipe.p0.yaml` (`102` tasks, `54` pinned entries).
-- [x] `luaparse` AST parse passes all custom `.lua` files (`15 / 15`, `0` syntax errors).
-- [x] `.\scripts\dev-db.ps1 -Action test` returns `12.3.4-MariaDB-log`, `qbox_dev`, `json_value_ok = ok`.
-- [x] `srp_security/sql/install.sql` & `srp_onboarding/sql/install.sql` run `2x` cleanly (idempotent), `ROW_COUNT()` double-claim guard yields `1` then `0`, and `CHECK (JSON_VALID(details))` rejects invalid JSON.
+- [x] `python scripts/lint-resources.py` returns `0` errors, `0` warnings (`4` custom resources, strict lowercase paths, exact-case `fxmanifest.lua`, secret scan, pinned recipe SHAs/URLs).
+- [x] `PyYAML safe_load` validates `config/recipe.p0.yaml` (`99` tasks, `51` pinned entries — `ultra-voltlab`, `safecracker`, `mhacking` pruned to P1).
+- [x] `luaparse` AST parse passes all Lua files (`20 / 20`, `0` syntax errors).
+- [x] `tests/run_lua_tests.lua` (Lua 5.3 VM via `fengari`) passes **`61 / 61`** unit tests across `srp_config`, `srp_security`, `srp_onboarding`, and `srp_dispatch_lite`.
+- [x] `scripts/stage-local-p0.py` verified full SHA256 on all `51` P0 archives -> `69` staged `fxmanifest.lua` resources (`0` Linux case-mismatched script refs).
+- [x] `scripts/import-staged-db.ps1 -FreshDevDb` imported all `7` Qbox + NPWD `3.16.0` + `srp_*` SQL schemas into `qbox_dev` (**`32` tables**, `0` errors on MariaDB `12.3.4-MariaDB-log`).
+- [x] `scripts/test-knb-cad-disposable.ps1` validated `KNB_CAD 0.9.2` (`d8421cf`) SQL inside isolated disposable DB `qbox_knb_trial` (`3` tables created, `3` `DROP TABLE IF EXISTS` documented, `qbox_dev` untouched, disposable DB dropped).
+- [x] `srp_onboarding/config.lua` waypoint coords & phone keybind (`M` / `/phone`) aligned directly against staged Qbox configs.
 - [x] `FXServer.exe` boots `txAdmin v8.1.2/b38435/Win` bound to `127.0.0.1:40120` with `0` deprecation warnings (`TXHOST_*` env vars).
 
 ---

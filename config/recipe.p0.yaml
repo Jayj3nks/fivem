@@ -37,7 +37,7 @@ tasks:
   - action: replace_string
     file: ./server.cfg
     search: "ensure npwd"
-    replace: "ensure npwd\n\n# Custom original modules (copy from repo resources/[custom])\n# ensure srp_config\n# ensure srp_security\n# ensure srp_onboarding"
+    replace: "ensure npwd\n\n# Custom original modules (synced from repo resources/[custom])\n# ensure srp_config\n# ensure srp_security\n# ensure srp_onboarding\n# ensure srp_dispatch_lite"
 
   # Prepare Database (MariaDB >= 10.9.0 / 12.3 LTS required)
   - action: connect_database
@@ -65,12 +65,6 @@ tasks:
     ref: 037dd6c71f6894be771e9343008223d7a3305d79
     dest: ./resources/[standalone]/bob74_ipl
 
-  # safecracker | qbox-lean | license=MISSING | sha256=7ae9219f4e3ce519...
-  - action: download_github
-    src: https://github.com/Qbox-project/safecracker
-    ref: 9252ee803fbc7efd834e14d1b4334f6c3db084ee
-    dest: ./resources/[standalone]/safecracker
-
   # screencapture | qbox-lean | license=AGPL-3.0 | sha256=108b4e5c617ce27c...
   - action: download_file
     path: ./tmp/screencapture.zip
@@ -79,23 +73,11 @@ tasks:
     dest: ./resources/[standalone]
     src: ./tmp/screencapture.zip
 
-  # mhacking | qbox-lean | license=MISSING | sha256=dc689a1a1678b5d9...
-  - action: download_github
-    src: https://github.com/Qbox-project/mhacking
-    ref: 3b7013a1063a5acce7f3a19b66fcd8451d007223
-    dest: ./resources/[standalone]/mhacking
-
   # scully_emotemenu | qbox-lean | license=GPL-3.0 | sha256=29766db4e5a8d169...
   - action: download_github
     src: https://github.com/Scullyy/scully_emotemenu
     ref: 494cd18b8a381ff12fc603a0aae8a3968667177a
     dest: ./resources/[standalone]/scully_emotemenu
-
-  # ultra-voltlab | qbox-lean | license=NOASSERTION | sha256=29de27037645bc38...
-  - action: download_github
-    src: https://github.com/ultrahacx/ultra-voltlab
-    ref: f673755f710f6b1d3ef392979b0c71b98825de76
-    dest: ./resources/[standalone]/ultra-voltlab
 
   # Renewed-Banking | qbox-lean | license=NOASSERTION | sha256=6bd212b31018e880...
   - action: download_file

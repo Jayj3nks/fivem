@@ -66,5 +66,6 @@ set npwd:framework "qbx"
 # ensure srp_config
 # ensure srp_security
 # ensure srp_onboarding
+# ensure srp_dispatch_lite
 # exec permissions.cfg
 # exec misc.cfg

@@ -70,25 +70,6 @@
       "commit_date": "2026-10-04T00:19:46Z"
     },
     {
-      "id": "safecracker",
-      "group": "standalone",
-      "origin": "qbox-lean",
-      "repo": "Qbox-project/safecracker",
-      "repo_url": "https://github.com/Qbox-project/safecracker",
-      "mode": "commit",
-      "dest": "./resources/[standalone]/safecracker",
-      "license_spdx": "MISSING",
-      "archived": false,
-      "pushed_at": "2026-07-09T00:13:30Z",
-      "pinned_ref": "9252ee803fbc7efd834e14d1b4334f6c3db084ee",
-      "branch_source": "main",
-      "commit_sha": "9252ee803fbc7efd834e14d1b4334f6c3db084ee",
-      "download_url": "https://codeload.github.com/Qbox-project/safecracker/zip/9252ee803fbc7efd834e14d1b4334f6c3db084ee",
-      "sha256": "7ae9219f4e3ce519971000e313a857e71b396e36f28f4d530a8da704edb1f6e4",
-      "size_bytes": 305709,
-      "commit_date": "2026-07-09T00:13:27Z"
-    },
-    {
       "id": "screencapture",
       "group": "standalone",
       "origin": "qbox-lean",
@@ -108,25 +89,6 @@
       "published_at": "2026-11-30T19:22:22Z"
     },
     {
-      "id": "mhacking",
-      "group": "standalone",
-      "origin": "qbox-lean",
-      "repo": "Qbox-project/mhacking",
-      "repo_url": "https://github.com/Qbox-project/mhacking",
-      "mode": "commit",
-      "dest": "./resources/[standalone]/mhacking",
-      "license_spdx": "MISSING",
-      "archived": false,
-      "pushed_at": "2026-09-26T01:32:02Z",
-      "pinned_ref": "3b7013a1063a5acce7f3a19b66fcd8451d007223",
-      "branch_source": "main",
-      "commit_sha": "3b7013a1063a5acce7f3a19b66fcd8451d007223",
-      "download_url": "https://codeload.github.com/Qbox-project/mhacking/zip/3b7013a1063a5acce7f3a19b66fcd8451d007223",
-      "sha256": "dc689a1a1678b5d9970926e41079e25f68c85a997901cade08c3d264a5c60722",
-      "size_bytes": 92633,
-      "commit_date": "2026-09-26T00:38:32Z"
-    },
-    {
       "id": "scully_emotemenu",
       "group": "standalone",
       "origin": "qbox-lean",
@@ -144,25 +106,6 @@
       "sha256": "29766db4e5a8d1697731b90809dc120b3f396b82f2530e962975850da11425fd",
       "size_bytes": 45030648,
       "commit_date": "2026-10-29T13:03:48Z"
-    },
-    {
-      "id": "ultra-voltlab",
-      "group": "standalone",
-      "origin": "qbox-lean",
-      "repo": "ultrahacx/ultra-voltlab",
-      "repo_url": "https://github.com/ultrahacx/ultra-voltlab",
-      "mode": "commit",
-      "dest": "./resources/[standalone]/ultra-voltlab",
-      "license_spdx": "NOASSERTION",
-      "archived": false,
-      "pushed_at": "2022-11-17T13:45:33Z",
-      "pinned_ref": "f673755f710f6b1d3ef392979b0c71b98825de76",
-      "branch_source": "main",
-      "commit_sha": "f673755f710f6b1d3ef392979b0c71b98825de76",
-      "download_url": "https://codeload.github.com/ultrahacx/ultra-voltlab/zip/f673755f710f6b1d3ef392979b0c71b98825de76",
-      "sha256": "29de27037645bc38f50ecf8a1e46342cd98d3d98d84e9c33cca871f73fa3bf96",
-      "size_bytes": 3955313,
-      "commit_date": "2022-11-17T13:45:32Z"
     },
     {
       "id": "Renewed-Banking",
@@ -1073,7 +1016,37 @@
       "license_spdx": "GPL-3.0",
       "archived": true,
       "pushed_at": "2026-07-09T00:24:19Z",
-      "role": "Alternative voice radio from qbox-lean (comparison vs mm_radio)"
+      "role": "ARCHIVED voice radio from qbox-lean (replaced by active mm_radio v0.2.1)"
+    },
+    {
+      "id": "safecracker",
+      "repo": "Qbox-project/safecracker",
+      "repo_url": "https://github.com/Qbox-project/safecracker",
+      "pinned_sha": "9252ee803fbc7efd834e14d1b4334f6c3db084ee",
+      "license_spdx": "MISSING",
+      "archived": false,
+      "pushed_at": "2026-07-09T00:13:30Z",
+      "role": "Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1)"
+    },
+    {
+      "id": "mhacking",
+      "repo": "Qbox-project/mhacking",
+      "repo_url": "https://github.com/Qbox-project/mhacking",
+      "pinned_sha": "3b7013a1063a5acce7f3a19b66fcd8451d007223",
+      "license_spdx": "MISSING",
+      "archived": false,
+      "pushed_at": "2026-09-26T01:32:02Z",
+      "role": "Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1)"
+    },
+    {
+      "id": "ultra-voltlab",
+      "repo": "ultrahacx/ultra-voltlab",
+      "repo_url": "https://github.com/ultrahacx/ultra-voltlab",
+      "pinned_sha": "f673755f710f6b1d3ef392979b0c71b98825de76",
+      "license_spdx": "NOASSERTION",
+      "archived": false,
+      "pushed_at": "2022-11-17T13:45:33Z",
+      "role": "Pruned from P0 (unused heist minigame; CC Attribution-NonCommercial license; revisit in P1)"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Resource Manifest & License Audit (Pinned P0)
 
 **Generated (UTC):** `2026-12-06T22:41:58Z`  
-**Pinned P0 Entries:** `54` (86.6 MB total verified archive bytes)  
+**Pinned P0 Entries:** `51` (82.4 MB total verified archive bytes)  
 **Machine-readable lockfile:** `config/resource-manifest.lock.json`  
 **Pinned txAdmin recipe:** `config/recipe.p0.yaml`  
 **Pinned FXServer artifact:** Build `38435` (bundles `txAdmin v8.1.2`)  
@@ -13,19 +13,16 @@
 
 Review the following entries before public/commercial launch (missing GitHub SPDX detection, `NOASSERTION`, NC clause, or archived upstream repo):
 
-- **`txAdminRecipe`** (https://github.com/Qbox-project/txAdminRecipe) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`cfx-server-data`** (https://github.com/citizenfx/cfx-server-data) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`safecracker`** (https://github.com/Qbox-project/safecracker) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`mhacking`** (https://github.com/Qbox-project/mhacking) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`ultra-voltlab`** (https://github.com/ultrahacx/ultra-voltlab) — license=`NOASSERTION` → **manually verified: Creative Commons Attribution-NonCommercial** *(heist minigame — candidate to prune from P0 alongside `safecracker` and `mhacking`)*
-- **`Renewed-Banking`** (https://github.com/Renewed-Scripts/Renewed-Banking) — license=`NOASSERTION` → **manually verified: `CC BY-NC-SA 4.0` (NonCommercial restriction!)** — flag for ChatGPT review before commercial/monetized use
-- **`xt-prison`** (https://github.com/xT-Development/xt-prison) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`qbx_invimages`** (https://github.com/Qbox-project/qbx_invimages) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`qbx_hud`** (https://github.com/Qbox-project/qbx_hud) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`npwd`** (https://github.com/project-error/npwd) — license=`NOASSERTION` → **manually verified: GNU GPL** *(header comment prevented GitHub SPDX auto-detection)*
-- **`npwd_qbx_garages`** (https://github.com/Qbox-project/npwd_qbx_garages) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`npwd_qbx_mail`** (https://github.com/Qbox-project/npwd_qbx_mail) — license=`MISSING` (inspect upstream repo LICENSE/README manually)
-- **`pillbox`** (https://github.com/Lorenc95/pillbox) — license=`NOASSERTION` → **manually verified: NoFreeRide License (NFRL)** *(custom license w/ commercial conditions — review before monetization)*
+- **`txAdminRecipe`** (https://github.com/Qbox-project/txAdminRecipe) — license=`MISSING` → verified no LICENSE file, no fxmanifest/package license field in upstream repo
+- **`cfx-server-data`** (https://github.com/citizenfx/cfx-server-data) — license=`MISSING` → verified no LICENSE file in upstream repo root
+- **`Renewed-Banking`** (https://github.com/Renewed-Scripts/Renewed-Banking) — license=`NOASSERTION` → manually verified `CC BY-NC-SA 4.0` (NonCommercial restriction — keep strictly for free noncommercial P0 dev; replace if ever monetizing)
+- **`xt-prison`** (https://github.com/xT-Development/xt-prison) — license=`MISSING` → verified no LICENSE file, no fxmanifest/package license field in upstream repo
+- **`qbx_invimages`** (https://github.com/Qbox-project/qbx_invimages) — license=`MISSING` → verified no LICENSE file in upstream repo (item icon image pack)
+- **`qbx_hud`** (https://github.com/Qbox-project/qbx_hud) — license=`MISSING` → verified no LICENSE file, no fxmanifest/package license field in upstream repo
+- **`npwd`** (https://github.com/project-error/npwd) — license=`NOASSERTION` → manually verified **GNU GPL** (copyright header comment prevented GitHub SPDX auto-detection)
+- **`npwd_qbx_garages`** (https://github.com/Qbox-project/npwd_qbx_garages) — license=`MISSING` → verified no LICENSE file, no fxmanifest/package license field in upstream repo
+- **`npwd_qbx_mail`** (https://github.com/Qbox-project/npwd_qbx_mail) — license=`MISSING` → verified no LICENSE file, no fxmanifest/package license field in upstream repo
+- **`pillbox`** (https://github.com/Lorenc95/pillbox) — license=`NOASSERTION` → manually verified **NoFreeRide License (NFRL)** (custom license w/ commercial conditions — keep for noncommercial P0 dev; review before monetization)
 
 ---
 
@@ -36,11 +33,8 @@ Review the following entries before public/commercial launch (missing GitHub SPD
 | `txAdminRecipe` | `base` | qbox-lean | [Qbox-project/txAdminRecipe](https://github.com/Qbox-project/txAdminRecipe) | `0a12aa7c3e02` | `MISSING` | no | 38.4 | `ba4d9a2f11330142` |
 | `cfx-server-data` | `cfx-default` | qbox-lean | [citizenfx/cfx-server-data](https://github.com/citizenfx/cfx-server-data) | `bb4991a60897` | `MISSING` | no | 365.7 | `5f1b6d1196577e16` |
 | `bob74_ipl` | `standalone` | qbox-lean | [Bob74/bob74_ipl](https://github.com/Bob74/bob74_ipl) | `037dd6c71f68` | `MIT` | no | 4,968.2 | `dd588fd5c549dbe6` |
-| `safecracker` | `standalone` | qbox-lean | [Qbox-project/safecracker](https://github.com/Qbox-project/safecracker) | `9252ee803fbc` | `MISSING` | no | 298.5 | `7ae9219f4e3ce519` |
 | `screencapture` | `standalone` | qbox-lean | [itschip/screencapture](https://github.com/itschip/screencapture) | `v0.17.3` | `AGPL-3.0` | no | 229.2 | `108b4e5c617ce27c` |
-| `mhacking` | `standalone` | qbox-lean | [Qbox-project/mhacking](https://github.com/Qbox-project/mhacking) | `3b7013a1063a` | `MISSING` | no | 90.5 | `dc689a1a1678b5d9` |
 | `scully_emotemenu` | `standalone` | qbox-lean | [Scullyy/scully_emotemenu](https://github.com/Scullyy/scully_emotemenu) | `494cd18b8a38` | `GPL-3.0` | no | 43,975.2 | `29766db4e5a8d169` |
-| `ultra-voltlab` | `standalone` | qbox-lean | [ultrahacx/ultra-voltlab](https://github.com/ultrahacx/ultra-voltlab) | `f673755f710f` | `NOASSERTION` | no | 3,862.6 | `29de27037645bc38` |
 | `Renewed-Banking` | `standalone` | qbox-lean | [Renewed-Scripts/Renewed-Banking](https://github.com/Renewed-Scripts/Renewed-Banking) | `v2.1.4` | `NOASSERTION` | no | 83.0 | `6bd212b31018e880` |
 | `illenium-appearance` | `standalone` | qbox-lean | [iLLeniumStudios/illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) | `v5.7.0` | `MIT` | no | 240.8 | `947ba68aada743db` |
 | `MugShotBase64` | `standalone` | qbox-lean | [BaziForYou/MugShotBase64](https://github.com/BaziForYou/MugShotBase64) | `9fac1e8783f4` | `MIT` | no | 2,588.5 | `ee46292e184f5967` |
@@ -96,7 +90,10 @@ Review the following entries before public/commercial launch (missing GitHub SPD
 | --- | --- | --- | --- | --- | --- | --- |
 | `KNB_CAD` | [KenobiAli/KNB_CAD](https://github.com/KenobiAli/KNB_CAD) | `d8421cf04728` | `GPL-3.0` | no | `2026-10-29` | Primary P1 MDT/dispatch trial (disposable DB only — setup SQL drops CAD tables!) |
 | `bub-mdt` | [BubbleDK/bub-mdt](https://github.com/BubbleDK/bub-mdt) | `85607d654c9f` | `GPL-3.0` | no | `2026-08-31` | Fallback P1 MDT/dispatch (GPL-3.0) |
-| `qbx_radio_alt` | [Qbox-project/qbx_radio](https://github.com/Qbox-project/qbx_radio) | `adca92617a13` | `GPL-3.0` | YES | `2026-07-09` | Alternative voice radio from qbox-lean (comparison vs mm_radio) |
+| `qbx_radio_alt` | [Qbox-project/qbx_radio](https://github.com/Qbox-project/qbx_radio) | `adca92617a13` | `GPL-3.0` | YES | `2026-07-09` | ARCHIVED voice radio from qbox-lean (replaced by active mm_radio v0.2.1) |
+| `safecracker` | [Qbox-project/safecracker](https://github.com/Qbox-project/safecracker) | `9252ee803fbc` | `MISSING` | no | `2026-07-09` | Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1) |
+| `mhacking` | [Qbox-project/mhacking](https://github.com/Qbox-project/mhacking) | `3b7013a1063a` | `MISSING` | no | `2026-09-26` | Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1) |
+| `ultra-voltlab` | [ultrahacx/ultra-voltlab](https://github.com/ultrahacx/ultra-voltlab) | `f673755f710f` | `NOASSERTION` | no | `2022-11-17` | Pruned from P0 (unused heist minigame; CC Attribution-NonCommercial license; revisit in P1) |
 
 ---
 
@@ -104,4 +101,4 @@ Review the following entries before public/commercial launch (missing GitHub SPD
 - Regenerate via `python scripts/resolve-pinned-recipe.py` (requires authenticated `gh` CLI for GitHub API quota).
 - Release-zip entries pin immutable GitHub release URLs (`/releases/download/<tag>/<asset>`) and verify full archive SHA256.
 - Git-source entries pin exact 40-character commit SHAs (`download_github` `ref:`) and verify `codeload.github.com` source zip SHA256.
-- Note: `npwd` load order in `server.cfg` must strictly remain: `ox_lib` -> `qbx_core` -> `ox_target` -> `[ox]` (incl. `ox_inventory`) -> `[qbx]` -> `[standalone]` -> `[voice]` -> `[assets]` -> `[npwd-apps]` -> `qbx_npwd` -> `npwd` -> `srp_config` -> `srp_security` -> `srp_onboarding`.
+- Note: `npwd` load order in `server.cfg` must strictly remain: `ox_lib` -> `qbx_core` -> `ox_target` -> `[ox]` (incl. `ox_inventory`) -> `[qbx]` -> `[standalone]` -> `[voice]` -> `[assets]` -> `[npwd-apps]` -> `qbx_npwd` -> `npwd` -> `srp_config` -> `srp_security` -> `srp_onboarding` -> `srp_dispatch_lite`.

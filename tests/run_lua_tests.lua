@@ -1,0 +1,520 @@
+-- Executable Lua 5.3 unit test suite for srp_config, srp_security, srp_onboarding, and srp_dispatch_lite.
+-- Executed via Node + fengari (.local/tools/fengari) or standard lua5.3/5.4 binary.
+
+local passed = 0
+local failed = 0
+
+local function assertEq(actual, expected, label)
+    if actual == expected then
+        passed = passed + 1
+    else
+        failed = failed + 1
+        print(string.format('  FAIL [%s]: expected=%s, actual=%s', label, tostring(expected), tostring(actual)))
+    end
+end
+
+local function assertTrue(cond, label)
+    assertEq(cond == true, true, label)
+end
+
+-- ============================================================================
+-- FiveM / Qbox / ox_lib / oxmysql minimal deterministic mocks
+-- ============================================================================
+local mockConvars = {}
+local mockGameTimer = 1000
+local mockResourceStates = {
+    qbx_core = 'started',
+    ox_inventory = 'started',
+    KNB_CAD = 'missing',
+}
+local mockCurrentResource = 'srp_config'
+local mockInvokingResource = nil
+local mockExports = {}
+local mockEvents = {}
+local mockCommands = {}
+local mockCallbacks = {}
+local mockClientEventsSent = {}
+local mockDroppedPlayers = {}
+local mockPeds = {}
+local mockPlayers = {}
+local mockInventory = {}
+local mockAce = {}
+
+-- In-memory onboarding table mimicking MariaDB atomic conditional UPDATE
+local mockDb = {
+    onboarding = {},
+    audit = {},
+}
+
+-- Minimal vector3 support (supports #(a - b) magnitude operator via metatable)
+local vec3mt
+vec3mt = {
+    __sub = function(a, b)
+        return setmetatable({ x = a.x - b.x, y = a.y - b.y, z = a.z - b.z }, vec3mt)
+    end,
+    __len = function(a)
+        return math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z)
+    end,
+}
+function vector3(x, y, z)
+    return setmetatable({ x = x, y = y, z = z }, vec3mt)
+end
+vec3 = vector3
+
+-- Tiny JSON encode/decode sufficient for test assertions (flat/nested maps & arrays)
+json = {}
+local function escapeJsonStr(s)
+    return s:gsub('\\', '\\\\'):gsub('"', '\\"'):gsub('\n', '\\n'):gsub('\r', '\\r')
+end
+function json.encode(v)
+    local t = type(v)
+    if v == nil then return 'null' end
+    if t == 'boolean' then return v and 'true' or 'false' end
+    if t == 'number' then return tostring(v) end
+    if t == 'string' then return '"' .. escapeJsonStr(v) .. '"' end
+    if t == 'table' then
+        local isArr = (#v > 0)
+        local parts = {}
+        if isArr then
+            for i = 1, #v do parts[#parts + 1] = json.encode(v[i]) end
+            return '[' .. table.concat(parts, ',') .. ']'
+        else
+            for k, val in pairs(v) do
+                parts[#parts + 1] = '"' .. escapeJsonStr(tostring(k)) .. '":' .. json.encode(val)
+            end
+            return '{' .. table.concat(parts, ',') .. '}'
+        end
+    end
+    return 'null'
+end
+function json.decode(str)
+    if type(str) ~= 'string' or str == '' or str == '{}' then return {} end
+    local res = {}
+    for k, v in str:gmatch('"([^"]+)"%s*:%s*(true|false|[%d%.%-]+|"[^"]*")') do
+        res[k] = (v == 'true')
+    end
+    -- Lua patterns don't support | alternation; handle booleans explicitly:
+    for k in str:gmatch('"([^"]+)"%s*:%s*true') do res[k] = true end
+    for k in str:gmatch('"([^"]+)"%s*:%s*false') do res[k] = false end
+    return res
+end
+
+function GetConvar(name, defaultVal)
+    if mockConvars[name] ~= nil then return tostring(mockConvars[name]) end
+    return defaultVal
+end
+function GetConvarInt(name, defaultVal)
+    local v = tonumber(mockConvars[name])
+    return v and math.floor(v) or defaultVal
+end
+function GetGameTimer() return mockGameTimer end
+function GetResourceState(name) return mockResourceStates[name] or 'missing' end
+function GetCurrentResourceName() return mockCurrentResource end
+function GetInvokingResource() return mockInvokingResource end
+function GetPlayerIdentifierByType(src, idType)
+    if idType == 'license2' then return 'license2:player_' .. tostring(src) end
+    return nil
+end
+function GetPlayerPed(src) return mockPeds[src] and src or 0 end
+function DoesEntityExist(ent) return mockPeds[ent] ~= nil end
+function GetEntityCoords(ent) return mockPeds[ent] end
+function IsPlayerAceAllowed(src, perm) return mockAce[src .. ':' .. perm] == true end
+function DropPlayer(src, reason) mockDroppedPlayers[#mockDroppedPlayers + 1] = { src = src, reason = reason } end
+function CreateThread(fn) fn() end
+function AddEventHandler(name, fn)
+    mockEvents[name] = mockEvents[name] or {}
+    mockEvents[name][#mockEvents[name] + 1] = fn
+end
+function RegisterCommand(name, fn, restricted)
+    mockCommands[name] = { fn = fn, restricted = restricted }
+end
+function TriggerClientEvent(name, target, payload)
+    mockClientEventsSent[#mockClientEventsSent + 1] = { name = name, target = target, payload = payload }
+end
+
+local function makeExportProxy(resName)
+    return setmetatable({}, {
+        __index = function(_, fnName)
+            return function(_, ...)
+                local fn = mockExports[resName] and mockExports[resName][fnName]
+                assert(fn, 'Missing export ' .. resName .. ':' .. fnName)
+                return fn(...)
+            end
+        end,
+    })
+end
+
+exports = setmetatable({}, {
+    __call = function(_, fnName, fn)
+        mockExports[mockCurrentResource] = mockExports[mockCurrentResource] or {}
+        mockExports[mockCurrentResource][fnName] = fn
+    end,
+    __index = function(_, resName)
+        return makeExportProxy(resName)
+    end,
+})
+
+mockExports.qbx_core = {
+    GetPlayer = function(src) return mockPlayers[src] end,
+    GetQBPlayers = function() return mockPlayers end,
+}
+mockExports.ox_inventory = {
+    Search = function(src, mode, item)
+        if mode == 'count' then
+            return (mockInventory[src] and mockInventory[src][item]) or 0
+        end
+        return 0
+    end,
+}
+
+lib = {
+    callback = {
+        register = function(name, fn) mockCallbacks[name] = fn end,
+    },
+}
+
+MySQL = {
+    ready = function(fn) fn() end,
+    query = {
+        await = function(sql, params)
+            if sql:find('INSERT IGNORE INTO `srp_onboarding_progress`', 1, true) then
+                local cid = params[1]
+                if not mockDb.onboarding[cid] then
+                    mockDb.onboarding[cid] = {
+                        citizenid = cid,
+                        completed_steps = params[2] or '{}',
+                        skipped = 0,
+                        reward_claimed = 0,
+                        reward_amount = 0,
+                        completed_at = nil,
+                    }
+                end
+            end
+            return {}
+        end,
+    },
+    single = {
+        await = function(sql, params)
+            if sql:find('FROM `srp_onboarding_progress`', 1, true) then
+                return mockDb.onboarding[params[1]]
+            end
+            return nil
+        end,
+    },
+    update = {
+        await = function(sql, params)
+            if sql:find('SET `reward_claimed` = 1', 1, true) then
+                local reward, cid = params[1], params[2]
+                local row = mockDb.onboarding[cid]
+                if row and row.reward_claimed == 0 and row.skipped == 0 then
+                    row.reward_claimed = 1
+                    row.reward_amount = reward
+                    row.completed_at = '2026-12-06'
+                    return 1
+                end
+                return 0
+            elseif sql:find('SET `reward_claimed` = 0', 1, true) then
+                local cid = params[1]
+                local row = mockDb.onboarding[cid]
+                if row then
+                    row.reward_claimed = 0
+                    row.reward_amount = 0
+                    return 1
+                end
+                return 0
+            elseif sql:find('SET `skipped` = 1', 1, true) then
+                local cid = params[1]
+                local row = mockDb.onboarding[cid]
+                if row and row.reward_claimed == 0 then
+                    row.skipped = 1
+                    return 1
+                end
+                return 0
+            elseif sql:find('SET `completed_steps` = ?', 1, true) then
+                local encoded, cid = params[1], params[2]
+                local row = mockDb.onboarding[cid]
+                if row then
+                    row.completed_steps = encoded
+                    if sql:find('completed_at', 1, true) then row.completed_at = '2026-12-06' end
+                    return 1
+                end
+                return 0
+            end
+            return 0
+        end,
+    },
+    insert = function(sql, params)
+        mockDb.audit[#mockDb.audit + 1] = {
+            severity = params[1],
+            category = params[2],
+            rule = params[3],
+            source_id = params[4],
+            citizenid = params[5],
+            license = params[6],
+            resource = params[7],
+            details = params[8],
+        }
+        return #mockDb.audit
+    end,
+}
+
+-- Silence routine startup prints during tests? Keep minimal output.
+local origPrint = print
+local capturedPrints = {}
+local function loadResource(name, files)
+    mockCurrentResource = name
+    for _, f in ipairs(files) do
+        local chunk, err = loadfile(f)
+        assert(chunk, 'Failed loading ' .. f .. ': ' .. tostring(err))
+        chunk()
+    end
+end
+
+-- ============================================================================
+-- Load REAL production Lua modules
+-- ============================================================================
+loadResource('srp_config', {
+    'resources/[custom]/srp_config/config/profiles.lua',
+    'resources/[custom]/srp_config/shared/main.lua',
+    'resources/[custom]/srp_config/server/main.lua',
+})
+loadResource('srp_security', {
+    'resources/[custom]/srp_security/config.lua',
+    'resources/[custom]/srp_security/server/audit.lua',
+    'resources/[custom]/srp_security/server/ratelimit.lua',
+    'resources/[custom]/srp_security/server/validators.lua',
+    'resources/[custom]/srp_security/server/main.lua',
+})
+loadResource('srp_onboarding', {
+    'resources/[custom]/srp_onboarding/config.lua',
+    'resources/[custom]/srp_onboarding/server/main.lua',
+})
+loadResource('srp_dispatch_lite', {
+    'resources/[custom]/srp_dispatch_lite/config.lua',
+    'resources/[custom]/srp_dispatch_lite/server/main.lua',
+})
+
+-- ============================================================================
+-- 1. srp_config tests
+-- ============================================================================
+origPrint('\n--- Suite 1: srp_config ---')
+assertEq(exports.srp_config:GetActiveProfileName(), 'balanced_community', 'default profile is balanced_community')
+assertEq(exports.srp_config:GetJobMultiplier(false), 1.00, 'solo job mult = 1.00x')
+assertEq(exports.srp_config:GetJobMultiplier(true), 1.25, 'eligible coop job mult = 1.25x')
+
+mockConvars['srp_flag_coopTrialEnabled'] = 'false'
+assertEq(exports.srp_config:GetJobMultiplier(true), 1.00, 'coop mult reverts to 1.00x when coopTrialEnabled=false')
+mockConvars['srp_flag_coopTrialEnabled'] = nil
+
+mockConvars['srp_economy_profile'] = 'nonexistent_profile'
+assertEq(exports.srp_config:GetActiveProfileName(), 'balanced_community', 'unknown profile falls back safely')
+mockConvars['srp_economy_profile'] = 'pressure_economy'
+assertEq(exports.srp_config:GetActiveProfileName(), 'pressure_economy', 'valid ConVar switches to pressure_economy')
+assertEq(exports.srp_config:GetJobMultiplier(false), 0.75, 'pressure_economy solo mult = 0.75x')
+assertEq(exports.srp_config:GetHeistMinPolice('bank'), 5, 'pressure_economy bank minPolice = 5')
+assertEq(exports.srp_config:GetHeistMinPolice('unknown_tier'), 4, 'unknown heist tier uses safe default 4')
+mockConvars['srp_economy_profile'] = nil
+
+local pCopy = exports.srp_config:GetProfile()
+pCopy.economy.starterCash = 9999999
+assertEq(exports.srp_config:Get('economy.starterCash'), 2500, 'GetProfile returns deep copy (immutable)')
+
+-- ============================================================================
+-- 2. srp_security tests
+-- ============================================================================
+origPrint('--- Suite 2: srp_security ---')
+local okNum, _, errNan = exports.srp_security:AssertFiniteNumber(0 / 0)
+assertEq(okNum, false, 'AssertFiniteNumber rejects NaN')
+assertEq(errNan, 'expected_finite_number', 'NaN error code')
+local okInf = exports.srp_security:AssertFiniteNumber(math.huge)
+assertEq(okInf, false, 'AssertFiniteNumber rejects +inf')
+local okNInf = exports.srp_security:AssertFiniteNumber(-math.huge)
+assertEq(okNInf, false, 'AssertFiniteNumber rejects -inf')
+local okRange = exports.srp_security:AssertFiniteNumber(15, 0, 10)
+assertEq(okRange, false, 'AssertFiniteNumber enforces maxVal')
+local okGood, valGood = exports.srp_security:AssertFiniteNumber(7.5, 0, 10)
+assertTrue(okGood and valGood == 7.5, 'AssertFiniteNumber accepts valid value')
+
+local okInt0 = exports.srp_security:AssertPositiveInt(0)
+assertEq(okInt0, false, 'AssertPositiveInt rejects 0')
+local okIntFloat = exports.srp_security:AssertPositiveInt(2.5)
+assertEq(okIntFloat, false, 'AssertPositiveInt rejects float')
+local okIntGood, intVal = exports.srp_security:AssertPositiveInt(5, 10)
+assertTrue(okIntGood and intVal == 5, 'AssertPositiveInt accepts positive integer')
+
+assertEq(exports.srp_security:SanitizeText('  hi\n\t\rthere\0!  ', 20), 'hi   there !', 'SanitizeText strips control chars and trims')
+assertEq(#exports.srp_security:SanitizeText('abcdefghij', 5), 5, 'SanitizeText caps maxLen')
+
+-- Sliding-window rate limit
+mockGameTimer = 10000
+local a1 = exports.srp_security:CheckRateLimit(10, 'test:rl', { maxHits = 2, windowMs = 5000 })
+local a2 = exports.srp_security:CheckRateLimit(10, 'test:rl', { maxHits = 2, windowMs = 5000 })
+local a3, retry3 = exports.srp_security:CheckRateLimit(10, 'test:rl', { maxHits = 2, windowMs = 5000 })
+assertTrue(a1 and a2 and (not a3) and retry3 > 0, 'rate limit allows 2, rejects 3rd with retryAfterMs')
+mockGameTimer = 15001
+local a4 = exports.srp_security:CheckRateLimit(10, 'test:rl', { maxHits = 2, windowMs = 5000 })
+assertTrue(a4, 'rate limit resets after window expires')
+
+-- OOM bucket cap (64 keys max per player)
+local cappedBlocked = false
+for i = 1, 70 do
+    local ok = exports.srp_security:CheckRateLimit(11, 'dyn_key_' .. i)
+    if not ok then cappedBlocked = true; break end
+end
+assertTrue(cappedBlocked, 'rate limit enforces maxActionKeysPerPlayer = 64 OOM cap')
+
+-- Clear on playerDropped
+source = 11
+for _, fn in ipairs(mockEvents['playerDropped'] or {}) do fn() end
+local afterDrop = exports.srp_security:CheckRateLimit(11, 'dyn_key_after_drop')
+assertTrue(afterDrop, 'playerDropped clears player rate-limit buckets')
+
+-- Distance validation
+mockPeds[20] = vector3(100.0, 200.0, 30.0)
+local nearOk = exports.srp_security:AssertNearCoords(20, vector3(103.0, 204.0, 30.0), 6.0)
+assertTrue(nearOk, 'AssertNearCoords accepts 5m <= 6m')
+local farOk, _, farErr = exports.srp_security:AssertNearCoords(20, vector3(500.0, 500.0, 30.0), 10.0)
+assertEq(farOk, false, 'AssertNearCoords rejects far coords')
+assertEq(farErr, 'out_of_range', 'AssertNearCoords returns out_of_range')
+
+-- Job duty check
+mockPlayers[20] = { PlayerData = { source = 20, citizenid = 'CID20', job = { name = 'police', onduty = false } } }
+local dutyOff, _, dutyErr = exports.srp_security:AssertJobDuty(20, { 'police' }, true)
+assertEq(dutyOff, false, 'AssertJobDuty rejects off-duty officer')
+assertEq(dutyErr, 'off_duty', 'off_duty reason')
+mockPlayers[20].PlayerData.job.onduty = true
+local dutyOn = exports.srp_security:AssertJobDuty(20, { 'police' }, true)
+assertTrue(dutyOn, 'AssertJobDuty allows on-duty officer')
+
+-- Violation strikes without auto-kick in P0
+local strikes = exports.srp_security:RecordViolation(20, 'test_crit', { x = 1 }, 'critical')
+assertEq(strikes, 5, 'critical violation adds 5 strikes')
+assertEq(#mockDroppedPlayers, 0, 'autoKickOnCritical is OFF in P0')
+
+-- ============================================================================
+-- 3. srp_onboarding tests
+-- ============================================================================
+origPrint('--- Suite 3: srp_onboarding ---')
+local bankDeposits = 0
+local shouldFailAddMoney = false
+mockPlayers[30] = {
+    PlayerData = {
+        source = 30,
+        citizenid = 'CID30',
+        job = { name = 'unemployed', onduty = false },
+    },
+    Functions = {
+        AddMoney = function(acct, amount, reason)
+            if shouldFailAddMoney then return false end
+            if acct == 'bank' then bankDeposits = bankDeposits + amount end
+            return true
+        end,
+    },
+}
+mockPeds[30] = vector3(0.0, 0.0, 0.0)
+mockGameTimer = 50000
+
+-- Invalid step ID
+local badStep = mockCallbacks['srp_onboarding:completeStep'](30, 'hack_step;DROP TABLE')
+assertEq(badStep.ok, false, 'rejects invalid step id')
+
+-- Premature reward claim logs high violation
+local auditBefore = #mockDb.audit
+local prem = mockCallbacks['srp_onboarding:claimReward'](30)
+assertEq(prem.ok, false, 'rejects premature reward claim')
+assertEq(mockDb.audit[#mockDb.audit].severity, 'high', 'premature claim logged as high severity')
+assertTrue(#mockDb.audit > auditBefore, 'audit row appended')
+
+-- Step far away rejected
+local farBank = mockCallbacks['srp_onboarding:completeStep'](30, 'check_bank')
+assertEq(farBank.ok, false, 'rejects check_bank when far from bank')
+
+-- Complete all 5 steps legitimately (item, acknowledge, coords, coords, job)
+mockInventory[30] = { id_card = 1 }
+assertTrue(mockCallbacks['srp_onboarding:completeStep'](30, 'get_id').ok, 'get_id verified by id_card item')
+assertTrue(mockCallbacks['srp_onboarding:completeStep'](30, 'open_phone').ok, 'open_phone acknowledged')
+mockPeds[30] = SRPOnboardingConfig.steps[3].locations[1].coords
+assertTrue(mockCallbacks['srp_onboarding:completeStep'](30, 'check_bank').ok, 'check_bank verified near bank')
+mockPeds[30] = SRPOnboardingConfig.steps[4].locations[1].coords
+assertTrue(mockCallbacks['srp_onboarding:completeStep'](30, 'visit_garage').ok, 'visit_garage verified near garage')
+mockPlayers[30].PlayerData.job.name = 'trucker'
+assertTrue(mockCallbacks['srp_onboarding:completeStep'](30, 'try_starter_job').ok, 'try_starter_job verified by trucker job')
+
+-- Rollback when AddMoney fails
+mockGameTimer = 90000
+shouldFailAddMoney = true
+local failClaim = mockCallbacks['srp_onboarding:claimReward'](30)
+assertEq(failClaim.ok, false, 'claim fails when AddMoney returns false')
+assertEq(mockDb.onboarding['CID30'].reward_claimed, 0, 'reward_claimed rolled back to 0 on payout error')
+
+-- Successful claim once, duplicate blocked
+shouldFailAddMoney = false
+local goodClaim = mockCallbacks['srp_onboarding:claimReward'](30)
+assertTrue(goodClaim.ok and bankDeposits == 1000, 'legitimate claim deposits $1000')
+local dupClaim = mockCallbacks['srp_onboarding:claimReward'](30)
+assertEq(dupClaim.ok, false, 'duplicate claim rejected')
+assertEq(bankDeposits, 1000, 'bank total still $1000 (zero double-claim)')
+
+-- Skip forfeits reward on separate character
+mockPlayers[31] = {
+    PlayerData = { source = 31, citizenid = 'CID31', job = { name = 'trucker', onduty = true } },
+    Functions = { AddMoney = function() return true end },
+}
+mockCallbacks['srp_onboarding:skip'](31)
+local afterSkip = mockCallbacks['srp_onboarding:claimReward'](31)
+assertEq(afterSkip.ok, false, 'skipped character cannot claim reward')
+
+-- ============================================================================
+-- 4. srp_dispatch_lite tests
+-- ============================================================================
+origPrint('--- Suite 4: srp_dispatch_lite ---')
+mockPlayers = {
+    [40] = { PlayerData = { source = 40, citizenid = 'CIV40', charinfo = { firstname = 'Alex', lastname = 'Rivera', phone = '555-0140' }, job = { name = 'trucker', onduty = true } } },
+    [41] = { PlayerData = { source = 41, citizenid = 'COP41', job = { name = 'police', onduty = true } } },
+    [42] = { PlayerData = { source = 42, citizenid = 'COP42', job = { name = 'police', onduty = false } } },
+    [43] = { PlayerData = { source = 43, citizenid = 'EMS43', job = { name = 'ambulance', onduty = true } } },
+}
+mockPeds[40] = vector3(210.5, -805.2, 30.8)
+mockGameTimer = 200000
+mockClientEventsSent = {}
+
+-- Short message rejected
+local shortCall = exports.srp_dispatch_lite:SubmitCall(40, { 'hi' }, '911')
+assertEq(shortCall.ok, false, 'rejects /911 shorter than 4 chars')
+
+-- Valid /911 reaches ONLY on-duty police (41) & EMS (43), never civilian (40) or off-duty cop (42)
+mockClientEventsSent = {}
+local call1 = exports.srp_dispatch_lite:SubmitCall(40, { 'Car', 'crash\nnear', 'Legion!' }, '911')
+assertTrue(call1.ok and call1.respondersNotified == 2, '/911 delivered to exactly 2 on-duty responders')
+local alertedTargets = {}
+for _, ev in ipairs(mockClientEventsSent) do
+    if ev.name == 'srp_dispatch_lite:client:alert' then
+        alertedTargets[ev.target] = ev.payload
+    end
+end
+assertTrue(alertedTargets[41] ~= nil and alertedTargets[43] ~= nil, 'on-duty cop & EMS received alert')
+assertEq(alertedTargets[40], nil, 'civilian did NOT receive dispatch alert')
+assertEq(alertedTargets[42], nil, 'off-duty officer did NOT receive dispatch alert')
+assertEq(alertedTargets[41].message, 'Car crash near Legion!', 'dispatch alert sanitized newline')
+
+-- Rate limit: shortCall + call1 consumed the 2 hits per 30s preset, so 3rd attempt is blocked!
+local call2 = exports.srp_dispatch_lite:SubmitCall(40, { 'Second', 'valid', 'report' }, '311')
+assertEq(call2.ok, false, 'rate limit blocks 3rd call inside 30s window')
+assertEq(call2.reason, 'rate_limited', 'returns rate_limited reason')
+
+-- Advance past 30s cooldown & test auto-yield when KNB_CAD is enabled
+mockGameTimer = 240000
+mockConvars['srp_flag_knbCadTrialEnabled'] = 'true'
+local activeFlag, reasonFlag = exports.srp_dispatch_lite:IsActive()
+assertEq(activeFlag, false, 'auto-disables when knbCadTrialEnabled=true')
+assertEq(reasonFlag, 'knbCadTrialEnabled_flag', 'reports knbCadTrialEnabled_flag reason')
+mockConvars['srp_flag_knbCadTrialEnabled'] = nil
+
+mockResourceStates['KNB_CAD'] = 'started'
+local activeRes, reasonRes = exports.srp_dispatch_lite:IsActive()
+assertEq(activeRes, false, 'auto-disables when KNB_CAD resource is started')
+assertEq(reasonRes, 'KNB_CAD', 'reports KNB_CAD reason')
+mockResourceStates['KNB_CAD'] = 'missing'
+
+origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
+if failed > 0 then os.exit(1) end

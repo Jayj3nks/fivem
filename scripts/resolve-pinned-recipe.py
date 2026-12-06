@@ -39,13 +39,10 @@ P0_SPECS: list[dict[str, Any]] = [
     {"id": "txAdminRecipe", "group": "base", "repo": "Qbox-project/txAdminRecipe", "mode": "commit", "ref": "main", "dest": "./tmp/qbox", "origin": "qbox-lean"},
     {"id": "cfx-server-data", "group": "cfx-default", "repo": "citizenfx/cfx-server-data", "mode": "commit", "ref": "master", "dest": "./resources/[cfx-default]", "subpath": "resources", "origin": "qbox-lean"},
 
-    # Standalone
+    # Standalone (NOTE: heist minigames safecracker, mhacking, ultra-voltlab deferred to P1)
     {"id": "bob74_ipl", "group": "standalone", "repo": "Bob74/bob74_ipl", "mode": "commit", "ref": "master", "dest": "./resources/[standalone]/bob74_ipl", "origin": "qbox-lean"},
-    {"id": "safecracker", "group": "standalone", "repo": "Qbox-project/safecracker", "mode": "commit", "ref": "main", "dest": "./resources/[standalone]/safecracker", "origin": "qbox-lean"},
     {"id": "screencapture", "group": "standalone", "repo": "itschip/screencapture", "mode": "release_latest", "asset": "screencapture.zip", "dest": "./resources/[standalone]", "origin": "qbox-lean"},
-    {"id": "mhacking", "group": "standalone", "repo": "Qbox-project/mhacking", "mode": "commit", "ref": "main", "dest": "./resources/[standalone]/mhacking", "origin": "qbox-lean"},
     {"id": "scully_emotemenu", "group": "standalone", "repo": "Scullyy/scully_emotemenu", "mode": "commit", "ref": "main", "dest": "./resources/[standalone]/scully_emotemenu", "origin": "qbox-lean"},
-    {"id": "ultra-voltlab", "group": "standalone", "repo": "ultrahacx/ultra-voltlab", "mode": "commit", "ref": "main", "dest": "./resources/[standalone]/ultra-voltlab", "origin": "qbox-lean"},
     {"id": "Renewed-Banking", "group": "standalone", "repo": "Renewed-Scripts/Renewed-Banking", "mode": "release_latest", "asset": "Renewed-Banking.zip", "dest": "./resources/[standalone]", "origin": "qbox-lean"},
     {"id": "illenium-appearance", "group": "standalone", "repo": "iLLeniumStudios/illenium-appearance", "mode": "release_latest", "asset": "illenium-appearance.zip", "dest": "./resources/[standalone]", "origin": "qbox-lean"},
     {"id": "MugShotBase64", "group": "standalone", "repo": "BaziForYou/MugShotBase64", "mode": "commit", "ref": "main", "dest": "./resources/[standalone]/MugShotBase64", "subpath": "MugShotBase64", "origin": "qbox-lean"},
@@ -106,12 +103,29 @@ P0_SPECS: list[dict[str, Any]] = [
     {"id": "pillbox", "group": "assets", "repo": "Lorenc95/pillbox", "mode": "commit", "ref": "main", "dest": "./resources/[assets]/pillbox", "origin": "promoted (qbox.yaml)"},
 ]
 
-# P1 trial candidates (tracked in manifest ONLY, NOT installed in P0 recipe)
+# P1 trial candidates & deferred items (tracked in manifest ONLY, NOT installed in P0 recipe)
 P1_CANDIDATES: list[dict[str, Any]] = [
     {"id": "KNB_CAD", "repo": "KenobiAli/KNB_CAD", "pinned_sha": "d8421cf04728ffe6a3e91024e5966cabc6d32a28", "role": "Primary P1 MDT/dispatch trial (disposable DB only — setup SQL drops CAD tables!)"},
     {"id": "bub-mdt", "repo": "BubbleDK/bub-mdt", "pinned_sha": None, "role": "Fallback P1 MDT/dispatch (GPL-3.0)"},
-    {"id": "qbx_radio_alt", "repo": "Qbox-project/qbx_radio", "pinned_sha": None, "role": "Alternative voice radio from qbox-lean (comparison vs mm_radio)"},
+    {"id": "qbx_radio_alt", "repo": "Qbox-project/qbx_radio", "pinned_sha": None, "role": "ARCHIVED voice radio from qbox-lean (replaced by active mm_radio v0.2.1)"},
+    {"id": "safecracker", "repo": "Qbox-project/safecracker", "pinned_sha": "9252ee803fbc", "role": "Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1)"},
+    {"id": "mhacking", "repo": "Qbox-project/mhacking", "pinned_sha": "3b7013a1063a", "role": "Pruned from P0 (unused heist minigame; missing SPDX license; revisit in P1)"},
+    {"id": "ultra-voltlab", "repo": "ultrahacx/ultra-voltlab", "pinned_sha": "f673755f710f", "role": "Pruned from P0 (unused heist minigame; CC Attribution-NonCommercial license; revisit in P1)"},
 ]
+
+# Manually verified upstream LICENSE / manifest notes preserved across regeneration
+MANUAL_LICENSE_NOTES: dict[str, str] = {
+    "Renewed-Banking": "manually verified `CC BY-NC-SA 4.0` (NonCommercial restriction — keep strictly for free noncommercial P0 dev; replace if ever monetizing)",
+    "npwd": "manually verified **GNU GPL** (copyright header comment prevented GitHub SPDX auto-detection)",
+    "pillbox": "manually verified **NoFreeRide License (NFRL)** (custom license w/ commercial conditions — keep for noncommercial P0 dev; review before monetization)",
+    "txAdminRecipe": "verified no LICENSE file, no fxmanifest/package license field in upstream repo",
+    "cfx-server-data": "verified no LICENSE file in upstream repo root",
+    "xt-prison": "verified no LICENSE file, no fxmanifest/package license field in upstream repo",
+    "qbx_invimages": "verified no LICENSE file in upstream repo (item icon image pack)",
+    "qbx_hud": "verified no LICENSE file, no fxmanifest/package license field in upstream repo",
+    "npwd_qbx_garages": "verified no LICENSE file, no fxmanifest/package license field in upstream repo",
+    "npwd_qbx_mail": "verified no LICENSE file, no fxmanifest/package license field in upstream repo",
+}
 
 
 def gh_api(endpoint: str) -> Any:
@@ -285,7 +299,7 @@ def generate_recipe_yaml(entries: list[dict[str, Any]], generated_at: str) -> st
         "  - action: replace_string",
         "    file: ./server.cfg",
         '    search: "ensure npwd"',
-        '    replace: "ensure npwd\\n\\n# Custom original modules (copy from repo resources/[custom])\\n# ensure srp_config\\n# ensure srp_security\\n# ensure srp_onboarding"',
+        '    replace: "ensure npwd\\n\\n# Custom original modules (synced from repo resources/[custom])\\n# ensure srp_config\\n# ensure srp_security\\n# ensure srp_onboarding\\n# ensure srp_dispatch_lite"',
         "",
         "  # Prepare Database (MariaDB >= 10.9.0 / 12.3 LTS required)",
         "  - action: connect_database",
@@ -396,7 +410,8 @@ def generate_manifest_md(entries: list[dict[str, Any]], candidates: list[dict[st
         for e in flagged:
             reasons = []
             if e["license_spdx"] in ("MISSING", "NOASSERTION"):
-                reasons.append(f"license=`{e['license_spdx']}` (inspect upstream repo LICENSE/README manually)")
+                note = MANUAL_LICENSE_NOTES.get(e["id"], "inspect upstream repo LICENSE/README manually")
+                reasons.append(f"license=`{e['license_spdx']}` → {note}")
             elif "NC" in e["license_spdx"]:
                 reasons.append(f"noncommercial license=`{e['license_spdx']}`")
             if e["archived"]:
@@ -446,37 +461,72 @@ def generate_manifest_md(entries: list[dict[str, Any]], candidates: list[dict[st
         "- Regenerate via `python scripts/resolve-pinned-recipe.py` (requires authenticated `gh` CLI for GitHub API quota).",
         "- Release-zip entries pin immutable GitHub release URLs (`/releases/download/<tag>/<asset>`) and verify full archive SHA256.",
         "- Git-source entries pin exact 40-character commit SHAs (`download_github` `ref:`) and verify `codeload.github.com` source zip SHA256.",
-        "- Note: `npwd` load order in `server.cfg` must strictly remain: `ox_lib` -> `qbx_core` -> `ox_target` -> `[ox]` (incl. `ox_inventory`) -> `[qbx]` -> `[standalone]` -> `[voice]` -> `[assets]` -> `[npwd-apps]` -> `qbx_npwd` -> `npwd` -> `srp_config` -> `srp_security` -> `srp_onboarding`.",
+        "- Note: `npwd` load order in `server.cfg` must strictly remain: `ox_lib` -> `qbx_core` -> `ox_target` -> `[ox]` (incl. `ox_inventory`) -> `[qbx]` -> `[standalone]` -> `[voice]` -> `[assets]` -> `[npwd-apps]` -> `qbx_npwd` -> `npwd` -> `srp_config` -> `srp_security` -> `srp_onboarding` -> `srp_dispatch_lite`.",
         "",
     ])
     return "\n".join(out)
 
 
 def main() -> int:
+    from_lock = "--from-lock" in sys.argv[1:]
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries: list[dict[str, Any]] = []
-    errors: list[str] = []
-
-    total = len(P0_SPECS)
-    for idx, spec in enumerate(P0_SPECS, 1):
-        try:
-            print(f"[{idx:02d}/{total}] Resolving {spec['id']} ({spec['repo']})...", flush=True)
-            entries.append(resolve_spec(spec))
-        except Exception as exc:
-            msg = f"FAILED {spec['id']} ({spec['repo']}): {exc}"
-            print(f"  ERROR: {msg}", file=sys.stderr, flush=True)
-            errors.append(msg)
-
-    if errors:
-        print("\nAborting due to resolution errors:", file=sys.stderr)
-        for err in errors:
-            print(f"  - {err}", file=sys.stderr)
-        return 1
-
     candidates: list[dict[str, Any]] = []
-    for cand in P1_CANDIDATES:
-        print(f"[P1] Inspecting candidate {cand['id']} ({cand['repo']})...", flush=True)
-        candidates.append(resolve_candidate(cand))
+
+    if from_lock and LOCK_PATH.is_file():
+        existing = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+        prev_p0 = {e["id"]: e for e in existing.get("p0_resources", [])}
+        prev_p1 = {c["id"]: c for c in existing.get("p1_candidates", [])}
+        wanted_ids = {s["id"] for s in P0_SPECS}
+        for spec in P0_SPECS:
+            sid = spec["id"]
+            if sid in prev_p0:
+                entries.append(prev_p0[sid])
+            else:
+                print(f"[NEW] Resolving {sid} ({spec['repo']})...", flush=True)
+                entries.append(resolve_spec(spec))
+        for cand in P1_CANDIDATES:
+            cid = cand["id"]
+            if cid in prev_p1:
+                c = dict(prev_p1[cid])
+                c["role"] = cand["role"]
+                candidates.append(c)
+            elif cid in prev_p0 and cid not in wanted_ids:
+                old = prev_p0[cid]
+                candidates.append({
+                    "id": cid,
+                    "repo": old["repo"],
+                    "repo_url": old["repo_url"],
+                    "pinned_sha": old["commit_sha"],
+                    "license_spdx": old["license_spdx"],
+                    "archived": old["archived"],
+                    "pushed_at": old["pushed_at"],
+                    "role": cand["role"],
+                })
+            else:
+                candidates.append(resolve_candidate(cand))
+        generated_at = existing.get("generated_at_utc", generated_at)
+    else:
+        errors: list[str] = []
+        total = len(P0_SPECS)
+        for idx, spec in enumerate(P0_SPECS, 1):
+            try:
+                print(f"[{idx:02d}/{total}] Resolving {spec['id']} ({spec['repo']})...", flush=True)
+                entries.append(resolve_spec(spec))
+            except Exception as exc:
+                msg = f"FAILED {spec['id']} ({spec['repo']}): {exc}"
+                print(f"  ERROR: {msg}", file=sys.stderr, flush=True)
+                errors.append(msg)
+
+        if errors:
+            print("\nAborting due to resolution errors:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+
+        for cand in P1_CANDIDATES:
+            print(f"[P1] Inspecting candidate {cand['id']} ({cand['repo']})...", flush=True)
+            candidates.append(resolve_candidate(cand))
 
     lock_data = {
         "schema_version": 1,

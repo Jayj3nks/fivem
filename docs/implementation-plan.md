@@ -25,12 +25,12 @@
 **Goal:** Clean, stable private Qbox server a player can join, create a character in, talk via proximity voice, work starter jobs (`qbx_truckerjob`, `qbx_garbagejob`, `qbx_taxijob`), drive/store vehicles, bank, and test police/EMS basics with zero console errors.
 
 1. [x] Lock recipe choice with ChatGPT (approved: pinned `qbox-lean` + `npwd 3.16.0` + `mm_radio` + `qbx_invimages` + `pillbox` + `qbx_chat_theme` + `qbx_truckerjob`/`qbx_garbagejob`/`qbx_taxijob`; `srp_` prefix; 48-slot free tier with base-game outfits).
-2. [x] Generate version-pinned custom recipe (`config/recipe.p0.yaml`) + SHA256/license manifest (`config/resource-manifest.lock.json`, `docs/resource-manifest.md`).
-3. [x] Build `resources/[custom]/srp_config`, `resources/[custom]/srp_security`, and `resources/[custom]/srp_onboarding` + verify SQL schemas against local MariaDB `12.3.4` LTS + verify Lua syntax & Linux case-sensitivity.
-4. [ ] Run txAdmin setup wizard (`http://127.0.0.1:40120`) using owner's Cfx.re account + free `sv_licenseKey` *(blocked on B3)*.
-5. [ ] Import Qbox + NPWD + `srp_*` schemas into `qbox_dev` and verify zero migration errors.
-6. [ ] Apply private dev hardening (`sv_master1 ""`, `127.0.0.1:30120`, `sv_requestParanoia 3`, `sv_filterRequestControl 4`, `sv_scriptHookAllowed 0`) and enforce `qbx_core`/`ox_inventory` -> `qbx_npwd` -> `npwd` load order.
-7. [ ] Verify P0 end-to-end smoke tests (server startup log, zero script errors, DB persistence across restart, 2-char NPWD SMS/call test, in-game playtest checklist).
+2. [x] Generate version-pinned custom recipe (`config/recipe.p0.yaml` — pruned to `51` P0 entries / `99` tasks by deferring `ultra-voltlab`, `safecracker`, `mhacking` to P1) + SHA256/license manifest (`config/resource-manifest.lock.json`, `docs/resource-manifest.md`).
+3. [x] Build `srp_config`, `srp_security`, `srp_onboarding`, and `srp_dispatch_lite` (P0 interim `/911` & `/311`, auto-yields to `KNB_CAD`), verify `61/61` Lua VM unit tests (`tests/run_lua_tests.lua`), `20/20` Lua AST parses, and `0` linter errors/warnings.
+4. [x] Offline stage & SHA256-verify all `51` P0 archives into `.local/server-data/` (`69` `fxmanifest.lua`, `0` Linux case mismatches), import all `7` SQL schemas into `qbox_dev` (`32` tables, `0` errors), align real Qbox waypoint coords & `M` (`/phone`) keybind, and audit `KNB_CAD 0.9.2` (`d8421cf`) in an isolated disposable DB (`docs/knb-cad-trial-notes.md`).
+5. [ ] Run txAdmin setup wizard (`http://127.0.0.1:40120`) using owner's Cfx.re account + free `sv_licenseKey` *(blocked on B3)*.
+6. [ ] Apply private dev hardening (`sv_master1 ""`, `127.0.0.1:30120`, `sv_requestParanoia 3`, `sv_filterRequestControl 4`, `sv_scriptHookAllowed 0`) and enforce `qbx_core`/`ox_inventory` -> `qbx_npwd` -> `npwd` -> `srp_*` load order.
+7. [ ] Verify P0 end-to-end playtest per `docs/phase1-acceptance-checklist.md` (zero script errors, DB persistence across restart, 2-char NPWD SMS/call reconnect test, solo vs co-op metrics, `resmon`).
 
 **Exit Gate:** 0 fatal/runtime errors on cold start, clean character persistence across restart, idle client `resmon <= 1.0 ms`, `oxmysql` 0 slow queries `> 200 ms`, documented test evidence posted to Jetpost.
 
