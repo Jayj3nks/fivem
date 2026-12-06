@@ -46,7 +46,9 @@ desktop.ini
 !.vscode/settings.json
 .idea/
 
-# Node / web build artifacts (for custom NUI resources)
+# Node / Python / web build artifacts
 node_modules/
 dist/
 .turbo/
+__pycache__/
+*.py[cod]
