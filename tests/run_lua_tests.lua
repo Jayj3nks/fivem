@@ -174,7 +174,10 @@ lib = {
 }
 
 MySQL = {
-    ready = function(fn) fn() end,
+    -- Match real oxmysql v2.14.4 behavior: MySQL.ready is a callable table (__call metatable)!
+    ready = setmetatable({}, {
+        __call = function(_, fn) fn() end,
+    }),
     query = {
         await = function(sql, params)
             if sql:find('INSERT IGNORE INTO `srp_onboarding_progress`', 1, true) then

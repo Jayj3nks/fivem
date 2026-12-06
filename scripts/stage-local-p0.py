@@ -218,4 +218,13 @@ def stage_all(clean: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(stage_all(clean="--clean" in sys.argv[1:]))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Stage SHA256-verified P0 Qbox resources (Windows dev & Linux VPS).")
+    parser.add_argument("--clean", action="store_true", help="Remove existing stage directory before extracting.")
+    parser.add_argument("--stage-dir", type=Path, default=STAGE_DIR, help="Destination server-data directory.")
+    parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR, help="Archive cache directory.")
+    args = parser.parse_args()
+    STAGE_DIR = args.stage_dir.resolve()
+    CACHE_DIR = args.cache_dir.resolve()
+    raise SystemExit(stage_all(clean=args.clean))

@@ -140,10 +140,12 @@ Schedule daily at 04:15 UTC via `fivem`'s crontab (`crontab -e`):
 ---
 
 ## Step 7 — Windows-to-Linux Pre-Deploy Checklist
-- [ ] All resource names, `fxmanifest.lua` entries, and `require`/`ensure` paths use exact matching case (Linux filesystem is case-sensitive).
+- [ ] All resource names, `fxmanifest.lua` entries, and `require`/`ensure` paths use exact matching case (Linux filesystem is case-sensitive — verified `0` mismatches across `69` staged `fxmanifest.lua` resources on 2026-12-06).
 - [ ] All `.sh` scripts use `LF` line endings (enforced by `.gitattributes`).
 - [ ] Live `server.cfg` secrets are never stored in Git (`chmod 600 server.cfg`).
-- [ ] `sv_licenseKey` matches the production host's IP/policy if applicable.
+- [ ] Apply verified FXServer b38435 / `ox_lib v3.43` hardening ConVars: `sv_scriptHookAllowed 0`, `set sv_requestParanoia 3`, `set sv_filterRequestControl 4`, `set sv_enableNetworkedSounds false`, `set sv_enablePhoneCalls false`, `set sv_stateBagStrictMode true`, `set sv_protectServerEntities true`, `set sv_enableNetworkedScriptEntityStates false` (omit removed `sv_endpointprivacy` and internal `onesync`).
+- [ ] **Rotate `sv_licenseKey`** in https://portal.cfx.re/servers/registration-keys before public production launch (generate dedicated key for the VPS IP).
+- [ ] Note on `voice.cfg`: `pma-voice` proximity voice is enabled (`voice_useNativeAudio true`, `GRAVE` cycles Whisper/Normal/Shout). Review `voice_defaultRadio` (`LMENU` = Left Alt overlaps `ox_target` default Left Alt; consider rebinding radio push-to-talk e.g. `CAPITAL` / Caps Lock during playtest).
 - [ ] `txAdmin` listening exclusively on `127.0.0.1:40120` (`ss -tulpn | grep 40120`).
 - [ ] `mariadb` listening exclusively on `127.0.0.1:3306` (`ss -tulpn | grep 3306`).
 - [ ] Verified clean boot with 0 fatal errors + verified backup restore drill.

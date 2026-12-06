@@ -82,7 +82,7 @@
 | --- | --- | --- | --- | --- | --- |
 | B1 | **Recipe strategy, prefix & P0 custom modules** | **RESOLVED** (2026-12-06) | ChatGPT | Approved pinned `qbox-lean` + `npwd 3.16.0` + 3 jobs + `srp_` | — |
 | B2 | **Cfx.re free slot / EUP policy & MDT licensing** | **RESOLVED** (2026-12-06) | ChatGPT | Free OneSync `<=48` slots, stock outfits; P1 trial `KNB_CAD 0.9.2` (`d8421cf`) | — |
-| B3 | **Cfx.re account auth + free `sv_licenseKey`** (from `portal.cfx.re/servers/registration-keys`) | **OPEN** | Jeremi (privately, never in Git/chat) | Required by FXServer to boot & complete txAdmin wizard | Phase 1 first boot |
+| B3 | **Cfx.re free `sv_licenseKey` for local dev** | **LOCAL VERIFIED** *(rotate before public VPS launch!)* | Jeremi | Stored solely in gitignored `.local/.env.local`; authenticated OK (`58` resources started) | Rotate for Phase 3 |
 | B4 | **FiveM client install** on Shadow PC Pro (not found at `%LOCALAPPDATA%\FiveM`) | **OPEN** | Jeremi (or verify if installed elsewhere / other playtest PC) | Needed for in-game client verification (`resmon`, UI, voice) | Phase 1 playtest |
 | B5 | **OVHcloud VPS SSH access / specs verification** | **OPEN** | Jeremi (when ready for staging) | Needed to run read-only `deploy/audit-vps.sh` and confirm existing data | Phase 3 |
 | B6 | **Optional GitHub remote repository** | **OPEN (optional)** | Jeremi | Needed if pushing Git commits off-machine for backup/collaboration | Optional (nice-to-have) |

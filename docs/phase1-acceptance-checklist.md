@@ -28,13 +28,17 @@
 7. Verify `server.cfg` load order:
    - `ox_lib` -> `qbx_core` -> `ox_target` -> `[ox]` (incl. `ox_inventory`) -> `[qbx]` -> `[standalone]` -> `[voice]` -> `[assets]` -> `[npwd-apps]` -> **`qbx_npwd` -> `npwd`** -> `srp_config` -> `srp_security` -> `srp_onboarding`.
 8. Apply private dev hardening (`endpoint_add_tcp/udp "127.0.0.1:30120"`, `set sv_master1 ""`, `sv_scriptHookAllowed 0`, `set sv_requestParanoia 3`, `set sv_filterRequestControl 4`, `sv_maxclients 8`, `setr srp_economy_profile "balanced_community"`).
-9. **Pass criteria:**
-   - [ ] Cold boot completes with **0** fatal/runtime errors in server console.
-   - [ ] `Database server connection established` logged.
-   - [ ] `[srp_config] Loaded profile="balanced_community" soloMult=1.00x coopMult=1.25x (coopTrial=true)`.
-   - [ ] `[srp_security] Audit table srp_security_audit verified.`
-   - [ ] `[srp_onboarding] Ready (enabled=true, rewardBank=$1000, steps=5)`.
-   - [ ] `srp_config_dump` works in server console and rejects unauthorized in-game players.
+9. **Pass criteria (verified via direct headless cold boot `scripts/dev-server-direct.ps1` on 2026-12-06; `txAdmin` wizard optional once deploying to VPS):**
+   - [x] Cold boot completes with **0** fatal/runtime/script errors (`58` resources started, `http://127.0.0.1:30120/info.json` HTTP 200).
+   - [x] `Server license key authentication succeeded. Welcome!` logged.
+   - [x] `[12.3.4-MariaDB-log] Database server connection established!` logged (`34` tables incl. `xt_prison` & `xt_prison_items`).
+   - [x] `[ox_inventory] Inventory has loaded 303 items`.
+   - [x] `[srp_config] Loaded profile="balanced_community" soloMult=1.00x coopMult=1.25x (coopTrial=true)`.
+   - [x] `[srp_security] Audit table srp_security_audit verified.` & `[srp_security] Ready (enforceMode=true, alertThreshold=5, autoKick=false)`.
+   - [x] `[srp_onboarding] Ready (enabled=true, rewardBank=$1000, steps=5)`.
+   - [x] `[srp_dispatch_lite] Ready (P0 interim /911 & /311 active; auto-yields to KNB_CAD in P1).`
+   - [x] `0` `ox_lib` unsafe ConVar warnings; `0` deprecated ConVar warnings (only expected non-fatal `qbx_core` warning for P1 `properties` table + single 612ms cold-start hitch).
+   - [ ] `srp_config_dump` tested from live console and verified blocked for unauthorized in-game players.
 
 ---
 

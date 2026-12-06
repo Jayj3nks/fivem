@@ -57,7 +57,9 @@ AddEventHandler('playerDropped', function()
     sessionStrikes[tonumber(src) or -1] = nil
 end)
 
-if type(MySQL) == 'table' and type(MySQL.ready) == 'function' then
+-- Note: oxmysql exposes MySQL.ready as a callable table (__call metatable), not a raw function.
+local isMySqlReadyCallable = type(MySQL) == 'table' and (type(MySQL.ready) == 'function' or type(MySQL.ready) == 'table')
+if isMySqlReadyCallable then
     MySQL.ready(function()
         SRPAudit.EnsureSchema()
         print(('[srp_security] Ready (enforceMode=%s, alertThreshold=%d, autoKick=%s)'):format(

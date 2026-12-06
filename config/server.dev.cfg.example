@@ -17,8 +17,7 @@ sv_licenseKey "REPLACE_WITH_CFX_LICENSE_KEY"
 # Keep private dev server unlisted from the public Cfx.re server list
 set sv_master1 ""
 
-# Enforce OneSync Infinity & modern GTA V game build
-set onesync on
+# Modern GTA V game build (OneSync is enabled internally on FXServer b38435+)
 sv_enforceGameBuild 3258
 
 # Built-in system chat (default cfx chat removed by recipe)
@@ -26,13 +25,15 @@ set resources_useSystemChat true
 set qbx_chat:joinMessage "^2%s joined the server"
 set qbx_chat:quitMessage "^1%s left the server (%s)"
 
-# Security hygiene
+# Security hygiene (verified against FXServer b38435 & ox_lib v3.43.0)
 sv_scriptHookAllowed 0
-sv_endpointprivacy true
 set sv_requestParanoia 3
 set sv_filterRequestControl 4
 set sv_enableNetworkedSounds false
 set sv_enablePhoneCalls false
+set sv_stateBagStrictMode true
+set sv_protectServerEntities true
+set sv_enableNetworkedScriptEntityStates false
 
 # Database (MariaDB 12.3 LTS via oxmysql — replace with .local/.env.local values)
 set mysql_connection_string "mysql://qbox_dev:REPLACE_PASSWORD@127.0.0.1:3306/qbox_dev?charset=utf8mb4"
