@@ -98,6 +98,6 @@ SRPOnboardingConfig = {
         { key = 'N', action = 'Proximity voice push-to-talk (FiveM Voice Chat settings)' },
         { key = 'B', action = 'Toggle seatbelt (qbx_seatbelt)' },
         { key = 'L', action = 'Lock / unlock owned vehicle (qbx_vehiclekeys)' },
-        { key = 'T', action = 'Open chat (/guide, /keys, /report, /911, /311)' },
+        { key = 'T', action = 'Chat: /guide /keys /crew /skills /activities /venues /charts /arcade /events /report /streamer' },
     },
 }

@@ -20,9 +20,9 @@ SRPProfiles = {
         simple911Enabled = true,       -- P0 staffed 911/radio interim flow
         knbCadTrialEnabled = false,    -- P1 ONLY (disposable DB trial first!)
         customEupStreaming = false,    -- Outside free launch scope (requires Element Club Argentum+)
-        musicIndustry = false,         -- P2 hypothesis — deferred pending player demand
-        civicReputation = false,       -- P2 hypothesis — deferred pending player demand
-        telemetryEnabled = false,      -- P1/P2 srp_telemetry activation flag
+        musicIndustry = true,          -- Recording studios, track catalog, royalty charts (toggle via ConVar)
+        civicReputation = false,       -- Optional future hypothesis
+        telemetryEnabled = true,       -- srp_telemetry faucet/sink & retention logging
     },
 
     profiles = {

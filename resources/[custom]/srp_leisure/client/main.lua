@@ -1,0 +1,212 @@
+-- Event/zone-driven client for srp_leisure (0.00 ms idle — zero tick loops).
+
+local arcadeBlips = {}
+local eventBlips = {}
+local nuiOpen = false
+
+local function rebuildEventBlips(events)
+    for i = #eventBlips, 1, -1 do
+        if DoesBlipExist(eventBlips[i]) then RemoveBlip(eventBlips[i]) end
+        eventBlips[i] = nil
+    end
+    if type(events) ~= 'table' then return end
+    for i = 1, #events do
+        local ev = events[i]
+        if ev.coords then
+            local b = AddBlipForCoord(ev.coords.x, ev.coords.y, ev.coords.z)
+            SetBlipSprite(b, ev.sprite or 304)
+            SetBlipColour(b, ev.color or 5)
+            SetBlipScale(b, 0.95)
+            SetBlipAsShortRange(b, false)
+            BeginTextCommandSetBlipName('STRING')
+            AddTextComponentSubstringPlayerName('[EVENT] ' .. tostring(ev.title or 'Event'))
+            EndTextCommandSetBlipName(b)
+            eventBlips[#eventBlips + 1] = b
+        end
+    end
+end
+
+RegisterNetEvent('srp_leisure:client:syncEvents', rebuildEventBlips)
+
+local function closeArcadeNui()
+    if not nuiOpen then return end
+    nuiOpen = false
+    SetNuiFocus(false, false)
+    SendNUIMessage({ action = 'close' })
+end
+
+RegisterNUICallback('close', function(_, cb)
+    closeArcadeNui()
+    cb({ ok = true })
+end)
+
+RegisterNUICallback('submitScore', function(data, cb)
+    if type(data) == 'table' and data.gameId and data.score then
+        local res = lib.callback.await('srp_leisure:submitScore', false, data.gameId, data.score)
+        local board = lib.callback.await('srp_leisure:getLeaderboard', false, data.gameId)
+        cb({ ok = res and res.ok == true, leaderboard = board or {} })
+    else
+        cb({ ok = false, leaderboard = {} })
+    end
+end)
+
+local function launchGame(gameId)
+    local res = lib.callback.await('srp_leisure:startArcade', false, gameId)
+    if not res or not res.ok then
+        lib.notify({ title = 'Arcade', description = (res and res.message) or 'Cannot launch game here.', type = 'error' })
+        return
+    end
+    local board = lib.callback.await('srp_leisure:getLeaderboard', false, gameId) or {}
+    nuiOpen = true
+    SetNuiFocus(true, true)
+    SendNUIMessage({
+        action = 'open',
+        gameId = gameId,
+        label = res.label,
+        leaderboard = board,
+    })
+end
+
+local function openArcadeMenu()
+    local options = {}
+    for gid, gdef in pairs(SRPLeisureConfig.games) do
+        options[#options + 1] = {
+            title = ('Play %s — $%d token'):format(gdef.label, SRPLeisureConfig.arcadeCoinFee),
+            description = 'Compete on the global MariaDB arcade leaderboard!',
+            icon = 'gamepad',
+            onSelect = function() launchGame(gid) end,
+        }
+    end
+    for i = 1, #SRPLeisureConfig.arcadeLocations do
+        local loc = SRPLeisureConfig.arcadeLocations[i]
+        options[#options + 1] = {
+            title = ('Set GPS -> %s'):format(loc.label),
+            icon = 'location-dot',
+            onSelect = function()
+                SetNewWaypoint(loc.coords.x + 0.0, loc.coords.y + 0.0)
+                lib.notify({ title = 'GPS Set', description = loc.label, type = 'inform' })
+            end,
+        }
+    end
+    lib.registerContext({ id = 'srp_arcade_menu', title = 'Retro Arcade Cabinets', options = options })
+    lib.showContext('srp_arcade_menu')
+end
+
+local function openEventsMenu()
+    local data = lib.callback.await('srp_leisure:getEvents', false)
+    if not data then return end
+    local events = data.events or {}
+    local options = {
+        {
+            title = 'Host a Car Meet / Community Event Here',
+            description = 'Broadcasts a map blip & invite at your current location.',
+            icon = 'bullhorn',
+            onSelect = function()
+                local catOpts = {}
+                for i = 1, #SRPLeisureConfig.eventCategories do
+                    catOpts[i] = { value = SRPLeisureConfig.eventCategories[i].value, label = SRPLeisureConfig.eventCategories[i].label }
+                end
+                local inp = lib.inputDialog('Host City Event', {
+                    { type = 'input', label = 'Event Title', placeholder = 'Del Perro Midnight Car Meet', min = 3, max = 48, required = true },
+                    { type = 'select', label = 'Category', options = catOpts, default = 'carmeet', required = true },
+                    { type = 'textarea', label = 'Details', placeholder = 'Bring your cleanest ride, no weapons!', min = 4, max = 160, required = true },
+                })
+                if not inp then return end
+                local res = lib.callback.await('srp_leisure:createEvent', false, inp[1], inp[3], inp[2])
+                lib.notify({ title = 'City Events', description = res and res.message or 'Done', type = res and res.ok and 'success' or 'error' })
+                openEventsMenu()
+            end,
+        },
+    }
+
+    if #events == 0 then
+        options[#options + 1] = { title = 'No active events right now', description = 'Start a car meet, DJ night, or hangout above!', icon = 'calendar', readOnly = true }
+    else
+        for i = 1, #events do
+            local ev = events[i]
+            options[#options + 1] = {
+                title = ('[%s] %s (%d RSVP)'):format(ev.categoryLabel, ev.title, ev.rsvpCount),
+                description = ('Host: %s — %s'):format(ev.hostName, ev.description),
+                icon = ev.isRsvped and 'calendar-check' or 'calendar-day',
+                iconColor = ev.isRsvped and '#40c057' or nil,
+                arrow = true,
+                onSelect = function()
+                    local sub = {
+                        {
+                            title = ev.isRsvped and 'Cancel RSVP' or 'RSVP to Event',
+                            icon = ev.isRsvped and 'xmark' or 'check',
+                            onSelect = function()
+                                local res = lib.callback.await('srp_leisure:toggleRsvp', false, ev.id)
+                                lib.notify({ title = ev.title, description = res and res.message or 'Done', type = 'inform' })
+                                openEventsMenu()
+                            end,
+                        },
+                        {
+                            title = 'Set GPS Waypoint',
+                            icon = 'location-dot',
+                            onSelect = function()
+                                SetNewWaypoint(ev.coords.x + 0.0, ev.coords.y + 0.0)
+                                lib.notify({ title = 'GPS Set', description = ev.title, type = 'inform' })
+                            end,
+                        },
+                    }
+                    if ev.hostCid == data.viewerCid or data.isAdmin then
+                        sub[#sub + 1] = {
+                            title = 'End Event & Clear Blip',
+                            icon = 'trash',
+                            iconColor = '#fa5252',
+                            onSelect = function()
+                                local res = lib.callback.await('srp_leisure:endEvent', false, ev.id)
+                                lib.notify({ title = 'City Events', description = res and res.message or 'Done', type = 'inform' })
+                                openEventsMenu()
+                            end,
+                        }
+                    end
+                    lib.registerContext({ id = 'srp_ev_' .. ev.id, title = ev.title, menu = 'srp_events_menu', options = sub })
+                    lib.showContext('srp_ev_' .. ev.id)
+                end,
+            }
+        end
+    end
+
+    lib.registerContext({ id = 'srp_events_menu', title = 'City Events & Car Meets', options = options })
+    lib.showContext('srp_events_menu')
+end
+
+CreateThread(function()
+    for i = 1, #SRPLeisureConfig.arcadeLocations do
+        local loc = SRPLeisureConfig.arcadeLocations[i]
+        local b = AddBlipForCoord(loc.coords.x, loc.coords.y, loc.coords.z)
+        SetBlipSprite(b, 740)
+        SetBlipColour(b, 48)
+        SetBlipScale(b, 0.72)
+        SetBlipAsShortRange(b, true)
+        BeginTextCommandSetBlipName('STRING')
+        AddTextComponentSubstringPlayerName(loc.label)
+        EndTextCommandSetBlipName(b)
+        arcadeBlips[#arcadeBlips + 1] = b
+
+        exports.ox_target:addSphereZone({
+            coords = loc.coords,
+            radius = 2.6,
+            options = {
+                { name = 'srp_arc_' .. loc.id, icon = 'fa-solid fa-gamepad', label = 'Play Arcade Cabinets ($' .. SRPLeisureConfig.arcadeCoinFee .. ')', onSelect = openArcadeMenu },
+            },
+        })
+    end
+
+    local data = lib.callback.await('srp_leisure:getEvents', false)
+    if data and data.events then rebuildEventBlips(data.events) end
+end)
+
+RegisterCommand(SRPLeisureConfig.arcadeCommand, openArcadeMenu, false)
+RegisterCommand(SRPLeisureConfig.eventsCommand, openEventsMenu, false)
+TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.arcadeCommand, 'Play retro arcade cabinets or set GPS to an arcade')
+TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.eventsCommand, 'View, RSVP, or host Car Meets & Community Events')
+
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    closeArcadeNui()
+    for i = 1, #arcadeBlips do if DoesBlipExist(arcadeBlips[i]) then RemoveBlip(arcadeBlips[i]) end end
+    for i = 1, #eventBlips do if DoesBlipExist(eventBlips[i]) then RemoveBlip(eventBlips[i]) end end
+end)

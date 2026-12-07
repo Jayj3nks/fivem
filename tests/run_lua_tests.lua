@@ -45,6 +45,10 @@ local mockDb = {
     onboarding = {},
     audit = {},
     reports = {},
+    skills = {},
+    tracks = {},
+    arcade = {},
+    telemetry = {},
 }
 
 -- Minimal vector3 support (supports #(a - b) magnitude operator via metatable)
@@ -112,6 +116,11 @@ function GetGameTimer() return mockGameTimer end
 function GetResourceState(name) return mockResourceStates[name] or 'missing' end
 function GetCurrentResourceName() return mockCurrentResource end
 function GetInvokingResource() return mockInvokingResource end
+function GetNumPlayerIndices()
+    local c = 0
+    for _ in pairs(mockPlayers) do c = c + 1 end
+    return c
+end
 function GetPlayerName(src) return 'Player_' .. tostring(src) end
 function GetPlayerIdentifierByType(src, idType)
     if idType == 'license2' then return 'license2:player_' .. tostring(src) end
@@ -159,6 +168,12 @@ exports = setmetatable({}, {
 mockExports.qbx_core = {
     GetPlayer = function(src) return mockPlayers[src] end,
     GetQBPlayers = function() return mockPlayers end,
+    GetPlayerByCitizenId = function(cid)
+        for _, p in pairs(mockPlayers) do
+            if p.PlayerData and p.PlayerData.citizenid == cid then return p end
+        end
+        return nil
+    end,
 }
 mockExports.ox_inventory = {
     Search = function(src, mode, item)
@@ -166,6 +181,18 @@ mockExports.ox_inventory = {
             return (mockInventory[src] and mockInventory[src][item]) or 0
         end
         return 0
+    end,
+    CanCarryItem = function() return true end,
+    AddItem = function(src, item, qty)
+        mockInventory[src] = mockInventory[src] or {}
+        mockInventory[src][item] = (mockInventory[src][item] or 0) + (qty or 1)
+        return true
+    end,
+    RemoveItem = function(src, item, qty)
+        local cur = (mockInventory[src] and mockInventory[src][item]) or 0
+        if cur < qty then return false end
+        mockInventory[src][item] = cur - qty
+        return true
     end,
 }
 
@@ -194,6 +221,25 @@ MySQL = {
                         completed_at = nil,
                     }
                 end
+            elseif sql:find('INSERT INTO `srp_player_skills`', 1, true) then
+                local cid, sk, xp, lvl = params[1], params[2], params[3], params[4]
+                mockDb.skills[cid .. ':' .. sk] = { citizenid = cid, skill = sk, xp = xp, level = lvl }
+            elseif sql:find('FROM `srp_player_skills`', 1, true) then
+                local cid = params[1]
+                local out = {}
+                for _, row in pairs(mockDb.skills) do
+                    if row.citizenid == cid then out[#out + 1] = row end
+                end
+                return out
+            elseif sql:find('FROM `srp_music_tracks`', 1, true) then
+                return mockDb.tracks
+            elseif sql:find('FROM `srp_arcade_scores`', 1, true) then
+                local gid = params[1]
+                local out = {}
+                for _, r in ipairs(mockDb.arcade) do
+                    if r.game_id == gid then out[#out + 1] = r end
+                end
+                return out
             elseif sql:find('FROM `srp_player_reports`', 1, true) then
                 local out = {}
                 for i = #mockDb.reports, 1, -1 do
@@ -211,6 +257,10 @@ MySQL = {
         await = function(sql, params)
             if sql:find('FROM `srp_onboarding_progress`', 1, true) then
                 return mockDb.onboarding[params[1]]
+            elseif sql:find('FROM `srp_player_skills`', 1, true) then
+                return mockDb.skills[params[1] .. ':' .. params[2]]
+            elseif sql:find('FROM `srp_music_tracks`', 1, true) then
+                return mockDb.tracks[params[1]]
             end
             return nil
         end,
@@ -261,6 +311,11 @@ MySQL = {
                     return 1
                 end
                 return 0
+            elseif sql:find('UPDATE `srp_music_tracks` SET `streams`', 1, true) then
+                local amt, tid = params[1], params[2]
+                local t = mockDb.tracks[tid]
+                if t then t.streams = t.streams + 1; t.royalties_earned = t.royalties_earned + amt; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_player_reports` SET `status` = ?, `claimed_by_cid` = COALESCE', 1, true) then
                 local st, scid, sname, note, id = params[1], params[2], params[3], params[4], params[5]
                 local r = mockDb.reports[id]
@@ -288,11 +343,26 @@ MySQL = {
                     message = params[7],
                 }
                 return id
+            elseif sql:find('INTO `srp_music_tracks`', 1, true) then
+                local id = #mockDb.tracks + 1
+                mockDb.tracks[id] = {
+                    id = id, artist_cid = params[1], artist_name = params[2], label_name = params[3],
+                    title = params[4], genre = params[5], quality_score = params[6], streams = 1, royalties_earned = 0,
+                }
+                return id
+            elseif sql:find('INTO `srp_arcade_scores`', 1, true) then
+                local id = #mockDb.arcade + 1
+                mockDb.arcade[id] = { id = id, game_id = params[1], citizenid = params[2], player_name = params[3], score = params[4] }
+                return id
             end
             return 1
         end,
     }, {
         __call = function(_, sql, params)
+            if sql:find('INTO `srp_telemetry_economy`', 1, true) then
+                mockDb.telemetry[#mockDb.telemetry + 1] = { cid = params[1], dir = params[2], key = params[3], amt = params[4], coop = params[5] }
+                return #mockDb.telemetry
+            end
             mockDb.audit[#mockDb.audit + 1] = {
                 severity = params[1],
                 category = params[2],
@@ -346,6 +416,30 @@ loadResource('srp_dispatch_lite', {
 loadResource('srp_reports', {
     'resources/[custom]/srp_reports/config.lua',
     'resources/[custom]/srp_reports/server/main.lua',
+})
+loadResource('srp_telemetry', {
+    'resources/[custom]/srp_telemetry/server/main.lua',
+})
+mockResourceStates['srp_telemetry'] = 'started'
+loadResource('srp_skills', {
+    'resources/[custom]/srp_skills/config.lua',
+    'resources/[custom]/srp_skills/server/main.lua',
+})
+loadResource('srp_groups', {
+    'resources/[custom]/srp_groups/config.lua',
+    'resources/[custom]/srp_groups/server/main.lua',
+})
+loadResource('srp_activities', {
+    'resources/[custom]/srp_activities/config.lua',
+    'resources/[custom]/srp_activities/server/main.lua',
+})
+loadResource('srp_venues', {
+    'resources/[custom]/srp_venues/config.lua',
+    'resources/[custom]/srp_venues/server/main.lua',
+})
+loadResource('srp_leisure', {
+    'resources/[custom]/srp_leisure/config.lua',
+    'resources/[custom]/srp_leisure/server/main.lua',
 })
 
 -- ============================================================================
@@ -601,6 +695,119 @@ assertEq(mockCallbacks['srp_reports:claim'](41, 1).ok, false, 'duplicate claim r
 assertEq(mockCallbacks['srp_reports:close'](41, 1, 'x').ok, false, 'close requires >=3 char resolution note')
 assertTrue(mockCallbacks['srp_reports:close'](41, 1, 'Teleported player out of garage door').ok, 'admin closes report #1 with audit note')
 assertEq(mockDb.reports[1].status, 'closed', 'report status updated to closed')
+
+-- ============================================================================
+-- 6. srp_skills, srp_groups & srp_telemetry tests
+-- ============================================================================
+origPrint('--- Suite 6: srp_skills / srp_groups / srp_telemetry ---')
+local wCash = { [50] = 5000, [51] = 5000 }
+local wBank = { [50] = 5000, [51] = 5000 }
+local function makeRichPlayer(src, cid, fname)
+    return {
+        PlayerData = { source = src, citizenid = cid, charinfo = { firstname = fname, lastname = 'Tester' }, job = { name = 'unemployed', onduty = false } },
+        Functions = {
+            AddMoney = function(acct, amt)
+                if acct == 'bank' then wBank[src] = wBank[src] + amt else wCash[src] = wCash[src] + amt end
+                return true
+            end,
+            RemoveMoney = function(acct, amt)
+                if acct == 'bank' then
+                    if wBank[src] < amt then return false end
+                    wBank[src] = wBank[src] - amt; return true
+                else
+                    if wCash[src] < amt then return false end
+                    wCash[src] = wCash[src] - amt; return true
+                end
+            end,
+        },
+    }
+end
+mockPlayers[50] = makeRichPlayer(50, 'CID50', 'Maya')
+mockPlayers[51] = makeRichPlayer(51, 'CID51', 'Leo')
+mockPeds[50] = vector3(0, 0, 0)
+mockPeds[51] = vector3(5, 0, 0)
+mockGameTimer = 500000
+
+local xp1 = exports.srp_skills:AddXP(50, 'fishing', 120)
+assertTrue(xp1 ~= nil and xp1.level == 2 and xp1.leveledUp, 'fishing leveled up to 2 at 120 XP')
+assertEq(exports.srp_skills:GetBonusMultiplier(50, 'fishing'), 1.025, 'level 2 gives 1.025x bonus')
+assertEq(exports.srp_skills:AddXP(50, 'fake_skill', 10), nil, 'invalid skill rejected')
+assertEq(exports.srp_skills:AddXP(50, 'fishing', 9999), nil, 'oversized XP grant rejected')
+
+-- Co-op crew: solo = 1.00x, 2 nearby crewmates = 1.25x, far crewmate = 1.00x
+local mSolo, cSolo = exports.srp_groups:GetEffectiveJobMultiplier(50)
+assertTrue(mSolo == 1.00 and not cSolo, 'solo gets 1.00x')
+assertTrue(mockCallbacks['srp_groups:create'](50, 'Pier Crew').ok, 'crew created')
+assertTrue(mockCallbacks['srp_groups:invite'](50, 51).ok, 'invite sent')
+assertTrue(mockCallbacks['srp_groups:respondInvite'](51, true).ok, 'invite accepted')
+local mCoop, cCoop = exports.srp_groups:GetEffectiveJobMultiplier(50)
+assertTrue(mCoop == 1.25 and cCoop, 'nearby crewmate unlocks 1.25x coop bonus')
+mockPeds[51] = vector3(5000, 5000, 0)
+local mFar, cFar = exports.srp_groups:GetEffectiveJobMultiplier(50)
+assertTrue(mFar == 1.00 and not cFar, 'far-away crewmate reverts to 1.00x')
+mockPeds[51] = vector3(5, 0, 0)
+
+-- ============================================================================
+-- 7. srp_activities (fishing, mining, farming, hunting)
+-- ============================================================================
+origPrint('--- Suite 7: srp_activities ---')
+-- Buying rod far away rejected
+assertEq(mockCallbacks['srp_activities:buyTool'](50, 'srp_fishingrod').ok, false, 'buyTool blocked far from outfitter')
+mockPeds[50] = SRPActivitiesConfig.toolShops[1].coords
+assertTrue(mockCallbacks['srp_activities:buyTool'](50, 'srp_fishingrod').ok, 'bought fishing rod at outfitter')
+-- Fishing far from pier rejected
+assertEq(mockCallbacks['srp_activities:completeGather'](50, 'fishing').ok, false, 'fishing blocked outside zone')
+-- Move to Del Perro Pier + gather + cooldown check
+mockPeds[50] = SRPActivitiesConfig.activities.fishing.zones[1].coords
+local catch1 = mockCallbacks['srp_activities:completeGather'](50, 'fishing')
+assertTrue(catch1.ok and catch1.qty >= 1, 'gathered fish at Del Perro Pier')
+local catchFast = mockCallbacks['srp_activities:completeGather'](50, 'fishing')
+assertEq(catchFast.ok, false, 'anti-macro cooldown blocks instant re-gather')
+-- Sell at Fish Market with nearby crewmate -> 1.25x coop bonus + telemetry faucet!
+mockPeds[50] = SRPActivitiesConfig.activities.fishing.buyer.coords
+mockPeds[51] = SRPActivitiesConfig.activities.fishing.buyer.coords
+local telBefore = #mockDb.telemetry
+local sold = mockCallbacks['srp_activities:sellAll'](50, 'fishing')
+assertTrue(sold.ok and sold.totalPay > 0 and sold.isCoop, 'sold fish w/ 1.25x coop bonus')
+assertTrue(#mockDb.telemetry > telBefore, 'telemetry recorded faucet row')
+
+-- ============================================================================
+-- 8. srp_venues (food hubs, DJ URL safety, music studio & anti-self-tip charts)
+-- ============================================================================
+origPrint('--- Suite 8: srp_venues ---')
+mockPeds[50] = SRPVenuesConfig.venues[1].coords
+assertTrue(mockCallbacks['srp_venues:orderItem'](50, 'burgershot', 'srp_gourmet_burger', 2).ok, 'ordered 2 burgers at Burger Shot')
+mockPeds[50] = SRPVenuesConfig.venues[3].djBooth.coords
+assertEq(mockCallbacks['srp_venues:djControl'](50, 'tequilala', 'play', 'javascript:alert(1)', 0.5).ok, false, 'rejects unsafe non-https DJ URL')
+assertTrue(mockCallbacks['srp_venues:djControl'](50, 'tequilala', 'play', 'https://cdn.example.com/set.mp3', 0.99).ok, 'accepts https DJ URL (clamps volume)')
+assertTrue(mockCallbacks['srp_venues:djControl'](50, 'tequilala', 'stop').ok, 'stops DJ deck')
+
+mockPeds[50] = SRPVenuesConfig.studios[1].coords
+local rec = mockCallbacks['srp_venues:recordTrack'](50, 'record_a', 'LS Nights', 'Hip-Hop', 'Sunset Records')
+assertTrue(rec.ok and rec.trackId == 1, 'recorded track #1 onto city charts')
+assertEq(mockCallbacks['srp_venues:supportTrack'](50, 1, 100).ok, false, 'blocks self-tipping own track')
+local bankBeforeTip = wBank[50]
+assertTrue(mockCallbacks['srp_venues:supportTrack'](51, 1, 100).ok, 'fan tipped artist $100 royalty')
+assertEq(wBank[50], bankBeforeTip + 100, 'online artist received $100 bank royalty')
+
+-- ============================================================================
+-- 9. srp_leisure (arcade session guard & community events)
+-- ============================================================================
+origPrint('--- Suite 9: srp_leisure ---')
+-- Cannot submit score without paid active session!
+assertEq(mockCallbacks['srp_leisure:submitScore'](50, 'snake', 500).ok, false, 'rejects spoofed arcade score without session')
+mockPeds[50] = SRPLeisureConfig.arcadeLocations[1].coords
+assertTrue(mockCallbacks['srp_leisure:startArcade'](50, 'snake').ok, 'started paid Neon Snake session ($25)')
+assertEq(mockCallbacks['srp_leisure:submitScore'](50, 'snake', 999999).ok, false, 'rejects out-of-bounds score (>5000)')
+assertTrue(mockCallbacks['srp_leisure:startArcade'](50, 'snake').ok, 'started 2nd Neon Snake session')
+assertTrue(mockCallbacks['srp_leisure:submitScore'](50, 'snake', 350).ok, 'saved valid arcade score 350')
+assertEq(#mockCallbacks['srp_leisure:getLeaderboard'](50, 'snake'), 1, 'leaderboard returns 1 saved score')
+
+local evRes = mockCallbacks['srp_leisure:createEvent'](50, 'Pier Car Meet', 'Bring clean imports!', 'carmeet')
+assertTrue(evRes.ok and evRes.id == 1, 'created community event #1')
+assertTrue(mockCallbacks['srp_leisure:toggleRsvp'](51, 1).rsvped, 'player 51 RSVPed to event')
+assertEq(mockCallbacks['srp_leisure:endEvent'](51, 1).ok, false, 'non-host non-admin cannot end event')
+assertTrue(mockCallbacks['srp_leisure:endEvent'](50, 1).ok, 'host ended event cleanly')
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
 if failed > 0 then os.exit(1) end

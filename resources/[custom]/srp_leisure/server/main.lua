@@ -1,0 +1,244 @@
+-- Server-authoritative arcade sessions/leaderboards + community events / car meets.
+
+local activeArcadeSessions = {} -- [src] = { gameId, startedAt }
+local activeEvents = {}         -- [eventId] = { id, title, desc, category, sprite, color, hostName, hostSrc, coords, rsvps = { [cid]=true }, createdAt }
+local nextEventId = 1
+
+local catByValue = {}
+for i = 1, #SRPLeisureConfig.eventCategories do
+    catByValue[SRPLeisureConfig.eventCategories[i].value] = SRPLeisureConfig.eventCategories[i]
+end
+
+local function nearAnyArcade(src)
+    for i = 1, #SRPLeisureConfig.arcadeLocations do
+        local loc = SRPLeisureConfig.arcadeLocations[i]
+        if exports.srp_security:AssertNearCoords(src, loc.coords, loc.radius + 4.0) then
+            return true, loc
+        end
+    end
+    return false, nil
+end
+
+local function getCharName(player, src)
+    local ci = player and player.PlayerData and player.PlayerData.charinfo
+    if type(ci) == 'table' and (ci.firstname or ci.lastname) then
+        return exports.srp_security:SanitizeText(('%s %s'):format(tostring(ci.firstname or ''), tostring(ci.lastname or '')), 64)
+    end
+    return ('Player #%d'):format(src)
+end
+
+lib.callback.register('srp_leisure:startArcade', function(source, gameId)
+    if not exports.srp_security:CheckRateLimit(source, 'leisure:arcade_start') then
+        return { ok = false, message = 'Wait a moment before inserting another coin.' }
+    end
+    local okG, cleanGame = exports.srp_security:AssertString(gameId, 1, 24)
+    local gdef = okG and SRPLeisureConfig.games[cleanGame] or nil
+    if not gdef then return { ok = false, message = 'Unknown arcade game.' } end
+
+    if not nearAnyArcade(source) then
+        return { ok = false, message = 'Visit an Arcade Cabinet first (check /arcade for GPS).' }
+    end
+
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not player.PlayerData then return { ok = false, message = 'Character not loaded.' } end
+
+    local fee = SRPLeisureConfig.arcadeCoinFee or 25
+    if fee > 0 then
+        local paid = player.Functions.RemoveMoney('cash', fee, 'srp-arcade-' .. cleanGame)
+            or player.Functions.RemoveMoney('bank', fee, 'srp-arcade-' .. cleanGame)
+        if not paid then
+            return { ok = false, message = ('Need $%d for an arcade token.'):format(fee) }
+        end
+        if GetResourceState('srp_telemetry') == 'started' then
+            pcall(function() exports.srp_telemetry:LogSink('arcade_token', fee, player.PlayerData.citizenid) end)
+        end
+    end
+
+    activeArcadeSessions[source] = { gameId = cleanGame, startedAt = GetGameTimer() }
+    return { ok = true, gameId = cleanGame, label = gdef.label, fee = fee }
+end)
+
+lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawScore)
+    if not exports.srp_security:CheckRateLimit(source, 'leisure:arcade_score') then
+        return { ok = false }
+    end
+    local sess = activeArcadeSessions[source]
+    activeArcadeSessions[source] = nil
+    if not sess or sess.gameId ~= gameId then
+        exports.srp_security:RecordViolation(source, 'arcade_no_active_session', { gameId = tostring(gameId) }, 'warn')
+        return { ok = false, message = 'No active arcade session.' }
+    end
+
+    local gdef = SRPLeisureConfig.games[gameId]
+    if not gdef then return { ok = false } end
+
+    local okScore, score = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawScore) or 0), gdef.maxScore)
+    if not okScore then
+        return { ok = false, message = 'Score not recorded.' }
+    end
+
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not player.PlayerData then return { ok = false } end
+
+    MySQL.insert.await(
+        'INSERT INTO `srp_arcade_scores` (`game_id`, `citizenid`, `player_name`, `score`) VALUES (?, ?, ?, ?)',
+        { gameId, player.PlayerData.citizenid, getCharName(player, source), score }
+    )
+    return { ok = true, score = score }
+end)
+
+lib.callback.register('srp_leisure:getLeaderboard', function(_, gameId)
+    if not SRPLeisureConfig.games[gameId] then return {} end
+    return MySQL.query.await(
+        'SELECT `player_name`, `score`, `created_at` FROM `srp_arcade_scores` WHERE `game_id` = ? ORDER BY `score` DESC, `id` ASC LIMIT 10',
+        { gameId }
+    ) or {}
+end)
+
+-- ============================================================================
+-- Community Events & Car Meets (/events)
+-- ============================================================================
+local function serializeEvents(viewerCid)
+    local list = {}
+    for _, ev in pairs(activeEvents) do
+        local count = 0
+        for _ in pairs(ev.rsvps) do count = count + 1 end
+        list[#list + 1] = {
+            id = ev.id,
+            title = ev.title,
+            description = ev.description,
+            category = ev.category,
+            categoryLabel = ev.categoryLabel,
+            sprite = ev.sprite,
+            color = ev.color,
+            hostName = ev.hostName,
+            hostCid = ev.hostCid,
+            coords = ev.coords,
+            rsvpCount = count,
+            isRsvped = viewerCid and ev.rsvps[viewerCid] == true or false,
+        }
+    end
+    table.sort(list, function(a, b) return a.id < b.id end)
+    return list
+end
+
+local function broadcastEventSync()
+    TriggerClientEvent('srp_leisure:client:syncEvents', -1, serializeEvents(nil))
+end
+
+lib.callback.register('srp_leisure:getEvents', function(source)
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid or nil
+    return {
+        events = serializeEvents(cid),
+        viewerCid = cid,
+        isAdmin = exports.srp_security:AssertAdmin(source, 'admin'),
+    }
+end)
+
+lib.callback.register('srp_leisure:createEvent', function(source, rawTitle, rawDesc, rawCat)
+    if not exports.srp_security:CheckRateLimit(source, 'leisure:event') then
+        return { ok = false, message = 'Wait a moment.' }
+    end
+    local count = 0
+    for _ in pairs(activeEvents) do count = count + 1 end
+    if count >= (SRPLeisureConfig.maxActiveEvents or 5) then
+        return { ok = false, message = 'Maximum active city events reached.' }
+    end
+
+    local okT, title = exports.srp_security:AssertString(rawTitle, 3, 48)
+    if not okT then return { ok = false, message = 'Title must be 3–48 characters.' } end
+    local okD, desc = exports.srp_security:AssertString(rawDesc, 4, 160)
+    if not okD then return { ok = false, message = 'Description must be 4–160 characters.' } end
+    local cat = catByValue[rawCat] or SRPLeisureConfig.eventCategories[1]
+
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not player.PlayerData then return { ok = false, message = 'Character not loaded.' } end
+    local ped = GetPlayerPed(source)
+    if not ped or ped == 0 or not DoesEntityExist(ped) then return { ok = false, message = 'Invalid position.' } end
+    local pos = GetEntityCoords(ped)
+
+    local id = nextEventId
+    nextEventId = nextEventId + 1
+    local hostName = getCharName(player, source)
+    activeEvents[id] = {
+        id = id,
+        title = title,
+        description = desc,
+        category = cat.value,
+        categoryLabel = cat.label,
+        sprite = cat.sprite,
+        color = cat.color,
+        hostName = hostName,
+        hostCid = player.PlayerData.citizenid,
+        coords = { x = pos.x, y = pos.y, z = pos.z },
+        rsvps = { [player.PlayerData.citizenid] = true },
+    }
+
+    broadcastEventSync()
+    TriggerClientEvent('ox_lib:notify', -1, {
+        title = ('City Event: %s'):format(title),
+        description = ('[%s] Hosted by %s — type /%s to RSVP & set GPS!'):format(cat.label, hostName, SRPLeisureConfig.eventsCommand),
+        type = 'inform',
+        duration = 10000,
+    })
+    return { ok = true, id = id, message = ('Published "%s" to all citizens!'):format(title) }
+end)
+
+lib.callback.register('srp_leisure:toggleRsvp', function(source, rawId)
+    if not exports.srp_security:CheckRateLimit(source, 'leisure:event') then return { ok = false } end
+    local okId, id = exports.srp_security:AssertPositiveInt(tonumber(rawId))
+    local ev = okId and activeEvents[id] or nil
+    if not ev then return { ok = false, message = 'Event ended.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false } end
+
+    if ev.rsvps[cid] then
+        ev.rsvps[cid] = nil
+        return { ok = true, rsvped = false, message = 'Removed RSVP.' }
+    else
+        ev.rsvps[cid] = true
+        return { ok = true, rsvped = true, message = ('RSVP confirmed for "%s"!'):format(ev.title) }
+    end
+end)
+
+lib.callback.register('srp_leisure:endEvent', function(source, rawId)
+    local okId, id = exports.srp_security:AssertPositiveInt(tonumber(rawId))
+    local ev = okId and activeEvents[id] or nil
+    if not ev then return { ok = false, message = 'Event not found.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if ev.hostCid ~= cid and not exports.srp_security:AssertAdmin(source, 'admin') then
+        return { ok = false, message = 'Only the host or an admin can end this event.' }
+    end
+    activeEvents[id] = nil
+    broadcastEventSync()
+    return { ok = true, message = 'Event ended and map blip cleared.' }
+end)
+
+AddEventHandler('playerDropped', function()
+    activeArcadeSessions[source] = nil
+end)
+
+MySQL.ready(function()
+    local ok, err = pcall(function()
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_arcade_scores` (
+                `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                `game_id` VARCHAR(24) NOT NULL,
+                `citizenid` VARCHAR(50) NOT NULL,
+                `player_name` VARCHAR(80) NOT NULL,
+                `score` INT UNSIGNED NOT NULL,
+                PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_arcade_top` ON `srp_arcade_scores` (`game_id`, `score`)')
+    end)
+    if ok then
+        print('[srp_leisure] Ready (3 NUI arcade games + leaderboards + /events car meets).')
+    else
+        print('[srp_leisure] WARNING: Schema check failed: ' .. tostring(err))
+    end
+end)
