@@ -15,6 +15,9 @@ SRPSecurityConfig = {
         ['onboarding:claim_reward'] = { maxHits = 3, windowMs = 15000 },
         ['onboarding:skip'] = { maxHits = 3, windowMs = 15000 },
         ['dispatch:call_911'] = { maxHits = 2, windowMs = 30000 },
+        ['reports:create'] = { maxHits = 2, windowMs = 60000 },
+        ['reports:list'] = { maxHits = 10, windowMs = 10000 },
+        ['reports:manage'] = { maxHits = 15, windowMs = 10000 },
         ['economy:payout'] = { maxHits = 4, windowMs = 10000 },
     },
 

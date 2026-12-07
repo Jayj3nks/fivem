@@ -27,7 +27,7 @@ set qbx_chat:quitMessage "^1%s left the server (%s)"
 
 # Security hygiene (verified against FXServer b38435 & ox_lib v3.43.0)
 sv_scriptHookAllowed 0
-set sv_requestParanoia 3
+set sv_requestParanoia 1
 set sv_filterRequestControl 4
 set sv_enableNetworkedSounds false
 set sv_enablePhoneCalls false
@@ -68,5 +68,6 @@ set npwd:framework "qbx"
 # ensure srp_security
 # ensure srp_onboarding
 # ensure srp_dispatch_lite
+# ensure srp_reports
 # exec permissions.cfg
 # exec misc.cfg

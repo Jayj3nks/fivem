@@ -94,9 +94,10 @@ SRPOnboardingConfig = {
         { key = 'M  (or /phone)', action = 'Open smartphone (NPWD 3.16.0 — requires phone item)' },
         { key = 'F1', action = 'Open radial menu (qbx_radialmenu)' },
         { key = 'GRAVE (`)', action = 'Cycle voice range: Whisper / Normal / Shout (pma-voice)' },
-        { key = 'N', action = 'Push-to-talk (adjust in FiveM Voice Chat settings)' },
+        { key = 'CAPS LOCK', action = 'Radio push-to-talk (mm_radio)' },
+        { key = 'N', action = 'Proximity voice push-to-talk (FiveM Voice Chat settings)' },
         { key = 'B', action = 'Toggle seatbelt (qbx_seatbelt)' },
         { key = 'L', action = 'Lock / unlock owned vehicle (qbx_vehiclekeys)' },
-        { key = 'T', action = 'Open chat box (/guide, /keys, /911, /311)' },
+        { key = 'T', action = 'Open chat (/guide, /keys, /report, /911, /311)' },
     },
 }

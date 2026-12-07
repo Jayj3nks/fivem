@@ -44,6 +44,7 @@ local mockAce = {}
 local mockDb = {
     onboarding = {},
     audit = {},
+    reports = {},
 }
 
 -- Minimal vector3 support (supports #(a - b) magnitude operator via metatable)
@@ -111,6 +112,7 @@ function GetGameTimer() return mockGameTimer end
 function GetResourceState(name) return mockResourceStates[name] or 'missing' end
 function GetCurrentResourceName() return mockCurrentResource end
 function GetInvokingResource() return mockInvokingResource end
+function GetPlayerName(src) return 'Player_' .. tostring(src) end
 function GetPlayerIdentifierByType(src, idType)
     if idType == 'license2' then return 'license2:player_' .. tostring(src) end
     return nil
@@ -192,6 +194,15 @@ MySQL = {
                         completed_at = nil,
                     }
                 end
+            elseif sql:find('FROM `srp_player_reports`', 1, true) then
+                local out = {}
+                for i = #mockDb.reports, 1, -1 do
+                    local r = mockDb.reports[i]
+                    if r.status == 'open' or r.status == 'claimed' then
+                        out[#out + 1] = r
+                    end
+                end
+                return out
             end
             return {}
         end,
@@ -242,23 +253,59 @@ MySQL = {
                     return 1
                 end
                 return 0
+            elseif sql:find('UPDATE `srp_player_reports` SET `status` = ?, `claimed_by_cid` = ?, `claimed_by_name` = ?', 1, true) then
+                local st, scid, sname, id = params[1], params[2], params[3], params[4]
+                local r = mockDb.reports[id]
+                if r and r.status == 'open' then
+                    r.status = st; r.claimed_by_cid = scid; r.claimed_by_name = sname
+                    return 1
+                end
+                return 0
+            elseif sql:find('UPDATE `srp_player_reports` SET `status` = ?, `claimed_by_cid` = COALESCE', 1, true) then
+                local st, scid, sname, note, id = params[1], params[2], params[3], params[4], params[5]
+                local r = mockDb.reports[id]
+                if r and (r.status == 'open' or r.status == 'claimed') then
+                    r.status = st; r.claimed_by_cid = r.claimed_by_cid or scid; r.claimed_by_name = r.claimed_by_name or sname; r.resolution_note = note
+                    return 1
+                end
+                return 0
             end
             return 0
         end,
     },
-    insert = function(sql, params)
-        mockDb.audit[#mockDb.audit + 1] = {
-            severity = params[1],
-            category = params[2],
-            rule = params[3],
-            source_id = params[4],
-            citizenid = params[5],
-            license = params[6],
-            resource = params[7],
-            details = params[8],
-        }
-        return #mockDb.audit
-    end,
+    insert = setmetatable({
+        await = function(sql, params)
+            if sql:find('INTO `srp_player_reports`', 1, true) then
+                local id = #mockDb.reports + 1
+                mockDb.reports[id] = {
+                    id = id,
+                    status = params[1],
+                    category = params[2],
+                    reporter_source = params[3],
+                    reporter_cid = params[4],
+                    reporter_name = params[5],
+                    reporter_license = params[6],
+                    message = params[7],
+                }
+                return id
+            end
+            return 1
+        end,
+    }, {
+        __call = function(_, sql, params)
+            mockDb.audit[#mockDb.audit + 1] = {
+                severity = params[1],
+                category = params[2],
+                rule = params[3],
+                source_id = params[4],
+                citizenid = params[5],
+                license = params[6],
+                resource = params[7],
+                details = params[8],
+            }
+            return #mockDb.audit
+        end,
+    }),
 }
 
 -- Silence routine startup prints during tests? Keep minimal output.
@@ -295,6 +342,10 @@ loadResource('srp_onboarding', {
 loadResource('srp_dispatch_lite', {
     'resources/[custom]/srp_dispatch_lite/config.lua',
     'resources/[custom]/srp_dispatch_lite/server/main.lua',
+})
+loadResource('srp_reports', {
+    'resources/[custom]/srp_reports/config.lua',
+    'resources/[custom]/srp_reports/server/main.lua',
 })
 
 -- ============================================================================
@@ -518,6 +569,38 @@ local activeRes, reasonRes = exports.srp_dispatch_lite:IsActive()
 assertEq(activeRes, false, 'auto-disables when KNB_CAD resource is started')
 assertEq(reasonRes, 'KNB_CAD', 'reports KNB_CAD reason')
 mockResourceStates['KNB_CAD'] = 'missing'
+
+-- ============================================================================
+-- 5. srp_reports tests
+-- ============================================================================
+origPrint('--- Suite 5: srp_reports ---')
+mockGameTimer = 350000
+mockAce['41:admin'] = true
+
+local shortRep = mockCallbacks['srp_reports:create'](40, 'bug', 'short')
+assertEq(shortRep.ok, false, 'rejects report shorter than 8 chars')
+
+local goodRep = mockCallbacks['srp_reports:create'](40, 'invalid_cat', 'Stuck inside garage door after spawning car')
+assertTrue(goodRep.ok and goodRep.id == 1, 'creates report #1 successfully')
+assertEq(mockDb.reports[1].category, 'general', 'unknown report category safely falls back to general')
+
+-- Rate limit (2 per 60s preset; shortRep + goodRep = 2 hits)
+local rlRep = mockCallbacks['srp_reports:create'](40, 'bug', 'Another rapid spam report attempt')
+assertEq(rlRep.ok, false, 'report creation rate-limited after 2 attempts in 60s')
+
+-- Non-staff blocked from listing/claiming/closing
+assertEq(mockCallbacks['srp_reports:list'](40).ok, false, 'non-staff blocked from listing reports')
+assertEq(mockCallbacks['srp_reports:claim'](40, 1).ok, false, 'non-staff blocked from claiming report')
+assertEq(mockCallbacks['srp_reports:close'](40, 1, 'fake').ok, false, 'non-staff blocked from closing report')
+
+-- Staff can list, claim once, and close with resolution note
+local listRes = mockCallbacks['srp_reports:list'](41)
+assertTrue(listRes.ok and #listRes.rows == 1, 'admin sees 1 open report')
+assertTrue(mockCallbacks['srp_reports:claim'](41, 1).ok, 'admin claims report #1')
+assertEq(mockCallbacks['srp_reports:claim'](41, 1).ok, false, 'duplicate claim rejected')
+assertEq(mockCallbacks['srp_reports:close'](41, 1, 'x').ok, false, 'close requires >=3 char resolution note')
+assertTrue(mockCallbacks['srp_reports:close'](41, 1, 'Teleported player out of garage door').ok, 'admin closes report #1 with audit note')
+assertEq(mockDb.reports[1].status, 'closed', 'report status updated to closed')
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
 if failed > 0 then os.exit(1) end
