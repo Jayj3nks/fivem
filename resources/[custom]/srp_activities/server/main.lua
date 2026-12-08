@@ -151,7 +151,6 @@ lib.callback.register('srp_activities:completeGather', function(source, activity
         exports.srp_security:RecordViolation(source, 'activities_cooldown_bypass', { activity = cleanId, deltaMs = now - prev }, 'warn')
         return { ok = false, message = 'Still on cooldown.' }
     end
-    lastGatherMs[source][cleanId] = now
 
     local skillInfo = exports.srp_skills:GetSkill(source, act.skill)
     local picked = rollWeightedLoot(act.loot, skillInfo and skillInfo.level or 1)
@@ -165,6 +164,8 @@ lib.callback.register('srp_activities:completeGather', function(source, activity
     if not added then
         return { ok = false, message = 'Could not add item to inventory.' }
     end
+
+    lastGatherMs[source][cleanId] = now
 
     local xpRes = exports.srp_skills:AddXP(source, act.skill, act.xpPerGather or 15)
     return {
@@ -229,6 +230,12 @@ lib.callback.register('srp_activities:sellAll', function(source, activityId)
     player.Functions.AddMoney('cash', totalPay, 'srp-sell-' .. cleanId)
     logTelemetry('faucet', 'sell_' .. cleanId, totalPay, player.PlayerData.citizenid, isCoop)
 
+    if GetResourceState('srp_civic_rep') == 'started' then
+        pcall(function()
+            exports.srp_civic_rep:RecordPositiveAction(source, 'sell_' .. cleanId, math.min(12, totalItems))
+        end)
+    end
+
     local tag = isCoop and (' (incl. %.2fx Co-op Crew bonus!)'):format(jobMult) or ''
     return {
         ok = true,
@@ -239,11 +246,16 @@ lib.callback.register('srp_activities:sellAll', function(source, activityId)
     }
 end)
 
+AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    local s = tonumber(src)
+    if s then lastGatherMs[s] = nil end
+end)
+
 AddEventHandler('playerDropped', function()
     lastGatherMs[source] = nil
 end)
 
 AddEventHandler('onResourceStart', function(res)
     if res ~= GetCurrentResourceName() then return end
-    print('[srp_activities] Ready (Fishing, Mining, Farming, Hunting active — /activities, /fish, /mine, /harvest, /hunt).')
+    print('[srp_activities] Ready (Fishing, Mining, Farming, Hunting, Construction — /activities, /fish, /mine, /harvest, /hunt, /build).')
 end)

@@ -92,10 +92,26 @@ AddEventHandler('onResourceStop', function(resourceName)
     end
 end)
 
-TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.emergencyCommand, 'Send an emergency call to on-duty police & EMS', {
-    { name = 'message', help = 'Describe the emergency and details' },
-})
-TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.nonEmergencyCommand, 'Send a non-emergency call to on-duty police & EMS', {
-    { name = 'message', help = 'Describe the non-emergency request' },
-})
-TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.clearBlipCommand, 'Clear active 911/311 dispatch map blips')
+local function isSupersededClient()
+    if GetResourceState('srp_config') == 'started' then
+        local ok, flag = pcall(function() return exports.srp_config:GetFeatureFlag('knbCadTrialEnabled') end)
+        if ok and flag == true then return true end
+    end
+    local list = SRPDispatchLiteConfig.supersedingResources or {}
+    for i = 1, #list do
+        if GetResourceState(list[i]) == 'started' then
+            return true
+        end
+    end
+    return false
+end
+
+if not isSupersededClient() then
+    TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.emergencyCommand, 'Send an emergency call to on-duty police, EMS & fire', {
+        { name = 'message', help = 'Describe the emergency and details' },
+    })
+    TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.nonEmergencyCommand, 'Send a non-emergency call to on-duty police, EMS & fire', {
+        { name = 'message', help = 'Describe the non-emergency request' },
+    })
+end
+TriggerEvent('chat:addSuggestion', '/' .. SRPDispatchLiteConfig.clearBlipCommand, 'Clear active srp_dispatch_lite map blips')

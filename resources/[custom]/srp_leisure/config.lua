@@ -3,8 +3,28 @@
 SRPLeisureConfig = {
     arcadeCommand = 'arcade',
     eventsCommand = 'events',
+    seasonalCommand = 'seasonal',
+    seasonAdminCommand = 'season',
     arcadeCoinFee = 25,
     maxActiveEvents = 5,
+
+    -- Optional Seasonal Event Pack (toggled via admin /season <none|winter|summer|halloween|holiday>)
+    seasonalRewardPerSpot = 250,
+    seasonalCompletionBonus = 750,
+    seasons = {
+        none      = { label = 'Standard (Dynamic)', weather = 'CLEAR',      hasSnow = false, wind = 0.1 },
+        winter    = { label = 'Winter Wonderland',  weather = 'XMAS',       hasSnow = true,  wind = 0.4 },
+        summer    = { label = 'Summer Heatwave',    weather = 'EXTRASUNNY', hasSnow = false, wind = 0.05 },
+        halloween = { label = 'Spooky Fog Night',   weather = 'FOGGY',      hasSnow = false, wind = 0.3 },
+        holiday   = { label = 'Holiday Snowfall',   weather = 'SNOWLIGHT',  hasSnow = true,  wind = 0.25 },
+    },
+    scavengerSpots = {
+        { id = 'legion_fountain', label = 'Legion Square Plaza',     coords = vec3(198.4, -935.2, 30.7) },
+        { id = 'pier_wheel',      label = 'Del Perro Pier Overlook', coords = vec3(-1664.2, -1126.5, 13.0) },
+        { id = 'vinewood_sign',   label = 'Vinewood Sign Ridge',     coords = vec3(722.5, 1196.4, 326.0) },
+        { id = 'observatory',     label = 'Galileo Observatory',     coords = vec3(-425.2, 1122.4, 325.9) },
+        { id = 'paleto_church',   label = 'Paleto Bay Town Square',  coords = vec3(-244.6, 6235.4, 31.5) },
+    },
 
     games = {
         snake = { label = 'Neon Snake', maxScore = 5000 },

@@ -16,5 +16,7 @@ SRPSkillsConfig = {
         { id = 'hunting', label = 'Hunting', icon = 'paw', desc = 'Improves pelt & prime meat payout values.' },
         { id = 'crafting', label = 'Venue Crafting', icon = 'utensils', desc = 'Master food, coffee, and mixology crafts.' },
         { id = 'music', label = 'Music & Studio', icon = 'music', desc = 'Boosts recording studio reputation and track quality.' },
+        { id = 'construction', label = 'Construction', icon = 'helmet-safety', desc = 'Increases site shift payouts and salvage recovery bonuses.' },
+        { id = 'criminal', label = 'Underworld', icon = 'mask', desc = 'Unlocks higher-tier vehicle boosting contracts (D -> A).' },
     },
 }

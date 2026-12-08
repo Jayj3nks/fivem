@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Los Santos Leisure Sports</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: transparent;
+    color: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #app {
+    display: none;
+    width: 820px;
+    background: linear-gradient(160deg, #101522 0%, #161d2f 100%);
+    border: 1px solid #2e3b59;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    padding: 18px 20px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #26324d;
+    padding-bottom: 10px;
+  }
+  header h1 { font-size: 18px; letter-spacing: 0.4px; color: #f8d45c; }
+  header .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn-close { background: #dc2626; }
+  .btn-close:hover { background: #b91c1c; }
+  .layout { display: grid; grid-template-columns: 540px 1fr; gap: 16px; }
+  canvas {
+    width: 540px;
+    height: 360px;
+    background: #0b0f19;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    display: block;
+    cursor: crosshair;
+  }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .hud-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #f8d45c;
+  }
+  .panel {
+    background: #0d1220;
+    border: 1px solid #26324d;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .panel h2 { font-size: 13px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.8px; }
+  #board { list-style: none; font-size: 12.5px; display: flex; flex-direction: column; gap: 5px; }
+  #board li {
+    display: flex;
+    justify-content: space-between;
+    background: #151c2e;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+  #status {
+    font-size: 12.5px;
+    color: #93c5fd;
+    min-height: 34px;
+    line-height: 1.35;
+  }
+  #resultBanner {
+    display: none;
+    background: #14532d;
+    border: 1px solid #22c55e;
+    color: #dcfce7;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <h1 id="title">Leisure Sports</h1>
+      <div class="sub" id="hint">Click or press SPACE to play. Press ESC to exit.</div>
+    </div>
+    <button class="btn btn-close" id="closeBtn">Exit (ESC)</button>
+  </header>
+  <div class="layout">
+    <div>
+      <canvas id="cv" width="540" height="360"></canvas>
+      <div class="controls">
+        <span class="hud-pill" id="hudLeft">Score: 0</span>
+        <button class="btn" id="actionBtn">Shoot / Strike (SPACE)</button>
+        <span class="hud-pill" id="hudRight">Ready</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Match Status</h2>
+      <div id="status">Good luck!</div>
+      <div id="resultBanner"></div>
+      <h2 style="margin-top:6px;">Top 10 Leaderboard</h2>
+      <ul id="board"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const app = document.getElementById('app');
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const titleEl = document.getElementById('title');
+  const hintEl = document.getElementById('hint');
+  const hudLeft = document.getElementById('hudLeft');
+  const hudRight = document.getElementById('hudRight');
+  const statusEl = document.getElementById('status');
+  const bannerEl = document.getElementById('resultBanner');
+  const boardEl = document.getElementById('board');
+  const actionBtn = document.getElementById('actionBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  let activeSport = null;
+  let scoreUnit = 'pts';
+  let rafId = null;
+  let lastTs = 0;
+  let submitted = false;
+  let state = {};
+  let keys = {};
+  let mouse = { x: 270, y: 180, down: false };
+
+  function postNui(name, payload) {
+    const resName = (typeof GetParentResourceName === 'function') ? GetParentResourceName() : 'srp_sports';
+    return fetch('https://' + resName + '/' + name, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    }).then(function (r) { return r.json(); }).catch(function () { return {}; });
+  }
+
+  function renderBoard(rows) {
+    boardEl.innerHTML = '';
+    if (!Array.isArray(rows) || rows.length === 0) {
+      const li = document.createElement('li');
+      li.textContent = 'No scores posted yet!';
+      boardEl.appendChild(li);
+      return;
+    }
+    rows.slice(0, 10).forEach(function (r, idx) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = '#' + (idx + 1) + ' ' + String(r.player_name || 'Player').slice(0, 18);
+      const right = document.createElement('strong');
+      right.textContent = String(r.score || 0) + ' ' + scoreUnit;
+      li.appendChild(left);
+      li.appendChild(right);
+      boardEl.appendChild(li);
+    });
+  }
+
+  function finishMatch(finalScore, summary) {
+    if (submitted || !activeSport) return;
+    submitted = true;
+    const clean = Math.max(0, Math.round(finalScore));
+    bannerEl.style.display = 'block';
+    bannerEl.textContent = 'Final: ' + clean + ' ' + scoreUnit + (summary ? ' (' + summary + ')' : '') + ' — Saved!';
+    if (clean > 0) {
+      postNui('submitScore', { sportId: activeSport, score: clean, summary: summary || '' }).then(function (res) {
+        if (res && Array.isArray(res.leaderboard)) renderBoard(res.leaderboard);
+      });
+    }
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function closeGame() {
+    stopLoop();
+    activeSport = null;
+    app.style.display = 'none';
+    postNui('close', {});
+  }
+
+  // ---- 1. BOWLING (10-frame official strike/spare scoring) ----
+  function computeBowlingScore(rolls) {
+    let total = 0;
+    let i = 0;
+    for (let f = 0; f < 10; f++) {
+      if (rolls[i] === undefined) break;
+      if (rolls[i] === 10) {
+        total += 10 + (rolls[i + 1] || 0) + (rolls[i + 2] || 0);
+        i += 1;
+      } else if ((rolls[i] || 0) + (rolls[i + 1] || 0) === 10) {
+        total += 10 + (rolls[i + 2] || 0);
+        i += 2;
+      } else {
+        total += (rolls[i] || 0) + (rolls[i + 1] || 0);
+        i += 2;
+      }
+    }
+    return total;
+  }
+
+  function initBowling() {
+    hintEl.textContent = '1st press locks AIM, 2nd press locks POWER. 10 frames!';
+    actionBtn.textContent = 'Lock Aim / Bowl (SPACE)';
+    state = {
+      frame: 1, ballInFrame: 1, standing: 10, rolls: [],
+      phase: 'aim', aim: 0, aimDir: 1, power: 0.5, powDir: 1,
+      ballY: 320, ballX: 270, done: false, tenthExtra: false
+    };
+    statusEl.textContent = 'Frame 1 — Line up the pocket near center!';
+  }
+
+  function triggerBowling() {
+    if (state.done) return;
+    if (state.phase === 'aim') {
+      state.phase = 'power';
+      statusEl.textContent = 'Frame ' + state.frame + ' — Lock power in the green zone!';
+    } else if (state.phase === 'power') {
+      state.phase = 'roll';
+      state.ballY = 320;
+      state.ballX = 270 + state.aim * 62;
+    }
+  }
+
+  function stepBowling(dt) {
+    if (state.phase === 'aim') {
+      state.aim += state.aimDir * dt * 1.85;
+      if (state.aim > 1) { state.aim = 1; state.aimDir = -1; }
+      if (state.aim < -1) { state.aim = -1; state.aimDir = 1; }
+    } else if (state.phase === 'power') {
+      state.power += state.powDir * dt * 1.9;
+      if (state.power > 1) { state.power = 1; state.powDir = -1; }
+      if (state.power < 0.15) { state.power = 0.15; state.powDir = 1; }
+    } else if (state.phase === 'roll') {
+      state.ballY -= dt * (340 + state.power * 200);
+      if (state.ballY <= 78) {
+        const acc = Math.max(0, 1 - Math.abs(state.aim) * 1.15);
+        const powScore = 1 - Math.abs(state.power - 0.82) * 1.1;
+        const quality = Math.max(0.05, Math.min(1, acc * 0.68 + powScore * 0.32));
+        let knocked = Math.min(state.standing, Math.round(state.standing * quality + (Math.random() * 0.6)));
+        if (quality > 0.88) knocked = state.standing;
+        state.rolls.push(knocked);
+        state.standing -= knocked;
+        const sc = computeBowlingScore(state.rolls);
+        if (state.frame < 10) {
+          if (state.ballInFrame === 1 && knocked === 10) {
+            statusEl.textContent = 'STRIKE! Frame ' + state.frame + ' cleared!';
+            state.frame++; state.ballInFrame = 1; state.standing = 10;
+          } else if (state.ballInFrame === 2) {
+            statusEl.textContent = state.standing === 0 ? 'SPARE!' : ('Knocked ' + knocked + ' pin(s).');
+            state.frame++; state.ballInFrame = 1; state.standing = 10;
+          } else {
+            statusEl.textContent = 'Knocked ' + knocked + ' — ' + state.standing + ' left for spare!';
+            state.ballInFrame = 2;
+          }
+        } else {
+          if (state.ballInFrame === 1) {
+            if (knocked === 10) { state.standing = 10; state.tenthExtra = true; statusEl.textContent = '10th Frame STRIKE!'; }
+            state.ballInFrame = 2;
+          } else if (state.ballInFrame === 2) {
+            if (state.standing === 0) { state.standing = 10; state.tenthExtra = true; statusEl.textContent = '10th Frame bonus ball!'; }
+            if (state.tenthExtra) { state.ballInFrame = 3; }
+            else { state.done = true; finishMatch(sc, '10 frames'); }
+          } else {
+            state.done = true; finishMatch(sc, '10 frames');
+          }
+        }
+        state.phase = 'aim';
+      }
+    }
+    const sc = computeBowlingScore(state.rolls);
+    hudLeft.textContent = 'Score: ' + sc;
+    hudRight.textContent = 'Frame ' + Math.min(10, state.frame) + '/10';
+    // Draw lane
+    ctx.fillStyle = '#0c1220'; ctx.fillRect(0, 0, 540, 360);
+    ctx.fillStyle = '#a16207'; ctx.fillRect(180, 24, 180, 320);
+    ctx.fillStyle = '#ca8a04'; ctx.fillRect(190, 24, 160, 320);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(166, 24, 14, 320); ctx.fillRect(360, 24, 14, 320);
+    // Pins triangle
+    const pinPos = [
+      [270, 82], [254, 68], [286, 68], [238, 54], [270, 54], [302, 54],
+      [222, 40], [254, 40], [286, 40], [318, 40]
+    ];
+    for (let p = 0; p < state.standing; p++) {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(pinPos[p][0], pinPos[p][1], 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    // Aim arrow & power bar
+    const ax = 270 + state.aim * 62;
+    if (state.phase !== 'roll' && !state.done) {
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(ax, 315); ctx.lineTo(ax, 84); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = '#2563eb';
+    ctx.beginPath(); ctx.arc(state.phase === 'roll' ? state.ballX : ax, state.phase === 'roll' ? state.ballY : 318, 13, 0, Math.PI * 2); ctx.fill();
+    // Power meter right side
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(420, 80, 28, 200);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(420, 102, 28, 38);
+    const py = 280 - state.power * 200;
+    ctx.fillStyle = '#f8d45c'; ctx.fillRect(416, py - 4, 36, 8);
+  }
+
+  // ---- 2. 8-BALL POOL / BILLIARDS ----
+  function initPool() {
+    hintEl.textContent = 'Aim with mouse around cue ball. Click or press SPACE to shoot! (10 shots)';
+    actionBtn.textContent = 'Strike Cue Ball (SPACE)';
+    const balls = [{ x: 140, y: 180, vx: 0, vy: 0, color: '#ffffff', cue: true, sunk: false }];
+    const colors = ['#facc15', '#2563eb', '#dc2626', '#7c3aed', '#f97316', '#16a34a', '#991b1b', '#0f172a', '#eab308'];
+    let idx = 0;
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col <= row; col++) {
+        if (idx >= colors.length) break;
+        balls.push({
+          x: 345 + row * 19,
+          y: 180 + (col - row / 2) * 21,
+          vx: 0, vy: 0,
+          color: colors[idx],
+          eight: colors[idx] === '#0f172a',
+          sunk: false
+        });
+        idx++;
+      }
+    }
+    state = { balls: balls, shotsLeft: 10, score: 0, potted: 0, power: 0.65, pDir: 1, moving: false, done: false };
+    statusEl.textContent = 'Pot as many balls as possible in 10 shots! Clear the rack for +500.';
+  }
+
+  function triggerPool() {
+    if (state.done || state.moving || state.shotsLeft <= 0) return;
+    const cue = state.balls[0];
+    const dx = mouse.x - cue.x;
+    const dy = mouse.y - cue.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const spd = 240 + state.power * 520;
+    cue.vx = (dx / len) * spd;
+    cue.vy = (dy / len) * spd;
+    state.shotsLeft--;
+    state.moving = true;
+  }
+
+  function stepPool(dt) {
+    const pockets = [[36, 36], [270, 30], [504, 36], [36, 324], [270, 330], [504, 324]];
+    const R = 9.5;
+    if (!state.moving && !state.done) {
+      state.power += state.pDir * dt * 1.1;
+      if (state.power > 1) { state.power = 1; state.pDir = -1; }
+      if (state.power < 0.2) { state.power = 0.2; state.pDir = 1; }
+    }
+    let anyMoving = false;
+    const sub = 3;
+    const sdt = dt / sub;
+    for (let s = 0; s < sub; s++) {
+      for (let i = 0; i < state.balls.length; i++) {
+        const b = state.balls[i];
+        if (b.sunk) continue;
+        b.x += b.vx * sdt; b.y += b.vy * sdt;
+        const damp = Math.pow(0.32, sdt);
+        b.vx *= damp; b.vy *= damp;
+        if (b.x < 40 + R) { b.x = 40 + R; b.vx = Math.abs(b.vx) * 0.88; }
+        if (b.x > 500 - R) { b.x = 500 - R; b.vx = -Math.abs(b.vx) * 0.88; }
+        if (b.y < 40 + R) { b.y = 40 + R; b.vy = Math.abs(b.vy) * 0.88; }
+        if (b.y > 320 - R) { b.y = 320 - R; b.vy = -Math.abs(b.vy) * 0.88; }
+        for (let p = 0; p < pockets.length; p++) {
+          if (Math.hypot(b.x - pockets[p][0], b.y - pockets[p][1]) < 19) {
+            if (b.cue) {
+              b.x = 140; b.y = 180; b.vx = 0; b.vy = 0;
+              state.score = Math.max(0, state.score - 40);
+              statusEl.textContent = 'Scratch! -40 pts. Cue ball respotted.';
+            } else {
+              b.sunk = true; b.vx = 0; b.vy = 0;
+              state.potted++;
+              const pts = b.eight ? 180 : 100;
+              state.score += pts;
+              statusEl.textContent = (b.eight ? '8-Ball potted! +' : 'Nice pot! +') + pts + ' pts!';
+            }
+          }
+        }
+      }
+      for (let i = 0; i < state.balls.length; i++) {
+        for (let j = i + 1; j < state.balls.length; j++) {
+          const a = state.balls[i], b = state.balls[j];
+          if (a.sunk || b.sunk) continue;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < R * 2) {
+            const nx = dx / dist, ny = dy / dist;
+            const overlap = (R * 2 - dist) * 0.5;
+            a.x -= nx * overlap; a.y -= ny * overlap;
+            b.x += nx * overlap; b.y += ny * overlap;
+            const dvx = a.vx - b.vx, dvy = a.vy - b.vy;
+            const rel = dvx * nx + dvy * ny;
+            if (rel > 0) {
+              a.vx -= rel * nx * 0.94; a.vy -= rel * ny * 0.94;
+              b.vx += rel * nx * 0.94; b.vy += rel * ny * 0.94;
+            }
+          }
+        }
+      }
+    }
+    for (let i = 0; i < state.balls.length; i++) {
+      const b = state.balls[i];
+      if (!b.sunk && Math.hypot(b.vx, b.vy) > 9) anyMoving = true;
+      else if (!b.sunk) { b.vx = 0; b.vy = 0; }
+    }
+    if (state.moving && !anyMoving) {
+      state.moving = false;
+      const totalObj = state.balls.length - 1;
+      if (state.potted >= totalObj) {
+        state.score = Math.min(1500, state.score + 500);
+        state.done = true;
+        finishMatch(state.score, 'Rack cleared!');
+      } else if (state.shotsLeft <= 0) {
+        state.done = true;
+        finishMatch(state.score, state.potted + '/' + totalObj + ' potted');
+      }
+    }
+    hudLeft.textContent = 'Score: ' + state.score;
+    hudRight.textContent = 'Shots: ' + state.shotsLeft;
+    // Draw table
+    ctx.fillStyle = '#451a03'; ctx.fillRect(16, 16, 508, 328);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(38, 38, 464, 284);
+    pockets.forEach(function (pk) {
+      ctx.fillStyle = '#020617';
+      ctx.beginPath(); ctx.arc(pk[0], pk[1], 16, 0, Math.PI * 2); ctx.fill();
+    });
+    if (!state.moving && !state.done) {
+      const cue = state.balls[0];
+      const ang = Math.atan2(mouse.y - cue.y, mouse.x - cue.x);
+      ctx.strokeStyle = 'rgba(248, 212, 92, 0.75)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(cue.x, cue.y); ctx.lineTo(cue.x + Math.cos(ang) * 140, cue.y + Math.sin(ang) * 140); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+      const pull = 16 + state.power * 34;
+      ctx.beginPath(); ctx.moveTo(cue.x - Math.cos(ang) * pull, cue.y - Math.sin(ang) * pull);
+      ctx.lineTo(cue.x - Math.cos(ang) * (pull + 85), cue.y - Math.sin(ang) * (pull + 85)); ctx.stroke();
+    }
+    state.balls.forEach(function (b) {
+      if (b.sunk) return;
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#020617'; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+  }
+
+  // ---- 3. GOLF (9-hole Stableford swing meter) ----
+  function initGolf() {
+    hintEl.textContent = '1st press locks POWER (green = target distance), 2nd press locks ACCURACY!';
+    actionBtn.textContent = 'Swing Club (SPACE)';
+    const pars = [3, 4, 3, 5, 4, 3, 4, 5, 4];
+    state = {
+      pars: pars, hole: 0, stroke: 0, dist: 165, wind: Math.round((Math.random() - 0.5) * 12),
+      points: 0, totalStrokes: 0, phase: 'power', power: 0.2, pDir: 1, acc: 0, aDir: 1, done: false
+    };
+    state.dist = pars[0] * 55;
+    statusEl.textContent = 'Hole 1 (Par ' + pars[0] + ') — Wind ' + (state.wind >= 0 ? '+' : '') + state.wind + ' yd.';
+  }
+
+  function triggerGolf() {
+    if (state.done) return;
+    if (state.phase === 'power') {
+      state.phase = 'acc';
+    } else if (state.phase === 'acc') {
+      state.stroke++;
+      state.totalStrokes++;
+      const maxClub = state.dist > 140 ? 220 : (state.dist > 60 ? 140 : 65);
+      const hitDist = Math.max(5, Math.round(state.power * maxClub + state.wind * 0.4));
+      const err = Math.round(Math.abs(state.acc) * 32);
+      state.dist = Math.abs(state.dist - hitDist) + err;
+      const par = state.pars[state.hole];
+      if (state.dist <= 6 || state.stroke >= par + 3) {
+        const diff = state.stroke - par;
+        const stableford = Math.max(0, Math.min(6, 2 - diff));
+        state.points += stableford;
+        const label = diff <= -2 ? 'EAGLE!' : diff === -1 ? 'BIRDIE!' : diff === 0 ? 'PAR' : diff === 1 ? 'BOGEY' : '+' + diff;
+        state.hole++;
+        if (state.hole >= 9) {
+          state.done = true;
+          statusEl.textContent = 'Finished Hole 9 (' + label + ')!';
+          finishMatch(state.points, state.totalStrokes + ' strokes');
+        } else {
+          state.stroke = 0;
+          state.dist = state.pars[state.hole] * 55 + Math.floor(Math.random() * 25);
+          state.wind = Math.round((Math.random() - 0.5) * 14);
+          statusEl.textContent = label + ' (+' + stableford + ' pts)! Now Hole ' + (state.hole + 1) + ' (Par ' + state.pars[state.hole] + ').';
+        }
+      } else {
+        statusEl.textContent = 'Hit ' + hitDist + ' yd — ' + state.dist + ' yd left to the pin!';
+      }
+      state.phase = 'power';
+      state.power = 0.2;
+      state.acc = 0;
+    }
+  }
+
+  function stepGolf(dt) {
+    if (!state.done) {
+      if (state.phase === 'power') {
+        state.power += state.pDir * dt * 1.45;
+        if (state.power > 1) { state.power = 1; state.pDir = -1; }
+        if (state.power < 0.08) { state.power = 0.08; state.pDir = 1; }
+      } else {
+        state.acc += state.aDir * dt * 2.2;
+        if (state.acc > 1) { state.acc = 1; state.aDir = -1; }
+        if (state.acc < -1) { state.acc = -1; state.aDir = 1; }
+      }
+    }
+    hudLeft.textContent = 'Stableford: ' + state.points;
+    hudRight.textContent = 'Hole ' + Math.min(9, state.hole + 1) + '/9';
+    ctx.fillStyle = '#0c4a6e'; ctx.fillRect(0, 0, 540, 150);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, 150, 540, 210);
+    ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.ellipse(430, 210, 62, 24, 0, 0, Math.PI * 2); ctx.fill();
+    // Flag
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(430, 210); ctx.lineTo(430, 130); ctx.stroke();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(430, 130); ctx.lineTo(466, 142); ctx.lineTo(430, 154); ctx.fill();
+    // Ball position proportional to dist
+    const par = state.pars[Math.min(8, state.hole)];
+    const startD = par * 60;
+    const ratio = Math.max(0, Math.min(1, state.dist / startD));
+    const bx = 430 - ratio * 340;
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, 214, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('Par ' + par + '  |  Stroke #' + (state.stroke + 1) + '  |  ' + state.dist + ' yd to pin  |  Wind: ' + state.wind + ' yd', 24, 34);
+    // Power bar with target marker
+    const maxClub = state.dist > 140 ? 220 : (state.dist > 60 ? 140 : 65);
+    const ideal = Math.max(0.08, Math.min(0.95, (state.dist - state.wind * 0.4) / maxClub));
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(50, 274, 440, 22);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(50 + ideal * 440 - 18, 274, 36, 22);
+    ctx.fillStyle = '#f8d45c'; ctx.fillRect(50 + state.power * 440 - 4, 270, 8, 30);
+    // Accuracy bar
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(50, 314, 440, 18);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(250, 314, 40, 18);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(270 + state.acc * 215 - 4, 310, 8, 26);
+  }
+
+  // ---- 4. BASKETBALL 3-POINT SHOOTOUT ----
+  function initBasketball() {
+    hintEl.textContent = 'Hit SPACE or Click inside the green arc sweet-spot! 45s shootout!';
+    actionBtn.textContent = 'Release Shot (SPACE)';
+    state = { time: 45, score: 0, streak: 0, cursor: 0, dir: 1, made: 0, attempts: 0, anim: 0, lastHit: false, done: false };
+    statusEl.textContent = 'Drain 3-pointers! 3+ streak activates Money Ball bonus!';
+  }
+
+  function triggerBasketball() {
+    if (state.done || state.anim > 0) return;
+    state.attempts++;
+    const err = Math.abs(state.cursor);
+    state.anim = 0.45;
+    if (err <= 0.16) {
+      state.streak++;
+      state.made++;
+      const pts = state.streak >= 3 ? 5 : 3;
+      state.score = Math.min(120, state.score + pts);
+      state.lastHit = true;
+      statusEl.textContent = (state.streak >= 3 ? 'MONEY BALL SWISH! +' : 'SWISH! +') + pts + ' (Streak ' + state.streak + ')';
+    } else if (err <= 0.28) {
+      state.streak = 1;
+      state.made++;
+      state.score = Math.min(120, state.score + 2);
+      state.lastHit = true;
+      statusEl.textContent = 'Bank shot! +2 pts!';
+    } else {
+      state.streak = 0;
+      state.lastHit = false;
+      statusEl.textContent = 'Clanked off the rim!';
+    }
+  }
+
+  function stepBasketball(dt) {
+    if (!state.done) {
+      state.time = Math.max(0, state.time - dt);
+      const spd = 2.0 + Math.min(1.6, state.streak * 0.22);
+      state.cursor += state.dir * dt * spd;
+      if (state.cursor > 1) { state.cursor = 1; state.dir = -1; }
+      if (state.cursor < -1) { state.cursor = -1; state.dir = 1; }
+      if (state.anim > 0) state.anim = Math.max(0, state.anim - dt);
+      if (state.time <= 0) {
+        state.done = true;
+        finishMatch(state.score, state.made + '/' + state.attempts + ' FG');
+      }
+    }
+    hudLeft.textContent = 'Score: ' + state.score;
+    hudRight.textContent = state.time.toFixed(1) + 's';
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, 540, 260);
+    ctx.fillStyle = '#9a3412'; ctx.fillRect(0, 260, 540, 100);
+    // Backboard & rim
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(210, 52, 120, 74);
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.strokeRect(246, 78, 48, 36);
+    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(242, 118); ctx.lineTo(298, 118); ctx.stroke();
+    // Animated ball
+    const t = state.anim > 0 ? (1 - state.anim / 0.45) : 0;
+    const by = state.anim > 0 ? (260 - Math.sin(t * Math.PI) * 185 + (t > 0.7 && state.lastHit ? 10 : 0)) : 262;
+    const bx = state.anim > 0 ? (270 + (state.lastHit ? 0 : Math.sin(t * Math.PI) * 38)) : 270;
+    ctx.fillStyle = state.streak >= 3 ? '#facc15' : '#ea580c';
+    ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
+    // Timing bar
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(50, 304, 440, 26);
+    ctx.fillStyle = '#eab308'; ctx.fillRect(270 - 0.28 * 220, 304, 0.56 * 220, 26);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(270 - 0.16 * 220, 304, 0.32 * 220, 26);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(270 + state.cursor * 214 - 4, 298, 8, 38);
+  }
+
+  // ---- 5. TENNIS RALLY MATCH ----
+  function initTennis() {
+    hintEl.textContent = 'Move paddle with MOUSE or LEFT/RIGHT arrows! 3 lives — score grows every rally!';
+    actionBtn.textContent = 'Serve Ball (SPACE)';
+    state = { px: 270, bx: 270, by: 280, vx: 190, vy: -240, aiX: 270, score: 0, rally: 0, lives: 3, serving: true, done: false };
+    statusEl.textContent = 'Press SPACE or Click to serve!';
+  }
+
+  function triggerTennis() {
+    if (state.done || !state.serving) return;
+    state.serving = false;
+    state.bx = state.px; state.by = 300;
+    state.vx = (Math.random() > 0.5 ? 1 : -1) * (150 + Math.random() * 80);
+    state.vy = -260;
+    statusEl.textContent = 'Rally live — keep it in play!';
+  }
+
+  function stepTennis(dt) {
+    if (!state.done) {
+      if (keys.ArrowLeft || keys.KeyA) state.px -= dt * 360;
+      if (keys.ArrowRight || keys.KeyD) state.px += dt * 360;
+      state.px = Math.max(58, Math.min(482, state.px));
+      if (!state.serving) {
+        state.bx += state.vx * dt;
+        state.by += state.vy * dt;
+        if (state.bx < 36) { state.bx = 36; state.vx = Math.abs(state.vx); }
+        if (state.bx > 504) { state.bx = 504; state.vx = -Math.abs(state.vx); }
+        // AI paddle top
+        const aiSpd = 210 + Math.min(180, state.rally * 8);
+        if (state.aiX < state.bx - 6) state.aiX += aiSpd * dt;
+        if (state.aiX > state.bx + 6) state.aiX -= aiSpd * dt;
+        if (state.by <= 52 && state.vy < 0) {
+          if (Math.abs(state.bx - state.aiX) < 52) {
+            state.vy = Math.abs(state.vy) * 1.03;
+            state.vx += (state.bx - state.aiX) * 2.1;
+          } else {
+            state.score = Math.min(2500, state.score + 120);
+            state.serving = true;
+            statusEl.textContent = 'ACE / WINNER! +120 pts! Serve again!';
+          }
+        }
+        // Player paddle bottom
+        if (state.by >= 306 && state.by <= 326 && state.vy > 0 && Math.abs(state.bx - state.px) < 50) {
+          state.rally++;
+          const gain = 25 + Math.min(75, state.rally * 5);
+          state.score = Math.min(2500, state.score + gain);
+          state.vy = -Math.min(540, Math.abs(state.vy) * 1.04);
+          state.vx = (state.bx - state.px) * 5.2;
+          statusEl.textContent = 'Rally x' + state.rally + ' (+' + gain + ' pts)';
+        }
+        if (state.by > 356) {
+          state.lives--;
+          state.rally = 0;
+          if (state.lives <= 0) {
+            state.done = true;
+            finishMatch(state.score, 'Match complete');
+          } else {
+            state.serving = true;
+            statusEl.textContent = 'Missed! ' + state.lives + ' ball(s) remaining. Press SPACE to serve.';
+          }
+        }
+      }
+    }
+    hudLeft.textContent = 'Score: ' + state.score;
+    hudRight.textContent = 'Balls: ' + state.lives;
+    // Court
+    ctx.fillStyle = '#0369a1'; ctx.fillRect(0, 0, 540, 360);
+    ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 3; ctx.strokeRect(28, 22, 484, 316);
+    ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(28, 180); ctx.lineTo(512, 180); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(state.aiX - 44, 36, 88, 12);
+    ctx.fillStyle = '#f8d45c'; ctx.fillRect(state.px - 44, 312, 88, 12);
+    ctx.fillStyle = '#bef264';
+    ctx.beginPath(); ctx.arc(state.serving ? state.px : state.bx, state.serving ? 298 : state.by, 8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const runners = {
+    bowling:    { init: initBowling,    step: stepBowling,    trigger: triggerBowling },
+    pool:       { init: initPool,       step: stepPool,       trigger: triggerPool },
+    golf:       { init: initGolf,       step: stepGolf,       trigger: triggerGolf },
+    basketball: { init: initBasketball, step: stepBasketball, trigger: triggerBasketball },
+    tennis:     { init: initTennis,     step: stepTennis,     trigger: triggerTennis }
+  };
+
+  function loop(ts) {
+    if (!activeSport || !runners[activeSport]) return;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+    runners[activeSport].step(dt);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function openSport(sportId, label, unit, board) {
+    if (!runners[sportId]) return;
+    stopLoop();
+    activeSport = sportId;
+    scoreUnit = unit || 'pts';
+    submitted = false;
+    titleEl.textContent = label || sportId;
+    bannerEl.style.display = 'none';
+    renderBoard(board || []);
+    runners[sportId].init();
+    app.style.display = 'block';
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  actionBtn.addEventListener('click', function () {
+    if (activeSport && runners[activeSport]) runners[activeSport].trigger();
+  });
+  cv.addEventListener('click', function () {
+    if (activeSport && runners[activeSport]) runners[activeSport].trigger();
+  });
+  cv.addEventListener('mousemove', function (e) {
+    const rect = cv.getBoundingClientRect();
+    mouse.x = (e.clientX - rect.left) * (cv.width / rect.width);
+    mouse.y = (e.clientY - rect.top) * (cv.height / rect.height);
+    if (activeSport === 'tennis' && !state.done) {
+      state.px = Math.max(58, Math.min(482, mouse.x));
+    }
+  });
+  closeBtn.addEventListener('click', closeGame);
+
+  window.addEventListener('keydown', function (e) {
+    keys[e.code] = true;
+    if (!activeSport) return;
+    if (e.code === 'Escape') { e.preventDefault(); closeGame(); }
+    else if (e.code === 'Space') { e.preventDefault(); if (runners[activeSport]) runners[activeSport].trigger(); }
+  });
+  window.addEventListener('keyup', function (e) { keys[e.code] = false; });
+
+  window.addEventListener('message', function (e) {
+    const d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.action === 'open') openSport(d.sportId, d.label, d.unit, d.leaderboard);
+    else if (d.action === 'close') { stopLoop(); activeSport = null; app.style.display = 'none'; }
+  });
+})();
+</script>
+</body>
+</html>

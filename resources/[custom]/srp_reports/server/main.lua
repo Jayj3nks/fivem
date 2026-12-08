@@ -35,7 +35,7 @@ local function notifyOnlineStaff(reportId, category, reporterName, src, preview)
         local target = tonumber((type(p) == 'table' and p.PlayerData and p.PlayerData.source) or k)
         if target and target > 0 and isStaff(target) then
             TriggerClientEvent('ox_lib:notify', math.floor(target), {
-                title = ('New Report #%d [%s]'):format(reportId, category),
+                title = ('New Ticket #%d [%s]'):format(reportId, category),
                 description = ('%s (ID %d): %s — use /%s'):format(reporterName, src, preview, SRPReportsConfig.adminCommand),
                 type = 'warning',
                 duration = 9000,
@@ -90,7 +90,7 @@ lib.callback.register('srp_reports:create', function(source, category, rawMessag
     local preview = #cleanMsg > 80 and (string.sub(cleanMsg, 1, 77) .. '...') or cleanMsg
     notifyOnlineStaff(reportId, cleanCat, name, source, preview)
 
-    return { ok = true, id = reportId, message = ('Report #%d submitted. Staff have been notified.'):format(reportId) }
+    return { ok = true, id = reportId, message = ('Ticket #%d submitted. Staff have been notified.'):format(reportId) }
 end)
 
 lib.callback.register('srp_reports:list', function(source)
@@ -140,7 +140,7 @@ lib.callback.register('srp_reports:claim', function(source, reportId)
         citizenid = staffCid,
         details = { reportId = id, staffName = staffName },
     })
-    return { ok = true, message = ('Claimed report #%d.'):format(id) }
+    return { ok = true, message = ('Claimed ticket #%d.'):format(id) }
 end)
 
 lib.callback.register('srp_reports:close', function(source, reportId, rawNote)
@@ -177,7 +177,7 @@ lib.callback.register('srp_reports:close', function(source, reportId, rawNote)
         citizenid = staffCid,
         details = { reportId = id, staffName = staffName, note = note },
     })
-    return { ok = true, message = ('Closed report #%d.'):format(id) }
+    return { ok = true, message = ('Closed ticket #%d.'):format(id) }
 end)
 
 MySQL.ready(function()
@@ -206,7 +206,10 @@ MySQL.ready(function()
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_reports_reporter` ON `srp_player_reports` (`reporter_cid`, `created_at`)')
     end)
     if ok then
-        print('[srp_reports] Ready (/report & staff /reports active with DB audit trail).')
+        print(('[srp_reports] Ready (/%s & staff /%s active with DB audit trail).'):format(
+            SRPReportsConfig.reportCommand,
+            SRPReportsConfig.adminCommand
+        ))
     else
         print('[srp_reports] WARNING: Failed verifying schema: ' .. tostring(err))
     end

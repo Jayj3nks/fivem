@@ -1,86 +1,87 @@
-# FiveM Roleplay Server — Qbox Foundation
+# FiveM Roleplay Server — Qbox Full Stack
 
-Community-driven, zero-paid-dependency FiveM roleplay server built on **FXServer**, **txAdmin**, **Qbox**, **Overextended (`ox_*`)**, and **MariaDB 12.3 LTS**.
+Community-driven, zero-paid-dependency FiveM roleplay server built on **FXServer `38435`**, **txAdmin `8.1.2`**, **Qbox (`qbx_core`)**, **Overextended (`ox_*`)**, **NPWD `3.16.0`**, **KNB_CAD `0.9.2`**, and **MariaDB LTS** (`11.8.6` on live VPS; `12.3.4` portable locally).
+
+**Live VPS:** `40.160.39.174:30120` (public listing enabled, `48` max slots, OneSync, GTA V gameBuild `3258`, **`100` active resources**, **`339` `ox_inventory` items**, **`59` MariaDB tables**, **`17` original `GPL-3.0-or-later` `srp_*` modules**).
 
 ## Core Principles
-- **Free open-source & original code only** — no paid scripts/services without explicit owner approval, and strictly no leaked/pirated assets.
-- **Evidence-backed, community-first gameplay** — prioritize what FiveM players demonstrably enjoy and return for; avoid excessive grind, crime-only loops, pay-to-win, and broken script bloat.
-- **Configuration over hardcoding** — economy salaries, item/vehicle pricing, crime risk/reward, progression speed, and weapon scarcity are exposed as tuning config parameters rather than baked into core code.
-- **Clean runtime/source separation** — runtime binaries (FXServer, MariaDB), caches, database files, and credentials live exclusively under gitignored `.local/`.
+- **Free open-source & original code only** — zero paid scripts, strictly no leaked/pirated assets.
+- **`0.00 ms` idle custom client budget** — zero `Wait(0)` tick loops; spatial interactions use `ox_target` zones with explicit cleanup on resource stop.
+- **Server-authoritative security** — every payout, cooldown, distance check, item exchange, vehicle spawn (`qbx.spawnVehicle` / `CreateVehicleServerSetter`), and role check executes on the server via `srp_security` + `lib.callback`.
+- **Configuration over hardcoding** — switch economy profiles (`balanced_community`, `pressure_economy`, `casual_social`) and feature flags (`srp_flag_*`) via ConVars without editing Lua code.
 
-## Team & Collaboration
-Coordination hub: [Jetpost — FiveM RP Server (Antigravity Development)](https://www.jetpost.com/notes/molcqmnidi/fivem-rp-server-antigravity-development)
+## Reference Benchmark & Audit
+See [architecture-benchmark-audit.md](file:///c:/Users/Shadow/Desktop/fivem/docs/architecture-benchmark-audit.md) for our side-by-side wiring audit against authoritative open-source FiveM reference codebases (**Qbox Project**, **Overextended**, **Project Sloth**, **Renewed Scripts**, **NPWD**, and **Mythic/Sandbox**) with clickable GitHub/documentation references.
 
-| Role | Owner |
-| --- | --- |
-| Owner / Creative Director / Final Decisions | Jeremi |
-| Research, Architecture, Economy & QA Review | ChatGPT |
-| Implementation, Local Testing & VPS Deployment Prep | Antigravity |
+## Custom `srp_*` Modules (`17` Total — `resources/[custom]/`)
 
-## Verified Baseline Stack (2026-12-06)
-| Component | Version / Target | Notes |
-| --- | --- | --- |
-| FXServer | Recommended build `38435` (Windows & Linux) | Bundles **txAdmin `8.1.2`** (`latest` is `38783` / txAdmin `8.1.3`) |
-| Framework | **Qbox (`qbx_core`)** | Official `Qbox-project/txAdminRecipe` (`qbox-lean.yaml` / `qbox.yaml` evaluated in `docs/architecture.md`) |
-| Core Libraries | `ox_lib`, `oxmysql`, `ox_inventory`, `ox_target`, `ox_doorlock`, `ox_fuel` | Overextended open-source stack |
-| Database | **MariaDB `12.3.4` LTS** | Supported until `2029-06-12`. Qbox requires MariaDB >= `10.9.0` (`JSON_VALUE()`, `CREATE INDEX IF NOT EXISTS`); MySQL/XAMPP unsupported |
-| Voice | `pma-voice` + `mm_radio` / `qbx_radio` | Proximity VoIP + encrypted job/faction radio |
-| Dev Machine | Shadow PC Pro (Windows 11 Home, 4c/8t AMD EPYC 7543P, 28 GB RAM) | Portable local runtime in `.local/` (no admin rights required) |
-| Target Host | OVHcloud VPS-3 2027 (catalog: 6 vCores, 12 GB RAM, 100 GB NVMe, Linux) | Actual specs/OS to be verified via `deploy/audit-vps.sh` before deployment |
+| Module | Purpose | Commands |
+| :--- | :--- | :--- |
+| `srp_config` | Centralized economy profiles & ConVar feature flags | `srp_config_dump` *(console/ACE)* |
+| `srp_security` | Sliding-window rate limiter, validators, distance/duty guards, DB audit | — |
+| `srp_telemetry` | Async 24h faucet/sink & session duration MariaDB logger | `srp_telemetry_summary` *(console/ACE)* |
+| `srp_skills` | 8 capped progression skills (Lvls 1–10, `+2.5%/lvl`) | `/skills` |
+| `srp_groups` | Co-op crews (2–4 players, verified `1.25x` proximity bonus) | `/crew` |
+| `srp_civic_rep` | Subtle civic standing & daily-capped (3/day) Good Samaritan rebates | `/civic`, `/commend` *(staff)* |
+| `srp_onboarding` | Skippable 5-step beginner checklist (`$1000` bank bonus) & keybind guide | `/guide`, `/keys` |
+| `srp_dispatch_lite` | Fallback `/911` & `/311` router (auto-yields cleanly when `knb_cad` runs) | `/911clear` *(+ `/911`, `/311` if standalone)* |
+| `srp_reports` | Player support ticket queue w/ staff claim/close & audit log | `/ticket`, `/tickets` *(staff)* |
+| `srp_rentals` | 5 starter vehicle/bike rental kiosks w/ 40% deposit refund | `/rentals` |
+| `srp_activities` | 5 gathering jobs: Fishing, Mining, Farming, Hunting, Construction | `/activities`, `/fish`, `/mine`, `/harvest`, `/hunt`, `/build` |
+| `srp_venues` | 5 social hubs, `xsound` DJ booths, studio/charts (incl. offline royalties), P2P billing | `/venues`, `/charts`, `/invoice`, `/streamer` |
+| `srp_leisure` | 3 offline NUI arcade games, `/events` car meets & seasonal event pack | `/arcade`, `/events`, `/seasonal`, `/season` *(admin)* |
+| `srp_sports` | 5 offline HTML5 Canvas sports: Bowling, 8-Ball Pool, Golf, Basketball, Tennis | `/sports` |
+| `srp_underworld` | Rotating scarcity-aware black market, crafting bench, boosting, gang turfs | `/boost`, `/turfs` |
+| `srp_doj` | Public DOJ court docket, legal filings, rulings & audited expungements | `/docket` |
+| `srp_families` | Consent-based family/household registry, relationship tags & noticeboard | `/family` |
+
+## Upstream Keybinds & Commands
+- `TAB` — Inventory (`ox_inventory`)
+- `LEFT ALT` — Third-eye interact (`ox_target`)
+- `M` / `/phone` — Smartphone (`npwd 3.16.0`)
+- `F1` — Radial menu (`qbx_radialmenu`)
+- `F10` / `/cad` — Police/EMS/Fire MDT & Dispatch (`knb_cad 0.9.2`, plus `/911`, `/911a`, `/311`)
+- `` ` `` *(GRAVE)* — Cycle voice proximity (`Whisper / Normal / Shout`, `pma-voice`)
+- `N` — Proximity voice PTT | `CAPS LOCK` — Radio PTT (`mm_radio`)
+- `B` — Seatbelt | `L` — Lock/unlock vehicle | `/report` — Built-in `qbx_adminmenu` quick report
 
 ## Repository Layout
 ```text
 fivem/
 ├── config/
-│   ├── economy-tuning.example.lua   # Standalone profile tuning example
-│   ├── recipe.p0.yaml               # Version-pinned txAdmin v3 recipe (51 P0 entries, 99 tasks)
-│   ├── resource-manifest.lock.json  # Machine-readable SHA256 & SPDX license lockfile
-│   ├── server.dev.cfg.example       # Private localhost server.cfg template (NO secrets)
-│   └── server.env.example           # Local environment template (NO secrets)
-├── deploy/                          # Non-destructive Linux VPS audit & rotating DB backup scripts
+│   ├── recipe.p0.yaml               # SHA256-pinned P0 txAdmin recipe (51 entries)
+│   ├── resource-manifest.lock.json  # P0 SHA256 & SPDX license lockfile
+│   ├── p1-manifest.lock.json        # P1 SHA256 lockfile (28 entries incl. knb_cad 0.9.2)
+│   ├── srp-items-addon.lua          # 36 ox_inventory items (29 srp_* + 7 upstream compat, all w/ PNG icons)
+│   └── server.dev.cfg.example       # Private dev server.cfg template (NO secrets)
+├── deploy/
+│   ├── apply-vps-tuning.py          # Idempotent upstream Qbox/knb_cad/voice/server.cfg reconciler
+│   ├── audit-vps.sh                 # Read-only VPS pre-flight audit
+│   ├── backup-db.sh                 # Rotating gzip MariaDB backup (14-day retention)
+│   └── health-check.sh              # Read-only live service/HTTP/DB/backup/journald monitor
 ├── docs/
-│   ├── architecture.md              # Approved stack, recipe trade-offs, security, budgets
-│   ├── feature-parity-matrix.md     # P0/P1/P2 & 73-item competitive parity tracker
-│   ├── implementation-plan.md       # Phased build plan, gates, blockers, risks
-│   ├── knb-cad-trial-notes.md       # Isolated KNB_CAD 0.9.2 SQL audit & staged config notes
-│   ├── phase1-acceptance-checklist.md # End-to-end Gate A-D playtest protocol
-│   ├── resource-manifest.md         # Human-readable SHA256 & license audit table
-│   └── vps-deployment.md            # Secure OVHcloud Linux VPS deployment runbook
-├── resources/
-│   └── [custom]/                    # Original GPL-3.0-or-later modular Lua 5.4 resources
-│       ├── srp_config/              # Profile-driven economy & feature-flag config
-│       ├── srp_security/            # Rate limits, validators, distance/duty checks, DB audit
-│       ├── srp_onboarding/          # Skippable 5-step beginner guide (0.00 ms idle)
-│       └── srp_dispatch_lite/       # Interim P0 /911 & /311 flow (auto-yields to KNB_CAD)
-├── scripts/                         # Local runtime, staging, DB import, KNB_CAD audit & lint tools
-├── tests/
-│   └── run_lua_tests.lua            # 61-assertion Lua 5.3 VM unit test suite
-└── .local/                          # GITIGNORED: fxserver/, mariadb/, server-data/, txData/, .env.local
+│   ├── architecture.md              # Stack & performance budgets
+│   ├── architecture-benchmark-audit.md # Benchmark vs Qbox/Overextended/Project Sloth/Renewed/NPWD/Mythic
+│   ├── feature-parity-matrix.md     # 73-item competitive parity tracker (71/73 live)
+│   ├── implementation-plan.md       # Phased roadmap & acceptance gates
+│   ├── jetpost-handoff-2026-12-08.md # Async summary for companion Jetpost note
+│   └── vps-deployment.md            # OVHcloud Linux VPS runbook & systemd FIFO unit
+├── resources/[custom]/              # 17 original GPL-3.0-or-later Lua 5.4 srp_* modules
+├── scripts/                         # Linter, item merger, local staging & dev launch scripts
+└── tests/run_lua_tests.lua          # 189-assertion Lua 5.3 VM unit test suite
 ```
 
-## Local Dev Quickstart (Windows — Non-Admin Portable)
-1. **Install/verify local prerequisites** (FXServer `38435` + portable MariaDB `12.3.4` LTS):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\setup-local-prereqs.ps1
-   ```
-2. **Initialize, start & verify local MariaDB** (bound strictly to `127.0.0.1:3306`; credentials stored in gitignored `.local/.env.local`):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\dev-db.ps1 -Action init
-   powershell -ExecutionPolicy Bypass -File .\scripts\dev-db.ps1 -Action test
-   ```
-3. **Stage SHA256-verified P0 resources & import all 32 Qbox + NPWD + `srp_*` tables** *(optional offline pre-stage; already completed on this machine)*:
-   ```powershell
-   python .\scripts\stage-local-p0.py
-   powershell -ExecutionPolicy Bypass -File .\scripts\import-staged-db.ps1 -FreshDevDb
-   ```
-4. **Start FXServer + txAdmin** (v8 `TXHOST_*` env vars, bound strictly to `127.0.0.1:40120`):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\dev-fxserver.ps1
-   ```
-5. **Complete txAdmin setup wizard** at `http://127.0.0.1:40120` using your Cfx.re account, `config/recipe.p0.yaml` (or point to existing `.local/server-data`), and your free registration key from https://portal.cfx.re/servers/registration-keys.
+## Automated Verification Commands (Local)
+```powershell
+python .\scripts\lint-resources.py
+python -m py_compile .\scripts\lint-resources.py .\scripts\merge-ox-items.py .\deploy\apply-vps-tuning.py
+```
+On the live VPS:
+```bash
+sudo /opt/fivem/health-check.sh
+```
 
 ## Security Rules
-- Never commit `server.cfg` containing real keys, `.local/.env.local`, database dumps, or SSH private keys.
-- Keep local dev MariaDB bound to `127.0.0.1` and disable public FiveM server listing (`sv_master1 ""` / private endpoint) during development.
-- Expose txAdmin on the VPS **only** over an SSH tunnel or private VPN (never open port `40120` directly to `0.0.0.0/0` unless restricted by firewall allowlist).
-- Never modify or overwrite existing data on the OVHcloud VPS without running `deploy/audit-vps.sh` and confirming a fresh backup exists.
+- Never commit `server.cfg` with real keys, `.local/.env.local`, database dumps, or SSH private keys.
+- Keep MariaDB bound to `127.0.0.1:3306` and txAdmin (`40120`) reachable only via SSH tunnel/VPN.
+- Run a backup before modifying production data (`sudo systemctl start fivem-db-backup.service`).

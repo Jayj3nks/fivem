@@ -24,12 +24,11 @@ SRPOnboardingConfig = {
     steps = {
         {
             id = 'get_id',
-            title = 'Pick up your ID at City Services',
-            description = 'Visit City Services to grab your ID card ($50) and driver\'s license ($50).',
+            title = 'Visit City Services (City Hall)',
+            description = 'You spawn with starter ID & driver\'s license — visit City Hall to explore city jobs and replacement licenses.',
             icon = 'id-card',
             required = true,
-            verifyMode = 'coords_or_item',
-            items = { 'id_card', 'driver_license' },
+            verifyMode = 'coords',
             locations = {
                 { label = 'City Services (City Hall)', coords = vec3(-265.0, -963.6, 31.2), radius = 35.0 },
             },
@@ -98,6 +97,6 @@ SRPOnboardingConfig = {
         { key = 'N', action = 'Proximity voice push-to-talk (FiveM Voice Chat settings)' },
         { key = 'B', action = 'Toggle seatbelt (qbx_seatbelt)' },
         { key = 'L', action = 'Lock / unlock owned vehicle (qbx_vehiclekeys)' },
-        { key = 'T', action = 'Chat: /guide /keys /crew /skills /activities /venues /charts /arcade /events /report /streamer' },
+        { key = 'T', action = 'Chat: /guide /keys /rentals /crew /skills /activities /venues /charts /invoice /arcade /sports /events /family /docket /boost /turfs /civic /ticket /streamer' },
     },
 }

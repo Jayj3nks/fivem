@@ -16,8 +16,8 @@ SRPDispatchLiteConfig = {
 
     -- Job names eligible to receive alerts (strictly on-duty only!)
     responderJobs = {
-        ['911'] = { 'police', 'ambulance' },
-        ['311'] = { 'police', 'ambulance' },
+        ['911'] = { 'police', 'bcso', 'sasp', 'ambulance', 'fire' },
+        ['311'] = { 'police', 'bcso', 'sasp', 'ambulance', 'fire' },
     },
 
     -- Resources that supersede this interim P0 module

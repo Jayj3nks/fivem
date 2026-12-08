@@ -2,6 +2,7 @@
 
 local busy = false
 local createdBlips = {}
+local createdZones = {}
 
 local function addBlip(coords, sprite, color, scale, label)
     local b = AddBlipForCoord(coords.x, coords.y, coords.z)
@@ -86,7 +87,7 @@ local function openActivitiesDirectory()
     local options = {
         {
             title = 'Outfitter / Buy Tools (GPS)',
-            description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming is FREE!',
+            description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming & Construction are FREE!',
             icon = 'toolbox',
             onSelect = function()
                 local shop = SRPActivitiesConfig.toolShops[1]
@@ -143,7 +144,7 @@ CreateThread(function()
     for i = 1, #SRPActivitiesConfig.toolShops do
         local shop = SRPActivitiesConfig.toolShops[i]
         addBlip(shop.coords, 566, 5, 0.65, shop.label)
-        exports.ox_target:addSphereZone({
+        local zid = exports.ox_target:addSphereZone({
             coords = shop.coords,
             radius = 2.5,
             options = {
@@ -155,6 +156,7 @@ CreateThread(function()
                 },
             },
         })
+        if zid then createdZones[#createdZones + 1] = zid end
     end
 
     for id, act in pairs(SRPActivitiesConfig.activities) do
@@ -163,7 +165,7 @@ CreateThread(function()
             addBlip(z.coords, act.blip.sprite, act.blip.color, act.blip.scale, z.label)
         end
         addBlip(act.buyer.coords, act.buyer.blip.sprite, act.buyer.blip.color, act.buyer.blip.scale, act.buyer.label)
-        exports.ox_target:addSphereZone({
+        local bzid = exports.ox_target:addSphereZone({
             coords = act.buyer.coords,
             radius = 2.8,
             options = {
@@ -178,6 +180,7 @@ CreateThread(function()
                 },
             },
         })
+        if bzid then createdZones[#createdZones + 1] = bzid end
 
         RegisterCommand(act.command, function() runGather(id) end, false)
         TriggerEvent('chat:addSuggestion', '/' .. act.command, ('Start %s (inside a marked %s zone)'):format(act.label:lower(), act.label:lower()))
@@ -185,10 +188,13 @@ CreateThread(function()
 end)
 
 RegisterCommand(SRPActivitiesConfig.menuCommand, openActivitiesDirectory, false)
-TriggerEvent('chat:addSuggestion', '/' .. SRPActivitiesConfig.menuCommand, 'GPS & menus for Fishing, Mining, Farming, Hunting & Tools')
+TriggerEvent('chat:addSuggestion', '/' .. SRPActivitiesConfig.menuCommand, 'GPS & menus for Fishing, Mining, Farming, Hunting, Construction & Tools')
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
+    for i = 1, #createdZones do
+        pcall(function() exports.ox_target:removeZone(createdZones[i]) end)
+    end
     for i = 1, #createdBlips do
         if DoesBlipExist(createdBlips[i]) then RemoveBlip(createdBlips[i]) end
     end

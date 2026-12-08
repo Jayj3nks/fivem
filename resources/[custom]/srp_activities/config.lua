@@ -1,4 +1,4 @@
--- Shared config for srp_activities: Fishing, Mining, Farming, Hunting.
+-- Shared config for srp_activities: Fishing, Mining, Farming, Hunting, Construction.
 -- All cooldowns, distances, loot rolls, and sale payouts execute authoritatively on the server.
 
 SRPActivitiesConfig = {
@@ -134,6 +134,37 @@ SRPActivitiesConfig = {
                 { item = 'srp_venison', label = 'Raw Venison', weight = 45, min = 1, max = 2, price = 85 },
                 { item = 'srp_pelt', label = 'Quality Pelt', weight = 35, min = 1, max = 1, price = 145 },
                 { item = 'srp_prime_meat', label = 'Prime Cut Meat', weight = 20, min = 1, max = 1, price = 210, rare = true },
+            },
+        },
+
+        construction = {
+            label = 'Construction',
+            skill = 'construction',
+            command = 'build',
+            icon = 'helmet-safety',
+            requiredTool = nil, -- Zero startup cost — great starter shift solo or with a /crew!
+            actionLabel = 'Assembling site materials...',
+            durationMs = 4600,
+            cooldownSec = 6,
+            xpPerGather = 17,
+            scenario = 'WORLD_HUMAN_HAMMERING',
+            skillCheck = { 'easy', 'easy' },
+            blip = { sprite = 566, color = 47, scale = 0.72 },
+            zones = {
+                { label = 'Alta Construction Site', coords = vec3(-165.4, -1068.2, 30.1), radius = 52.0 },
+                { label = 'Little Seoul Build Site', coords = vec3(-506.2, -982.5, 23.6), radius = 48.0 },
+            },
+            buyer = {
+                label = 'Alta Site Foreman Desk',
+                coords = vec3(-148.5, -1028.1, 27.3),
+                radius = 14.0,
+                blip = { sprite = 478, color = 47, scale = 0.70 },
+            },
+            loot = {
+                { item = 'srp_concrete_bag', label = 'Mixed Concrete Pack', weight = 38, min = 1, max = 2, price = 52 },
+                { item = 'srp_rebar_bundle', label = 'Rebar Bundle', weight = 32, min = 1, max = 2, price = 72 },
+                { item = 'srp_wiring_kit', label = 'Electrical Wiring Kit', weight = 22, min = 1, max = 1, price = 125 },
+                { item = 'srp_steel_beam', label = 'Reinforced Steel Brace', weight = 8, min = 1, max = 1, price = 265, rare = true },
             },
         },
     },

@@ -1,7 +1,8 @@
 # Phased Implementation Plan
 
-**Status:** Phase 0 Complete — Phase 1 Local Scaffolding Approved by ChatGPT (2026-12-06)  
-**Date:** 2026-12-06
+**Status:** Waves 1–3 Deployed & Server/Automated-Verified on OVHcloud VPS (`40.160.39.174:30120`, `71 / 73` parity items live, `100` active resources, `17` custom `srp_*` modules, `189 / 189` Lua VM tests, `59 / 59` DB restore drill passed). In-game GTA V client playtest pending owner install.  
+**Last Updated:** 2026-12-08 *(original baseline drafted 2026-12-06)*  
+**See also:** `docs/feature-parity-matrix.md`, `docs/architecture-benchmark-audit.md`, `docs/jetpost-handoff-2026-12-08.md`
 
 ---
 

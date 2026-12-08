@@ -3,10 +3,13 @@
 Static linter for custom FiveM resources under resources/[custom]/ and repo hygiene.
 Checks:
   1. Strict lowercase paths (prevents Windows->Linux case-sensitivity bugs)
-  2. fxmanifest.lua references exist with exact matching case
+  2. fxmanifest.lua references (*_scripts, ui_page, files) exist with exact matching case
   3. Basic dangerous pattern scan (loadstring, os.execute, io.popen, hardcoded secrets)
   4. Idle client Wait(0) loop detection (enforces 0.00 ms idle budget)
   5. Recipe floating-ref check (ensures config/recipe.p0.yaml has no unpinned refs/latest URLs)
+  6. Custom command collision detection (across srp_* modules & known upstream Qbox/CAD commands)
+  7. config/srp-items-addon.lua duplicate key & explicit client.image icon check
+  8. config/server.dev.cfg.example lists every srp_* custom resource
 """
 
 from __future__ import annotations
@@ -18,6 +21,19 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CUSTOM_DIR = REPO_ROOT / "resources" / "[custom]"
 RECIPE_PATH = REPO_ROOT / "config" / "recipe.p0.yaml"
+ITEMS_ADDON_PATH = REPO_ROOT / "config" / "srp-items-addon.lua"
+DEV_CFG_PATH = REPO_ROOT / "config" / "server.dev.cfg.example"
+
+# Known upstream commands that srp_* must NEVER collide with unconditionally
+UPSTREAM_RESERVED_COMMANDS = {
+    "report": "qbx_adminmenu/commands.lua",
+    "cad": "knb_cad/config.lua",
+    "phone": "npwd/config.json",
+    "setjob": "qbx_core",
+    "setgang": "qbx_core",
+    "car": "qbx_core",
+    "dv": "qbx_core",
+}
 
 DANGEROUS_LUA = [
     (re.compile(r"\bloadstring\s*\("), "Use of loadstring()"),
@@ -49,14 +65,16 @@ def check_exact_case_exists(base: Path, rel_str: str) -> bool:
     return cur.exists()
 
 
-def lint_custom_resources() -> int:
+def lint_custom_resources() -> list[str]:
     if not CUSTOM_DIR.exists():
         errors.append(f"Missing custom resource directory: {CUSTOM_DIR}")
-        return 0
+        return []
 
-    count = 0
+    found_resources: list[str] = []
+    cmd_owners: dict[str, list[str]] = {}
+
     for res_dir in sorted(p for p in CUSTOM_DIR.iterdir() if p.is_dir()):
-        count += 1
+        found_resources.append(res_dir.name)
         if res_dir.name != res_dir.name.lower():
             errors.append(f"Resource directory not lowercase: {res_dir.name}")
         if not res_dir.name.startswith("srp_"):
@@ -78,16 +96,23 @@ def lint_custom_resources() -> int:
         if "lua54 'yes'" not in m_text and 'lua54 "yes"' not in m_text:
             warnings.append(f"{res_dir.name}/fxmanifest.lua missing lua54 'yes'")
 
-        # Extract quoted local script entries inside *_scripts { ... } blocks
-        for block_match in re.finditer(r"(?:shared|client|server)_scripts\s*\{([^}]*)\}", m_text, re.S):
-            block = block_match.group(1)
+        # Extract quoted local entries inside *_scripts { ... } and files { ... } blocks
+        for block_match in re.finditer(r"(?:shared|client|server)_scripts\s*\{([^}]*)\}|files\s*\{([^}]*)\}", m_text, re.S):
+            block = block_match.group(1) if block_match.group(1) is not None else block_match.group(2)
             for q in re.findall(r"['\"]([^'\"]+)['\"]", block):
                 if q.startswith("@") or "*" in q:
                     continue
                 if not check_exact_case_exists(res_dir, q):
                     errors.append(f"{res_dir.name}/fxmanifest.lua references missing/case-mismatched file: {q}")
 
+        # Single-line ui_page 'path' check
+        for ui_match in re.finditer(r"^\s*ui_page\s+['\"]([^'\"]+)['\"]", m_text, re.M):
+            ui_path = ui_match.group(1)
+            if not ui_path.startswith("http") and not check_exact_case_exists(res_dir, ui_path):
+                errors.append(f"{res_dir.name}/fxmanifest.lua ui_page missing/case-mismatched: {ui_path}")
+
         # Scan Lua files
+        res_cmds: set[str] = set()
         for lua_file in res_dir.rglob("*.lua"):
             text = lua_file.read_text(encoding="utf-8")
             rel = lua_file.relative_to(REPO_ROOT).as_posix()
@@ -100,7 +125,58 @@ def lint_custom_resources() -> int:
             if "server" in lua_file.parts:
                 for ev in re.findall(r"RegisterNetEvent\s*\(\s*['\"]([^'\"]+)['\"]", text):
                     warnings.append(f"{rel}: RegisterNetEvent('{ev}') — confirm server-side rate-limit & validation")
-    return count
+
+            # Strip Lua single-line comments so doc comments never trigger false command hits
+            code_no_comments = re.sub(r"--[^\n]*", "", text)
+
+            # Collect literal RegisterCommand / lib.addCommand names
+            for cm in re.finditer(r"(?:RegisterCommand|lib\.addCommand)\s*\(\s*['\"]([a-zA-Z0-9_]+)['\"]", code_no_comments):
+                res_cmds.add(cm.group(1).lower())
+            # Collect config command declarations (*Command = 'foo' or command = 'foo')
+            if lua_file.name == "config.lua":
+                for cm in re.finditer(r"\b(?:[a-zA-Z0-9_]*Command|command)\s*=\s*['\"]([a-zA-Z0-9_]+)['\"]", code_no_comments):
+                    res_cmds.add(cm.group(1).lower())
+
+        for cmd in sorted(res_cmds):
+            cmd_owners.setdefault(cmd, []).append(res_dir.name)
+            if cmd in UPSTREAM_RESERVED_COMMANDS:
+                errors.append(
+                    f"Command collision: /{cmd} in {res_dir.name} collides with upstream {UPSTREAM_RESERVED_COMMANDS[cmd]}"
+                )
+
+    for cmd, owners in sorted(cmd_owners.items()):
+        if len(owners) > 1:
+            errors.append(f"Duplicate custom command /{cmd} declared across: {', '.join(owners)}")
+
+    return found_resources
+
+
+def lint_items_addon() -> None:
+    if not ITEMS_ADDON_PATH.is_file():
+        warnings.append("config/srp-items-addon.lua not found")
+        return
+    txt = ITEMS_ADDON_PATH.read_text(encoding="utf-8")
+    seen: set[str] = set()
+    # Find each top-level ['item_key'] = { ... } entry
+    starts = list(re.finditer(r"^\s*\['([a-zA-Z0-9_\-]+)'\]\s*=\s*\{", txt, re.M))
+    for i, m in enumerate(starts):
+        key = m.group(1)
+        if key.lower() in seen:
+            errors.append(f"config/srp-items-addon.lua duplicate item key: {key}")
+        seen.add(key.lower())
+        end_pos = starts[i + 1].start() if i + 1 < len(starts) else len(txt)
+        chunk = txt[m.start():end_pos]
+        if not re.search(r"image\s*=\s*['\"][^'\"]+\.png['\"]", chunk):
+            errors.append(f"config/srp-items-addon.lua item '{key}' missing explicit client.image *.png icon")
+
+
+def lint_dev_cfg(found_resources: list[str]) -> None:
+    if not DEV_CFG_PATH.is_file():
+        return
+    txt = DEV_CFG_PATH.read_text(encoding="utf-8")
+    for res in found_resources:
+        if not re.search(rf"ensure\s+{re.escape(res)}\b", txt):
+            errors.append(f"config/server.dev.cfg.example missing ensure entry for custom resource: {res}")
 
 
 def lint_recipe() -> None:
@@ -133,11 +209,13 @@ def scan_secrets() -> None:
 
 
 def main() -> int:
-    res_count = lint_custom_resources()
+    found = lint_custom_resources()
+    lint_items_addon()
+    lint_dev_cfg(found)
     lint_recipe()
     scan_secrets()
 
-    print(f"Linted {res_count} custom resource(s) under resources/[custom]/")
+    print(f"Linted {len(found)} custom resource(s) under resources/[custom]/")
     for w in warnings:
         print(f"  WARN : {w}")
     for e in errors:

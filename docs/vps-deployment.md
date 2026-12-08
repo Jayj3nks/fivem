@@ -1,8 +1,8 @@
 # OVHcloud Linux VPS Deployment & Hardening Runbook
 
-**Target Host:** Existing OVHcloud VPS-3 2027 (Linux, automated backup option)  
-**Catalog Specs (unverified live):** 6 vCores, 12 GB RAM, 100 GB NVMe SSD, 2 Gbps bandwidth  
-**Rule:** **NEVER** overwrite existing VPS data, containers, databases, or firewall rules without completing Step 1 and confirming a fresh backup snapshot.
+**Live Host (Verified 2026-12-08):** OVHcloud `vps-32f425d8.vps.ovh.us` (`40.160.39.174:30120`) — Ubuntu `26.04` LTS, 6 vCores, `11.4 GiB` RAM (`~10.3 GiB` free), `96 GiB` NVMe (`71G` free, `27%` used), MariaDB `11.8.6-MariaDB` (`qbox_prod`, `59` tables), FXServer Linux build `38435` (`txAdmin 8.1.2`), `100` active resources (`fivem.service` ~`241 MiB` RAM, `NRestarts=0`).  
+**Ops Scripts:** `deploy/apply-vps-tuning.py` (idempotent config sync), `deploy/backup-db.sh` (`04:15 UTC` daily timer, verified restore drill), `deploy/health-check.sh` (installed at `/opt/fivem/health-check.sh`).  
+**Rule:** **NEVER** overwrite existing VPS data, containers, databases, or firewall rules without confirming a fresh backup snapshot first. Keep `hosted-webhook-lint-live`, `caddy`, `wg0`, `/etc/swarmclaw/caddy.env`, and `/var/backups/swarmclaw*` untouched.
 
 ---
 

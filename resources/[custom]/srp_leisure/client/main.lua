@@ -1,6 +1,7 @@
 -- Event/zone-driven client for srp_leisure (0.00 ms idle — zero tick loops).
 
 local arcadeBlips = {}
+local arcadeZones = {}
 local eventBlips = {}
 local nuiOpen = false
 
@@ -186,27 +187,92 @@ CreateThread(function()
         EndTextCommandSetBlipName(b)
         arcadeBlips[#arcadeBlips + 1] = b
 
-        exports.ox_target:addSphereZone({
+        local azid = exports.ox_target:addSphereZone({
             coords = loc.coords,
             radius = 2.6,
             options = {
                 { name = 'srp_arc_' .. loc.id, icon = 'fa-solid fa-gamepad', label = 'Play Arcade Cabinets ($' .. SRPLeisureConfig.arcadeCoinFee .. ')', onSelect = openArcadeMenu },
             },
         })
+        if azid then arcadeZones[#arcadeZones + 1] = azid end
     end
 
     local data = lib.callback.await('srp_leisure:getEvents', false)
     if data and data.events then rebuildEventBlips(data.events) end
 end)
 
+local function openSeasonalMenu()
+    local st = lib.callback.await('srp_leisure:getSeasonalState', false)
+    if not st then return end
+    local options = {
+        {
+            title = ('Current Season: %s'):format(st.label or 'Standard'),
+            description = st.active
+                and ('Found %d / %d collectibles ($%d each + $%d bonus!)'):format(st.claimedCount, st.totalSpots, st.rewardPerSpot, st.completionBonus)
+                or 'No seasonal scavenger hunt is active right now.',
+            icon = 'snowflake',
+            readOnly = true,
+        },
+    }
+    if st.active then
+        for _, sp in ipairs(SRPLeisureConfig.scavengerSpots or {}) do
+            local done = st.claimed and st.claimed[sp.id] == true
+            options[#options + 1] = {
+                title = (done and '[FOUND] ' or '[OPEN] ') .. sp.label,
+                description = done and 'Already collected!' or 'Click to claim here or set GPS.',
+                icon = done and 'circle-check' or 'gift',
+                iconColor = done and '#40c057' or '#fab005',
+                onSelect = function()
+                    if done then return end
+                    local res = lib.callback.await('srp_leisure:claimSeasonalSpot', false, sp.id)
+                    if res and res.ok then
+                        lib.notify({ title = 'Scavenger Hunt', description = res.message, type = 'success', duration = 7000 })
+                        openSeasonalMenu()
+                    else
+                        SetNewWaypoint(sp.coords.x + 0.0, sp.coords.y + 0.0)
+                        lib.notify({ title = 'GPS Set -> ' .. sp.label, description = (res and res.message) or 'Head there to claim!', type = 'inform' })
+                    end
+                end,
+            }
+        end
+    end
+    if st.isAdmin then
+        options[#options + 1] = {
+            title = 'Admin: Switch Active Season',
+            icon = 'wand-magic-sparkles',
+            onSelect = function()
+                local opts = {}
+                for k, v in pairs(SRPLeisureConfig.seasons) do
+                    opts[#opts + 1] = { value = k, label = v.label .. ' (' .. v.weather .. ')' }
+                end
+                local inp = lib.inputDialog('Toggle Seasonal Event Pack', {
+                    { type = 'select', label = 'Season Preset', options = opts, default = st.season, required = true },
+                })
+                if not inp then return end
+                local r = lib.callback.await('srp_leisure:setSeason', false, inp[1])
+                lib.notify({ title = 'Season Control', description = r and r.message or 'Done', type = r and r.ok and 'success' or 'error' })
+                openSeasonalMenu()
+            end,
+        }
+    end
+    lib.registerContext({ id = 'srp_seasonal_menu', title = 'Seasonal Event Pack & Hunt', options = options })
+    lib.showContext('srp_seasonal_menu')
+end
+
 RegisterCommand(SRPLeisureConfig.arcadeCommand, openArcadeMenu, false)
 RegisterCommand(SRPLeisureConfig.eventsCommand, openEventsMenu, false)
+RegisterCommand(SRPLeisureConfig.seasonalCommand or 'seasonal', openSeasonalMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.arcadeCommand, 'Play retro arcade cabinets or set GPS to an arcade')
 TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.eventsCommand, 'View, RSVP, or host Car Meets & Community Events')
+TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.seasonalCommand or 'seasonal'), 'Check active Seasonal Event Pack & Scavenger Hunt collectibles')
+TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.seasonAdminCommand or 'season'), 'Admin only: set active season', {
+    { name = 'preset', help = 'none | winter | summer | halloween | holiday' },
+})
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     closeArcadeNui()
+    for i = 1, #arcadeZones do pcall(function() exports.ox_target:removeZone(arcadeZones[i]) end) end
     for i = 1, #arcadeBlips do if DoesBlipExist(arcadeBlips[i]) then RemoveBlip(arcadeBlips[i]) end end
     for i = 1, #eventBlips do if DoesBlipExist(eventBlips[i]) then RemoveBlip(eventBlips[i]) end end
 end)

@@ -18,6 +18,9 @@ end
 
 -- Active DJ state: [venueId] = { url, volume, djName, playing }
 local activeDj = {}
+-- Pending mutual-consent P2P invoices: [invoiceId] = { id, fromSrc, fromCid, fromName, targetSrc, amount, reason, societyJob, expiresAt }
+local pendingInvoices = {}
+local nextInvoiceId = 1
 
 local function isSafeAudioUrl(url)
     if type(url) ~= 'string' or #url < 12 or #url > 300 then return false end
@@ -202,12 +205,15 @@ lib.callback.register('srp_venues:recordTrack', function(source, studioId, rawTi
     local quality = math.min(100, math.max(30, 40 + (lvl * 4) + math.random(0, 20)))
 
     local trackId = MySQL.insert.await(
-        'INSERT INTO `srp_music_tracks` (`artist_cid`, `artist_name`, `label_name`, `title`, `genre`, `quality_score`, `streams`, `royalties_earned`) VALUES (?, ?, ?, ?, ?, ?, 1, 0)',
+        'INSERT INTO `srp_music_tracks` (`artist_cid`, `artist_name`, `label_name`, `title`, `genre`, `quality_score`, `streams`, `royalties_earned`, `pending_royalties`) VALUES (?, ?, ?, ?, ?, ?, 1, 0, 0)',
         { cid, artistName, labelName, title, genre, quality }
     )
     exports.ox_inventory:AddItem(source, 'srp_demo_tape', 1, { description = ('"%s" by %s (%s, Q:%d)'):format(title, artistName, genre, quality) })
     exports.srp_skills:AddXP(source, 'music', 35)
     logTel('sink', 'studio_session', fee, cid)
+    if GetResourceState('srp_civic_rep') == 'started' then
+        pcall(function() exports.srp_civic_rep:RecordPositiveAction(source, 'studio_release', 8) end)
+    end
 
     return {
         ok = true,
@@ -217,14 +223,89 @@ lib.callback.register('srp_venues:recordTrack', function(source, studioId, rawTi
     }
 end)
 
-lib.callback.register('srp_venues:getCharts', function()
+lib.callback.register('srp_venues:getCharts', function(source)
     if exports.srp_config:GetFeatureFlag('musicIndustry') ~= true then
-        return { enabled = false, tracks = {} }
+        return { enabled = false, tracks = {}, pendingRoyalties = 0 }
     end
     local rows = MySQL.query.await(
-        'SELECT `id`, `artist_cid`, `artist_name`, `label_name`, `title`, `genre`, `quality_score`, `streams`, `royalties_earned` FROM `srp_music_tracks` ORDER BY `streams` DESC, `royalties_earned` DESC, `id` DESC LIMIT 20'
+        'SELECT `id`, `artist_cid`, `artist_name`, `label_name`, `title`, `genre`, `quality_score`, `streams`, `royalties_earned`, `pending_royalties` FROM `srp_music_tracks` ORDER BY `streams` DESC, `royalties_earned` DESC, `id` DESC LIMIT 20'
     ) or {}
-    return { enabled = true, tracks = rows }
+    local pending = 0
+    local viewer = exports.qbx_core:GetPlayer(source)
+    local viewerCid = viewer and viewer.PlayerData and viewer.PlayerData.citizenid or nil
+    if viewerCid then
+        local agg = MySQL.single.await(
+            'SELECT COALESCE(SUM(`pending_royalties`), 0) AS total_pending FROM `srp_music_tracks` WHERE `artist_cid` = ? AND `pending_royalties` > 0',
+            { viewerCid }
+        )
+        pending = agg and tonumber(agg.total_pending) or 0
+    end
+    return { enabled = true, tracks = rows, pendingRoyalties = pending }
+end)
+
+-- Claim accumulated offline royalties atomically (rollback if bank deposit fails)
+lib.callback.register('srp_venues:claimRoyalties', function(source)
+    if exports.srp_config:GetFeatureFlag('musicIndustry') ~= true then
+        return { ok = false, message = 'Music charts disabled.' }
+    end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:royalties') then
+        return { ok = false, message = 'Slow down before claiming again.' }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid or nil
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+
+    local rows = MySQL.query.await(
+        'SELECT `id`, `pending_royalties` FROM `srp_music_tracks` WHERE `artist_cid` = ? AND `pending_royalties` > 0',
+        { cid }
+    ) or {}
+    if #rows == 0 then
+        return { ok = false, message = 'No pending offline royalties to claim.' }
+    end
+
+    local claimedTotal = 0
+    local claimedRows = {}
+    for i = 1, #rows do
+        local tid = tonumber(rows[i].id)
+        local amt = math.floor(tonumber(rows[i].pending_royalties) or 0)
+        if tid and amt > 0 then
+            local affected = MySQL.update.await(
+                'UPDATE `srp_music_tracks` SET `pending_royalties` = `pending_royalties` - ? WHERE `id` = ? AND `artist_cid` = ? AND `pending_royalties` >= ?',
+                { amt, tid, cid, amt }
+            )
+            if affected == 1 then
+                claimedTotal = claimedTotal + amt
+                claimedRows[#claimedRows + 1] = { id = tid, amt = amt }
+            end
+        end
+    end
+
+    if claimedTotal <= 0 then
+        return { ok = false, message = 'No pending offline royalties to claim.' }
+    end
+
+    local okAdd, added = pcall(function()
+        return player.Functions.AddMoney('bank', claimedTotal, 'srp-music-royalty-claim')
+    end)
+    if not okAdd or added == false then
+        for i = 1, #claimedRows do
+            MySQL.update.await(
+                'UPDATE `srp_music_tracks` SET `pending_royalties` = `pending_royalties` + ? WHERE `id` = ?',
+                { claimedRows[i].amt, claimedRows[i].id }
+            )
+        end
+        return { ok = false, message = 'Bank transfer failed — pending royalties preserved.' }
+    end
+
+    exports.srp_security:LogAudit({
+        severity = 'info',
+        category = 'venues',
+        rule = 'royalties_claimed',
+        source = source,
+        citizenid = cid,
+        details = { amount = claimedTotal, trackCount = #claimedRows },
+    })
+    return { ok = true, amount = claimedTotal, message = ('Claimed $%d in offline music royalties!'):format(claimedTotal) }
 end)
 
 -- Tip / support an artist on the charts (prevents self-tipping abuse; pays online artist directly!)
@@ -253,27 +334,207 @@ lib.callback.register('srp_venues:supportTrack', function(source, rawTrackId, ra
         or fan.Functions.RemoveMoney('cash', amt, 'srp-music-tip-' .. tid)
     if not paid then return { ok = false, message = ('Need $%d to support this track.'):format(amt) } end
 
-    MySQL.update.await(
-        'UPDATE `srp_music_tracks` SET `streams` = `streams` + 1, `royalties_earned` = `royalties_earned` + ? WHERE `id` = ?',
-        { amt, tid }
-    )
-
-    -- Pay artist bank account if online; otherwise queue credit safely in DB or notify
+    -- Pay artist bank account if online; otherwise accumulate safely in pending_royalties for next-login claim
     local artistPlayer = exports.qbx_core:GetPlayerByCitizenId(track.artist_cid)
     if artistPlayer then
+        MySQL.update.await(
+            'UPDATE `srp_music_tracks` SET `streams` = `streams` + 1, `royalties_earned` = `royalties_earned` + ? WHERE `id` = ?',
+            { amt, tid }
+        )
         artistPlayer.Functions.AddMoney('bank', amt, 'srp-music-royalty-' .. tid)
         TriggerClientEvent('ox_lib:notify', artistPlayer.PlayerData.source, {
             title = 'Music Royalty!',
             description = ('+$%d royalty for "%s" from a fan!'):format(amt, track.title),
             type = 'success',
         })
+        return { ok = true, offlineQueued = false, message = ('Streamed & tipped $%d to %s for "%s"!'):format(amt, track.artist_name, track.title) }
     else
-        -- Credit offline artist bank JSON directly using Qbox-safe player table update only if desired;
-        -- kept clean in royalties_earned ledger to avoid corrupting offline JSON caches.
+        MySQL.update.await(
+            'UPDATE `srp_music_tracks` SET `streams` = `streams` + 1, `royalties_earned` = `royalties_earned` + ?, `pending_royalties` = `pending_royalties` + ? WHERE `id` = ?',
+            { amt, amt, tid }
+        )
+        return { ok = true, offlineQueued = true, message = ('Streamed & queued $%d royalty for %s (claimable on /charts)!'):format(amt, track.artist_name) }
+    end
+end)
+
+-- ============================================================================
+-- Mutual-consent player-to-player business invoicing (/invoice)
+-- Routes to Renewed-Banking society account when valid job account exists;
+-- otherwise pays issuer's bank account directly.
+-- ============================================================================
+local function depositToSociety(jobName, amount, reason, payerName, issuerName)
+    if not jobName or not (SRPVenuesConfig.societyJobs and SRPVenuesConfig.societyJobs[jobName]) then
+        return false
+    end
+    if GetResourceState('Renewed-Banking') ~= 'started' then
+        return false
+    end
+    local okAcct, acct = pcall(function()
+        return exports['Renewed-Banking']:GetJobAccount(jobName)
+    end)
+    if not okAcct or not acct then
+        return false
+    end
+    local okAdd, res = pcall(function()
+        return exports['Renewed-Banking']:addAccountMoney(jobName, amount)
+    end)
+    if okAdd and res == true then
+        pcall(function()
+            exports['Renewed-Banking']:handleTransaction(
+                jobName,
+                ('Business Invoice (%s)'):format(jobName),
+                amount,
+                reason,
+                payerName,
+                issuerName,
+                'deposit'
+            )
+        end)
+        return true
+    end
+    return false
+end
+
+lib.callback.register('srp_venues:sendInvoice', function(source, rawTargetId, rawAmount, rawReason, useSociety)
+    if not exports.srp_security:CheckRateLimit(source, 'venues:invoice') then
+        return { ok = false, message = 'Slow down before sending another invoice.' }
+    end
+    local okT, target = exports.srp_security:AssertPositiveInt(tonumber(rawTargetId))
+    if not okT or target == source then
+        return { ok = false, message = 'Enter a valid nearby customer server ID.' }
+    end
+    local okA, amount = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawAmount) or 0), SRPVenuesConfig.invoiceMaxAmount or 25000)
+    if not okA then
+        return { ok = false, message = ('Amount must be $1–$%d.'):format(SRPVenuesConfig.invoiceMaxAmount or 25000) }
+    end
+    local okR, reason = exports.srp_security:AssertString(rawReason, 3, 90)
+    if not okR then
+        return { ok = false, message = 'Include a brief reason (3–90 characters).' }
     end
 
-    return { ok = true, message = ('Streamed & tipped $%d to %s for "%s"!'):format(amt, track.artist_name, track.title) }
+    local issuer = exports.qbx_core:GetPlayer(source)
+    local customer = exports.qbx_core:GetPlayer(target)
+    if not issuer or not issuer.PlayerData then return { ok = false, message = 'Character not loaded.' } end
+    if not customer or not customer.PlayerData then return { ok = false, message = 'Customer is not online.' } end
+
+    local cPed = GetPlayerPed(target)
+    if not cPed or cPed == 0 or not DoesEntityExist(cPed) then
+        return { ok = false, message = 'Customer is unreachable.' }
+    end
+    local cCoords = GetEntityCoords(cPed)
+    if not exports.srp_security:AssertNearCoords(source, cCoords, SRPVenuesConfig.invoiceMaxDistance or 14.0) then
+        return { ok = false, message = 'Move closer to the customer to hand them an invoice.' }
+    end
+
+    local job = issuer.PlayerData.job
+    local societyJob = nil
+    if useSociety == true and job and job.onduty == true and SRPVenuesConfig.societyJobs[job.name] then
+        societyJob = job.name
+    end
+
+    local id = nextInvoiceId
+    nextInvoiceId = nextInvoiceId + 1
+    local inv = {
+        id = id,
+        fromSrc = source,
+        fromCid = issuer.PlayerData.citizenid,
+        fromName = getCharName(issuer, source),
+        targetSrc = target,
+        targetCid = customer.PlayerData.citizenid,
+        amount = amount,
+        reason = reason,
+        societyJob = societyJob,
+        expiresAt = GetGameTimer() + (SRPVenuesConfig.invoiceExpireMs or 60000),
+    }
+    pendingInvoices[id] = inv
+
+    TriggerClientEvent('srp_venues:client:invoicePrompt', target, {
+        id = id,
+        fromName = inv.fromName,
+        amount = amount,
+        reason = reason,
+        societyJob = societyJob,
+    })
+    return { ok = true, id = id, message = ('Sent $%d invoice to %s — waiting for approval.'):format(amount, getCharName(customer, target)) }
 end)
+
+lib.callback.register('srp_venues:respondInvoice', function(source, rawId, accept)
+    local okId, id = exports.srp_security:AssertPositiveInt(tonumber(rawId))
+    local inv = okId and pendingInvoices[id] or nil
+    if not inv or inv.targetSrc ~= source then
+        return { ok = false, message = 'Invoice expired or not found.' }
+    end
+    pendingInvoices[id] = nil
+
+    if inv.expiresAt < GetGameTimer() then
+        return { ok = false, message = 'Invoice expired.' }
+    end
+    if accept ~= true then
+        if exports.qbx_core:GetPlayer(inv.fromSrc) then
+            TriggerClientEvent('ox_lib:notify', inv.fromSrc, { title = 'Invoice Declined', description = ('Invoice #%d ($%d) was declined.'):format(id, inv.amount), type = 'warning' })
+        end
+        return { ok = true, paid = false, message = 'Invoice declined.' }
+    end
+
+    local customer = exports.qbx_core:GetPlayer(source)
+    if not customer or not customer.PlayerData or customer.PlayerData.citizenid ~= inv.targetCid then
+        return { ok = false, message = 'Character changed — invoice cancelled.' }
+    end
+    local payerName = getCharName(customer, source)
+
+    local paid = customer.Functions.RemoveMoney('bank', inv.amount, 'srp-invoice-' .. id)
+        or customer.Functions.RemoveMoney('cash', inv.amount, 'srp-invoice-' .. id)
+    if not paid then
+        return { ok = false, message = ('Insufficient funds ($%d required).'):format(inv.amount) }
+    end
+
+    local routedToSociety = false
+    if inv.societyJob then
+        routedToSociety = depositToSociety(inv.societyJob, inv.amount, inv.reason, payerName, inv.fromName)
+    end
+    if not routedToSociety then
+        local issuer = exports.qbx_core:GetPlayerByCitizenId(inv.fromCid)
+        if issuer then
+            issuer.Functions.AddMoney('bank', inv.amount, 'srp-invoice-paid-' .. id)
+        else
+            -- Refund customer cleanly rather than voiding funds if issuer logged off mid-accept
+            customer.Functions.AddMoney('bank', inv.amount, 'srp-invoice-refund-' .. id)
+            return { ok = false, message = 'Issuer went offline — payment refunded.' }
+        end
+    end
+
+    if exports.qbx_core:GetPlayer(inv.fromSrc) then
+        local dest = routedToSociety and (inv.societyJob .. ' society account') or 'your bank account'
+        TriggerClientEvent('ox_lib:notify', inv.fromSrc, {
+            title = 'Invoice Paid',
+            description = ('%s paid $%d -> %s.'):format(payerName, inv.amount, dest),
+            type = 'success',
+        })
+    end
+
+    exports.srp_security:LogAudit({
+        severity = 'info',
+        category = 'venues',
+        rule = 'invoice_paid',
+        source = source,
+        citizenid = inv.targetCid,
+        details = { invoiceId = id, fromCid = inv.fromCid, amount = inv.amount, society = routedToSociety and inv.societyJob or nil, reason = inv.reason },
+    })
+    return { ok = true, paid = true, society = routedToSociety, message = ('Paid $%d to %s.'):format(inv.amount, inv.fromName) }
+end)
+
+local function clearInvoicesFor(src)
+    local s = tonumber(src)
+    if not s then return end
+    for id, inv in pairs(pendingInvoices) do
+        if inv.fromSrc == s or inv.targetSrc == s then
+            pendingInvoices[id] = nil
+        end
+    end
+end
+
+AddEventHandler('QBCore:Server:OnPlayerUnload', clearInvoicesFor)
+AddEventHandler('playerDropped', function() clearInvoicesFor(source) end)
 
 MySQL.ready(function()
     local ok, err = pcall(function()
@@ -289,14 +550,16 @@ MySQL.ready(function()
                 `quality_score` TINYINT UNSIGNED NOT NULL DEFAULT 50,
                 `streams` INT UNSIGNED NOT NULL DEFAULT 1,
                 `royalties_earned` INT UNSIGNED NOT NULL DEFAULT 0,
+                `pending_royalties` INT UNSIGNED NOT NULL DEFAULT 0,
                 PRIMARY KEY (`id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ]])
+        MySQL.query.await('ALTER TABLE `srp_music_tracks` ADD COLUMN IF NOT EXISTS `pending_royalties` INT UNSIGNED NOT NULL DEFAULT 0')
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_music_charts` ON `srp_music_tracks` (`streams`, `royalties_earned`)')
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_music_artist` ON `srp_music_tracks` (`artist_cid`)')
     end)
     if ok then
-        print(('[srp_venues] Ready (%d venues, %d studio(s), /venues, /charts, /streamer).'):format(
+        print(('[srp_venues] Ready (%d venues, %d studio(s), /venues, /charts, /invoice, /streamer).'):format(
             #SRPVenuesConfig.venues,
             #SRPVenuesConfig.studios
         ))

@@ -3,6 +3,12 @@
 local activeArcadeSessions = {} -- [src] = { gameId, startedAt }
 local activeEvents = {}         -- [eventId] = { id, title, desc, category, sprite, color, hostName, hostSrc, coords, rsvps = { [cid]=true }, createdAt }
 local nextEventId = 1
+local activeSeason = 'none'
+
+local spotById = {}
+for i = 1, #(SRPLeisureConfig.scavengerSpots or {}) do
+    spotById[SRPLeisureConfig.scavengerSpots[i].id] = SRPLeisureConfig.scavengerSpots[i]
+end
 
 local catByValue = {}
 for i = 1, #SRPLeisureConfig.eventCategories do
@@ -182,6 +188,9 @@ lib.callback.register('srp_leisure:createEvent', function(source, rawTitle, rawD
         type = 'inform',
         duration = 10000,
     })
+    if GetResourceState('srp_civic_rep') == 'started' then
+        pcall(function() exports.srp_civic_rep:RecordPositiveAction(source, 'event_host', 12) end)
+    end
     return { ok = true, id = id, message = ('Published "%s" to all citizens!'):format(title) }
 end)
 
@@ -217,6 +226,158 @@ lib.callback.register('srp_leisure:endEvent', function(source, rawId)
     return { ok = true, message = 'Event ended and map blip cleared.' }
 end)
 
+-- ============================================================================
+-- Seasonal Event Pack (admin /season + collectible scavenger hunt /seasonal)
+-- Syncs weather via Renewed-Weathersync GlobalState.weather contract.
+-- ============================================================================
+local function setActiveSeason(source, seasonKey)
+    if source ~= 0 and not exports.srp_security:AssertAdmin(source, 'admin') then
+        exports.srp_security:RecordViolation(source, 'leisure_unauthorized_season', { season = tostring(seasonKey) }, 'warn')
+        return { ok = false, message = 'Admin permission required.' }
+    end
+    local key = tostring(seasonKey or ''):lower()
+    local def = SRPLeisureConfig.seasons and SRPLeisureConfig.seasons[key] or nil
+    if not def then
+        return { ok = false, message = 'Valid seasons: none, winter, summer, halloween, holiday.' }
+    end
+    activeSeason = key
+
+    if type(GlobalState) == 'table' then
+        GlobalState.weather = {
+            weather = def.weather,
+            time = key == 'none' and 30 or 999999,
+            hasSnow = def.hasSnow == true,
+            windSpeed = def.wind or 0.1,
+            windDirection = 0.0,
+            isRain = false,
+        }
+    end
+    TriggerClientEvent('srp_leisure:client:seasonChanged', -1, activeSeason, def.label)
+    TriggerClientEvent('ox_lib:notify', -1, {
+        title = 'Seasonal Event Pack',
+        description = key == 'none'
+            and 'Seasonal event ended — normal Los Santos weather restored.'
+            or ('%s is LIVE! Type /%s to join the Scavenger Hunt!'):format(def.label, SRPLeisureConfig.seasonalCommand),
+        type = 'inform',
+        duration = 10000,
+    })
+    exports.srp_security:LogAudit({
+        severity = 'info',
+        category = 'leisure',
+        rule = 'season_changed',
+        source = source,
+        details = { season = key, weather = def.weather, hasSnow = def.hasSnow == true },
+    })
+    return { ok = true, season = key, label = def.label, message = ('Season set to %s (%s).'):format(def.label, def.weather) }
+end
+
+RegisterCommand(SRPLeisureConfig.seasonAdminCommand or 'season', function(source, args)
+    local res = setActiveSeason(source, args and args[1])
+    if source == 0 then
+        print('[srp_leisure] ' .. tostring(res.message))
+    else
+        TriggerClientEvent('ox_lib:notify', source, { title = 'Season Control', description = res.message, type = res.ok and 'success' or 'error' })
+    end
+end, false)
+
+lib.callback.register('srp_leisure:setSeason', function(source, seasonKey)
+    return setActiveSeason(source, seasonKey)
+end)
+
+lib.callback.register('srp_leisure:getSeasonalState', function(source)
+    local def = SRPLeisureConfig.seasons[activeSeason] or SRPLeisureConfig.seasons.none
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid or nil
+    local claimed = {}
+    local claimedCount = 0
+    if activeSeason ~= 'none' and cid then
+        local rows = MySQL.query.await(
+            'SELECT `spot_id` FROM `srp_seasonal_claims` WHERE `season_key` = ? AND `citizenid` = ?',
+            { activeSeason, cid }
+        ) or {}
+        for i = 1, #rows do
+            claimed[rows[i].spot_id] = true
+            claimedCount = claimedCount + 1
+        end
+    end
+    return {
+        season = activeSeason,
+        label = def.label,
+        active = activeSeason ~= 'none',
+        claimed = claimed,
+        claimedCount = claimedCount,
+        totalSpots = #(SRPLeisureConfig.scavengerSpots or {}),
+        rewardPerSpot = SRPLeisureConfig.seasonalRewardPerSpot or 250,
+        completionBonus = SRPLeisureConfig.seasonalCompletionBonus or 750,
+        isAdmin = exports.srp_security:AssertAdmin(source, 'admin'),
+    }
+end)
+
+lib.callback.register('srp_leisure:claimSeasonalSpot', function(source, rawSpotId)
+    if not exports.srp_security:CheckRateLimit(source, 'leisure:seasonal') then
+        return { ok = false, message = 'Slow down a moment.' }
+    end
+    if activeSeason == 'none' then
+        return { ok = false, message = 'No seasonal scavenger hunt is currently active.' }
+    end
+    local spot = type(rawSpotId) == 'string' and spotById[rawSpotId] or nil
+    if not spot then return { ok = false, message = 'Unknown collectible spot.' } end
+
+    if not exports.srp_security:AssertNearCoords(source, spot.coords, 18.0) then
+        return { ok = false, message = ('Move closer to %s to claim this collectible.'):format(spot.label) }
+    end
+
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+
+    local existing = MySQL.single.await(
+        'SELECT `spot_id` FROM `srp_seasonal_claims` WHERE `season_key` = ? AND `spot_id` = ? AND `citizenid` = ?',
+        { activeSeason, spot.id, cid }
+    )
+    if existing then
+        return { ok = false, message = 'You already claimed this seasonal collectible!' }
+    end
+
+    MySQL.query.await(
+        'INSERT IGNORE INTO `srp_seasonal_claims` (`season_key`, `spot_id`, `citizenid`) VALUES (?, ?, ?)',
+        { activeSeason, spot.id, cid }
+    )
+
+    local cntRow = MySQL.single.await(
+        'SELECT COUNT(*) AS cnt FROM `srp_seasonal_claims` WHERE `season_key` = ? AND `citizenid` = ?',
+        { activeSeason, cid }
+    )
+    local found = cntRow and tonumber(cntRow.cnt) or 1
+    local total = #(SRPLeisureConfig.scavengerSpots or {})
+    local reward = SRPLeisureConfig.seasonalRewardPerSpot or 250
+    local completedAll = (found >= total)
+    if completedAll then
+        reward = reward + (SRPLeisureConfig.seasonalCompletionBonus or 750)
+    end
+
+    player.Functions.AddMoney('bank', reward, 'srp-seasonal-' .. activeSeason)
+    if GetResourceState('srp_telemetry') == 'started' then
+        pcall(function() exports.srp_telemetry:LogFaucet('seasonal_' .. activeSeason, reward, cid, false) end)
+    end
+
+    return {
+        ok = true,
+        reward = reward,
+        found = found,
+        total = total,
+        completedAll = completedAll,
+        message = completedAll
+            and ('Found %s (%d/%d) — ALL COMPLETE! +$%d bank bonus!'):format(spot.label, found, total, reward)
+            or ('Found %s (%d/%d)! +$%d bank reward.'):format(spot.label, found, total, reward),
+    }
+end)
+
+AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    local s = tonumber(src)
+    if s then activeArcadeSessions[s] = nil end
+end)
+
 AddEventHandler('playerDropped', function()
     activeArcadeSessions[source] = nil
 end)
@@ -235,10 +396,21 @@ MySQL.ready(function()
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ]])
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_arcade_top` ON `srp_arcade_scores` (`game_id`, `score`)')
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_seasonal_claims` (
+                `season_key` VARCHAR(24) NOT NULL,
+                `spot_id` VARCHAR(32) NOT NULL,
+                `citizenid` VARCHAR(50) NOT NULL,
+                `claimed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`season_key`, `spot_id`, `citizenid`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
     end)
     if ok then
-        print('[srp_leisure] Ready (3 NUI arcade games + leaderboards + /events car meets).')
+        print('[srp_leisure] Ready (3 NUI arcade games + /events car meets + /seasonal hunt & /season pack).')
     else
         print('[srp_leisure] WARNING: Schema check failed: ' .. tostring(err))
     end
 end)
+
+exports('GetActiveSeason', function() return activeSeason end)

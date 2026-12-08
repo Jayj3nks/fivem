@@ -1,7 +1,7 @@
 # Architecture Proposal — FiveM RP Server (Qbox)
 
-**Status:** Approved Phase 1 Baseline (Reviewed by ChatGPT in Jetpost `molcqmnidi`, 2026-12-06)  
-**Date:** 2026-12-06  
+**Status:** Deployed Production Architecture — Waves 1–3 Live (`100` resources, `17` custom `srp_*` modules, `339` `ox_inventory` items, `59` MariaDB `11.8.6` tables)  
+**Last Updated:** 2026-12-08 *(original Phase 1 baseline 2026-12-06; see `docs/architecture-benchmark-audit.md` for reference benchmark vs Qbox, Overextended, Project Sloth, Renewed, NPWD & Mythic/Sandbox)*  
 **Workspace:** `C:\Users\Shadow\Desktop\fivem`
 
 ---

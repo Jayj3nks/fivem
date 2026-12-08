@@ -245,6 +245,13 @@ lib.callback.register('srp_groups:kick', function(source, rawTargetId)
     return { ok = true, message = 'Member removed.' }
 end)
 
+AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
+    local s = tonumber(src)
+    if not s then return end
+    pendingInvites[s] = nil
+    removeMember(s, 'switched characters.')
+end)
+
 AddEventHandler('playerDropped', function()
     local src = source
     pendingInvites[src] = nil

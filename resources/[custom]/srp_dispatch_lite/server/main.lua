@@ -182,13 +182,23 @@ local function handleDispatchCall(source, rawArgs, channel)
     return { ok = true, callId = callId, respondersNotified = #responders }
 end
 
-RegisterCommand(SRPDispatchLiteConfig.emergencyCommand, function(source, args)
-    handleDispatchCall(source, args, '911')
-end, false)
+-- Only register /911 and /311 commands when NOT superseded by knb_cad / bub-mdt / ps-dispatch
+-- so we never collide with the active CAD resource's chat commands.
+local commandsBound = false
+local function ensureCommandsBoundIfActive()
+    if commandsBound then return end
+    local superseded = isSupersededByCad()
+    if superseded then return end
+    commandsBound = true
+    RegisterCommand(SRPDispatchLiteConfig.emergencyCommand, function(source, args)
+        handleDispatchCall(source, args, '911')
+    end, false)
+    RegisterCommand(SRPDispatchLiteConfig.nonEmergencyCommand, function(source, args)
+        handleDispatchCall(source, args, '311')
+    end, false)
+end
 
-RegisterCommand(SRPDispatchLiteConfig.nonEmergencyCommand, function(source, args)
-    handleDispatchCall(source, args, '311')
-end, false)
+ensureCommandsBoundIfActive()
 
 AddEventHandler('onResourceStart', function(resourceName)
     if resourceName ~= GetCurrentResourceName() then
@@ -196,11 +206,13 @@ AddEventHandler('onResourceStart', function(resourceName)
     end
     local active, reason = isDispatchActive()
     if active then
-        print('[srp_dispatch_lite] Ready (P0 interim /911 & /311 active; auto-yields to KNB_CAD in P1).')
+        ensureCommandsBoundIfActive()
+        print('[srp_dispatch_lite] Ready (interim /911 & /311 active; auto-yields to knb_cad).')
     else
-        print(('[srp_dispatch_lite] Standby mode (inactive reason: %s).'):format(tostring(reason)))
+        print(('[srp_dispatch_lite] Standby mode (superseded: %s; /911 & /311 commands not bound).'):format(tostring(reason)))
     end
 end)
 
 exports('IsActive', isDispatchActive)
+exports('AreCommandsBound', function() return commandsBound end)
 exports('SubmitCall', handleDispatchCall)

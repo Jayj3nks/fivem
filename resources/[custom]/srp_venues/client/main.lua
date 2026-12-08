@@ -4,6 +4,7 @@
 local streamerMuted = false
 local knownDjStates = {}
 local createdBlips = {}
+local createdZones = {}
 
 local function hasXsound()
     return GetResourceState('xsound') == 'started'
@@ -130,9 +131,23 @@ local function openChartsMenu()
         return
     end
     local options = {}
+    local pending = tonumber(data.pendingRoyalties) or 0
+    if pending > 0 then
+        options[#options + 1] = {
+            title = ('Claim Pending Royalties — $%d'):format(pending),
+            description = 'Fan tips earned while you were offline. Click to deposit to your bank!',
+            icon = 'money-bill-wave',
+            iconColor = '#40c057',
+            onSelect = function()
+                local cr = lib.callback.await('srp_venues:claimRoyalties', false)
+                lib.notify({ title = 'Music Royalties', description = cr and cr.message or 'Done', type = cr and cr.ok and 'success' or 'error' })
+                openChartsMenu()
+            end,
+        }
+    end
     local tracks = data.tracks or {}
     if #tracks == 0 then
-        options[1] = { title = 'No tracks released yet!', description = 'Visit Record A Studios (/venues) to drop the first single.', icon = 'record-vinyl', readOnly = true }
+        options[#options + 1] = { title = 'No tracks released yet!', description = 'Visit Record A Studios (/venues) to drop the first single.', icon = 'record-vinyl', readOnly = true }
     else
         for i = 1, #tracks do
             local t = tracks[i]
@@ -214,22 +229,24 @@ CreateThread(function()
         createdBlips[#createdBlips + 1] = b
 
         if #v.menu > 0 then
-            exports.ox_target:addSphereZone({
+            local zid = exports.ox_target:addSphereZone({
                 coords = v.coords,
                 radius = 2.6,
                 options = {
                     { name = 'srp_vmenu_' .. v.id, icon = 'fa-solid fa-utensils', label = 'Open ' .. v.label .. ' Menu', onSelect = function() openVenueMenu(v) end },
                 },
             })
+            if zid then createdZones[#createdZones + 1] = zid end
         end
         if v.djBooth then
-            exports.ox_target:addSphereZone({
+            local dzid = exports.ox_target:addSphereZone({
                 coords = v.djBooth.coords,
                 radius = 2.4,
                 options = {
                     { name = 'srp_vdj_' .. v.id, icon = 'fa-solid fa-compact-disc', label = 'Use DJ Booth', onSelect = function() openDjMenu(v) end },
                 },
             })
+            if dzid then createdZones[#createdZones + 1] = dzid end
         end
     end
 
@@ -245,13 +262,14 @@ CreateThread(function()
         EndTextCommandSetBlipName(b)
         createdBlips[#createdBlips + 1] = b
 
-        exports.ox_target:addSphereZone({
+        local szid = exports.ox_target:addSphereZone({
             coords = s.coords,
             radius = 2.8,
             options = {
                 { name = 'srp_studio_' .. s.id, icon = 'fa-solid fa-microphone', label = 'Record a Track ($' .. SRPVenuesConfig.studioSessionFee .. ')', onSelect = function() openStudioMenu(s) end },
             },
         })
+        if szid then createdZones[#createdZones + 1] = szid end
     end
 
     local states = lib.callback.await('srp_venues:getDjStates', false)
@@ -263,14 +281,45 @@ CreateThread(function()
     end
 end)
 
+local function openInvoiceDialog()
+    local inp = lib.inputDialog('Send Business Invoice', {
+        { type = 'number', label = 'Customer Server ID', required = true, min = 1 },
+        { type = 'number', label = ('Amount ($1–$%d)'):format(SRPVenuesConfig.invoiceMaxAmount or 25000), required = true, min = 1, max = SRPVenuesConfig.invoiceMaxAmount or 25000 },
+        { type = 'input', label = 'Reason / Service', placeholder = 'VIP table, engine repair, legal retainer...', required = true, min = 3, max = 90 },
+        { type = 'checkbox', label = 'Deposit to on-duty business society account (if eligible)', checked = true },
+    })
+    if not inp then return end
+    local res = lib.callback.await('srp_venues:sendInvoice', false, inp[1], inp[2], inp[3], inp[4] == true)
+    lib.notify({ title = 'Invoice', description = res and res.message or 'Done', type = res and res.ok and 'success' or 'error' })
+end
+
+RegisterNetEvent('srp_venues:client:invoicePrompt', function(inv)
+    if type(inv) ~= 'table' or not inv.id then return end
+    local dest = inv.societyJob and (' (' .. inv.societyJob .. ' business account)') or ''
+    local choice = lib.alertDialog({
+        header = ('Invoice #%d — $%d'):format(inv.id, inv.amount or 0),
+        content = ('From: **%s**%s\n\nReason: %s\n\nAccept and pay now?'):format(tostring(inv.fromName), dest, tostring(inv.reason)),
+        centered = true,
+        cancel = true,
+        labels = { confirm = 'Pay $' .. tostring(inv.amount or 0), cancel = 'Decline' },
+    })
+    local res = lib.callback.await('srp_venues:respondInvoice', false, inv.id, choice == 'confirm')
+    lib.notify({ title = 'Invoice', description = res and res.message or 'Done', type = (res and res.ok and res.paid) and 'success' or 'inform' })
+end)
+
 RegisterCommand(SRPVenuesConfig.directoryCommand, openDirectory, false)
 RegisterCommand(SRPVenuesConfig.chartsCommand, openChartsMenu, false)
+RegisterCommand(SRPVenuesConfig.invoiceCommand, openInvoiceDialog, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPVenuesConfig.directoryCommand, 'GPS guide for restaurants, cafes, nightclubs, DJ stages & recording studios')
-TriggerEvent('chat:addSuggestion', '/' .. SRPVenuesConfig.chartsCommand, 'View the Top 20 player-made music charts & tip artists')
+TriggerEvent('chat:addSuggestion', '/' .. SRPVenuesConfig.chartsCommand, 'View the Top 20 player-made music charts, tip artists & claim offline royalties')
+TriggerEvent('chat:addSuggestion', '/' .. SRPVenuesConfig.invoiceCommand, 'Send a mutual-consent business invoice to a nearby player')
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     for vid in pairs(knownDjStates) do applyDjAudio(vid, nil) end
+    for i = 1, #createdZones do
+        pcall(function() exports.ox_target:removeZone(createdZones[i]) end)
+    end
     for i = 1, #createdBlips do
         if DoesBlipExist(createdBlips[i]) then RemoveBlip(createdBlips[i]) end
     end

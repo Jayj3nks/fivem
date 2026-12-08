@@ -21,7 +21,7 @@ SRPProfiles = {
         knbCadTrialEnabled = false,    -- P1 ONLY (disposable DB trial first!)
         customEupStreaming = false,    -- Outside free launch scope (requires Element Club Argentum+)
         musicIndustry = true,          -- Recording studios, track catalog, royalty charts (toggle via ConVar)
-        civicReputation = false,       -- Optional future hypothesis
+        civicReputation = true,        -- Positive civic actions + subtle capped Good Samaritan rebates (srp_civic_rep)
         telemetryEnabled = true,       -- srp_telemetry faucet/sink & retention logging
     },
 
@@ -29,16 +29,18 @@ SRPProfiles = {
         -- Evidence-backed starting default: rewarding progression without excessive grind.
         balanced_community = {
             economy = {
+                -- Synced into upstream qbx_core/config/server.lua & qbx_truckerjob via deploy/apply-vps-tuning.py:
                 starterCash = 2500,
                 starterBank = 12500,
+                taxRatePercent = 6.0,
+                paycheckIntervalMinutes = 15,
+                -- Read live at runtime by custom srp_* modules:
                 legalPayMultiplier = 1.00,
                 coopBonusMultiplier = 1.25, -- Trial ONLY on eligible co-op job completions
                 essentialCostMultiplier = 1.00,
                 vehiclePriceMultiplier = 1.00,
                 housingRentMultiplier = 1.00,
                 crimeRewardMultiplier = 1.35,
-                taxRatePercent = 6.0,
-                paycheckIntervalMinutes = 15,
                 skillXpMultiplier = 1.00,
             },
             crime = {
@@ -46,6 +48,8 @@ SRPProfiles = {
                 weaponScarcity = 'moderate', -- 'low' | 'moderate' | 'high'
                 ammoCraftCostMultiplier = 1.00,
                 minPolice = {
+                    boostLow = 0,  -- D/C starter boosting contracts playable even during low-pop hours
+                    boostHigh = 1, -- B/A high-tier boosting contracts
                     store = 1,
                     house = 1,
                     truck = 2,
@@ -83,6 +87,8 @@ SRPProfiles = {
                 weaponScarcity = 'high',
                 ammoCraftCostMultiplier = 2.00,
                 minPolice = {
+                    boostLow = 1,
+                    boostHigh = 2,
                     store = 2,
                     house = 2,
                     truck = 3,
@@ -120,6 +126,8 @@ SRPProfiles = {
                 weaponScarcity = 'low',
                 ammoCraftCostMultiplier = 0.75,
                 minPolice = {
+                    boostLow = 0,
+                    boostHigh = 0,
                     store = 0,
                     house = 1,
                     truck = 1,

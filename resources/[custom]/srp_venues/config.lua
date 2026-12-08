@@ -4,6 +4,28 @@ SRPVenuesConfig = {
     directoryCommand = 'venues',
     chartsCommand = 'charts',
     streamerCommand = 'streamer',
+    invoiceCommand = 'invoice',
+
+    -- Mutual-consent player-to-player business billing (/invoice)
+    invoiceMaxAmount = 25000,
+    invoiceMaxDistance = 14.0,
+    invoiceExpireMs = 60000,
+    societyJobs = {
+        mechanic = true,
+        cardealer = true,
+        realestate = true,
+        taxi = true,
+        vineyard = true,
+        hotdog = true,
+        ambulance = true,
+        fire = true,
+        police = true,
+        bcso = true,
+        sasp = true,
+        lawyer = true,
+        judge = true,
+        reporter = true,
+    },
 
     -- Music studio fee & fan tip royalties (feature-gated by srp_config 'musicIndustry')
     studioSessionFee = 250,

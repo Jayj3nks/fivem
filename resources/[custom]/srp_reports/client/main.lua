@@ -5,7 +5,7 @@ local function openReportDialog(prefillText)
     for i = 1, #SRPReportsConfig.categories do
         catOptions[#catOptions + 1] = SRPReportsConfig.categories[i]
     end
-    local input = lib.inputDialog('Submit Staff Report', {
+    local input = lib.inputDialog('Submit Support Ticket', {
         { type = 'select', label = 'Category', options = catOptions, default = 'general', required = true },
         {
             type = 'textarea',
@@ -20,8 +20,8 @@ local function openReportDialog(prefillText)
 
     local res = lib.callback.await('srp_reports:create', false, input[1], input[2])
     lib.notify({
-        title = (res and res.ok) and 'Report Sent' or 'Report Failed',
-        description = (res and res.message) or 'Could not send report.',
+        title = (res and res.ok) and 'Ticket Sent' or 'Ticket Failed',
+        description = (res and res.message) or 'Could not send ticket.',
         type = (res and res.ok) and 'success' or 'error',
     })
 end
@@ -91,7 +91,7 @@ local function openStaffReportsMenu()
 
     lib.registerContext({
         id = 'srp_reports_queue',
-        title = ('Active Staff Reports (%d)'):format(#rows),
+        title = ('Active Support Tickets (%d)'):format(#rows),
         options = options,
     })
     lib.showContext('srp_reports_queue')
@@ -102,8 +102,8 @@ RegisterCommand(SRPReportsConfig.reportCommand, function(_, args)
     if #joined >= (SRPReportsConfig.minMessageLength or 8) then
         local res = lib.callback.await('srp_reports:create', false, 'general', joined)
         lib.notify({
-            title = (res and res.ok) and 'Report Sent' or 'Report Failed',
-            description = (res and res.message) or 'Could not send report.',
+            title = (res and res.ok) and 'Ticket Sent' or 'Ticket Failed',
+            description = (res and res.message) or 'Could not send ticket.',
             type = (res and res.ok) and 'success' or 'error',
         })
     else
@@ -115,7 +115,7 @@ RegisterCommand(SRPReportsConfig.adminCommand, function()
     openStaffReportsMenu()
 end, false)
 
-TriggerEvent('chat:addSuggestion', '/' .. SRPReportsConfig.reportCommand, 'Submit a report to server staff (logged)', {
+TriggerEvent('chat:addSuggestion', '/' .. SRPReportsConfig.reportCommand, 'Submit a support ticket to server staff (logged)', {
     { name = 'details', help = 'Optional quick description (leave blank for dialog)' },
 })
-TriggerEvent('chat:addSuggestion', '/' .. SRPReportsConfig.adminCommand, 'Staff only: view, claim, and close player reports')
+TriggerEvent('chat:addSuggestion', '/' .. SRPReportsConfig.adminCommand, 'Staff only: view, claim, and close player support tickets')
