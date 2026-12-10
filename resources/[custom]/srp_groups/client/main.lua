@@ -100,5 +100,45 @@ local function openCrewMenu()
     lib.showContext('srp_groups_menu')
 end
 
+local function openEndShiftMenu()
+    lib.registerContext({
+        id = 'srp_groups_endshift_menu',
+        title = 'End Work Shift',
+        options = {
+            {
+                title = 'Cancel Route & Return Work Vehicle',
+                description = 'Clears active starter-job route/waypoints and despawns your spawned work vehicle while keeping your job. Return at the depot first to claim pending paychecks or deposits.',
+                icon = 'truck-arrow-right',
+                iconColor = '#fcc419',
+                onSelect = function()
+                    local res = lib.callback.await('srp_groups:endShift', false, false)
+                    lib.notify({
+                        title = 'End Shift',
+                        description = res and res.message or 'Shift cleared.',
+                        type = res and res.ok and 'success' or 'error',
+                    })
+                end,
+            },
+            {
+                title = 'End Shift & Go Unemployed',
+                description = 'Cancels your active route, despawns your starter work vehicle, and resets your job to Unemployed.',
+                icon = 'right-from-bracket',
+                iconColor = '#fa5252',
+                onSelect = function()
+                    local res = lib.callback.await('srp_groups:endShift', false, true)
+                    lib.notify({
+                        title = 'End Shift',
+                        description = res and res.message or 'Shift ended.',
+                        type = res and res.ok and 'success' or 'error',
+                    })
+                end,
+            },
+        },
+    })
+    lib.showContext('srp_groups_endshift_menu')
+end
+
 RegisterCommand(SRPGroupsConfig.command, openCrewMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPGroupsConfig.command, 'Create or manage a co-op crew (1.25x payout bonus near crewmates)')
+RegisterCommand('endshift', openEndShiftMenu, false)
+TriggerEvent('chat:addSuggestion', '/endshift', 'Cancel an active starter job route, despawn your work vehicle, or leave your job')

@@ -55,6 +55,12 @@ local function computePrice(basePrice)
     return math.max(1, math.floor((basePrice * mult) + 0.5))
 end
 
+local function computeRefund(paidPrice)
+    local ratio = SRPRentalsConfig.refundRatio or 0.40
+    if type(ratio) ~= 'number' or ratio ~= ratio or ratio < 0 then ratio = 0.40 end
+    return math.max(0, math.floor((paidPrice * ratio) + 0.5))
+end
+
 local function generatePlate()
     return ('RNT%05d'):format(math.random(10000, 99999))
 end
@@ -100,14 +106,14 @@ lib.callback.register('srp_rentals:getState', function(source)
             model = v.model,
             label = v.label,
             price = price,
-            refund = math.floor(price * (SRPRentalsConfig.refundRatio or 0.40)),
+            refund = computeRefund(price),
             icon = v.icon,
             desc = v.desc,
         }
     end
     return {
         hasRental = r ~= nil,
-        rental = r and { model = r.model, label = r.label, plate = r.plate, refund = math.floor(r.paidPrice * (SRPRentalsConfig.refundRatio or 0.40)) } or nil,
+        rental = r and { model = r.model, label = r.label, plate = r.plate, refund = computeRefund(r.paidPrice) } or nil,
         catalog = catalog,
     }
 end)
@@ -183,7 +189,7 @@ lib.callback.register('srp_rentals:rent', function(source, kioskId, model)
         pcall(function() exports.srp_telemetry:LogSink('rental_' .. cleanModel, price, cid) end)
     end
 
-    local refundEst = math.floor(price * (SRPRentalsConfig.refundRatio or 0.40))
+    local refundEst = computeRefund(price)
     return {
         ok = true,
         plate = plate,
@@ -213,7 +219,7 @@ lib.callback.register('srp_rentals:returnVehicle', function(source)
         if dist > (SRPRentalsConfig.returnVehicleMaxDist or 28.0) then
             return { ok = false, message = 'Park your rental closer to the kiosk to return it.' }
         end
-        refunded = math.floor(r.paidPrice * (SRPRentalsConfig.refundRatio or 0.40))
+        refunded = computeRefund(r.paidPrice)
         safeDeleteVehicle(r.entity)
     end
 

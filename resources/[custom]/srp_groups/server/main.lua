@@ -245,6 +245,54 @@ lib.callback.register('srp_groups:kick', function(source, rawTargetId)
     return { ok = true, message = 'Member removed.' }
 end)
 
+local STARTER_JOB_RESOURCES = {
+    { resource = 'qbx_busjob', label = 'bus' },
+    { resource = 'qbx_truckerjob', label = 'trucker' },
+    { resource = 'qbx_garbagejob', label = 'garbage' },
+    { resource = 'qbx_taxijob', label = 'taxi' },
+}
+
+lib.callback.register('srp_groups:endShift', function(source, quitJob)
+    if not exports.srp_security:CheckRateLimit(source, 'groups:action') then
+        return { ok = false, message = 'Slow down a moment.' }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not player.PlayerData then
+        return { ok = false, message = 'Character not loaded.' }
+    end
+
+    local cleared = {}
+    for i = 1, #STARTER_JOB_RESOURCES do
+        local entry = STARTER_JOB_RESOURCES[i]
+        if type(GetResourceState) == 'function' and GetResourceState(entry.resource) == 'started' then
+            local ok, removed = pcall(function()
+                return exports[entry.resource]:EndShift(source)
+            end)
+            if ok and removed then
+                cleared[#cleared + 1] = entry.label
+            end
+        end
+    end
+
+    local switchedUnemployed = false
+    if quitJob == true then
+        local curJob = player.PlayerData.job and player.PlayerData.job.name
+        if curJob and curJob ~= 'unemployed' and type(player.Functions.SetJob) == 'function' then
+            player.Functions.SetJob('unemployed', 0)
+            switchedUnemployed = true
+        end
+    end
+
+    if #cleared > 0 and switchedUnemployed then
+        return { ok = true, message = ('Ended %s shift, returned vehicle, and switched to Unemployed.'):format(table.concat(cleared, '/')) }
+    elseif #cleared > 0 then
+        return { ok = true, message = ('Ended %s shift and returned your work vehicle.'):format(table.concat(cleared, '/')) }
+    elseif switchedUnemployed then
+        return { ok = true, message = 'Switched your job to Unemployed.' }
+    end
+    return { ok = true, message = 'Cleared active starter-job waypoints (no spawned work vehicle found).' }
+end)
+
 AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
     local s = tonumber(src)
     if not s then return end

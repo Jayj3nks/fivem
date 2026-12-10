@@ -86,17 +86,24 @@ SRPOnboardingConfig = {
         },
     },
 
-    -- Verified default keybind quick-reference displayed by /keys (matches staged Qbox/ox/NPWD defaults)
+    -- Verified default keybind quick-reference displayed by /keys (matches live Qbox/ox/NPWD/Scully config)
     keybinds = {
-        { key = 'TAB', action = 'Open inventory (ox_inventory)' },
+        { key = 'TAB', action = 'Open personal inventory (ox_inventory)' },
+        { key = 'K', action = 'Open trunk / glovebox / nearby secondary inventory (ox_inventory)' },
+        { key = 'F6', action = 'Peek inventory hotbar (keys 1-5 equip slots directly)' },
         { key = 'LEFT ALT', action = 'Interact / Third-Eye target (ox_target)' },
-        { key = 'M  (or /phone)', action = 'Open smartphone (NPWD 3.16.0 — requires phone item)' },
-        { key = 'F1', action = 'Open radial menu (qbx_radialmenu)' },
+        { key = 'M  (or /phone)', action = 'Open smartphone (NPWD — requires phone item)' },
+        { key = 'F1 / Z', action = 'Open radial menu (qbx_radialmenu / ox_lib)' },
+        { key = 'I', action = 'Open HUD customization menu (qbx_hud)' },
+        { key = 'LEFT CTRL', action = 'Crouch / stance (scully_emotemenu)' },
+        { key = 'F5  (or /em)', action = 'Open emote menu (X cancels emote)' },
         { key = 'GRAVE (`)', action = 'Cycle voice range: Whisper / Normal / Shout (pma-voice)' },
         { key = 'CAPS LOCK', action = 'Radio push-to-talk (mm_radio)' },
         { key = 'N', action = 'Proximity voice push-to-talk (FiveM Voice Chat settings)' },
-        { key = 'B', action = 'Toggle seatbelt (qbx_seatbelt)' },
+        { key = 'G', action = 'Toggle vehicle engine (qbx_vehiclekeys, driver seat)' },
+        { key = 'H', action = 'Search for keys (driver seat) / Hands up (on foot)' },
+        { key = 'B', action = 'Toggle seatbelt (in vehicle) / Point finger (on foot)' },
         { key = 'L', action = 'Lock / unlock owned vehicle (qbx_vehiclekeys)' },
-        { key = 'T', action = 'Chat: /guide /keys /rentals /crew /skills /activities /venues /charts /invoice /arcade /sports /events /family /docket /boost /turfs /civic /ticket /streamer' },
+        { key = 'T', action = 'Chat: /endshift /guide /keys /rentals /crew /skills /activities /venues /charts /invoice /arcade /sports /events /family /docket /boost /turfs /civic /ticket /streamer' },
     },
 }

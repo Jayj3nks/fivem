@@ -200,7 +200,45 @@ end, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPOnboardingConfig.guideCommand, 'Open the starter city guide and waypoints')
 TriggerEvent('chat:addSuggestion', '/' .. SRPOnboardingConfig.keysCommand, 'View common server keybinds')
 
+-- Sync Qbox cash/bank balances into GTA's pause-menu header stats (0.00 ms idle, event-driven).
+local function syncPauseMenuMoney(money)
+    if type(money) ~= 'table' then
+        local ok, pd = pcall(function()
+            return exports.qbx_core:GetPlayerData()
+        end)
+        money = (ok and type(pd) == 'table') and pd.money or nil
+    end
+    local cash = math.floor(tonumber(money and money.cash) or 0)
+    local bank = math.floor(tonumber(money and money.bank) or 0)
+    if cash < 0 then cash = 0 elseif cash > 2147483647 then cash = 2147483647 end
+    if bank < 0 then bank = 0 elseif bank > 2147483647 then bank = 2147483647 end
+    if type(StatSetInt) == 'function' then
+        StatSetInt(joaat('MPPLY_LAST_MP_CHAR'), 0, true)
+        StatSetInt(joaat('MP0_WALLET_BALANCE'), cash, true)
+        StatSetInt(joaat('MP1_WALLET_BALANCE'), cash, true)
+        StatSetInt(joaat('BANK_BALANCE'), bank, true)
+    end
+end
+
+RegisterNetEvent('QBCore:Player:SetPlayerData', function(playerData)
+    if type(playerData) == 'table' and type(playerData.money) == 'table' then
+        syncPauseMenuMoney(playerData.money)
+    end
+end)
+
+RegisterNetEvent('QBCore:Client:OnMoneyChange', function()
+    syncPauseMenuMoney(nil)
+end)
+
+AddEventHandler('onClientResourceStart', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    SetTimeout(1000, function()
+        syncPauseMenuMoney(nil)
+    end)
+end)
+
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
+    syncPauseMenuMoney(nil)
     if promptedThisSession then
         return
     end
@@ -252,4 +290,5 @@ end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     promptedThisSession = false
+    syncPauseMenuMoney({ cash = 0, bank = 0 })
 end)

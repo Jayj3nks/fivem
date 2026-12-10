@@ -1143,6 +1143,14 @@ assertTrue(bld.ok and bld.qty >= 1, 'immediate retry succeeds because full inven
 -- Character unload removes crew membership
 for _, fn in ipairs(mockEvents['QBCore:Server:OnPlayerUnload'] or {}) do fn(51) end
 assertEq(exports.srp_groups:GetGroup(51), nil, 'OnPlayerUnload cleans up player crew membership')
+mockResourceStates['qbx_busjob'] = 'started'
+exports.qbx_busjob = { EndShift = function() return true end }
+local esKeep = mockCallbacks['srp_groups:endShift'](50, false)
+assertTrue(esKeep.ok and esKeep.message:find('bus', 1, true) ~= nil, 'endShift clears active starter job without error')
+exports.qbx_busjob = nil
+mockResourceStates['qbx_busjob'] = nil
+local esIdle = mockCallbacks['srp_groups:endShift'](50, false)
+assertTrue(esIdle.ok, 'endShift succeeds cleanly with no active work vehicle')
 
 -- ============================================================================
 -- 10. srp_civic_rep tests
