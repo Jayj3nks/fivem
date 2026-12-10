@@ -71,6 +71,8 @@ def lint_custom_resources() -> list[str]:
         return []
 
     found_resources: list[str] = []
+    server_only_resources: set[str] = set()
+    declared_deps: dict[str, list[str]] = {}
     cmd_owners: dict[str, list[str]] = {}
 
     for res_dir in sorted(p for p in CUSTOM_DIR.iterdir() if p.is_dir()):
@@ -84,6 +86,12 @@ def lint_custom_resources() -> list[str]:
         if not manifest.is_file():
             errors.append(f"Missing fxmanifest.lua in {res_dir.name}")
             continue
+
+        m_text_raw = manifest.read_text(encoding="utf-8")
+        if re.search(r"^\s*server_only\s+['\"]yes['\"]", m_text_raw, re.M):
+            server_only_resources.add(res_dir.name)
+        for dep_match in re.finditer(r"\bdependencies\s*\{([^}]*)\}", m_text_raw, re.S):
+            declared_deps.setdefault(res_dir.name, []).extend(re.findall(r"['\"]([^'\"]+)['\"]", dep_match.group(1)))
 
         # Check every file path inside resource is strictly lowercase
         for f in res_dir.rglob("*"):
@@ -147,6 +155,17 @@ def lint_custom_resources() -> list[str]:
     for cmd, owners in sorted(cmd_owners.items()):
         if len(owners) > 1:
             errors.append(f"Duplicate custom command /{cmd} declared across: {', '.join(owners)}")
+
+    # Client-bearing resources must never declare a server_only 'yes' resource in dependencies {},
+    # otherwise FiveM clients abort connection with "Could not find dependency <name>".
+    for res_name, deps in sorted(declared_deps.items()):
+        if res_name in server_only_resources:
+            continue
+        for dep in deps:
+            if dep in server_only_resources:
+                errors.append(
+                    f"{res_name}/fxmanifest.lua declares server_only dependency '{dep}' (breaks FiveM client connect)"
+                )
 
     return found_resources
 

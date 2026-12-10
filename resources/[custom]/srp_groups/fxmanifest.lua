@@ -26,5 +26,4 @@ dependencies {
     'ox_lib',
     'qbx_core',
     'srp_config',
-    'srp_security',
 }

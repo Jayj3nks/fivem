@@ -32,5 +32,4 @@ dependencies {
     'ox_lib',
     'ox_target',
     'qbx_core',
-    'srp_security',
 }

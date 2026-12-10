@@ -28,7 +28,6 @@ dependencies {
     'ox_target',
     'qbx_core',
     'srp_config',
-    'srp_security',
     'srp_skills',
     'srp_groups',
 }

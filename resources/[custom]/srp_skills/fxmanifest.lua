@@ -28,5 +28,4 @@ dependencies {
     'oxmysql',
     'qbx_core',
     'srp_config',
-    'srp_security',
 }

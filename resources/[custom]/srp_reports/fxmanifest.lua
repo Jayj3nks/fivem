@@ -27,5 +27,4 @@ dependencies {
     'ox_lib',
     'oxmysql',
     'qbx_core',
-    'srp_security',
 }

@@ -30,6 +30,5 @@ dependencies {
     'qbx_core',
     'qbx_vehiclekeys',
     'srp_config',
-    'srp_security',
     'srp_skills',
 }
