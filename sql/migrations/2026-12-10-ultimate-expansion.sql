@@ -369,6 +369,8 @@ CREATE TABLE IF NOT EXISTS `srp_motorsport_trials` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `track_id` VARCHAR(32) NOT NULL,
     `vehicle_class` VARCHAR(4) NOT NULL,
+    `model_name` VARCHAR(48) NOT NULL DEFAULT '',
+    `day_key` VARCHAR(16) NOT NULL DEFAULT '',
     `citizenid` VARCHAR(50) NOT NULL,
     `driver_name` VARCHAR(80) NOT NULL,
     `elapsed_ms` INT UNSIGNED NOT NULL,
@@ -376,4 +378,7 @@ CREATE TABLE IF NOT EXISTS `srp_motorsport_trials` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `srp_motorsport_trials` ADD COLUMN IF NOT EXISTS `model_name` VARCHAR(48) NOT NULL DEFAULT '';
+ALTER TABLE `srp_motorsport_trials` ADD COLUMN IF NOT EXISTS `day_key` VARCHAR(16) NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS `idx_srp_ms_trial_top` ON `srp_motorsport_trials` (`track_id`, `vehicle_class`, `elapsed_ms`);
+CREATE INDEX IF NOT EXISTS `idx_srp_ms_trial_day` ON `srp_motorsport_trials` (`citizenid`, `track_id`, `day_key`);
