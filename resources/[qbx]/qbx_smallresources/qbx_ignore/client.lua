@@ -1,10 +1,20 @@
 local config = require 'qbx_ignore.config'
+local servicesConfig = lib.load('qbx_disableservices.config')
+local aiPoliceScenarios = {}
+if servicesConfig and servicesConfig.aiPoliceFallback and servicesConfig.aiPoliceFallback.scenarioTypes then
+    for i = 1, #servicesConfig.aiPoliceFallback.scenarioTypes do
+        aiPoliceScenarios[servicesConfig.aiPoliceFallback.scenarioTypes[i]] = true
+    end
+end
 
 ---@TODO test if this needs to be called in a loop
 CreateThread(function()
     while true do
+        local aiPoliceEnabled = GlobalState.aiPoliceEnabled == true
         for _, sctyp in next, config.blacklisted.scenarioTypes do
-            SetScenarioTypeEnabled(sctyp, false)
+            if not (aiPoliceEnabled and aiPoliceScenarios[sctyp]) then
+                SetScenarioTypeEnabled(sctyp, false)
+            end
         end
         for _, scmdl in next, config.blacklisted.suppressedModels do
             SetVehicleModelIsSuppressed(joaat(scmdl), true)
@@ -26,11 +36,12 @@ CreateThread(function() -- all these should only need to be called once
     if config.disable.ambience then
         StartAudioScene('CHARACTER_CHANGE_IN_SKY_SCENE')
     end
-    SetAudioFlag('PoliceScannerDisabled', true)
+    local aiPoliceEnabled = GlobalState.aiPoliceEnabled == true
+    SetAudioFlag('PoliceScannerDisabled', not aiPoliceEnabled)
     SetGarbageTrucks(false)
-    SetCreateRandomCops(false)
-    SetCreateRandomCopsNotOnScenarios(false)
-    SetCreateRandomCopsOnScenarios(false)
+    SetCreateRandomCops(aiPoliceEnabled)
+    SetCreateRandomCopsNotOnScenarios(aiPoliceEnabled)
+    SetCreateRandomCopsOnScenarios(aiPoliceEnabled)
     DistantCopCarSirens(false)
     SetFarDrawVehicles(false)
     RemoveVehiclesFromGeneratorsInArea(335.2616 - 300.0, -1432.455 - 300.0, 46.51 - 300.0, 335.2616 + 300.0, -1432.455 + 300.0, 46.51 + 300.0) -- central los santos medical center
