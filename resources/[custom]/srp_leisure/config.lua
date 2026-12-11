@@ -30,9 +30,9 @@ SRPLeisureConfig = {
     },
 
     games = {
-        snake = { label = 'Neon Snake', maxScore = 5000 },
-        reflex = { label = 'Reflex Target', maxScore = 400 },
-        memory = { label = 'Memory Flash', maxScore = 2500 },
+        snake = { label = 'Neon Snake', maxScore = 5000, minDurationMs = 3000, maxScorePerSec = 120 },
+        reflex = { label = 'Reflex Target', maxScore = 400, minDurationMs = 2500, maxScorePerSec = 25 },
+        memory = { label = 'Memory Flash', maxScore = 2500, minDurationMs = 3000, maxScorePerSec = 85 },
     },
 
     arcadeLocations = {

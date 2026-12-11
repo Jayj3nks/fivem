@@ -4,6 +4,7 @@ local arcadeBlips = {}
 local arcadeZones = {}
 local eventBlips = {}
 local nuiOpen = false
+local activeArcadeToken = nil
 
 local function rebuildEventBlips(events)
     for i = #eventBlips, 1, -1 do
@@ -32,6 +33,7 @@ RegisterNetEvent('srp_leisure:client:syncEvents', rebuildEventBlips)
 local function closeArcadeNui()
     if not nuiOpen then return end
     nuiOpen = false
+    activeArcadeToken = nil
     SetNuiFocus(false, false)
     SendNUIMessage({ action = 'close' })
 end
@@ -43,7 +45,9 @@ end)
 
 RegisterNUICallback('submitScore', function(data, cb)
     if type(data) == 'table' and data.gameId and data.score then
-        local res = lib.callback.await('srp_leisure:submitScore', false, data.gameId, data.score)
+        local tok = activeArcadeToken
+        activeArcadeToken = nil
+        local res = lib.callback.await('srp_leisure:submitScore', false, data.gameId, data.score, tok)
         local board = lib.callback.await('srp_leisure:getLeaderboard', false, data.gameId)
         cb({ ok = res and res.ok == true, leaderboard = board or {} })
     else
@@ -58,6 +62,7 @@ local function launchGame(gameId)
         return
     end
     local board = lib.callback.await('srp_leisure:getLeaderboard', false, gameId) or {}
+    activeArcadeToken = res.sessionToken
     nuiOpen = true
     SetNuiFocus(true, true)
     SendNUIMessage({

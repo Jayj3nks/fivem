@@ -1,6 +1,7 @@
 -- Server-authoritative arcade sessions/leaderboards + community events / car meets.
 
-local activeArcadeSessions = {} -- [src] = { gameId, startedAt }
+local activeArcadeSessions = {} -- [src] = { gameId, startedAt, token }
+local arcadeTokenSeq = 0
 local activeEvents = {}         -- [eventId] = { id, title, desc, category, sprite, color, hostName, hostSrc, coords, rsvps = { [cid]=true }, createdAt }
 local nextEventId = 1
 local activeSeason = 'none'
@@ -112,13 +113,23 @@ lib.callback.register('srp_leisure:startArcade', function(source, gameId)
         end
     end
 
-    activeArcadeSessions[source] = { gameId = cleanGame, startedAt = GetGameTimer() }
-    return { ok = true, gameId = cleanGame, label = gdef.label, fee = fee }
+    arcadeTokenSeq = arcadeTokenSeq + 1
+    local startedAt = GetGameTimer()
+    local token = ('arc_%d_%d_%d'):format(source, startedAt, arcadeTokenSeq)
+    activeArcadeSessions[source] = { gameId = cleanGame, startedAt = startedAt, token = token }
+    return {
+        ok = true,
+        gameId = cleanGame,
+        label = gdef.label,
+        fee = fee,
+        sessionToken = token,
+        minDurationMs = gdef.minDurationMs or 3000,
+    }
 end)
 
-lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawScore)
+lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawScore, rawToken)
     if not exports.srp_security:CheckRateLimit(source, 'leisure:arcade_score') then
-        return { ok = false }
+        return { ok = false, message = 'Rate limited.' }
     end
     local sess = activeArcadeSessions[source]
     activeArcadeSessions[source] = nil
@@ -126,13 +137,31 @@ lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawSco
         exports.srp_security:RecordViolation(source, 'arcade_no_active_session', { gameId = tostring(gameId) }, 'warn')
         return { ok = false, message = 'No active arcade session.' }
     end
+    if type(rawToken) ~= 'string' or rawToken ~= sess.token then
+        exports.srp_security:RecordViolation(source, 'arcade_invalid_token', { gameId = tostring(gameId) }, 'high')
+        return { ok = false, message = 'Invalid or missing session token.' }
+    end
 
     local gdef = SRPLeisureConfig.games[gameId]
     if not gdef then return { ok = false } end
 
+    local elapsedMs = GetGameTimer() - (sess.startedAt or 0)
+    local minMs = gdef.minDurationMs or 3000
+    if elapsedMs < minMs then
+        exports.srp_security:RecordViolation(source, 'arcade_score_too_fast', { gameId = gameId, elapsedMs = elapsedMs, minMs = minMs }, 'high')
+        return { ok = false, message = 'Session duration too short to verify score.' }
+    end
+
     local okScore, score = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawScore) or 0), gdef.maxScore)
     if not okScore then
         return { ok = false, message = 'Score not recorded.' }
+    end
+
+    local maxPerSec = gdef.maxScorePerSec or 120
+    local plausibleCap = math.ceil((elapsedMs / 1000.0) * maxPerSec)
+    if score > plausibleCap then
+        exports.srp_security:RecordViolation(source, 'arcade_score_rate_implausible', { gameId = gameId, score = score, elapsedMs = elapsedMs, cap = plausibleCap }, 'high')
+        return { ok = false, message = 'Score rate exceeded plausibility limit.' }
     end
 
     local player = exports.qbx_core:GetPlayer(source)
@@ -142,7 +171,7 @@ lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawSco
         'INSERT INTO `srp_arcade_scores` (`game_id`, `citizenid`, `player_name`, `score`) VALUES (?, ?, ?, ?)',
         { gameId, player.PlayerData.citizenid, getCharName(player, source), score }
     )
-    return { ok = true, score = score }
+    return { ok = true, score = score, verified = true, elapsedMs = elapsedMs }
 end)
 
 lib.callback.register('srp_leisure:getLeaderboard', function(_, gameId)
