@@ -259,12 +259,129 @@ local function openSeasonalMenu()
     lib.showContext('srp_seasonal_menu')
 end
 
+local function openCalendarMenu()
+    local data = lib.callback.await('srp_leisure:getCalendar', false)
+    if not data or not data.enabled then
+        lib.notify({
+            title = 'City Calendar',
+            description = (data and data.message) or 'Scheduled city calendar is currently disabled.',
+            type = 'inform',
+        })
+        return
+    end
+    local options = {
+        {
+            title = 'Schedule Upcoming Event Here',
+            description = 'Adds an entry to the unified MariaDB city calendar at your position.',
+            icon = 'calendar-plus',
+            onSelect = function()
+                local catOpts = {}
+                for i = 1, #(SRPLeisureConfig.scheduledCategories or {}) do
+                    local c = SRPLeisureConfig.scheduledCategories[i]
+                    if not c.adminOnly or data.isAdmin then
+                        catOpts[#catOpts + 1] = { value = c.value, label = c.label }
+                    end
+                end
+                local fields = {
+                    { type = 'input', label = 'Title (blank uses City Cup template)', max = 60, required = false },
+                    { type = 'select', label = 'Category', options = catOpts, default = 'carmeet', required = true },
+                    { type = 'input', label = 'Scheduled Time', placeholder = 'Saturday 8:00 PM EST', min = 3, max = 44, required = true },
+                    { type = 'textarea', label = 'Details', placeholder = 'Route, rules, or gathering notes.', max = 210, required = false },
+                }
+                if data.isAdmin then
+                    local wOpts = { { value = '', label = 'None (Keep live weather)' } }
+                    for wk, wv in pairs(SRPLeisureConfig.drillWeatherPresets or {}) do
+                        wOpts[#wOpts + 1] = { value = wk, label = wv.label }
+                    end
+                    fields[#fields + 1] = { type = 'select', label = 'Drill Weather Preset (optional)', options = wOpts, default = '' }
+                end
+                local inp = lib.inputDialog('Schedule City Event', fields)
+                if not inp then return end
+                local res = lib.callback.await('srp_leisure:scheduleEvent', false, inp[1], inp[4], inp[2], inp[3], inp[5])
+                lib.notify({ title = 'City Calendar', description = (res and res.message) or 'Done.', type = (res and res.ok) and 'success' or 'error' })
+                openCalendarMenu()
+            end,
+        },
+    }
+    local entries = data.entries or {}
+    if #entries == 0 then
+        options[#options + 1] = {
+            title = 'No upcoming scheduled events',
+            description = 'Check back soon or schedule a community meet above.',
+            icon = 'calendar',
+            readOnly = true,
+        }
+    else
+        for i = 1, #entries do
+            local ev = entries[i]
+            local badge = ev.status == 'active' and '[LIVE] ' or ''
+            options[#options + 1] = {
+                title = ('%s[%s] %s (%d RSVP)'):format(badge, ev.categoryLabel, ev.title, ev.rsvpCount or 0),
+                description = ('%s | Host: %s — %s'):format(ev.startsAt, ev.hostName, ev.description),
+                icon = ev.status == 'active' and 'bolt' or (ev.isRsvped and 'calendar-check' or 'calendar-day'),
+                arrow = true,
+                onSelect = function()
+                    local sub = {
+                        {
+                            title = ev.isRsvped and 'Cancel RSVP' or 'RSVP',
+                            icon = ev.isRsvped and 'xmark' or 'check',
+                            onSelect = function()
+                                local r = lib.callback.await('srp_leisure:toggleCalendarRsvp', false, ev.id)
+                                lib.notify({ title = ev.title, description = (r and r.message) or 'Done.', type = 'inform' })
+                                openCalendarMenu()
+                            end,
+                        },
+                        {
+                            title = 'Set GPS Waypoint',
+                            icon = 'location-dot',
+                            onSelect = function()
+                                SetNewWaypoint(ev.coords.x + 0.0, ev.coords.y + 0.0)
+                                lib.notify({ title = 'GPS Set', description = ev.title, type = 'inform' })
+                            end,
+                        },
+                    }
+                    if data.isAdmin and ev.status == 'scheduled' then
+                        sub[#sub + 1] = {
+                            title = 'Admin: Launch Live Now',
+                            icon = 'play',
+                            iconColor = '#40c057',
+                            onSelect = function()
+                                local r = lib.callback.await('srp_leisure:activateScheduledEvent', false, ev.id)
+                                lib.notify({ title = 'City Calendar', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                                openCalendarMenu()
+                            end,
+                        }
+                    end
+                    if ev.hostCid == data.viewerCid or data.isAdmin then
+                        sub[#sub + 1] = {
+                            title = ev.status == 'active' and 'End Event & Restore Weather' or 'Cancel Scheduled Event',
+                            icon = 'trash',
+                            iconColor = '#fa5252',
+                            onSelect = function()
+                                local r = lib.callback.await('srp_leisure:endScheduledEvent', false, ev.id)
+                                lib.notify({ title = 'City Calendar', description = (r and r.message) or 'Done.', type = 'inform' })
+                                openCalendarMenu()
+                            end,
+                        }
+                    end
+                    lib.registerContext({ id = 'srp_cal_ev_' .. ev.id, title = ev.title, menu = 'srp_calendar_menu', options = sub })
+                    lib.showContext('srp_cal_ev_' .. ev.id)
+                end,
+            }
+        end
+    end
+    lib.registerContext({ id = 'srp_calendar_menu', title = 'Unified City Event Calendar', options = options })
+    lib.showContext('srp_calendar_menu')
+end
+
 RegisterCommand(SRPLeisureConfig.arcadeCommand, openArcadeMenu, false)
 RegisterCommand(SRPLeisureConfig.eventsCommand, openEventsMenu, false)
 RegisterCommand(SRPLeisureConfig.seasonalCommand or 'seasonal', openSeasonalMenu, false)
+RegisterCommand(SRPLeisureConfig.calendarCommand or 'calendar', openCalendarMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.arcadeCommand, 'Play retro arcade cabinets or set GPS to an arcade')
 TriggerEvent('chat:addSuggestion', '/' .. SRPLeisureConfig.eventsCommand, 'View, RSVP, or host Car Meets & Community Events')
 TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.seasonalCommand or 'seasonal'), 'Check active Seasonal Event Pack & Scavenger Hunt collectibles')
+TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.calendarCommand or 'calendar'), 'Browse upcoming scheduled city events, City Cup, and safe drills')
 TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.seasonAdminCommand or 'season'), 'Admin only: set active season', {
     { name = 'preset', help = 'none | winter | summer | halloween | holiday' },
 })
@@ -272,6 +389,9 @@ TriggerEvent('chat:addSuggestion', '/' .. (SRPLeisureConfig.seasonAdminCommand o
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     closeArcadeNui()
+    if lib.getOpenContextMenu and lib.getOpenContextMenu() == 'srp_calendar_menu' then
+        lib.hideContext(false)
+    end
     for i = 1, #arcadeZones do pcall(function() exports.ox_target:removeZone(arcadeZones[i]) end) end
     for i = 1, #arcadeBlips do if DoesBlipExist(arcadeBlips[i]) then RemoveBlip(arcadeBlips[i]) end end
     for i = 1, #eventBlips do if DoesBlipExist(eventBlips[i]) then RemoveBlip(eventBlips[i]) end end

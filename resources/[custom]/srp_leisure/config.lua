@@ -5,6 +5,9 @@ SRPLeisureConfig = {
     eventsCommand = 'events',
     seasonalCommand = 'seasonal',
     seasonAdminCommand = 'season',
+    calendarCommand = 'calendar',
+    scheduledEventsFlag = 'scheduledEventsEnabled',
+    maxScheduledEvents = 25,
     arcadeCoinFee = 25,
     maxActiveEvents = 5,
 
@@ -43,5 +46,36 @@ SRPLeisureConfig = {
         { value = 'concert', label = 'Live Concert / DJ Night', sprite = 136, color = 27 },
         { value = 'race', label = 'Community Race', sprite = 315, color = 1 },
         { value = 'social', label = 'Social Hangout / Market', sprite = 304, color = 2 },
+    },
+
+    -- Unified scheduled calendar categories (Workstream K, gated by scheduledEventsEnabled)
+    scheduledCategories = {
+        { value = 'carmeet', label = 'Car Meet', sprite = 523, color = 5, adminOnly = false },
+        { value = 'motorsport', label = 'Motorsport Championship', sprite = 315, color = 1, adminOnly = true },
+        { value = 'city_cup', label = 'City Cup (3-Stage)', sprite = 315, color = 46, adminOnly = true },
+        { value = 'concert', label = 'Music Showcase', sprite = 136, color = 27, adminOnly = false },
+        { value = 'festival', label = 'Community Festival', sprite = 304, color = 2, adminOnly = true },
+        { value = 'treasure', label = 'Treasure Hunt', sprite = 587, color = 46, adminOnly = true },
+        { value = 'tournament', label = 'Sports Tournament', sprite = 106, color = 3, adminOnly = false },
+        { value = 'business_expo', label = 'Business Exhibition', sprite = 478, color = 25, adminOnly = false },
+        { value = 'disaster_drill', label = 'Rescue / Weather Drill (Safe)', sprite = 161, color = 47, adminOnly = true },
+    },
+
+    -- Reusable 3-stage City Cup championship schedule template
+    cityCupTemplate = {
+        title = 'Los Santos City Cup',
+        description = '3-stage community showcase: Street Sprint, Pier Circuit, and Vinewood Hillclimb.',
+        stages = {
+            { stage = 1, label = 'Stage 1: Legion Street Sprint', coords = { x = 198.4, y = -935.2, z = 30.7 } },
+            { stage = 2, label = 'Stage 2: Del Perro Pier Circuit', coords = { x = -1655.6, y = -1066.3, z = 12.2 } },
+            { stage = 3, label = 'Stage 3: Galileo Hillclimb Finale', coords = { x = -425.2, y = 1122.4, z = 325.9 } },
+        },
+    },
+
+    -- Temporary, reversible weather presets for optional rescue/disaster drills (no permanent RP disruption)
+    drillWeatherPresets = {
+        storm_rescue = { label = 'Coastal Storm Drill', weather = 'THUNDER', hasSnow = false, wind = 0.85, isRain = true },
+        coastal_fog = { label = 'Harbor Dense Fog Drill', weather = 'FOGGY', hasSnow = false, wind = 0.35, isRain = false },
+        heat_advisory = { label = 'Inland Heat Advisory Drill', weather = 'EXTRASUNNY', hasSnow = false, wind = 0.25, isRain = false },
     },
 }
