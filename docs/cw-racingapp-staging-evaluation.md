@@ -1,10 +1,21 @@
 # Isolated Staging Evaluation: `Coffeelot/cw-racingapp` (`v6.2.11`)
 
-**Date:** 2026-12-10  
-**Decision Gate:** G1 (Approved for isolated staging evaluation ONLY — `qbx_lapraces` and `qbx_streetraces` remain active and untouched until live racing sign-off).  
-**Evaluated Upstream Sources (Inspected Directly via GitHub API):**
-- **`Coffeelot/cw-racingapp`:** `v6.2.11`, commit `b3cc5dd4c6ef29f0bf6559b1b2ec230982d22d40` (`2026-05-24`), `GPL-3.0`, `168★`, `0` open issues.
-- **Hard Dependency Discovered in `fxmanifest.lua:59-61` — `Coffeelot/cw-performance`:** `v3.0`, commit `9f32d7ff86f8546150223568ed14179e389ae1b4` (`2025-03-05`), `GPL-3.0`, `35★`, `0` open issues *(client performance rating/class helper; does not overwrite GTA vehicle handling metas)*.
+**Date:** 2026-12-10 *(updated in Phase 3 after isolated download, SHA-256 verification, patching, and live FXServer cold boot)*  
+**Decision Gate:** G1 (Approved for isolated staging evaluation ONLY — `qbx_lapraces` and `qbx_streetraces` remain active and untouched in default staging `-Mode enabled` and on production until live racing sign-off).  
+**Evaluated & Downloaded Upstream Sources (Pinned inside gitignored `.local/staging/racing-candidate/` via [staging-install-cw-racing.ps1](file:///c:/Users/Shadow/Desktop/fivem/scripts/staging-install-cw-racing.ps1)):**
+- **`Coffeelot/cw-racingapp`:** `v6.2.11`, commit `b3cc5dd4c6ef29f0bf6559b1b2ec230982d22d40` (`2026-05-24`), ZIP SHA-256 `8399db9b2ae1fe76ecb963ac1102d0b7e231135f7a128a9a4e299ce001bd61c7`, verbatim `LICENSE`: `GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007`, prebuilt `web/dist/index.html` confirmed present.
+- **Hard Dependency Discovered in `fxmanifest.lua:60-62` — `Coffeelot/cw-performance`:** `v3.0`, commit `9f32d7ff86f8546150223568ed14179e389ae1b4` (`2025-03-05`), ZIP SHA-256 `a5c114bc80f65adc22987e0e45ed4a689ef7de8af4a8405fd65e70a3c079bf32`, verbatim `LICENSE`: `GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007`.
+
+### Phase 3 Isolated Staging Boot Findings (Real Source & Runtime Verification)
+Direct inspection of the extracted archives and live cold boot via `.\scripts\staging-start.ps1 -Mode racing-cw` (`127.0.0.1:30126`, isolated DB `srp_staging_racing`) caught and automatically patched **5** real compatibility issues strictly inside `.local/staging/racing-candidate/` (zero mutation to tracked `resources/`):
+1. **Missing `@ox_lib/init.lua` in `cw-performance/fxmanifest.lua:9`:** Upstream left `'@ox_lib/init.lua'` commented out even though `client/client.lua:17` calls `lib.notify` and `client/drawtextDisplaying.lua:73` calls `lib.addKeybind`. Uncommented in staging patcher.
+2. **Keybind clash with `ox_target` (`LEFT ALT`):** `cw-performance/client/drawtextDisplaying.lua:76` bound `show_performance` to `defaultKey = 'LMENU'`. Unbound to `''` in staging patcher so `LEFT ALT` stays dedicated to `ox_target` (`/checkscore` remains available).
+3. **Complete cryptocurrency shutoff (`cw-racingapp/shared/config.lua`):** Set `useRacingCrypto = false`, `allowBuyingCrypto = false`, `allowSellingCrypto = false`, `allowTransferCrypto = false`, stripped `{ title = 'RAC', value = 'racingcrypto' }` from `participationCurrencyOptions`, switched `racing`, `automationPayout`, `participationPayout`, and `bountyPayout` to `'bank'`, and enabled `Config.EnableCommands = true` for staging evaluation.
+4. **Deprecated Qbox inventory bridge call (`cw-racingapp/bridge/server/qbox.lua:33`):** Replaced `player.Functions.AddItem(...)` with canonical `exports.ox_inventory:AddItem(tonumber(src), itemName, amount, metadata)`. Verified `bridge/{server,client}/qb.lua` already bail out when `qbx_core` is started (no dual-bridge execution).
+5. **Windows PowerShell UTF-8 BOM pitfall:** FXServer's Lua metadata parser rejects UTF-8 BOM (`<\239>`); [staging-install-cw-racing.ps1](file:///c:/Users/Shadow/Desktop/fivem/scripts/staging-install-cw-racing.ps1) writes all patched Lua files using strict UTF-8 without BOM.
+
+- **Measured Cold-Boot Result (`-Mode racing-cw`):** **`104 / 104` resources started, `0` failed starts, `0` `SCRIPT ERROR` lines**; `cw-performance = True`, `cw-racingapp = True`, `qbx_lapraces = False`, `qbx_streetraces = False`; `srp_staging_racing` holds `91` tables (`86` staging + `5` `utf8mb4_unicode_ci` racing tables) with **`9` curated tracks** seeded from upstream `default_tracks.sql` and `lapraces` untouched.
+- **How to Play & Compare:** Run `.\scripts\staging-start.ps1 -Mode racing-cw`, connect via `F8` → `connect 127.0.0.1:30126`, and open `/stage` → **Open CW Racing App Tablet (G1 Eval)** (calls server export `exports['cw-racingapp']:openRacingApp(source)` without modifying tracked `ox_inventory/data/items.lua`). Actual UI feel, ghosting, drifting, checkpoint responsiveness, and live `resmon 1` remain **`Awaiting gameplay verification`** with your GTA V client — see Loop 6 in [staging-playtest-walkthrough.md](file:///c:/Users/Shadow/Desktop/fivem/docs/staging-playtest-walkthrough.md).
 
 ---
 

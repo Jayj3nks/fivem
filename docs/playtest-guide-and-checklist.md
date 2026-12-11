@@ -217,6 +217,8 @@ Follow this **in order** — it moves in one clean geographic loop starting at *
 
 ## 5. Ultimate City Expansion — Staging Playtest Checklist (`E01–E18`)
 
+> **Recommended guided walkthrough (Phase 3):** Use [staging-playtest-walkthrough.md](file:///c:/Users/Shadow/Desktop/fivem/docs/staging-playtest-walkthrough.md) for the geographically routed loop guide (`L1–L7`), one-command private staging scripts (`.\scripts\staging-start.ps1`), `/stage` dev helpers, and isolated `cw-racingapp` A/B steps, alongside [staging-bug-report-template.md](file:///c:/Users/Shadow/Desktop/fivem/docs/staging-bug-report-template.md).
+>
 > **Branch:** `expansion/ultimate-city-v1` · **Run ONLY on a staging server + disposable DB** (after importing `sql/migrations/2026-12-10-ultimate-expansion.sql`). All `11` expansion flags default to `"false"` — never deploy directly to production prior to completing this pass.
 
 ### Staging Enable / Instant Rollback Snippet (`server.cfg`)
