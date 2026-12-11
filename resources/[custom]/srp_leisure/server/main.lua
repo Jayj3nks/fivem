@@ -116,7 +116,7 @@ lib.callback.register('srp_leisure:startArcade', function(source, gameId)
     arcadeTokenSeq = arcadeTokenSeq + 1
     local startedAt = GetGameTimer()
     local token = ('arc_%d_%d_%d'):format(source, startedAt, arcadeTokenSeq)
-    activeArcadeSessions[source] = { gameId = cleanGame, startedAt = startedAt, token = token }
+    activeArcadeSessions[source] = { gameId = cleanGame, citizenid = player.PlayerData.citizenid, startedAt = startedAt, token = token }
     return {
         ok = true,
         gameId = cleanGame,
@@ -133,9 +133,11 @@ lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawSco
     end
     local sess = activeArcadeSessions[source]
     activeArcadeSessions[source] = nil
-    if not sess or sess.gameId ~= gameId then
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player or not player.PlayerData then return { ok = false, message = 'Character not loaded.' } end
+    if not sess or sess.gameId ~= gameId or sess.citizenid ~= player.PlayerData.citizenid then
         exports.srp_security:RecordViolation(source, 'arcade_no_active_session', { gameId = tostring(gameId) }, 'warn')
-        return { ok = false, message = 'No active arcade session.' }
+        return { ok = false, message = 'No active arcade session for this character.' }
     end
     if type(rawToken) ~= 'string' or rawToken ~= sess.token then
         exports.srp_security:RecordViolation(source, 'arcade_invalid_token', { gameId = tostring(gameId) }, 'high')
@@ -149,7 +151,7 @@ lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawSco
     local minMs = gdef.minDurationMs or 3000
     if elapsedMs < minMs then
         exports.srp_security:RecordViolation(source, 'arcade_score_too_fast', { gameId = gameId, elapsedMs = elapsedMs, minMs = minMs }, 'high')
-        return { ok = false, message = 'Session duration too short to verify score.' }
+        return { ok = false, message = 'Session duration too short.' }
     end
 
     local okScore, score = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawScore) or 0), gdef.maxScore)
@@ -164,14 +166,12 @@ lib.callback.register('srp_leisure:submitScore', function(source, gameId, rawSco
         return { ok = false, message = 'Score rate exceeded plausibility limit.' }
     end
 
-    local player = exports.qbx_core:GetPlayer(source)
-    if not player or not player.PlayerData then return { ok = false } end
-
     MySQL.insert.await(
         'INSERT INTO `srp_arcade_scores` (`game_id`, `citizenid`, `player_name`, `score`) VALUES (?, ?, ?, ?)',
         { gameId, player.PlayerData.citizenid, getCharName(player, source), score }
     )
-    return { ok = true, score = score, verified = true, elapsedMs = elapsedMs }
+    -- NOTE: Client-submitted casual score gated by nonce/timing/rate only — NOT classified as server-proven.
+    return { ok = true, score = score, clientSubmitted = true, validationTier = 'plausibility_checked', elapsedMs = elapsedMs }
 end)
 
 lib.callback.register('srp_leisure:getLeaderboard', function(_, gameId)

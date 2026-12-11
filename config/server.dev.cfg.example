@@ -52,6 +52,8 @@ set srp_security_enforce "true"
 # setr srp_flag_explorationEnabled "false"
 # setr srp_flag_musicIndustryExpansionEnabled "false"
 # setr srp_flag_competitiveTournamentsEnabled "false"
+# Keep paidTournamentsEnabled "false" — client NUI minigames cannot prevent bot-crafted inputs:
+# setr srp_flag_paidTournamentsEnabled "false"
 # setr srp_flag_underworldExpansionEnabled "false"
 # setr srp_flag_civicOpportunitiesEnabled "false"
 # setr srp_flag_motorsportLeaguesEnabled "false"

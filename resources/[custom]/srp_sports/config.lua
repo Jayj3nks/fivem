@@ -5,6 +5,10 @@ SRPSportsConfig = {
     command = 'sports',
     tournamentCommand = 'tourney',
     tournamentFlag = 'competitiveTournamentsEnabled',
+    paidTournamentFlag = 'paidTournamentsEnabled', -- Separate hard lock for buy_in > 0 competitions
+    tournamentMaxDurationSec = 3600,
+    replaySupportedSports = { bowling = true, golf = true },
+    golfPars = { 3, 4, 3, 5, 4, 3, 4, 5, 4 },
     maxBuyIn = 5000,
     minPlayers = 2,
     maxPlayers = 8,

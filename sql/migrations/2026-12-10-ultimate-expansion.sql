@@ -269,6 +269,7 @@ CREATE TABLE IF NOT EXISTS `srp_tournaments` (
     `max_players` TINYINT UNSIGNED NOT NULL DEFAULT 4,
     `escrow_pot` INT UNSIGNED NOT NULL DEFAULT 0,
     `status` VARCHAR(16) NOT NULL DEFAULT 'open',
+    `started_at_unix` BIGINT UNSIGNED NULL,
     `winner_cid` VARCHAR(50) NULL,
     `winner_name` VARCHAR(80) NULL,
     `payout_claimed` TINYINT(1) NOT NULL DEFAULT 0,
@@ -276,15 +277,24 @@ CREATE TABLE IF NOT EXISTS `srp_tournaments` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `srp_tournaments` ADD COLUMN IF NOT EXISTS `started_at_unix` BIGINT UNSIGNED NULL;
+
 CREATE TABLE IF NOT EXISTS `srp_tournament_entries` (
     `tournament_id` BIGINT UNSIGNED NOT NULL,
     `citizenid` VARCHAR(50) NOT NULL,
     `player_name` VARCHAR(80) NOT NULL,
     `best_score` INT UNSIGNED NOT NULL DEFAULT 0,
+    `submitted` TINYINT(1) NOT NULL DEFAULT 0,
+    `session_token` VARCHAR(64) NULL,
+    `validation_tier` VARCHAR(24) NULL,
     `refunded` TINYINT(1) NOT NULL DEFAULT 0,
     `joined_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`tournament_id`, `citizenid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `srp_tournament_entries` ADD COLUMN IF NOT EXISTS `submitted` TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE `srp_tournament_entries` ADD COLUMN IF NOT EXISTS `session_token` VARCHAR(64) NULL;
+ALTER TABLE `srp_tournament_entries` ADD COLUMN IF NOT EXISTS `validation_tier` VARCHAR(24) NULL;
 
 -- ============================================================================
 -- Workstream H — srp_underworld weekly gang objectives (1 table)
