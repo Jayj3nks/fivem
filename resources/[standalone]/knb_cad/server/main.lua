@@ -733,6 +733,7 @@ lib.callback.register('cad:publicCall', function(src, d)
         priority = kind == '911' and 2 or 1, caller = caller, message = msg,
         address = d.address, area = d.area, county = d.county, coords = co })
     if not ok then print(L('server.err_public_call', tostring(call))) end
+    if ok and call ~= nil then TriggerEvent('knb_cad:server:publicCall', src, kind, msg) end
     return { ok = ok and call ~= nil, err = (not ok or not call) and L('server.call_failed') or nil }
 end)
 

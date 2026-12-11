@@ -1,6 +1,21 @@
 return {
     checkInCost = 350, -- Price for using the hospital check-in system
     minForCheckIn = 2, -- Minimum number of people with the ambulance job to prevent the check-in system from being used
+    -- Automatic AI paramedic field dispatch when 0 player EMS ('ems' job type) are on duty
+    aiEms = {
+        enabled = true,
+        cost = 500,
+        minResponseMs = 12000,
+        cooldownMs = 30000,
+        expiryMs = 90000,
+        maxDriveWaitMs = 22000,
+        maxWalkWaitMs = 12000,
+        treatDurationMs = 6000,
+        spawnDistance = 85.0,
+        maxOriginDrift = 45.0,
+        vehicleModel = 'ambulance',
+        pedModel = 's_m_m_paramedic_01',
+    },
 
     locations = { -- Various interaction points
         duty = {

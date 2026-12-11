@@ -31,17 +31,43 @@ local function playDeadAnimation(ped)
     end
 end
 
+local handleRequestingEms
+
 ---@param ped number
 local function handleDead(ped)
     if not IsInHospitalBed then
         displayRespawnText()
+        if doctorCount == 0 and sharedConfig.aiEms and sharedConfig.aiEms.enabled then
+            handleRequestingEms()
+        end
     end
 
     playDeadAnimation(ped)
 end
 
----Player is able to send a notification to EMS there are any on duty
-local function handleRequestingEms()
+local requestingAiEms = false
+
+---Player is able to send a notification to EMS (or dispatch AI EMS when 0 human EMS are on duty)
+handleRequestingEms = function()
+    if doctorCount == 0 and sharedConfig.aiEms and sharedConfig.aiEms.enabled then
+        if not EmsNotified then
+            qbx.drawText2d({ text = ('PRESS [~r~G~s~] TO CALL AI EMS ($~g~%d~s~)'):format(sharedConfig.aiEms.cost), coords = vec2(1.0, 1.40), scale = 0.6 })
+            if not requestingAiEms and IsControlJustPressed(0, 47) then
+                requestingAiEms = true
+                CreateThread(function()
+                    local res = lib.callback.await('qbx_ambulancejob:server:requestAiEms', false)
+                    if res and res.ok then
+                        EmsNotified = true
+                    end
+                    requestingAiEms = false
+                end)
+            end
+        else
+            qbx.drawText2d({ text = 'AI EMS IS ON THE WAY...', coords = vec2(1.0, 1.40), scale = 0.6 })
+        end
+        return
+    end
+
     if not EmsNotified then
         qbx.drawText2d({ text = locale('info.request_help'), coords = vec2(1.0, 1.40), scale = 0.6 })
         if IsControlJustPressed(0, 47) then
@@ -55,7 +81,10 @@ end
 
 local function handleLastStand()
     local laststandTime = exports.qbx_medical:GetLaststandTime()
-    if laststandTime > config.laststandTimer or doctorCount == 0 then
+    if doctorCount == 0 and sharedConfig.aiEms and sharedConfig.aiEms.enabled then
+        qbx.drawText2d({ text = locale('info.bleed_out', math.ceil(laststandTime)), coords = vec2(1.0, 1.44), scale = 0.6 })
+        handleRequestingEms()
+    elseif laststandTime > config.laststandTimer or doctorCount == 0 then
         qbx.drawText2d({ text = locale('info.bleed_out', math.ceil(laststandTime)), coords = vec2(1.0, 1.44), scale = 0.6 })
     else
         qbx.drawText2d({ text = locale('info.bleed_out_help', math.ceil(laststandTime)), coords = vec2(1.0, 1.44), scale = 0.6 })

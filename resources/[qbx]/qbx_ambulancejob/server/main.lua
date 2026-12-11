@@ -136,11 +136,21 @@ lib.addCommand('911e', {
 	local message = args.message or locale('info.civ_call')
 	local ped = GetPlayerPed(source)
 	local coords = GetEntityCoords(ped)
+	local notified = 0
 	local players = exports.qbx_core:GetQBPlayers()
 	for _, v in pairs(players) do
 		if v.PlayerData.job.type == 'ems' and v.PlayerData.job.onduty then
 			TriggerClientEvent('hospital:client:ambulanceAlert', v.PlayerData.source, coords, message)
+			notified += 1
 		end
+	end
+	if notified == 0 and TryDispatchAiEms then
+		local res = TryDispatchAiEms(source, true)
+		if not res.ok and res.reason == 'alive' then
+			exports.qbx_core:Notify(source, 'No human EMS are currently on duty. AI EMS responds automatically when downed.', 'inform')
+		end
+	elseif notified > 0 then
+		exports.qbx_core:Notify(source, locale('info.help_requested'), 'inform')
 	end
 end)
 
