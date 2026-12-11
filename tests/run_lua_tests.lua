@@ -38,6 +38,10 @@ local mockKeysGiven = {}
 local mockSocietyAccounts = { mechanic = 1000 }
 local mockSocietyTx = {}
 local mockFailSocietyAdd = false
+local mockThrowSocietyAdd = false
+local mockOnAddItemHook = nil
+local mockThrowAddItem = false
+local mockFailNextSqlTx = false
 local mockCadCalls = {}
 local mockFailAddItemName = nil
 local mockCanCarry = true
@@ -92,6 +96,7 @@ local mockDb = {
     commerceLedger = {},
     commerceJournal = {},
     commerceRefunds = {},
+    commerceMigrations = {},
     commerceDrivers = {},
     codex = {},
     musicLabels = {},
@@ -305,6 +310,7 @@ mockExports['Renewed-Banking'] = {
     GetJobAccount = function(job) return mockSocietyAccounts[job] ~= nil and { id = job, amount = mockSocietyAccounts[job] } or nil end,
     getAccountMoney = function(job) return mockSocietyAccounts[job] ~= nil and mockSocietyAccounts[job] or false end,
     addAccountMoney = function(job, amt)
+        if mockThrowSocietyAdd then error('simulated Renewed-Banking timeout') end
         if mockFailSocietyAdd or mockSocietyAccounts[job] == nil then return false end
         mockSocietyAccounts[job] = mockSocietyAccounts[job] + amt
         return true
@@ -334,6 +340,8 @@ mockExports.ox_inventory = {
     end,
     CanCarryItem = function() return mockCanCarry end,
     AddItem = function(src, item, qty)
+        if mockOnAddItemHook then mockOnAddItemHook(src, item, qty) end
+        if mockThrowAddItem then error('simulated ox_inventory exception') end
         if mockFailAddItemName and item == mockFailAddItemName then return false end
         mockInventory[src] = mockInventory[src] or {}
         mockInventory[src][item] = (mockInventory[src][item] or 0) + (qty or 1)
@@ -481,8 +489,16 @@ MySQL = {
                 return out
             elseif sql:find('INSERT IGNORE INTO `srp_commerce_businesses`', 1, true) then
                 if not mockDb.commerceBiz[params[1]] then
-                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4], tagline = params[5], reputation = 0 }
+                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4], treasury_mode = params[5] or 'internal', tagline = params[6], reputation = 0 }
                 end
+            elseif sql:find('INSERT INTO `srp_commerce_tx_journal`', 1, true) then
+                if mockDb.commerceJournal[params[1]] then error('duplicate idempotency_key') end
+                mockDb.commerceJournal[params[1]] = { idempotency_key = params[1], tx_kind = params[2], citizenid = params[3], amount = params[4], status = params[5], payload_json = params[6], note = params[7] }
+                return 1
+            elseif sql:find('INSERT INTO `srp_commerce_treasury_migrations`', 1, true) then
+                if mockDb.commerceMigrations[params[1]] then error('duplicate migration key') end
+                mockDb.commerceMigrations[params[1]] = { idempotency_key = params[1], business_id = params[2], from_mode = params[3], to_mode = params[4], transferred_amount = params[5], actor_cid = params[6], reason = params[7], status = params[8] }
+                return 1
             elseif sql:find('FROM `srp_commerce_businesses`', 1, true) then
                 local out = {}
                 for _, r in pairs(mockDb.commerceBiz) do out[#out + 1] = r end
@@ -668,6 +684,11 @@ MySQL = {
                 return mockDb.commerceEmp[params[1] .. ':' .. params[2]]
             elseif sql:find('FROM `srp_commerce_stock` WHERE `owner_id`', 1, true) then
                 return mockDb.commerceStock[params[1] .. ':' .. params[2]]
+            elseif sql:find('FROM `srp_commerce_freight` WHERE `journal_key`', 1, true) then
+                for _, r in ipairs(mockDb.commerceFreight) do
+                    if r.journal_key == params[1] then return r end
+                end
+                return nil
             elseif sql:find('FROM `srp_commerce_freight` WHERE `id`', 1, true) then
                 return mockDb.commerceFreight[params[1]]
             elseif sql:find('FROM `srp_commerce_drivers` WHERE `citizenid`', 1, true) then
@@ -863,6 +884,14 @@ MySQL = {
                 if mockDb.commerceJournal[params[1]] then return 0 end
                 mockDb.commerceJournal[params[1]] = { idempotency_key = params[1], tx_kind = params[2], citizenid = params[3], amount = params[4], status = params[5], payload_json = params[6] }
                 return 1
+            elseif sql:find('UPDATE `srp_commerce_tx_journal` SET `status` = ?, `payload_json` = ?, `note` = ? WHERE `idempotency_key` = ? AND `status` = ?', 1, true) then
+                local j = mockDb.commerceJournal[params[4]]
+                if j and j.status == params[5] then j.status = params[1]; j.payload_json = params[2]; j.note = params[3]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_tx_journal` SET `status` = ?, `note` = ? WHERE `idempotency_key` = ? AND `status` = ?', 1, true) then
+                local j = mockDb.commerceJournal[params[3]]
+                if j and j.status == params[4] then j.status = params[1]; j.note = params[2]; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_commerce_tx_journal` SET `status` = ?, `payload_json` = ?, `note` = ?', 1, true) then
                 local j = mockDb.commerceJournal[params[4]]
                 if j then j.status = params[1]; j.payload_json = params[2]; j.note = params[3]; return 1 end
@@ -871,19 +900,75 @@ MySQL = {
                 local j = mockDb.commerceJournal[params[3]]
                 if j then j.status = params[1]; j.note = params[2]; return 1 end
                 return 0
+            elseif sql:find('UPDATE `srp_commerce_treasury_migrations` SET `status` = ?, `note` = ?, `completed_at`', 1, true) then
+                local m = mockDb.commerceMigrations[params[3]]
+                if m then m.status = params[1]; m.note = params[2]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_treasury_migrations` SET `status` = ?, `note` = ? WHERE `idempotency_key` = ? AND `status` = ?', 1, true) then
+                local m = mockDb.commerceMigrations[params[3]]
+                if m and m.status == params[4] then m.status = params[1]; m.note = params[2]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_treasury_migrations` SET `status` = ?, `note` = ? WHERE `idempotency_key` = ?', 1, true) then
+                local m = mockDb.commerceMigrations[params[3]]
+                if m then m.status = params[1]; m.note = params[2]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_treasury_migrations` SET `status` = ?, `note` = ? WHERE `status` = ?', 1, true) then
+                local n = 0
+                for _, m in pairs(mockDb.commerceMigrations) do
+                    if m.status == params[3] then m.status = params[1]; m.note = params[2]; n = n + 1 end
+                end
+                return n
             elseif sql:find('INSERT IGNORE INTO `srp_commerce_pending_refunds`', 1, true) then
                 for _, r in ipairs(mockDb.commerceRefunds) do if r.idempotency_key == params[1] then return 0 end end
                 local id = #mockDb.commerceRefunds + 1
                 mockDb.commerceRefunds[id] = { id = id, idempotency_key = params[1], citizenid = params[2], account = params[3], amount = params[4], reason = params[5], status = params[6] }
                 return 1
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ? WHERE `id` = ? AND `citizenid` = ? AND `status` = ?', 1, true) then
+                local r = mockDb.commerceRefunds[params[2]]
+                if r and r.citizenid == params[3] and r.status == params[4] then r.status = params[1]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ?, `claimed_at` = CURRENT_TIMESTAMP WHERE `id` = ? AND `status` = ?', 1, true) then
+                local r = mockDb.commerceRefunds[params[2]]
+                if r and r.status == params[3] then r.status = params[1]; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ?, `claimed_at` = CURRENT_TIMESTAMP', 1, true) then
                 local r = mockDb.commerceRefunds[params[2]]
                 if r and r.citizenid == params[3] and r.status == params[4] then r.status = params[1]; return 1 end
                 return 0
             elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ?, `claimed_at` = NULL', 1, true) then
                 local r = mockDb.commerceRefunds[params[2]]
-                if r then r.status = params[1]; return 1 end
+                if r and (not params[3] or r.status == params[3]) then r.status = params[1]; return 1 end
                 return 0
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ? WHERE `id` = ? AND `status` = ?', 1, true) then
+                local r = mockDb.commerceRefunds[params[2]]
+                if r and r.status == params[3] then r.status = params[1]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ? WHERE `status` = ?', 1, true) then
+                local n = 0
+                for _, r in ipairs(mockDb.commerceRefunds) do
+                    if r.status == params[2] then r.status = params[1]; n = n + 1 end
+                end
+                return n
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `balance` = `balance` + ?, `treasury_mode` = ?', 1, true) then
+                local b = mockDb.commerceBiz[params[3]]
+                if not b or b.treasury_mode ~= params[4] then error('treasury mode mismatch') end
+                b.balance = b.balance + params[1]; b.treasury_mode = params[2]; return 1
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `treasury_mode` = ?', 1, true) then
+                local b = mockDb.commerceBiz[params[2]]
+                if not b or b.treasury_mode ~= params[3] then error('treasury mode mismatch') end
+                b.treasury_mode = params[1]; return 1
+            elseif sql:find('UPDATE `srp_commerce_stock` SET `quantity` = IF(`quantity` >= ?, `quantity` - ?, NULL)', 1, true) then
+                local s = mockDb.commerceStock[params[3] .. ':' .. params[4]]
+                if not s or s.quantity < params[1] then error('Column quantity cannot be null') end
+                s.quantity = s.quantity - params[2]; return 1
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `balance` = IF(`balance` >= ?, `balance` - ?, NULL)', 1, true) then
+                local b = mockDb.commerceBiz[params[3]]
+                if not b or b.treasury_mode ~= params[4] or b.balance < params[1] then error('Column balance cannot be null') end
+                b.balance = b.balance - params[2]; return 1
+            elseif sql:find("UPDATE `srp_commerce_freight` SET `status` = IF(`status` = 'accepted'", 1, true) then
+                local f = mockDb.commerceFreight[params[2]]
+                if not f or f.status ~= 'accepted' or f.driver_cid ~= params[1] then error('Column status cannot be null') end
+                f.status = 'completed'; return 1
             elseif sql:find('UPDATE `srp_commerce_businesses` SET `reputation`', 1, true) then
                 local b = mockDb.commerceBiz[params[2]]
                 if b then b.reputation = (b.reputation or 0) + params[1]; return 1 end
@@ -910,7 +995,7 @@ MySQL = {
                 return 0
             elseif sql:find('UPDATE `srp_commerce_businesses` SET `balance` = `balance` + ?', 1, true) then
                 local b = mockDb.commerceBiz[params[2]]
-                if b then b.balance = b.balance + params[1]; return 1 end
+                if b and (not params[3] or b.treasury_mode == params[3]) then b.balance = b.balance + params[1]; return 1 end
                 return 0
             elseif sql:find('UPDATE `srp_commerce_freight` SET `status` = ?, `driver_cid` = ?, `driver_name` = ?', 1, true) then
                 local f = mockDb.commerceFreight[params[4]]
@@ -1090,7 +1175,14 @@ MySQL = {
                 return id
             elseif sql:find('INTO `srp_commerce_freight`', 1, true) then
                 local id = #mockDb.commerceFreight + 1
-                mockDb.commerceFreight[id] = { id = id, business_id = params[1], item_name = params[2], quantity = params[3], delivery_fee = params[4], status = params[5], requires_cert = params[6], created_by_cid = params[7] }
+                if sql:find('`journal_key`', 1, true) then
+                    for _, existing in ipairs(mockDb.commerceFreight) do
+                        if existing.journal_key == params[1] then return nil end
+                    end
+                    mockDb.commerceFreight[id] = { id = id, journal_key = params[1], business_id = params[2], item_name = params[3], quantity = params[4], delivery_fee = params[5], status = params[6], requires_cert = params[7], created_by_cid = params[8] }
+                else
+                    mockDb.commerceFreight[id] = { id = id, business_id = params[1], item_name = params[2], quantity = params[3], delivery_fee = params[4], status = params[5], requires_cert = params[6], created_by_cid = params[7] }
+                end
                 return id
             elseif sql:find('INTO `srp_commerce_ledger`', 1, true) then
                 local id = #mockDb.commerceLedger + 1
@@ -1141,6 +1233,43 @@ MySQL = {
             return #mockDb.audit
         end,
     }),
+    transaction = {
+        await = function(queries)
+            if mockFailNextSqlTx then
+                mockFailNextSqlTx = false
+                return false
+            end
+            local function deepCopy(v)
+                if type(v) ~= 'table' then return v end
+                local out = {}
+                for k, val in pairs(v) do out[k] = deepCopy(val) end
+                return out
+            end
+            local snap = deepCopy(mockDb)
+            local ok = pcall(function()
+                for i = 1, #queries do
+                    local q = queries[i]
+                    local sql, vals = q.query, q.values or q.parameters or {}
+                    if sql:find('INSERT INTO `srp_commerce_ledger`', 1, true) then
+                        MySQL.insert.await(sql, vals)
+                    elseif sql:find('INSERT INTO `srp_commerce_stock`', 1, true)
+                        or sql:find('INSERT INTO `srp_commerce_drivers`', 1, true)
+                        or sql:find('INSERT INTO `srp_commerce_employees`', 1, true)
+                        or sql:find('INSERT INTO `srp_commerce_tx_journal`', 1, true)
+                        or sql:find('INSERT INTO `srp_commerce_treasury_migrations`', 1, true) then
+                        MySQL.query.await(sql, vals)
+                    else
+                        MySQL.update.await(sql, vals)
+                    end
+                end
+            end)
+            if not ok then
+                mockDb = snap
+                return false
+            end
+            return true
+        end,
+    },
 }
 
 -- Silence routine startup prints during tests? Keep minimal output.
@@ -1979,22 +2108,65 @@ assertTrue(mockCallbacks['srp_civic_rep:claimOffer'](51, 'freight_grant').ok, 'c
 assertEq(mockCallbacks['srp_civic_rep:claimOffer'](51, 'freight_grant').ok, false, 'blocks duplicate weekly grant claim')
 
 -- ============================================================================
--- 21. Workstreams B+D — srp_commerce single treasury + WAL crash recovery
+-- 21. Workstreams B+D — srp_commerce persisted treasury & crash-safe intent-WAL
 -- ============================================================================
-do -- Suite 21 scope
-origPrint('--- Suite 21: srp_commerce supply chain & WAL recovery (Workstreams B+D) ---')
+do -- Suite 21a: persistent ownership, audited migration & banking outage fail-closed
+origPrint('--- Suite 21: srp_commerce persistent treasury & intent-WAL (Workstreams B+D) ---')
 mockConvars.srp_flag_commerceSupplyChainEnabled = 'true'
 mockGameTimer = 1700000
--- burgershot HAS a Renewed-Banking job account -> 'society' mode is SOLE authoritative balance!
+assertEq(mockExports.srp_commerce.IsReady(), true, 'srp_commerce marks ready after startup recovery')
+-- Presence of a Renewed-Banking job account MUST NOT silently flip persisted 'internal' mode!
 mockSocietyAccounts.burgershot = 4000
+local bsMode0, bsAvail0 = mockExports.srp_commerce.GetTreasuryMode('burgershot')
+local bmMode0, bmAvail0 = mockExports.srp_commerce.GetTreasuryMode('beanmachine')
+assertTrue(bsMode0 == 'internal' and bsAvail0 == true, 'burgershot stays persisted internal despite existing society account')
+assertTrue(bmMode0 == 'internal' and bmAvail0 == true, 'beanmachine persists internal mode')
+-- Non-admin blocked from migrating treasury
+assertEq(mockCallbacks['srp_commerce:migrateTreasury'](51, 'burgershot', 'society', 'hijack').ok, false, 'non-admin blocked from migrating business treasury')
+-- Explicit, audited admin migration transfers exact $2500 internal -> society (4000 -> 6500)
+local mig1 = mockCallbacks['srp_commerce:migrateTreasury'](50, 'burgershot', 'society', 'Move BurgerShot to Renewed-Banking')
+assertTrue(mig1.ok and mig1.fromMode == 'internal' and mig1.toMode == 'society' and mig1.transferred == 2500, 'admin explicitly migrated burgershot internal -> society ($2500)')
+assertEq(mockSocietyAccounts.burgershot, 6500, 'society treasury received exact $2500 migration transfer')
+assertEq(mockDb.commerceBiz.burgershot.balance, 0, 'internal balance zeroed on internal -> society migration')
+assertEq(mockDb.commerceMigrations[mig1.idempotencyKey].status, 'completed', 'migration audit row recorded as completed')
+-- Temporary Renewed-Banking outage MUST fail closed — zero silent fallback to internal balance!
+mockResourceStates['Renewed-Banking'] = 'stopped'
+local outMode, outAvail = mockExports.srp_commerce.GetTreasuryMode('burgershot')
+assertTrue(outMode == 'society' and outAvail == false, 'during banking outage burgershot remains society (available=false)')
+local outOv = mockCallbacks['srp_commerce:getOverview'](50)
+local bsOv = nil
+for _, b in ipairs(outOv.businesses) do if b.id == 'burgershot' then bsOv = b end end
+assertTrue(bsOv ~= nil and bsOv.treasuryMode == 'society' and bsOv.treasuryAvailable == false and bsOv.balance == nil, 'overview reports society unavailable with nil balance (never substitutes internal)')
+mockDb.commerceStock['distributor:srp_wheat'].quantity = 10
+mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity = 2
+mockDb.commerceBiz.burgershot.balance = 9999 -- Sentinel proving internal balance is NEVER touched during outage
+mockPeds[51] = SRPCommerceConfig.businesses.burgershot.coords
+local outOrd = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_wheat', 2, 'idemp_outage_ord')
+assertTrue(outOrd.ok == false and outOrd.treasuryUnavailable == true, 'wholesale order pauses fail-closed during Renewed-Banking outage')
+local outBuy = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_outage_buy')
+assertTrue(outBuy.ok == false and outBuy.treasuryUnavailable == true, 'storefront checkout pauses fail-closed during Renewed-Banking outage')
+mockDb.commerceEmp['burgershot:CID51'] = { business_id = 'burgershot', citizenid = 'CID51', employee_name = 'Bob', role = 'staff', wage = 100 }
+local outWage = mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 100, 'idemp_outage_wage')
+assertTrue(outWage.ok == false and outWage.treasuryUnavailable == true, 'wage payroll pauses fail-closed during Renewed-Banking outage')
+assertEq(mockDb.commerceBiz.burgershot.balance, 9999, 'internal sentinel balance 100% untouched across banking outage')
+mockDb.commerceBiz.burgershot.balance = 0
+mockDb.commerceEmp['burgershot:CID51'] = nil
+mockDb.commerceStock['distributor:srp_wheat'].quantity = 6
+mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity = 0
+mockResourceStates['Renewed-Banking'] = 'started'
+mockSocietyAccounts.burgershot = 4000
+end
+
+do -- Suite 21b: end-to-end supply chain in persisted society mode & active-tx/recovery race lock
 local internalMirrorStart = mockDb.commerceBiz.burgershot.balance
-assertEq(mockExports.srp_commerce.GetTreasuryMode('burgershot'), 'society', 'burgershot resolves to single authoritative society treasury')
-assertEq(mockExports.srp_commerce.GetTreasuryMode('beanmachine'), 'internal', 'beanmachine (no job acct) resolves to internal treasury')
+mockGameTimer = 1730000
 mockInventory[50] = { srp_wheat = 10, srp_tomato = 10 }
 mockPeds[50] = SRPCommerceConfig.distributor.coords
-assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_wheat', 8).ok, 'farmer supplied 8 wheat to regional distributor')
-assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_tomato', 8).ok, 'farmer supplied 8 tomato to regional distributor')
-assertTrue(mockCallbacks['srp_commerce:restockFallback'](50, 'srp_corn').ok, 'bounded low-pop NPC fallback tops distributor corn to cap')
+assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_wheat', 8, 'idemp_sup_w1').ok, 'farmer supplied 8 wheat (WAL-journaled)')
+assertEq(mockDb.commerceJournal['supply:idemp_sup_w1'].status, 'committed', 'supplyDistributor records committed journal entry')
+assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_tomato', 8, 'idemp_sup_t1').ok, 'farmer supplied 8 tomato to regional distributor')
+assertTrue(mockCallbacks['srp_commerce:restockFallback'](50, 'srp_corn', 'idemp_fb_c1').ok, 'bounded low-pop NPC fallback tops distributor corn (WAL-journaled)')
+assertEq(mockDb.commerceJournal['fallback:idemp_fb_c1'].status, 'committed', 'restockFallback records committed journal entry')
 assertEq(mockCallbacks['srp_commerce:claimBusiness'](50, 'burgershot').ok, true, 'player 50 claimed BurgerShot Supply Co-op')
 assertTrue(mockCallbacks['srp_commerce:setBranding'](50, 'burgershot', 'Fresh Grapeseed patties daily.').ok, 'owner updated business branding tagline')
 assertEq(mockCallbacks['srp_commerce:setItemPrice'](51, 'burgershot', 'srp_gourmet_burger', 120).ok, false, 'non-member blocked from editing storefront price')
@@ -2003,81 +2175,164 @@ assertTrue(mockCallbacks['srp_commerce:setItemPrice'](50, 'burgershot', 'srp_gou
 local socBeforeOrd = mockSocietyAccounts.burgershot
 local ord1 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_wheat', 4, 'idemp_ord_0001')
 local ord2 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_tomato', 4, 'idemp_ord_0002')
-assertTrue(ord1.ok and ord2.ok and ord1.treasuryMode == 'society', 'wholesale orders debit authoritative society treasury')
+assertTrue(ord1.ok and ord2.ok and ord1.treasuryMode == 'society', 'wholesale orders debit persisted society treasury')
 assertEq(mockSocietyAccounts.burgershot, socBeforeOrd - ord1.wholesaleCost - ord2.wholesaleCost, 'society account decremented by exact wholesale total')
 assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance untouched in society mode (zero dual balance)')
 mockPeds[51] = SRPCommerceConfig.freightDepot.coords
 assertTrue(mockCallbacks['srp_commerce:acceptContract'](51, ord1.contractId).ok, 'certified driver accepted wheat freight')
 assertTrue(mockCallbacks['srp_commerce:acceptContract'](51, ord2.contractId).ok, 'certified driver accepted tomato freight')
 mockPeds[51] = SRPCommerceConfig.businesses.burgershot.coords
-assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord1.contractId).ok, 'driver delivered wheat to BurgerShot')
+assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord1.contractId).ok, 'driver delivered wheat atomically to BurgerShot')
 assertEq(mockCallbacks['srp_commerce:completeContract'](51, ord1.contractId).ok, false, 'blocks duplicate freight completion settlement')
-assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord2.contractId).ok, 'driver delivered tomato to BurgerShot')
+assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord2.contractId).ok, 'driver delivered tomato atomically to BurgerShot')
 mockPeds[50] = SRPCommerceConfig.businesses.burgershot.coords
-assertTrue(mockCallbacks['srp_commerce:prepareProduct'](50, 'burgershot', 'srp_gourmet_burger', 2).ok, 'owner prepared 2 batches (4x Gourmet Burger)')
+mockGameTimer = 1760000
+assertTrue(mockCallbacks['srp_commerce:prepareProduct'](50, 'burgershot', 'srp_gourmet_burger', 2).ok, 'owner atomically prepared 2 batches (4x Gourmet Burger)')
 local socBeforeBuy = mockSocietyAccounts.burgershot
+-- Prove WAL recovery refuses to race against an in-flight buyFromStorefront!
+local raceResult = nil
+mockOnAddItemHook = function()
+    raceResult = mockExports.srp_commerce.RecoverPendingTransactions()
+    mockOnAddItemHook = nil
+end
 local buyOk = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_0001')
+assertTrue(raceResult ~= nil and raceResult.ok == false and raceResult.busy == true, 'WAL recovery refuses to execute while a transaction is active')
 assertTrue(buyOk.ok and buyOk.totalCost == 130 and buyOk.treasuryMode == 'society', 'customer purchased 1x Gourmet Burger at $130')
 assertEq(mockSocietyAccounts.burgershot, socBeforeBuy + 130, 'society treasury credited exactly +$130')
-assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance NOT also credited (duplicate spending power fixed!)')
+assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance NOT also credited')
 assertEq(mockDb.commerceJournal['buy:idemp_buy_0001'].status, 'committed', 'tx journal records committed purchase')
 local dupBuy = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_0001')
-assertEq(dupBuy.ok, false, 'rejects duplicate idempotency_key checkout')
-assertTrue(dupBuy.duplicate == true, 'flags duplicate idempotency replay explicitly')
--- Failed ox_inventory:AddItem compensation
+assertTrue(dupBuy.ok == false and dupBuy.duplicate == true, 'rejects duplicate idempotency_key checkout')
+-- Clean ox_inventory:AddItem decline compensates stock + refunds exact customer funds
 local stockBeforeFail = mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity
-local cashBeforeFail = wCash[51]
-local bankBeforeFail = wBank[51]
+local fundsBeforeFail = wCash[51] + wBank[51]
 mockFailAddItemName = 'srp_gourmet_burger'
 local failBuy = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_fail')
 mockFailAddItemName = nil
-assertEq(failBuy.ok, false, 'checkout fails gracefully when ox_inventory:AddItem fails')
-assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'compensation restores storefront stock on AddItem failure')
-assertEq(wCash[51] + wBank[51], cashBeforeFail + bankBeforeFail, 'compensation refunds exact customer balance on AddItem failure')
+assertEq(failBuy.ok, false, 'checkout fails gracefully on clean AddItem decline')
+assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'restores storefront stock on AddItem decline')
+assertEq(wCash[51] + wBank[51], fundsBeforeFail, 'refunds exact customer balance on AddItem decline')
 assertEq(mockDb.commerceJournal['buy:idemp_buy_fail'].status, 'compensated', 'tx journal records compensated status')
--- Failed Renewed-Banking credit after AddItem triggers item clawback + stock & customer reversal
+-- Clean Renewed-Banking decline triggers item clawback + stock & customer reversal
 mockFailSocietyAdd = true
 local failSoc = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_socfail')
 mockFailSocietyAdd = false
-assertEq(failSoc.ok, false, 'checkout reverses cleanly when society treasury deposit fails')
-assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'stock restored after society deposit failure clawback')
-assertEq(wCash[51] + wBank[51], cashBeforeFail + bankBeforeFail, 'customer refunded after society deposit failure clawback')
--- Employee wage pays solely from society treasury (and rejects unregistered targets)
-mockGameTimer = mockGameTimer + 20000
+assertEq(failSoc.ok, false, 'checkout reverses cleanly when society treasury deposit declines')
+assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'stock restored after society decline clawback')
+assertEq(wCash[51] + wBank[51], fundsBeforeFail, 'customer refunded after society decline clawback')
+-- Thrown exception inside external addAccountMoney escalates straight to needs_review (never claws back / double-credits)
+mockThrowSocietyAdd = true
+local thrSoc = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_socthrow')
+mockThrowSocietyAdd = false
+assertTrue(thrSoc.ok == false and thrSoc.needsReview == true, 'thrown society credit exception escalates to needs_review')
+assertEq(mockDb.commerceJournal['buy:idemp_buy_socthrow'].status, 'needs_review', 'journal persists needs_review after thrown society credit')
+-- Migration MUST be blocked while burgershot has an unresolved needs_review entry
+assertEq(mockCallbacks['srp_commerce:migrateTreasury'](50, 'burgershot', 'internal', 'blocked test').ok, false, 'blocks treasury migration while needs_review WAL row exists')
+assertTrue(mockCallbacks['srp_commerce:resolveReviewTx'](50, 'buy:idemp_buy_socthrow', 'Verified bank log manually').ok, 'admin marked needs_review entry resolved_manual')
+-- Thrown exception inside external AddItem escalates straight to needs_review
+mockThrowAddItem = true
+local thrItem = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_itemthrow')
+mockThrowAddItem = false
+assertTrue(thrItem.ok == false and thrItem.needsReview == true, 'thrown AddItem exception escalates to needs_review')
+assertTrue(mockCallbacks['srp_commerce:resolveReviewTx'](50, 'buy:idemp_buy_itemthrow', 'Verified player inventory manually').ok, 'admin cleared itemthrow review record')
+-- Roster guard + employee wage strictly from persisted society treasury
+mockGameTimer = 1790000
 local unregWage = mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 200, 'idemp_wage_unreg')
-assertEq(unregWage.ok, false, 'blocks wage transfer to citizen not on business roster')
-assertTrue(unregWage.message and unregWage.message:find('roster', 1, true) ~= nil, 'unregistered wage specifically cites roster guard (not rate limit)')
+assertTrue(unregWage.ok == false and unregWage.message and unregWage.message:find('roster', 1, true) ~= nil, 'unregistered wage blocked citing roster guard')
 assertTrue(mockCallbacks['srp_commerce:setEmployee'](50, 'burgershot', 'CID51', 'staff', 200).ok, 'owner added CID51 to roster')
 local socBeforeWage = mockSocietyAccounts.burgershot
 local b51WagePre = wBank[51]
-assertTrue(mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 200, 'idemp_wage_0001').ok, 'paid $200 wage from society treasury')
+assertTrue(mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 200, 'idemp_wage_0001').ok, 'paid $200 wage from persisted society treasury')
 assertEq(mockSocietyAccounts.burgershot, socBeforeWage - 200, 'society treasury debited -$200 for wage')
 assertEq(wBank[51], b51WagePre + 200, 'employee received $200 wage to bank')
 assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance still untouched after society wage')
--- Real WAL crash recovery test across interrupted states (incl. offline refund queue + claim)
+end
+
+do -- Suite 21c: exhaustive crash-recovery boundaries (before & after every external call)
 mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity = 1
+mockDb.commerceStock['distributor:srp_wheat'].quantity = 5
+mockDb.commerceBiz.beanmachine.balance = 2000
+mockDb.commerceFreight[#mockDb.commerceFreight + 1] = { id = #mockDb.commerceFreight + 1, journal_key = 'crash_ws_exists', business_id = 'beanmachine', item_name = 'srp_wheat', quantity = 2, delivery_fee = 364, status = 'open' }
+-- Unambiguous checkpoints
 mockDb.commerceJournal['crash_pend'] = { idempotency_key = 'crash_pend', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'pending', payload_json = '{}' }
 mockDb.commerceJournal['crash_stk'] = { idempotency_key = 'crash_stk', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'stock_reserved', payload_json = json.encode({ stockOwner = 'burgershot', item = 'srp_gourmet_burger', qty = 2 }) }
-mockDb.commerceJournal['crash_deb_off'] = { idempotency_key = 'crash_deb_off', tx_kind = 'storefront_buy', citizenid = 'CID_OFF99', amount = 260, status = 'customer_debited', payload_json = json.encode({ stockOwner = 'burgershot', item = 'srp_gourmet_burger', qty = 1, payAccount = 'bank' }) }
-mockDb.commerceJournal['crash_grant'] = { idempotency_key = 'crash_grant', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'item_granted', payload_json = json.encode({ bizId = 'burgershot', job = 'burgershot', treasuryMode = 'society' }) }
+mockDb.commerceJournal['crash_items_rem'] = { idempotency_key = 'crash_items_rem', tx_kind = 'supply_distributor', citizenid = 'CID_SUP1', amount = 176, status = 'items_removed', payload_json = json.encode({ stockOwner = 'distributor', item = 'srp_wheat', qty = 4 }) }
+mockDb.commerceJournal['crash_deb_buy'] = { idempotency_key = 'crash_deb_buy', tx_kind = 'storefront_buy', citizenid = 'CID_OFF99', amount = 260, status = 'customer_debited', payload_json = json.encode({ stockOwner = 'burgershot', item = 'srp_gourmet_burger', qty = 1, payAccount = 'bank' }) }
+mockDb.commerceJournal['crash_claim_owned'] = { idempotency_key = 'crash_claim_owned', tx_kind = 'claim_business', citizenid = 'CID50', amount = 15000, status = 'customer_debited', payload_json = json.encode({ bizId = 'burgershot', ownerName = 'Owner Fifty' }) }
+mockDb.commerceJournal['crash_grant_soc'] = { idempotency_key = 'crash_grant_soc', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'item_granted', payload_json = json.encode({ bizId = 'burgershot', job = 'burgershot', qty = 1, treasuryMode = 'society' }) }
+mockDb.commerceJournal['crash_grant_int'] = { idempotency_key = 'crash_grant_int', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 110, status = 'item_granted', payload_json = json.encode({ bizId = 'beanmachine', job = 'beanmachine', qty = 1, treasuryMode = 'internal' }) }
+mockDb.commerceJournal['crash_ws_exists'] = { idempotency_key = 'crash_ws_exists', tx_kind = 'wholesale_order', citizenid = 'CID50', amount = 104, status = 'treasury_debited', payload_json = json.encode({ bizId = 'beanmachine', stockOwner = 'distributor', item = 'srp_wheat', qty = 2, treasuryMode = 'internal' }) }
+mockDb.commerceJournal['crash_ws_none'] = { idempotency_key = 'crash_ws_none', tx_kind = 'wholesale_order', citizenid = 'CID50', amount = 104, status = 'treasury_debited', payload_json = json.encode({ bizId = 'beanmachine', stockOwner = 'distributor', item = 'srp_wheat', qty = 2, treasuryMode = 'internal' }) }
+mockDb.commerceJournal['crash_fr_deliv'] = { idempotency_key = 'crash_fr_deliv', tx_kind = 'freight_complete', citizenid = 'CID_DRV1', amount = 450, status = 'stock_delivered', payload_json = json.encode({ contractId = 77 }) }
+-- Ambiguous in-flight external-call intent states MUST ALL escalate to needs_review (zero speculative repeat!)
+local ambigStates = {
+    'debiting_customer', 'granting_item', 'crediting_treasury', 'debiting_treasury',
+    'refunding_treasury', 'refunding_customer', 'clawing_back_item', 'crediting_employee',
+    'crediting_driver', 'removing_items', 'crediting_supplier', 'migrating_debit',
+    'migrating_credit', 'recovering',
+}
+for _, ast in ipairs(ambigStates) do
+    local k = 'crash_amb_' .. ast
+    mockDb.commerceJournal[k] = { idempotency_key = k, tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 99, status = ast, payload_json = '{}' }
+end
+-- Refund claim interrupted in 'claiming' MUST escalate to 'needs_review' (never reset to 'pending')
+mockDb.commerceRefunds[#mockDb.commerceRefunds + 1] = { id = #mockDb.commerceRefunds + 1, idempotency_key = 'stuck_claiming_1', citizenid = 'CID_STUCK', account = 'bank', amount = 500, reason = 'test', status = 'claiming' }
+-- First recovery pass with Renewed-Banking OFFLINE proves crash_grant_soc defers without falling back to internal!
+mockResourceStates['Renewed-Banking'] = 'stopped'
 local socPreRec = mockSocietyAccounts.burgershot
-local recSummary = mockExports.srp_commerce.RecoverPendingTransactions()
-assertTrue(recSummary.ok and recSummary.scanned == 4, 'WAL recovery scanned all 4 interrupted crash records')
+local rec1 = mockExports.srp_commerce.RecoverPendingTransactions()
+assertTrue(rec1.ok and rec1.deferred == 1, 'recovery defers persisted society settlement during banking outage (no internal fallback)')
+assertEq(mockDb.commerceJournal['crash_grant_soc'].status, 'item_granted', 'deferred society credit remains in item_granted')
+assertEq(mockDb.commerceBiz.burgershot.balance, 0, 'burgershot internal balance untouched while society recovery deferred')
 assertEq(mockDb.commerceJournal['crash_pend'].status, 'compensated', 'WAL aborts pending tx cleanly')
-assertEq(mockDb.commerceJournal['crash_stk'].status, 'compensated', 'WAL compensates interrupted stock_reserved tx')
-assertEq(mockDb.commerceJournal['crash_deb_off'].status, 'refund_queued', 'WAL queues durable offline refund for disconnected customer')
-assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, 4, 'WAL restored exact reserved stock (+2 +1 = 4)')
-assertEq(mockDb.commerceJournal['crash_grant'].status, 'committed', 'WAL settles interrupted item_granted credit')
-assertEq(mockSocietyAccounts.burgershot, socPreRec + 130, 'WAL credited society treasury exactly once (+$130)')
--- Offline player logs in and claims pending refund once
+assertEq(mockDb.commerceJournal['crash_stk'].status, 'compensated', 'WAL atomically restores stock_reserved tx')
+assertEq(mockDb.commerceJournal['crash_items_rem'].status, 'refund_queued', 'WAL stocks items_removed supply and queues payout')
+assertEq(mockDb.commerceJournal['crash_deb_buy'].status, 'refund_queued', 'WAL atomically restores stock and queues customer_debited refund')
+assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, 4, 'WAL restored exact storefront stock (+2 +1 = 4)')
+assertEq(mockDb.commerceJournal['crash_claim_owned'].status, 'committed', 'WAL finalizes claim_business already recorded on owner_cid (no double refund)')
+assertEq(mockDb.commerceJournal['crash_grant_int'].status, 'committed', 'WAL atomically commits internal item_granted sale')
+assertEq(mockDb.commerceJournal['crash_ws_exists'].status, 'committed', 'WAL finalizes wholesale_order whose freight row already committed')
+assertEq(mockDb.commerceJournal['crash_ws_none'].status, 'compensated', 'WAL refunds internal wholesale_order when freight row absent')
+assertEq(mockDb.commerceBiz.beanmachine.balance, 2000 + 110 + 104, 'beanmachine internal balance matches exact recovered delta (+110 +104)')
+assertEq(mockDb.commerceStock['distributor:srp_wheat'].quantity, 5 + 4 + 2, 'distributor wheat restored (+4 supply +2 aborted wholesale)')
+assertEq(mockDb.commerceJournal['crash_fr_deliv'].status, 'refund_queued', 'WAL queues stock_delivered freight payout idempotently')
+local allAmbigReview = true
+for _, ast in ipairs(ambigStates) do
+    if mockDb.commerceJournal['crash_amb_' .. ast].status ~= 'needs_review' then allAmbigReview = false end
+end
+assertTrue(allAmbigReview and rec1.needsReview == #ambigStates, 'all 14 ambiguous in-flight external-call intent states escalated strictly to needs_review')
+assertEq(rec1.refundsNeedsReview, 1, 'interrupted claiming refund row escalated to needs_review')
+-- Restore Renewed-Banking and run 2nd recovery pass -> deferred society credit settles exactly once
+mockResourceStates['Renewed-Banking'] = 'started'
+local rec2 = mockExports.srp_commerce.RecoverPendingTransactions()
+assertTrue(rec2.ok and rec2.committed == 1 and mockSocietyAccounts.burgershot == socPreRec + 130, '2nd recovery settles deferred society sale exactly once after banking resumes')
+assertEq(mockDb.commerceJournal['crash_grant_soc'].status, 'committed', 'deferred society journal row moved to committed')
+-- Offline refund claim: clean decline returns to 'pending'; success marks 'claimed'; duplicate blocked
 local offBank = 100
-mockPlayers[59] = { PlayerData = { source = 59, citizenid = 'CID_OFF99', charinfo = { firstname = 'Sam', lastname = 'Offline' }, job = { name = 'unemployed' } }, Functions = { AddMoney = function(_, a) offBank = offBank + a; return true end, RemoveMoney = function() return true end } }
+local offMode = 'decline'
+mockPlayers[59] = { PlayerData = { source = 59, citizenid = 'CID_OFF99', charinfo = { firstname = 'Sam', lastname = 'Offline' }, job = { name = 'unemployed' } }, Functions = { AddMoney = function(_, a) if offMode == 'decline' then return false elseif offMode == 'throw' then error('bank boom') end offBank = offBank + a; return true end, RemoveMoney = function() return true end } }
+assertEq(mockCallbacks['srp_commerce:claimPendingRefunds'](59).ok, false, 'clean bank decline preserves queued refund')
+offMode = 'ok'
 local rClaim = mockCallbacks['srp_commerce:claimPendingRefunds'](59)
 assertTrue(rClaim.ok and rClaim.amount == 260 and offBank == 360, 'reconnected customer claimed exact $260 queued WAL refund')
 assertEq(mockCallbacks['srp_commerce:claimPendingRefunds'](59).ok, false, 'blocks duplicate claim of queued refund')
+-- Thrown exception during claimPendingRefunds locks row to needs_review (blocks double-claim retry)
+mockDb.commerceRefunds[#mockDb.commerceRefunds + 1] = { id = #mockDb.commerceRefunds + 1, idempotency_key = 'throw_claim_1', citizenid = 'CID_OFF99', account = 'bank', amount = 180, reason = 'test', status = 'pending' }
+offMode = 'throw'
+mockGameTimer = 1820000
+local rThrow = mockCallbacks['srp_commerce:claimPendingRefunds'](59)
+assertTrue(rThrow.ok == false and rThrow.needsReview == true, 'thrown refund bank deposit escalates row to needs_review')
+offMode = 'ok'
+assertEq(mockCallbacks['srp_commerce:claimPendingRefunds'](59).ok, false, 'blocks re-claiming refund locked in needs_review')
 mockPlayers[59] = nil
+-- Reverse audited migration society -> internal succeeds once no unresolved rows exist for burgershot
+local socBeforeRev = mockSocietyAccounts.burgershot
+local mig2 = mockCallbacks['srp_commerce:migrateTreasury'](50, 'burgershot', 'internal', 'Return to co-op treasury')
+assertTrue(mig2.ok and mig2.fromMode == 'society' and mig2.toMode == 'internal' and mig2.transferred == socBeforeRev, 'audited reverse migration society -> internal succeeded')
+assertEq(mockSocietyAccounts.burgershot, 0, 'society treasury drained cleanly to $0 after reverse migration')
+assertEq(mockDb.commerceBiz.burgershot.balance, socBeforeRev, 'internal balance received exact migrated balance')
 local pl = mockCallbacks['srp_commerce:getProfitLoss'](50, 'burgershot')
-assertTrue(pl.ok and pl.revenue == 260 and pl.wages == 200 and pl.expenses > 0, 'P&L ledger mirror accurately tracks revenue, wages & wholesale')
+assertTrue(pl.ok and pl.revenue == 260 and pl.wages == 200 and pl.expenses > 0, 'P&L mirror excludes $0 migration audit rows from expenses and tracks revenue/wages')
 end
 
 -- ============================================================================
@@ -2352,6 +2607,49 @@ for runIdx = 1, 4 do
         assertTrue(fin.ok and fin.finished and fin.pointsAdded == 0 and fin.dailyCapReached, '4th daily run logs PB with 0 extra standings pts (anti-farming cap)')
     end
 end
+end
+
+-- ============================================================================
+-- 27. srp_staging_tools quintuple production lock & non-weapon pack check
+-- ============================================================================
+do -- Suite 27 scope
+origPrint('--- Suite 27: srp_staging_tools fail-closed production lock ---')
+loadResource('srp_staging_tools', {
+    'staging/resources/srp_staging_tools/config.lua',
+    'staging/resources/srp_staging_tools/server/main.lua',
+})
+assertEq(mockExports.srp_staging_tools.IsArmed(), false, 'srp_staging_tools defaults LOCKED in production env')
+assertEq(mockCallbacks['srp_staging_tools:getState'](50).ok, false, 'blocks even admin while locked by default')
+mockConvars.srp_environment = 'private_staging'
+mockConvars.srp_staging_tools_enabled = 'true'
+mockConvars.srp_staging_tools_ack = 'I_UNDERSTAND_DO_NOT_ENABLE_IN_PRODUCTION'
+mockConvars.sv_master1 = 'https://public.example'
+mockConvars.sv_maxclients = '8'
+assertEq(mockExports.srp_staging_tools.IsArmed(), false, 'refuses to arm when sv_master1 is non-empty (public listing)')
+mockConvars.sv_master1 = ''
+mockConvars.sv_maxclients = '48'
+assertEq(mockExports.srp_staging_tools.IsArmed(), false, 'refuses to arm when sv_maxclients exceeds 12')
+mockConvars.sv_maxclients = '8'
+assertEq(mockExports.srp_staging_tools.IsArmed(), true, 'arms strictly when all 5 private-staging locks are satisfied')
+assertEq(mockCallbacks['srp_staging_tools:addFunds'](51, 5000).ok, false, 'blocks non-admin even when staging tools armed')
+assertEq(mockCallbacks['srp_staging_tools:addFunds'](50, 999999).ok, false, 'rejects test funds above $50,000 cap')
+local bPre = wBank[50]
+assertTrue(mockCallbacks['srp_staging_tools:addFunds'](50, 10000).ok and wBank[50] == bPre + 10000, 'admin adds bounded $10,000 staging test funds')
+assertTrue(mockCallbacks['srp_staging_tools:grantPack'](50, 'starter_gear').ok, 'admin grants starter_gear pack')
+local hasWeaponOrAmmo = false
+for _, pack in pairs(SRPStagingToolsConfig.itemPacks) do
+    for _, it in ipairs(pack.items) do
+        local u = string.upper(it.name)
+        if u:find('^WEAPON_') or u:find('^AMMO%-') then hasWeaponOrAmmo = true end
+    end
+end
+assertEq(hasWeaponOrAmmo, false, 'zero firearms or ammo exist in any staging item pack')
+assertEq(mockCallbacks['srp_staging_tools:openCwRacingApp'](50).ok, false, 'openCwRacingApp rejects when cw-racingapp is not loaded')
+mockConvars.srp_environment = nil
+mockConvars.srp_staging_tools_enabled = nil
+mockConvars.srp_staging_tools_ack = nil
+mockConvars.sv_master1 = nil
+mockConvars.sv_maxclients = nil
 end
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
