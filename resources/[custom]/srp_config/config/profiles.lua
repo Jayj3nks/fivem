@@ -34,7 +34,6 @@ SRPProfiles = {
         underworldExpansionEnabled = false,   -- Workstream H: srp_underworld 3-stage co-op contracts & gang objectives
         civicOpportunitiesEnabled = false,    -- Workstream L: srp_civic_rep earned certifications & rotating offers
         motorsportLeaguesEnabled = false,     -- Workstream A: srp_motorsports clubs, sponsorships & timed trials
-        arenasEnabled = false,                -- Workstream I: srp_arenas isolated routing-bucket PvP (keep OFF until 2P test)
     },
 
     profiles = {

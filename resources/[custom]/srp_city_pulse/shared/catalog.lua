@@ -33,7 +33,6 @@ SRPCityPulseCatalog = {
         { resource = 'srp_venues', flag = 'musicIndustryExpansionEnabled', title = 'Music profiles & labels', description = 'Manage artist profile, label membership, and royalty splits.', command = 'label' },
         { resource = 'srp_sports', flag = 'competitiveTournamentsEnabled', title = 'Sports tournaments', description = 'Browse or host escrowed sports challenges and brackets.', command = 'tourney', minimum = 2 },
         { resource = 'srp_underworld', flag = 'underworldExpansionEnabled', title = 'Underworld contracts', description = 'Review eligible multi-stage contracts and gang objectives.', command = 'contracts' },
-        { resource = 'srp_arenas', flag = 'arenasEnabled', title = 'Optional competitive arena', description = 'Opt-in isolated practice or match lobby (separate from RP inventory).', command = 'arena', minimum = 2 },
     },
 }
 

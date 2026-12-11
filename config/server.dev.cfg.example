@@ -55,8 +55,6 @@ set srp_security_enforce "true"
 # setr srp_flag_underworldExpansionEnabled "false"
 # setr srp_flag_civicOpportunitiesEnabled "false"
 # setr srp_flag_motorsportLeaguesEnabled "false"
-# Keep arenasEnabled "false" until 2-player OneSync routing-bucket isolation testing passes:
-# setr srp_flag_arenasEnabled "false"
 
 # NPWD 3.16.0 framework binding
 set npwd:framework "qbx"
@@ -101,6 +99,5 @@ set npwd:framework "qbx"
 # ensure srp_commerce
 # ensure srp_exploration
 # ensure srp_motorsports
-# ensure srp_arenas
 # exec permissions.cfg
 # exec misc.cfg

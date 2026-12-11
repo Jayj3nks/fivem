@@ -33,6 +33,5 @@ SRPCityPulseConfig = {
         contracts = true,
         certs = true,
         league = true,
-        arena = true,
     },
 }

@@ -1,4 +1,4 @@
--- Executable Lua 5.3 unit test suite covering all 22 srp_* custom modules (17 baseline + 5 expansion).
+-- Executable Lua 5.3 unit test suite covering all 21 srp_* custom modules (17 baseline + 4 expansion).
 -- Executed via Node + fengari (.local/tools/fengari) or standard lua5.3/5.4 binary.
 
 local passed = 0
@@ -94,26 +94,11 @@ local mockDb = {
     msClubs = {},
     msStandings = {},
     msTrials = {},
-    arenaSnapshots = {},
 }
-local mockBuckets = {}
-local mockPlayerStates = {}
 function GetPlayers()
     local out = {}
     for s in pairs(mockPlayers) do out[#out + 1] = tostring(s) end
     return out
-end
-function SetPlayerRoutingBucket(src, b) mockBuckets[tonumber(src)] = tonumber(b) or 0 end
-function GetPlayerRoutingBucket(src) return mockBuckets[tonumber(src)] or 0 end
-function Player(src)
-    local s = tonumber(src)
-    mockPlayerStates[s] = mockPlayerStates[s] or {}
-    return {
-        state = {
-            set = function(_, k, v) mockPlayerStates[s][k] = v end,
-            get = function(_, k) return mockPlayerStates[s][k] end,
-        },
-    }
 end
 
 -- Minimal vector3 support (supports #(a - b) magnitude operator via metatable)
@@ -559,8 +544,6 @@ MySQL = {
                 return out
             elseif sql:find('FROM `srp_motorsport_clubs`', 1, true) then
                 return mockDb.msClubs
-            elseif sql:find('INSERT INTO `srp_arena_snapshots`', 1, true) then
-                mockDb.arenaSnapshots[params[1]] = { citizenid = params[1], orig_bucket = params[2], pos_x = params[3], pos_y = params[4], pos_z = params[5], lobby_id = params[6] }
             end
             return {}
         end,
@@ -642,8 +625,6 @@ MySQL = {
                 return nil
             elseif sql:find('FROM `srp_motorsport_clubs` WHERE `id`', 1, true) then
                 return mockDb.msClubs[params[1]]
-            elseif sql:find('FROM `srp_arena_snapshots` WHERE `citizenid`', 1, true) then
-                return mockDb.arenaSnapshots[params[1]]
             end
             return nil
         end,
@@ -946,9 +927,6 @@ MySQL = {
             elseif sql:find('UPDATE `srp_motorsport_clubs` SET `sponsor_job`', 1, true) then
                 local c = mockDb.msClubs[params[3]]
                 if c then c.sponsor_job = params[1]; c.sponsor_pledge = c.sponsor_pledge + params[2]; return 1 end
-                return 0
-            elseif sql:find('DELETE FROM `srp_arena_snapshots`', 1, true) then
-                if mockDb.arenaSnapshots[params[1]] then mockDb.arenaSnapshots[params[1]] = nil; return 1 end
                 return 0
             end
             return 0
@@ -1751,7 +1729,7 @@ assertTrue(mockCallbacks['srp_families:leaveOrDisband'](50).ok, 'founder disband
 assertEq(mockCallbacks['srp_families:getState'](50).inFamily, false, 'family state clean after disband')
 
 -- ============================================================================
--- Load 5 NEW Ultimate City Expansion modules
+-- Load 4 NEW Ultimate City Expansion modules
 -- ============================================================================
 loadResource('srp_city_pulse', {
     'resources/[custom]/srp_city_pulse/config.lua',
@@ -1770,10 +1748,6 @@ loadResource('srp_motorsports', {
     'resources/[custom]/srp_motorsports/config.lua',
     'resources/[custom]/srp_motorsports/server/main.lua',
 })
-loadResource('srp_arenas', {
-    'resources/[custom]/srp_arenas/config.lua',
-    'resources/[custom]/srp_arenas/server/main.lua',
-})
 mockResourceStates.srp_activities = 'started'
 mockResourceStates.srp_leisure = 'started'
 mockResourceStates.srp_sports = 'started'
@@ -1785,7 +1759,6 @@ mockResourceStates.srp_civic_rep = 'started'
 mockResourceStates.srp_commerce = 'started'
 mockResourceStates.srp_exploration = 'started'
 mockResourceStates.srp_motorsports = 'started'
-mockResourceStates.srp_arenas = 'started'
 mockResourceStates.srp_underworld = 'started'
 
 -- ============================================================================
@@ -1796,7 +1769,7 @@ local newFlags = {
     'cityPulseEnabled', 'scheduledEventsEnabled', 'civilianExpansionEnabled',
     'commerceSupplyChainEnabled', 'explorationEnabled', 'musicIndustryExpansionEnabled',
     'competitiveTournamentsEnabled', 'underworldExpansionEnabled', 'civicOpportunitiesEnabled',
-    'motorsportLeaguesEnabled', 'arenasEnabled',
+    'motorsportLeaguesEnabled',
 }
 for _, fl in ipairs(newFlags) do
     assertEq(mockExports.srp_config.GetFeatureFlag(fl), false, 'flag defaults OFF: ' .. fl)
@@ -1813,7 +1786,6 @@ assertEq(mockCallbacks['srp_sports:getTournaments'](50).enabled, false, 'srp_spo
 assertEq(mockCallbacks['srp_underworld:getContracts'](50).enabled, false, 'srp_underworld contracts gated OFF by default')
 assertEq(mockCallbacks['srp_civic_rep:getOpportunities'](50).enabled, false, 'srp_civic_rep certs gated OFF by default')
 assertEq(mockCallbacks['srp_motorsports:getOverview'](50, 'A').enabled, false, 'srp_motorsports gated OFF by default')
-assertEq(mockCallbacks['srp_arenas:getLobbies'](50).enabled, false, 'srp_arenas strictly locked OFF by default')
 
 -- ============================================================================
 -- 17. Workstream J — srp_city_pulse (60-slot PR #1 parity + live counts)
@@ -2066,9 +2038,9 @@ end
 assertEq(#mockCadCalls, 1, 'multi-stage contract emits exactly 1 knb_cad police alert (no duplicates)')
 
 -- ============================================================================
--- 26. Workstreams A & I — srp_motorsports trials + srp_arenas isolation
+-- 26. Workstream A — srp_motorsports trials
 -- ============================================================================
-origPrint('--- Suite 26: srp_motorsports & srp_arenas (Workstreams A & I) ---')
+origPrint('--- Suite 26: srp_motorsports (Workstream A) ---')
 mockConvars.srp_flag_motorsportLeaguesEnabled = 'true'
 mockGameTimer = 2500000
 local club = mockCallbacks['srp_motorsports:createClub'](50, 'Midnight Touge', 'MTG')
@@ -2092,32 +2064,6 @@ mockPeds[50] = track.checkpoints[3]
 mockGameTimer = mockGameTimer + 12000
 local finT = mockCallbacks['srp_motorsports:hitCheckpoint'](50, 3)
 assertTrue(finT.ok and finT.finished and finT.pointsAdded == 15, 'recorded valid 22.0s time trial (+15 league pts)')
-
--- srp_arenas isolated routing-bucket + zero RP wallet mutation + disconnect crash recovery
-mockConvars.srp_flag_arenasEnabled = 'true'
-mockGameTimer = 2600000
-mockBuckets[50] = 0
-mockPeds[50] = vector3(215.0, -810.0, 30.7)
-local w50Cash = wCash[50]
-local w50Bank = wBank[50]
-local ar = mockCallbacks['srp_arenas:createLobby'](50, 'dm', 'Dockyard FFA', 6, 'TEST')
-assertTrue(ar.ok and ar.bucket >= 4100, 'arena placed host into isolated OneSync bucket >= 4100')
-assertEq(GetPlayerRoutingBucket(50), ar.bucket, 'GetPlayerRoutingBucket confirms isolation from bucket 0')
-assertTrue(mockPlayerStates[50]['srp:inArena'] == true, 'statebag marks player srp:inArena = true')
-assertTrue(mockExports.srp_arenas.IsInArena(50), 'IsInArena export returns true')
-assertEq(mockCallbacks['srp_arenas:joinLobby'](51, ar.lobbyId, 'WRONG', false).ok, false, 'rejects wrong private arena code')
-assertTrue(mockCallbacks['srp_arenas:joinLobby'](51, ar.lobbyId, 'TEST', true).ok, 'player 51 joined private lobby as spectator')
-assertTrue(mockCallbacks['srp_arenas:leaveLobby'](51).ok and GetPlayerRoutingBucket(51) == 0, 'leaving arena restores player 51 to bucket 0')
--- Simulate unclean disconnect on player 50 (snapshot preserved for relog recovery)
-source = 50
-for _, fn in ipairs(mockEvents.playerDropped or {}) do fn() end
-assertEq(GetPlayerRoutingBucket(50), 0, 'playerDropped resets arena player routing bucket to 0')
-assertTrue(mockDb.arenaSnapshots['CID50'] ~= nil, 'playerDropped retains pre-arena coord snapshot for reconnect recovery')
-for _, fn in ipairs(mockEvents['QBCore:Server:PlayerLoaded'] or {}) do fn(mockPlayers[50]) end
-assertEq(mockDb.arenaSnapshots['CID50'], nil, 'PlayerLoaded consumes crash-recovery snapshot and restores pre-arena RP coords')
-assertEq(wCash[50], w50Cash, 'arena leaves RP cash untouched')
-assertEq(wBank[50], w50Bank, 'arena leaves RP bank untouched')
-mockConvars.srp_flag_arenasEnabled = 'false'
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
 if failed > 0 then os.exit(1) end

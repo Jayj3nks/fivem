@@ -343,27 +343,3 @@ CREATE TABLE IF NOT EXISTS `srp_motorsport_trials` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE INDEX IF NOT EXISTS `idx_srp_ms_trial_top` ON `srp_motorsport_trials` (`track_id`, `vehicle_class`, `elapsed_ms`);
-
--- ============================================================================
--- Workstream I — srp_arenas isolated routing-bucket snapshots & Elo (2 tables)
--- ============================================================================
-CREATE TABLE IF NOT EXISTS `srp_arena_snapshots` (
-    `citizenid` VARCHAR(50) NOT NULL,
-    `orig_bucket` INT NOT NULL DEFAULT 0,
-    `pos_x` DOUBLE NOT NULL DEFAULT 198.4,
-    `pos_y` DOUBLE NOT NULL DEFAULT -935.2,
-    `pos_z` DOUBLE NOT NULL DEFAULT 30.7,
-    `lobby_id` INT UNSIGNED NOT NULL DEFAULT 0,
-    `entered_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS `srp_arena_stats` (
-    `citizenid` VARCHAR(50) NOT NULL,
-    `player_name` VARCHAR(80) NOT NULL,
-    `elo` INT NOT NULL DEFAULT 1000,
-    `wins` INT UNSIGNED NOT NULL DEFAULT 0,
-    `losses` INT UNSIGNED NOT NULL DEFAULT 0,
-    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
