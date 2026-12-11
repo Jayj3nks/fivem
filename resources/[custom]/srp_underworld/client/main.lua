@@ -248,10 +248,78 @@ CreateThread(function()
     end
 end)
 
+local function openContractsMenu()
+    local data = lib.callback.await('srp_underworld:getContracts', false)
+    if not data or not data.enabled then
+        lib.notify({ title = 'Syndicate Contracts', description = (data and data.message) or 'Currently disabled.', type = 'inform' })
+        return
+    end
+    local options = {}
+    if data.active then
+        local a = data.active
+        options[#options + 1] = {
+            title = ('ACTIVE (%d/%d): %s'):format(a.stage, a.totalStages, a.label),
+            description = a.stageLabel,
+            icon = 'user-secret',
+            onSelect = function()
+                local r = lib.callback.await('srp_underworld:advanceContract', false)
+                lib.notify({ title = a.label, description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7000 })
+                if r and r.ok and r.coords then setContractBlip(r.coords, '[OPS] ' .. r.stageLabel, 1)
+                elseif r and r.ok and r.completed then setContractBlip(nil)
+                elseif a.coords then setContractBlip(a.coords, '[OPS] ' .. a.stageLabel, 1) end
+            end,
+        }
+        options[#options + 1] = {
+            title = 'Cancel Active Contract',
+            icon = 'xmark',
+            iconColor = '#fa5252',
+            onSelect = function()
+                lib.callback.await('srp_underworld:cancelContract', false)
+                setContractBlip(nil)
+                lib.notify({ title = 'Syndicate Contracts', description = 'Cancelled.', type = 'inform' })
+            end,
+        }
+    else
+        for i = 1, #(data.contracts or {}) do
+            local c = data.contracts[i]
+            options[#options + 1] = {
+                title = ('%s (~$%d base)'):format(c.label, c.basePay),
+                description = ('3 stages | Lvl %d | Min LEO: %d (Online: %d)'):format(c.minLevel, c.minPolice, data.onlinePolice or 0),
+                icon = 'file-contract',
+                disabled = (not c.unlocked) or (not c.policeMet),
+                onSelect = function()
+                    local r = lib.callback.await('srp_underworld:startContract', false, c.id)
+                    lib.notify({ title = c.label, description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7000 })
+                    if r and r.ok and r.coords then setContractBlip(r.coords, '[OPS] ' .. r.stageLabel, 1) end
+                end,
+            }
+        end
+    end
+    for i = 1, #(data.objectives or {}) do
+        local obj = data.objectives[i]
+        local ready = (obj.progress >= obj.target) and not obj.claimed
+        options[#options + 1] = {
+            title = ('[GANG] %s (%d/%d)'):format(obj.label, obj.progress, obj.target),
+            description = obj.claimed and 'Already claimed this week.' or (obj.description .. (' | Reward: $%d cash'):format(obj.rewardCash)),
+            icon = obj.claimed and 'circle-check' or (ready and 'gift' or 'flag'),
+            readOnly = not ready,
+            onSelect = ready and function()
+                local r = lib.callback.await('srp_underworld:claimGangObjective', false, obj.id)
+                lib.notify({ title = 'Gang Objective', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                openContractsMenu()
+            end or nil,
+        }
+    end
+    lib.registerContext({ id = 'srp_uw_contracts', title = 'Syndicate Contracts & Gang Goals', options = options })
+    lib.showContext('srp_uw_contracts')
+end
+
 RegisterCommand(SRPUnderworldConfig.boostCommand, openBoostMenu, false)
 RegisterCommand(SRPUnderworldConfig.turfsCommand, openTurfsMenu, false)
+RegisterCommand(SRPUnderworldConfig.contractsCommand or 'contracts', openContractsMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPUnderworldConfig.boostCommand, 'Open underground vehicle boosting contracts & black market rumors')
 TriggerEvent('chat:addSuggestion', '/' .. SRPUnderworldConfig.turfsCommand, 'View gang territory ownership & contest open turfs')
+TriggerEvent('chat:addSuggestion', '/' .. (SRPUnderworldConfig.contractsCommand or 'contracts'), 'View rotating 3-stage underworld contracts & weekly gang objectives')
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end

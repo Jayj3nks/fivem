@@ -5,7 +5,44 @@ local activeMarketSpot = SRPUnderworldConfig.blackMarketSpots[math.random(1, #SR
 local marketStock = {}    -- [item] = remainingQty
 local activeBoosts = {}   -- [src] = { tier, model, entity, netId, plate, pickup, dropoff, claimedKeys, citizenid, startedAt }
 local boostCooldowns = {} -- [cid] = os.time()
-local activeCaptures = {} -- [src] = { zoneId, gang, gangLabel, startedMs }
+local activeCaptures = {}  -- [src] = { zoneId, gang, gangLabel, startedMs }
+local activeContracts = {} -- [src] = { id, stage, alerted }
+local contractCooldowns = {} -- [cid] = os.time()
+
+local opsById = {}
+for i = 1, #(SRPUnderworldConfig.opsContracts or {}) do
+    opsById[SRPUnderworldConfig.opsContracts[i].id] = SRPUnderworldConfig.opsContracts[i]
+end
+
+local gangObjById = {}
+for i = 1, #(SRPUnderworldConfig.gangObjectives or {}) do
+    gangObjById[SRPUnderworldConfig.gangObjectives[i].id] = SRPUnderworldConfig.gangObjectives[i]
+end
+
+local function isExpansionEnabled()
+    local ok, val = pcall(function()
+        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPUnderworldConfig.expansionFlag or 'underworldExpansionEnabled')
+    end)
+    return ok and val == true
+end
+
+local function currentWeekKey()
+    return 'W:' .. tostring(os.date('!%Y-%W')):gsub('^!', '')
+end
+
+local function bumpGangObjective(gangName, kind)
+    if not gangName or gangName == '' or gangName == 'none' or not isExpansionEnabled() then return end
+    local wkey = currentWeekKey()
+    for i = 1, #(SRPUnderworldConfig.gangObjectives or {}) do
+        local obj = SRPUnderworldConfig.gangObjectives[i]
+        if obj.kind == kind then
+            MySQL.query.await(
+                'INSERT INTO `srp_gang_objectives` (`week_key`, `gang_name`, `objective_id`, `progress`, `target`, `claimed`) VALUES (?, ?, ?, 1, ?, 0) ON DUPLICATE KEY UPDATE `progress` = LEAST(`target`, `progress` + 1)',
+                { wkey, gangName, obj.id, obj.target }
+            )
+        end
+    end
+end
 
 local recipeById = {}
 for i = 1, #SRPUnderworldConfig.recipes do
@@ -56,7 +93,7 @@ end
 
 local function countOnlinePolice()
     local ok, cnt = pcall(function()
-        if exports.qbx_core and type(exports.qbx_core.GetDutyCountType) == 'function' then
+        if exports.qbx_core and exports.qbx_core.GetDutyCountType ~= nil then
             return exports.qbx_core:GetDutyCountType('leo')
         end
         return nil
@@ -572,6 +609,7 @@ lib.callback.register('srp_underworld:finishTurfCapture', function(source, rawZo
     end
 
     exports.srp_skills:AddXP(source, 'criminal', 40)
+    bumpGangObjective(cap.gang, 'turf')
     exports.srp_security:LogAudit({
         severity = 'info',
         category = 'underworld',
@@ -586,8 +624,221 @@ local function cleanupPlayer(src)
     local s = tonumber(src)
     if not s then return end
     activeCaptures[s] = nil
+    activeContracts[s] = nil
     clearBoost(s)
 end
+
+-- ============================================================================
+-- 5. Rotating 3-Stage Syndicate Contracts & Weekly Gang Objectives (Workstream H)
+-- Feature-flagged OFF by default via underworldExpansionEnabled.
+-- Preserves firearm scarcity: zero weapons or ammunition generated.
+-- ============================================================================
+lib.callback.register('srp_underworld:getContracts', function(source)
+    if not isExpansionEnabled() then
+        return { enabled = false, message = 'Syndicate contracts are currently disabled.' }
+    end
+    local skill = exports.srp_skills:GetSkill(source, 'criminal')
+    local lvl = skill and skill.level or 1
+    local leo = countOnlinePolice()
+    local list = {}
+    for i = 1, #(SRPUnderworldConfig.opsContracts or {}) do
+        local c = SRPUnderworldConfig.opsContracts[i]
+        local minPol = tonumber(exports.srp_config:Get('crime.minPolice.' .. c.policeKey, 0)) or 0
+        list[#list + 1] = {
+            id = c.id,
+            label = c.label,
+            minLevel = c.minLevel,
+            minPolice = minPol,
+            basePay = c.basePay,
+            unlocked = lvl >= c.minLevel,
+            policeMet = leo >= minPol,
+        }
+    end
+    local act = activeContracts[source]
+    local actInfo = nil
+    if act and opsById[act.id] then
+        local def = opsById[act.id]
+        local st = def.stages[act.stage]
+        actInfo = {
+            id = def.id,
+            label = def.label,
+            stage = act.stage,
+            totalStages = #def.stages,
+            stageLabel = st and st.label or '',
+            coords = st and { x = st.coords.x, y = st.coords.y, z = st.coords.z } or nil,
+        }
+    end
+    local gang, gangLabel = getPlayerGang(source)
+    local objectives = {}
+    if gang then
+        local wkey = currentWeekKey()
+        local rows = MySQL.query.await(
+            'SELECT `objective_id`, `progress`, `target`, `claimed` FROM `srp_gang_objectives` WHERE `week_key` = ? AND `gang_name` = ?',
+            { wkey, gang }
+        ) or {}
+        local byId = {}
+        for i = 1, #rows do byId[rows[i].objective_id] = rows[i] end
+        for i = 1, #(SRPUnderworldConfig.gangObjectives or {}) do
+            local obj = SRPUnderworldConfig.gangObjectives[i]
+            local r = byId[obj.id]
+            objectives[#objectives + 1] = {
+                id = obj.id,
+                label = obj.label,
+                description = obj.description,
+                progress = r and tonumber(r.progress) or 0,
+                target = obj.target,
+                claimed = r and tonumber(r.claimed) == 1 or false,
+                rewardCash = obj.rewardCash,
+            }
+        end
+    end
+    return {
+        enabled = true,
+        criminalLevel = lvl,
+        onlinePolice = leo,
+        contracts = list,
+        active = actInfo,
+        gang = gang,
+        gangLabel = gangLabel,
+        objectives = objectives,
+    }
+end)
+
+lib.callback.register('srp_underworld:startContract', function(source, rawId)
+    if not isExpansionEnabled() then return { ok = false, message = 'Syndicate contracts are currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'underworld:contract') then return { ok = false, message = 'Slow down.' } end
+    local okI, cidKey = exports.srp_security:AssertString(rawId, 2, 48)
+    local def = okI and opsById[cidKey] or nil
+    if not def then return { ok = false, message = 'Unknown contract.' } end
+    if activeContracts[source] then return { ok = false, message = 'Finish or cancel your active contract first.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local now = os.time()
+    local cd = SRPUnderworldConfig.contractCooldownSec or 600
+    if contractCooldowns[cid] and (now - contractCooldowns[cid]) < cd then
+        return { ok = false, message = ('Contract cooldown active (%ds remaining).'):format(cd - (now - contractCooldowns[cid])) }
+    end
+    local skill = exports.srp_skills:GetSkill(source, 'criminal')
+    local lvl = skill and skill.level or 1
+    if lvl < def.minLevel then
+        return { ok = false, message = ('Requires Underworld Level %d.'):format(def.minLevel) }
+    end
+    local minPol = tonumber(exports.srp_config:Get('crime.minPolice.' .. def.policeKey, 0)) or 0
+    if countOnlinePolice() < minPol then
+        return { ok = false, message = ('Requires at least %d on-duty officer(s).'):format(minPol) }
+    end
+    contractCooldowns[cid] = now
+    activeContracts[source] = { id = def.id, stage = 1, alerted = false }
+    local st = def.stages[1]
+    return {
+        ok = true,
+        stage = 1,
+        totalStages = #def.stages,
+        stageLabel = st.label,
+        coords = { x = st.coords.x, y = st.coords.y, z = st.coords.z },
+        message = ('Started "%s" — %s'):format(def.label, st.label),
+    }
+end)
+
+lib.callback.register('srp_underworld:advanceContract', function(source)
+    if not isExpansionEnabled() then return { ok = false, message = 'Syndicate contracts disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'underworld:contract') then return { ok = false, message = 'Slow down.' } end
+    local act = activeContracts[source]
+    local def = act and opsById[act.id] or nil
+    if not def then return { ok = false, message = 'No active contract.' } end
+    local st = def.stages[act.stage]
+    if not st or not exports.srp_security:AssertNearCoords(source, st.coords, st.radius or 26.0) then
+        return { ok = false, message = ('Move closer to: %s'):format(st and st.label or 'objective') }
+    end
+
+    -- Emit at most ONE knb_cad alert per contract on the flagged breach stage
+    if st.alert and not act.alerted and countOnlinePolice() > 0 and GetResourceState('knb_cad') == 'started' then
+        act.alerted = true
+        pcall(function()
+            exports['knb_cad']:CreateCall({
+                code = '10-31',
+                title = ('Suspicious Signal Breach (%s)'):format(def.label),
+                priority = 2,
+                address = st.label,
+                coords = { x = st.coords.x, y = st.coords.y, z = st.coords.z },
+                message = 'Encrypted relay tampering detected in the area.',
+                jobs = { 'leo' },
+            })
+        end)
+    end
+
+    if act.stage < #def.stages then
+        act.stage = act.stage + 1
+        local nextSt = def.stages[act.stage]
+        return {
+            ok = true,
+            completed = false,
+            stage = act.stage,
+            totalStages = #def.stages,
+            stageLabel = nextSt.label,
+            coords = { x = nextSt.coords.x, y = nextSt.coords.y, z = nextSt.coords.z },
+            message = ('Stage complete! Next: %s'):format(nextSt.label),
+        }
+    end
+
+    activeContracts[source] = nil
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local crimeMult = tonumber(exports.srp_config:Get('economy.crimeRewardMultiplier', 1.35)) or 1.35
+    local skillMult = exports.srp_skills:GetBonusMultiplier(source, 'criminal') or 1.0
+    local coopMult = 1.0
+    if GetResourceState('srp_groups') == 'started' then
+        local okG, _, isCoop = pcall(function() return exports.srp_groups:GetEffectiveJobMultiplier(source) end)
+        if okG and isCoop == true then coopMult = tonumber(exports.srp_config:Get('economy.coopBonusMultiplier', 1.25)) or 1.25 end
+    end
+    local payout = math.max(100, math.floor((def.basePay * crimeMult * skillMult * coopMult) + 0.5))
+    p.Functions.AddMoney('cash', payout, 'srp-ops-' .. def.id)
+    exports.srp_skills:AddXP(source, 'criminal', def.xp or 45)
+    logTel('faucet', 'underworld_ops_' .. def.id, payout, cid)
+    local gang = getPlayerGang(source)
+    if gang then bumpGangObjective(gang, 'contract') end
+    return {
+        ok = true,
+        completed = true,
+        payout = payout,
+        message = ('Completed "%s"! Paid $%d cash (+%d Underworld XP).'):format(def.label, payout, def.xp or 45),
+    }
+end)
+
+lib.callback.register('srp_underworld:cancelContract', function(source)
+    if not activeContracts[source] then return { ok = false, message = 'No active contract.' } end
+    activeContracts[source] = nil
+    return { ok = true, message = 'Syndicate contract cancelled.' }
+end)
+
+lib.callback.register('srp_underworld:claimGangObjective', function(source, rawObjId)
+    if not isExpansionEnabled() then return { ok = false, message = 'Syndicate contracts disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'underworld:contract') then return { ok = false, message = 'Slow down.' } end
+    local obj = type(rawObjId) == 'string' and gangObjById[rawObjId] or nil
+    if not obj then return { ok = false, message = 'Unknown objective.' } end
+    local gang = getPlayerGang(source)
+    if not gang then return { ok = false, message = 'Only official gang members can claim gang objectives.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local wkey = currentWeekKey()
+    local upd = MySQL.update.await(
+        'UPDATE `srp_gang_objectives` SET `claimed` = 1, `claimed_by_cid` = ? WHERE `week_key` = ? AND `gang_name` = ? AND `objective_id` = ? AND `claimed` = 0 AND `progress` >= ?',
+        { cid, wkey, gang, obj.id, obj.target }
+    )
+    if (tonumber(upd) or 0) ~= 1 then
+        return { ok = false, message = 'Objective not completed yet or already claimed by your gang this week.' }
+    end
+    if p.Functions.AddMoney('cash', obj.rewardCash, 'srp-gang-obj-' .. obj.id) == false then
+        MySQL.update.await('UPDATE `srp_gang_objectives` SET `claimed` = 0, `claimed_by_cid` = NULL WHERE `week_key` = ? AND `gang_name` = ? AND `objective_id` = ?', { wkey, gang, obj.id })
+        return { ok = false, message = 'Payout failed; objective restored.' }
+    end
+    exports.srp_skills:AddXP(source, 'criminal', obj.xp or 45)
+    logTel('faucet', 'gang_obj_' .. obj.id, obj.rewardCash, cid)
+    return { ok = true, reward = obj.rewardCash, message = ('Claimed gang objective "%s": +$%d cash!'):format(obj.label, obj.rewardCash) }
+end)
 
 AddEventHandler('QBCore:Server:OnPlayerUnload', cleanupPlayer)
 AddEventHandler('playerDropped', function() cleanupPlayer(source) end)
@@ -617,6 +868,19 @@ MySQL.ready(function()
                 { z.id, z.label, 'none', 'Unclaimed' }
             )
         end
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_gang_objectives` (
+                `week_key` VARCHAR(16) NOT NULL,
+                `gang_name` VARCHAR(32) NOT NULL,
+                `objective_id` VARCHAR(48) NOT NULL,
+                `progress` INT UNSIGNED NOT NULL DEFAULT 0,
+                `target` INT UNSIGNED NOT NULL DEFAULT 1,
+                `claimed` TINYINT(1) NOT NULL DEFAULT 0,
+                `claimed_by_cid` VARCHAR(50) NULL,
+                `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`week_key`, `gang_name`, `objective_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
     end)
     if ok then
         local scKey = getScarcity()

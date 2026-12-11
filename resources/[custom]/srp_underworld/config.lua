@@ -4,6 +4,9 @@
 SRPUnderworldConfig = {
     boostCommand = 'boost',
     turfsCommand = 'turfs',
+    contractsCommand = 'contracts',
+    expansionFlag = 'underworldExpansionEnabled',
+    contractCooldownSec = 600,
     turfCooldownSec = 1800,     -- 30-min anti-offline-wipe cooldown per zone
     turfCaptureDurationMs = 15000,
     turfCaptureRadius = 45.0,
@@ -136,5 +139,41 @@ SRPUnderworldConfig = {
         { id = 'cypress',   label = 'Cypress Flats',    coords = vec3(814.2, -2146.8, 29.3) },
         { id = 'vespucci',  label = 'Vespucci Canals',  coords = vec3(-1108.5, -1258.4, 5.2) },
         { id = 'sandy',     label = 'Sandy Shores',     coords = vec3(1742.6, 3698.2, 34.4) },
+    },
+
+    -- Multi-stage cooperative underworld contracts (Workstream H, zero weapon/ammo creation)
+    opsContracts = {
+        {
+            id = 'dock_ledger',
+            label = 'Cypress Manifest Lift',
+            minLevel = 1,
+            policeKey = 'boostLow',
+            basePay = 1900,
+            xp = 45,
+            stages = {
+                { label = 'Stage 1: Recon shipping tower', coords = vec3(846.4, -2362.1, 30.3), radius = 26.0, alert = false },
+                { label = 'Stage 2: Clone container relay', coords = vec3(1112.4, -2008.2, 31.0), radius = 26.0, alert = true },
+                { label = 'Stage 3: Drop encrypted drive', coords = vec3(712.8, -969.4, 30.4), radius = 26.0, alert = false },
+            },
+        },
+        {
+            id = 'canal_signal',
+            label = 'Vespucci Signal Intercept',
+            minLevel = 3,
+            policeKey = 'store',
+            basePay = 2900,
+            xp = 65,
+            stages = {
+                { label = 'Stage 1: Scout canal junction', coords = vec3(-1154.2, -1521.6, 4.4), radius = 26.0, alert = false },
+                { label = 'Stage 2: Extract relay cartridge', coords = vec3(-1348.2, -745.8, 22.3), radius = 26.0, alert = true },
+                { label = 'Stage 3: Fence data packet', coords = vec3(1174.8, -1382.4, 34.8), radius = 26.0, alert = false },
+            },
+        },
+    },
+
+    -- Weekly gang-level territory & operations objectives (Workstream H)
+    gangObjectives = {
+        { id = 'weekly_turf_capture', kind = 'turf', label = 'Claim a Territory Zone', description = 'Successfully capture any contested turf this week.', target = 1, rewardCash = 2000, xp = 45 },
+        { id = 'weekly_ops_contract', kind = 'contract', label = 'Complete 2 Syndicate Contracts', description = 'Finish 2 multi-stage underworld contracts this week.', target = 2, rewardCash = 2800, xp = 60 },
     },
 }
