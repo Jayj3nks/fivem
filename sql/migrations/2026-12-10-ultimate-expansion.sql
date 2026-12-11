@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `srp_activity_challenges` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================================
--- Workstreams B & D — srp_commerce supply chain & freight logistics (7 tables)
+-- Workstreams B & D — srp_commerce supply chain & freight logistics (9 tables)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS `srp_commerce_businesses` (
     `business_id` VARCHAR(32) NOT NULL,
@@ -56,14 +56,37 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_businesses` (
     `owner_cid` VARCHAR(50) NULL,
     `owner_name` VARCHAR(80) NULL,
     `balance` INT NOT NULL DEFAULT 0,
+    `treasury_mode` VARCHAR(16) NOT NULL DEFAULT 'internal',
+    `treasury_updated_at` TIMESTAMP NULL DEFAULT NULL,
     `tagline` VARCHAR(96) NULL,
     `reputation` INT UNSIGNED NOT NULL DEFAULT 0,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`business_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `treasury_mode` VARCHAR(16) NOT NULL DEFAULT 'internal';
+ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `treasury_updated_at` TIMESTAMP NULL DEFAULT NULL;
 ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `tagline` VARCHAR(96) NULL;
 ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `reputation` INT UNSIGNED NOT NULL DEFAULT 0;
+
+CREATE TABLE IF NOT EXISTS `srp_commerce_treasury_migrations` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `idempotency_key` VARCHAR(96) NOT NULL,
+    `business_id` VARCHAR(32) NOT NULL,
+    `from_mode` VARCHAR(16) NOT NULL,
+    `to_mode` VARCHAR(16) NOT NULL,
+    `transferred_amount` INT UNSIGNED NOT NULL DEFAULT 0,
+    `actor_cid` VARCHAR(50) NOT NULL,
+    `reason` VARCHAR(160) NOT NULL,
+    `status` VARCHAR(24) NOT NULL DEFAULT 'in_progress',
+    `note` VARCHAR(200) NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `completed_at` TIMESTAMP NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_srp_comm_mig_key` (`idempotency_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE INDEX IF NOT EXISTS `idx_srp_comm_mig_biz` ON `srp_commerce_treasury_migrations` (`business_id`, `id`);
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_employees` (
     `business_id` VARCHAR(32) NOT NULL,
@@ -86,6 +109,7 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_stock` (
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_freight` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `journal_key` VARCHAR(96) NULL,
     `business_id` VARCHAR(32) NOT NULL,
     `item_name` VARCHAR(48) NOT NULL,
     `quantity` INT UNSIGNED NOT NULL,
@@ -97,9 +121,12 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_freight` (
     `driver_name` VARCHAR(80) NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `completed_at` TIMESTAMP NULL,
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_srp_freight_jkey` (`journal_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE `srp_commerce_freight` ADD COLUMN IF NOT EXISTS `journal_key` VARCHAR(96) NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS `uq_srp_freight_jkey` ON `srp_commerce_freight` (`journal_key`);
 CREATE INDEX IF NOT EXISTS `idx_srp_freight_status` ON `srp_commerce_freight` (`status`, `id`);
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_ledger` (
@@ -123,13 +150,15 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_tx_journal` (
     `tx_kind` VARCHAR(32) NOT NULL,
     `citizenid` VARCHAR(50) NOT NULL,
     `amount` INT NOT NULL DEFAULT 0,
-    `status` VARCHAR(24) NOT NULL DEFAULT 'pending',
+    `status` VARCHAR(32) NOT NULL DEFAULT 'pending',
     `payload_json` TEXT NULL,
     `note` VARCHAR(200) NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`idempotency_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `srp_commerce_tx_journal` MODIFY COLUMN `status` VARCHAR(32) NOT NULL DEFAULT 'pending';
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_pending_refunds` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

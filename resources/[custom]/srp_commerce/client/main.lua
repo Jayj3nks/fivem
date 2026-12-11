@@ -158,12 +158,14 @@ end
 
 local function openBusinessDetail(biz)
     local tLabel = biz.treasuryMode == 'society' and 'Renewed-Banking Society' or 'Co-op Treasury'
+    local tAvail = biz.treasuryAvailable ~= false
+    local balText = tAvail and ('$%d'):format(tonumber(biz.balance) or 0) or 'UNAVAILABLE (paused)'
     local rep = tonumber(biz.reputation) or 0
     local repTier = rep >= 200 and 'City Favorite' or (rep >= 60 and 'Local Staple' or 'Neighborhood Co-op')
     local options = {
         {
-            title = biz.ownerName and ('Owner: %s | %s: $%d'):format(biz.ownerName, tLabel, biz.balance) or ('Unowned — Claim for $%d bank'):format(biz.claimPrice),
-            description = ('"%s" | %s (%d rep) | Role: %s'):format(biz.tagline or '', repTier, rep, biz.role or 'customer'),
+            title = biz.ownerName and ('Owner: %s | %s: %s'):format(biz.ownerName, tLabel, balText) or ('Unowned — Claim for $%d bank'):format(biz.claimPrice),
+            description = ('"%s" | %s (%d rep) | Role: %s%s'):format(biz.tagline or '', repTier, rep, biz.role or 'customer', tAvail and '' or ' | Society banking offline — purchases, wholesale & payroll paused'),
             icon = 'store',
             readOnly = biz.ownerName ~= nil,
             onSelect = (not biz.ownerName) and function()
@@ -184,8 +186,9 @@ local function openBusinessDetail(biz)
             local price = (st.unitPrice and st.unitPrice > 0) and st.unitPrice or recipe.defaultPrice
             options[#options + 1] = {
                 title = ('Buy %s — $%d (%d ready)'):format(recipe.label, price, st.quantity or 0),
+                description = tAvail and nil or 'Paused while society banking is offline.',
                 icon = 'bag-shopping',
-                disabled = (st.quantity or 0) <= 0,
+                disabled = (not tAvail) or (st.quantity or 0) <= 0,
                 onSelect = function()
                     local inp = lib.inputDialog('Buy ' .. recipe.label, {
                         { type = 'number', label = 'Quantity', default = 1, min = 1, max = math.min(SRPCommerceConfig.maxPurchaseQty, st.quantity), required = true },
@@ -252,8 +255,9 @@ local function openBusinessDetail(biz)
     if (biz.roleRank or 0) >= 2 then
         options[#options + 1] = {
             title = 'Order Wholesale Freight',
-            description = ('Debits single authoritative %s and posts a haul on /freight.'):format(tLabel),
+            description = tAvail and ('Debits persisted authoritative %s and posts a haul on /freight.'):format(tLabel) or 'Paused while society banking is offline (no silent fallback).',
             icon = 'truck',
+            disabled = not tAvail,
             onSelect = function()
                 local opts = {}
                 for k, v in pairs(SRPCommerceConfig.rawItems) do
@@ -296,8 +300,9 @@ local function openBusinessDetail(biz)
             onSelect = function()
                 local pl = lib.callback.await('srp_commerce:getProfitLoss', false, biz.id)
                 if not pl or not pl.ok then return end
+                local plBal = pl.treasuryAvailable == false and 'UNAVAILABLE' or ('$%d'):format(tonumber(pl.authoritativeBalance) or 0)
                 lib.notify({
-                    title = ('%s — P&L [%s: $%d]'):format(biz.label, pl.treasuryMode, pl.authoritativeBalance),
+                    title = ('%s — P&L [%s: %s]'):format(biz.label, pl.treasuryMode, plBal),
                     description = ('Rev: $%d | Wholesale/Exp: $%d | Wages: $%d | Net: $%d'):format(pl.revenue, pl.expenses, pl.wages, pl.net),
                     type = 'inform',
                     duration = 9000,
@@ -366,13 +371,13 @@ local function openCommerceMenu(focusBizId)
     if data.isAdmin then
         options[#options + 1] = {
             title = 'Admin: Run WAL Transaction Recovery',
-            description = 'Reconciles any interrupted pending transactions safely.',
+            description = 'Reconciles unambiguous checkpoints & escalates ambiguous in-flight calls to needs_review.',
             icon = 'shield-halved',
             onSelect = function()
                 local r = lib.callback.await('srp_commerce:reconcileJournal', false)
                 lib.notify({
                     title = 'WAL Reconciliation',
-                    description = r and r.ok and ('Scanned %d (committed=%d compensated=%d queued=%d review=%d)'):format(r.scanned, r.committed, r.compensated, r.refundsQueued, r.needsReview) or 'Failed.',
+                    description = r and r.ok and ('Scanned %d (committed=%d comp=%d queued=%d deferred=%d review=%d)'):format(r.scanned, r.committed, r.compensated, r.refundsQueued, r.deferred or 0, r.needsReview) or ((r and r.message) or 'Failed.'),
                     type = 'inform',
                     duration = 8000,
                 })
