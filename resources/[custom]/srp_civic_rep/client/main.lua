@@ -1,5 +1,7 @@
 -- Event/command-driven client for srp_civic_rep (0.00 ms idle — zero tick loops).
 
+local cityHallZone = nil
+
 RegisterCommand(SRPCivicRepConfig.command, function()
     local data = lib.callback.await('srp_civic_rep:getStanding', false)
     if not data or data.enabled == false then
@@ -68,6 +70,8 @@ local function openCertsMenu()
         options[#options + 1] = {
             title = ('%s%s ($%d fee)'):format(tag, c.label, c.fee or 0),
             description = ('%s (Req: %d pts, %d activity types)'):format(c.description, c.minPoints, c.minDistinctActions),
+            progress = c.minPoints > 0 and math.min(100, math.floor(((data.points or 0) / c.minPoints) * 100)) or 100,
+            colorScheme = c.owned and 'green' or (c.eligible and 'yellow' or 'blue'),
             icon = c.owned and 'certificate' or 'graduation-cap',
             iconColor = c.owned and '#40c057' or (c.eligible and '#fab005' or nil),
             readOnly = not c.eligible,
@@ -101,3 +105,34 @@ RegisterCommand(SRPCivicRepConfig.certsCommand or 'certs', openCertsMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPCivicRepConfig.command, 'View your Los Santos civic reputation standing')
 TriggerEvent('chat:addSuggestion', '/' .. SRPCivicRepConfig.commendCommand, 'Staff only: commend a player for positive RP')
 TriggerEvent('chat:addSuggestion', '/' .. (SRPCivicRepConfig.certsCommand or 'certs'), 'View & earn civic certifications and weekly career grants')
+
+CreateThread(function()
+    if GetResourceState('ox_target') ~= 'started' then return end
+    local ok, on = pcall(function()
+        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPCivicRepConfig.opportunitiesFlag or 'civicOpportunitiesEnabled')
+    end)
+    if not ok or on ~= true then return end
+    local zOk, zid = pcall(function()
+        return exports.ox_target:addSphereZone({
+            coords = vec3(-265.0, -963.6, 31.2),
+            radius = 2.6,
+            options = {
+                {
+                    name = 'srp_cityhall_certs',
+                    icon = 'fa-solid fa-graduation-cap',
+                    label = 'City Hall Training & Certifications Desk',
+                    onSelect = openCertsMenu,
+                },
+            },
+        })
+    end)
+    if zOk and zid then cityHallZone = zid end
+end)
+
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    if cityHallZone then
+        pcall(function() exports.ox_target:removeZone(cityHallZone) end)
+        cityHallZone = nil
+    end
+end)

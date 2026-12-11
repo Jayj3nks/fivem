@@ -2,6 +2,96 @@
 
 local createdZones = {}
 local activeBlip = nil
+local contactPoint = nil
+local contactPed = nil
+local opsPoint = nil
+local opsProp = nil
+
+local function clearOpsNode()
+    if opsPoint then pcall(function() opsPoint:remove() end); opsPoint = nil end
+    if opsProp and DoesEntityExist(opsProp) then
+        pcall(function() exports.ox_target:removeLocalEntity(opsProp) end)
+        DeleteEntity(opsProp)
+        opsProp = nil
+    end
+end
+
+local function executeOpsStage(stageNum, totalStages, stageLabel, coords)
+    local approach = 'fast'
+    local checks = { 'easy', 'medium' }
+    if stageNum == 2 then
+        local pick = lib.alertDialog({
+            header = 'Choose Breach Approach',
+            content = '**Quiet Spoof** (harder calibration hack — low-priority CAD anomaly) vs. **Fast Override** (quick hack — urgent priority-1 LEO alert).',
+            centered = true,
+            cancel = true,
+            labels = { confirm = 'Quiet Spoof', cancel = 'Fast Override' },
+        })
+        if pick == 'confirm' then
+            approach = 'quiet'
+            checks = { 'medium', 'medium', 'easy' }
+        else
+            approach = 'fast'
+            checks = { 'easy' }
+        end
+    end
+    local ped = cache and cache.ped or PlayerPedId()
+    TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_STAND_MOBILE', 0, true)
+    local okSkill = lib.skillCheck(checks, { 'w', 'a', 's', 'd' })
+    local done = okSkill and (lib.progressBar({
+        duration = approach == 'quiet' and 5200 or 3200,
+        label = stageLabel or 'Working relay objective...',
+        useWhileDead = false,
+        canCancel = true,
+        disable = { move = true, car = true, combat = true },
+    }) == true) or false
+    ClearPedTasks(ped)
+    if not done then
+        pcall(PlaySoundFrontend, -1, 'Hack_Failed', 'DLC_HEIST_BIOLAB_PREP_HACKING_SOUNDS', false)
+        lib.notify({ title = 'Contract Stage', description = 'Calibration aborted — retry when clear.', type = 'error' })
+        return
+    end
+    local r = lib.callback.await('srp_underworld:advanceContract', false, approach)
+    if r and r.ok then
+        pcall(PlaySoundFrontend, -1, 'Hack_Success', 'DLC_HEIST_BIOLAB_PREP_HACKING_SOUNDS', false)
+        if r.completed then
+            clearOpsNode()
+            setContractBlip(nil)
+        elseif r.coords then
+            setContractBlip(r.coords, '[OPS] ' .. r.stageLabel, 1)
+            local pos = vec3(r.coords.x + 0.0, r.coords.y + 0.0, r.coords.z + 0.0)
+            clearOpsNode()
+            opsPoint = lib.points.new({
+                coords = pos,
+                distance = 60.0,
+                onEnter = function()
+                    if opsProp and DoesEntityExist(opsProp) then return end
+                    local h = joaat('prop_cs_heist_bag_02')
+                    if lib.requestModel(h, 3000) then
+                        local obj = CreateObject(h, pos.x, pos.y, pos.z - 0.9, false, false, false)
+                        PlaceObjectOnGroundProperly(obj)
+                        FreezeEntityPosition(obj, true)
+                        SetModelAsNoLongerNeeded(h)
+                        exports.ox_target:addLocalEntity(obj, {
+                            { name = 'srp_uw_ops_node', icon = 'fa-solid fa-microchip', label = r.stageLabel, onSelect = function() executeOpsStage(r.stage, r.totalStages, r.stageLabel, r.coords) end },
+                        })
+                        opsProp = obj
+                    end
+                end,
+                onExit = function()
+                    if opsProp and DoesEntityExist(opsProp) then
+                        pcall(function() exports.ox_target:removeLocalEntity(opsProp) end)
+                        DeleteEntity(opsProp)
+                        opsProp = nil
+                    end
+                end,
+            })
+        end
+    elseif coords then
+        setContractBlip(coords, '[OPS] ' .. tostring(stageLabel), 1)
+    end
+    lib.notify({ title = 'Syndicate Contract', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7500 })
+end
 
 local function setContractBlip(coords, label, color)
     if activeBlip and DoesBlipExist(activeBlip) then RemoveBlip(activeBlip) end
@@ -226,14 +316,47 @@ end
 CreateThread(function()
     local spot = lib.callback.await('srp_underworld:getMarketSpot', false)
     if spot and spot.coords then
+        local spPos = vec3(spot.coords.x, spot.coords.y, spot.coords.z)
         local mzid = exports.ox_target:addSphereZone({
-            coords = vec3(spot.coords.x, spot.coords.y, spot.coords.z),
+            coords = spPos,
             radius = 2.6,
             options = {
                 { name = 'srp_blackmarket_vendor', icon = 'fa-solid fa-user-secret', label = 'Speak to Underground Contact', onSelect = openBlackMarketMenu },
+                {
+                    name = 'srp_blackmarket_ops',
+                    icon = 'fa-solid fa-file-contract',
+                    label = 'Ask About Syndicate Contracts',
+                    canInteract = function()
+                        local ok, val = pcall(function() return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPUnderworldConfig.expansionFlag or 'underworldExpansionEnabled') end)
+                        return ok and val == true
+                    end,
+                    onSelect = function() ExecuteCommand(SRPUnderworldConfig.contractsCommand or 'contracts') end,
+                },
             },
         })
         if mzid then createdZones[#createdZones + 1] = mzid end
+        contactPoint = lib.points.new({
+            coords = spPos,
+            distance = 55.0,
+            onEnter = function()
+                if contactPed and DoesEntityExist(contactPed) then return end
+                local h = joaat('g_m_y_lost_01')
+                if lib.requestModel(h, 4000) then
+                    local ped = CreatePed(4, h, spPos.x, spPos.y, spPos.z - 1.0, 0.0, false, true)
+                    SetEntityAsMissionEntity(ped, true, false)
+                    FreezeEntityPosition(ped, true)
+                    SetEntityInvincible(ped, true)
+                    SetBlockingOfNonTemporaryEvents(ped, true)
+                    TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_SMOKING', 0, true)
+                    SetModelAsNoLongerNeeded(h)
+                    contactPed = ped
+                end
+            end,
+            onExit = function()
+                if contactPed and DoesEntityExist(contactPed) then DeleteEntity(contactPed) end
+                contactPed = nil
+            end,
+        })
     end
 
     for _, b in ipairs(SRPUnderworldConfig.craftingBenches) do
@@ -262,11 +385,7 @@ local function openContractsMenu()
             description = a.stageLabel,
             icon = 'user-secret',
             onSelect = function()
-                local r = lib.callback.await('srp_underworld:advanceContract', false)
-                lib.notify({ title = a.label, description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7000 })
-                if r and r.ok and r.coords then setContractBlip(r.coords, '[OPS] ' .. r.stageLabel, 1)
-                elseif r and r.ok and r.completed then setContractBlip(nil)
-                elseif a.coords then setContractBlip(a.coords, '[OPS] ' .. a.stageLabel, 1) end
+                executeOpsStage(a.stage, a.totalStages, a.stageLabel, a.coords)
             end,
         }
         options[#options + 1] = {
@@ -275,6 +394,7 @@ local function openContractsMenu()
             iconColor = '#fa5252',
             onSelect = function()
                 lib.callback.await('srp_underworld:cancelContract', false)
+                clearOpsNode()
                 setContractBlip(nil)
                 lib.notify({ title = 'Syndicate Contracts', description = 'Cancelled.', type = 'inform' })
             end,
@@ -323,6 +443,9 @@ TriggerEvent('chat:addSuggestion', '/' .. (SRPUnderworldConfig.contractsCommand 
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
+    clearOpsNode()
+    if contactPed and DoesEntityExist(contactPed) then DeleteEntity(contactPed); contactPed = nil end
+    if contactPoint then pcall(function() contactPoint:remove() end); contactPoint = nil end
     setContractBlip(nil)
     for i = 1, #createdZones do
         pcall(function() exports.ox_target:removeZone(createdZones[i]) end)

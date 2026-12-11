@@ -741,7 +741,7 @@ lib.callback.register('srp_underworld:startContract', function(source, rawId)
     }
 end)
 
-lib.callback.register('srp_underworld:advanceContract', function(source)
+lib.callback.register('srp_underworld:advanceContract', function(source, rawApproach)
     if not isExpansionEnabled() then return { ok = false, message = 'Syndicate contracts disabled.' } end
     if not exports.srp_security:CheckRateLimit(source, 'underworld:contract') then return { ok = false, message = 'Slow down.' } end
     local act = activeContracts[source]
@@ -752,17 +752,27 @@ lib.callback.register('srp_underworld:advanceContract', function(source)
         return { ok = false, message = ('Move closer to: %s'):format(st and st.label or 'objective') }
     end
 
-    -- Emit at most ONE knb_cad alert per contract on the flagged breach stage
+    local approach = rawApproach == 'quiet' and 'quiet' or 'fast'
+    if st.alert then
+        act.approach = approach
+    end
+
+    -- Emit at most ONE knb_cad alert per contract on the flagged breach stage (priority shaped by quiet vs fast branch)
     if st.alert and not act.alerted and countOnlinePolice() > 0 and GetResourceState('knb_cad') == 'started' then
         act.alerted = true
+        local prio = approach == 'quiet' and 3 or 1
         pcall(function()
             exports['knb_cad']:CreateCall({
                 code = '10-31',
-                title = ('Suspicious Signal Breach (%s)'):format(def.label),
-                priority = 2,
+                title = approach == 'quiet'
+                    and ('Faint Signal Anomaly (%s)'):format(def.label)
+                    or ('Active Relay Breach (%s)'):format(def.label),
+                priority = prio,
                 address = st.label,
                 coords = { x = st.coords.x, y = st.coords.y, z = st.coords.z },
-                message = 'Encrypted relay tampering detected in the area.',
+                message = approach == 'quiet'
+                    and 'Automated monitor flagged low-signature relay interference.'
+                    or 'High-priority forced relay override detected — immediate response advised.',
                 jobs = { 'leo' },
             })
         end)

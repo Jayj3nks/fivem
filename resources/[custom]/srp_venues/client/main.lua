@@ -112,15 +112,26 @@ local function openStudioMenu(studio)
     })
     if not inp then return end
 
+    local mastered = lib.skillCheck({ 'easy', 'medium' }, { 'w', 'a', 's', 'd' })
+    if not mastered then
+        pcall(PlaySoundFrontend, -1, 'CHECKPOINT_MISSED', 'HUD_MINI_GAME_SOUNDSET', false)
+        lib.notify({ title = 'Recording Studio', description = 'Missed the vocal cue — take discarded (no fee charged). Try again!', type = 'inform' })
+        return
+    end
+
+    local ped = cache and cache.ped or PlayerPedId()
+    TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_MUSICIAN', 0, true)
     local done = lib.progressBar({
         duration = 6000,
         label = 'Recording & mastering track...',
         canCancel = true,
         disable = { move = true, car = true, combat = true },
     })
+    ClearPedTasks(ped)
     if not done then return end
 
     local res = lib.callback.await('srp_venues:recordTrack', false, studio.id, inp[1], inp[2], inp[3])
+    if res and res.ok then pcall(PlaySoundFrontend, -1, 'FIRST_PLACE', 'HUD_MINI_GAME_SOUNDSET', false) end
     lib.notify({ title = 'Recording Studio', description = res and res.message or 'Done', type = res and res.ok and 'success' or 'error', duration = 7000 })
 end
 
@@ -239,12 +250,23 @@ CreateThread(function()
             if zid then createdZones[#createdZones + 1] = zid end
         end
         if v.djBooth then
+            local djOpts = {
+                { name = 'srp_vdj_' .. v.id, icon = 'fa-solid fa-compact-disc', label = 'Use DJ Booth', onSelect = function() openDjMenu(v) end },
+                {
+                    name = 'srp_vconc_' .. v.id,
+                    icon = 'fa-solid fa-ticket',
+                    label = 'Concert Box Office & Ticketing',
+                    canInteract = function()
+                        local ok, val = pcall(function() return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPVenuesConfig.musicExpansionFlag or 'musicIndustryExpansionEnabled') end)
+                        return ok and val == true
+                    end,
+                    onSelect = function() ExecuteCommand(SRPVenuesConfig.concertCommand or 'concert') end,
+                },
+            }
             local dzid = exports.ox_target:addSphereZone({
                 coords = v.djBooth.coords,
                 radius = 2.4,
-                options = {
-                    { name = 'srp_vdj_' .. v.id, icon = 'fa-solid fa-compact-disc', label = 'Use DJ Booth', onSelect = function() openDjMenu(v) end },
-                },
+                options = djOpts,
             })
             if dzid then createdZones[#createdZones + 1] = dzid end
         end
@@ -267,6 +289,16 @@ CreateThread(function()
             radius = 2.8,
             options = {
                 { name = 'srp_studio_' .. s.id, icon = 'fa-solid fa-microphone', label = 'Record a Track ($' .. SRPVenuesConfig.studioSessionFee .. ')', onSelect = function() openStudioMenu(s) end },
+                {
+                    name = 'srp_studio_lbl_' .. s.id,
+                    icon = 'fa-solid fa-compact-disc',
+                    label = 'Artist Profile, Labels & Royalty Splits',
+                    canInteract = function()
+                        local ok, val = pcall(function() return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPVenuesConfig.musicExpansionFlag or 'musicIndustryExpansionEnabled') end)
+                        return ok and val == true
+                    end,
+                    onSelect = function() ExecuteCommand(SRPVenuesConfig.labelCommand or 'label') end,
+                },
             },
         })
         if szid then createdZones[#createdZones + 1] = szid end
@@ -313,7 +345,15 @@ local function openLabelMenu()
         lib.notify({ title = 'Music Labels', description = (data and data.message) or 'Music industry expansion is currently disabled.', type = 'inform' })
         return
     end
-    local options = {}
+    local options = {
+        {
+            title = ('Artist Fame Tier: %s (%d score)'):format(data.fameTier or 'Bedroom Artist', tonumber(data.fameScore) or 0),
+            description = 'Built strictly from unique audience streams and fan royalty support.',
+            icon = 'star',
+            iconColor = '#fab005',
+            readOnly = true,
+        },
+    }
     local pendingSplit = tonumber(data.pendingSplitRoyalties) or 0
     if pendingSplit > 0 then
         options[#options + 1] = {
@@ -355,6 +395,48 @@ local function openLabelMenu()
             lib.notify({ title = 'Record Label', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
         end,
     }
+    if #(data.myTracks or {}) > 0 then
+        options[#options + 1] = {
+            title = 'Lock Track Royalty Split Sheet (100%)',
+            description = 'Assign immutable percentage shares between you and up to 2 collaborators.',
+            icon = 'file-signature',
+            onSelect = function()
+                local tOpts = {}
+                for i = 1, #data.myTracks do
+                    local t = data.myTracks[i]
+                    tOpts[#tOpts + 1] = { value = tostring(t.id), label = ('#%d "%s" (%s)'):format(t.id, t.title, t.genre) }
+                end
+                local inp = lib.inputDialog('Lock Immutable Royalty Splits', {
+                    { type = 'select', label = 'Track', options = tOpts, required = true },
+                    { type = 'input', label = 'Your Citizen ID', min = 3, max = 50, required = true },
+                    { type = 'number', label = 'Your Share (%)', default = 70, min = 1, max = 99, required = true },
+                    { type = 'input', label = 'Collaborator 1 Citizen ID', min = 3, max = 50, required = true },
+                    { type = 'number', label = 'Collaborator 1 Share (%)', default = 30, min = 1, max = 99, required = true },
+                    { type = 'input', label = 'Collaborator 2 Citizen ID (optional)', max = 50, required = false },
+                    { type = 'number', label = 'Collaborator 2 Share (%)', default = 0, min = 0, max = 98, required = false },
+                })
+                if not inp then return end
+                local splits = {
+                    { citizenid = inp[2], role = 'artist', share_bps = math.floor(inp[3]) * 100 },
+                    { citizenid = inp[4], role = 'producer', share_bps = math.floor(inp[5]) * 100 },
+                }
+                if inp[6] and inp[6] ~= '' and (tonumber(inp[7]) or 0) > 0 then
+                    splits[#splits + 1] = { citizenid = inp[6], role = 'feature', share_bps = math.floor(inp[7]) * 100 }
+                end
+                local r = lib.callback.await('srp_venues:setTrackSplits', false, tonumber(inp[1]), splits)
+                lib.notify({ title = 'Royalty Splits', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 8000 })
+            end,
+        }
+    end
+    for i = 1, #(data.awards or {}) do
+        local a = data.awards[i]
+        options[#options + 1] = {
+            title = ('Music Award #%d: %s'):format(i, a.name),
+            description = ('Weighted chart score: %d across %d release(s)'):format(a.score, a.tracks),
+            icon = 'trophy',
+            readOnly = true,
+        }
+    end
     for i = 1, #(data.labels or {}) do
         local l = data.labels[i]
         options[#options + 1] = {

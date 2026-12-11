@@ -735,10 +735,39 @@ lib.callback.register('srp_venues:getMusicHub', function(source)
     local profile = MySQL.single.await('SELECT `stage_name`, `primary_genre`, `bio`, `label_id` FROM `srp_music_profiles` WHERE `citizenid` = ?', { cid })
     local labels = MySQL.query.await('SELECT `id`, `name`, `owner_name`, `default_cut_bps` FROM `srp_music_labels` ORDER BY `id` DESC LIMIT 20') or {}
     local splitAgg = MySQL.single.await('SELECT COALESCE(SUM(`pending_payout`), 0) AS total_pending FROM `srp_music_splits` WHERE `recipient_cid` = ? AND `pending_payout` > 0', { cid })
+    local allTracks = MySQL.query.await(
+        'SELECT `id`, `artist_cid`, `artist_name`, `title`, `genre`, `streams`, `royalties_earned` FROM `srp_music_tracks` ORDER BY `streams` DESC, `royalties_earned` DESC LIMIT 50'
+    ) or {}
+    local myTracks = {}
+    local fameScore = 0
+    local artistScores = {}
+    for i = 1, #allTracks do
+        local t = allTracks[i]
+        local sc = ((tonumber(t.streams) or 0) * 10) + (tonumber(t.royalties_earned) or 0)
+        local key = t.artist_cid or t.artist_name
+        if not artistScores[key] then
+            artistScores[key] = { name = t.artist_name, score = 0, tracks = 0 }
+        end
+        artistScores[key].score = artistScores[key].score + sc
+        artistScores[key].tracks = artistScores[key].tracks + 1
+        if t.artist_cid == cid then
+            fameScore = fameScore + sc
+            myTracks[#myTracks + 1] = { id = t.id, title = t.title, genre = t.genre, streams = t.streams }
+        end
+    end
+    local awards = {}
+    for _, v in pairs(artistScores) do awards[#awards + 1] = v end
+    table.sort(awards, function(a, b) if a.score ~= b.score then return a.score > b.score end return tostring(a.name) < tostring(b.name) end)
+    while #awards > 3 do awards[#awards] = nil end
+    local fameTier = fameScore >= 1500 and 'City Icon' or (fameScore >= 600 and 'Club Headliner' or (fameScore >= 200 and 'Local Act' or 'Bedroom Artist'))
     return {
         enabled = true,
         profile = profile,
         labels = labels,
+        myTracks = myTracks,
+        fameScore = fameScore,
+        fameTier = fameTier,
+        awards = awards,
         pendingSplitRoyalties = splitAgg and tonumber(splitAgg.total_pending) or 0,
     }
 end)
