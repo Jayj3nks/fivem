@@ -66,7 +66,7 @@
 | **G4 — Property Upkeep (`U11`) & Economy Rebalance** | Approve any housing lease fee / grace period or live job/shop balance changes separately. | Primary Directive forbids silently altering production balance or starter economy. |
 | **G5 — Arena Activation (`arenasEnabled`)** | Keep `srp_flag_arenasEnabled "false"` until **2+ real clients** pass full routing-bucket damage, voice, explosion, dispatch, weapon, and crash-reconnect isolation testing on staging. | Section 6I hard gate. |
 | **G6 — Monetization License Audit** | Before any commercial monetization (Tebex/subscriptions/perks), audit/replace existing `CC BY-NC-SA 4.0` (`Renewed-Banking`), `CC-NC` (`ultra-voltlab`), `NFRL` (`pillbox`), `AGPL-3.0` (`screencapture`), and missing-`LICENSE` upstream packages. | Existing baseline legal hygiene. |
-| **G7 — Production Rollout** | Merge `expansion/ultimate-city-v1` to `main` and promote flags one wave at a time only after backup + staging 2-player playtest sign-off. | Never deploy unfinished/unplaytested features to `40.160.39.174:30120`. |
+| **G7 — Production Rollout** | Merge `expansion/ultimate-city-v1` to `main` and promote flags one wave at a time only after backup + staging 2-player playtest sign-off. | Never deploy unfinished/unplaytested features to the live production VPS. |
 
 ---
 

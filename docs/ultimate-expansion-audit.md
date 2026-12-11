@@ -4,7 +4,7 @@
 **Base Commit on `main`:** `3294ca26ed4399a3c7ab5fbf2911ec003f8092d4` *(latest commit verified via `git fetch --all --prune`)*  
 **Development Branch:** `expansion/ultimate-city-v1`  
 **Reconciled Draft PR:** [#1 — `feature/ultimate-city-experience`](https://github.com/Jayj3nks/fivem/pull/1) (`a31a1d116b702b135fe4acf358766c112709ae3a`, 7 added files / 277 lines, `MERGEABLE`)  
-**Production Impact:** **Zero.** Production VPS (`40.160.39.174:30120`), `main`, starter money (`$2,500` cash / `$12,500` bank), `balanced_community` profile, live controls, security ConVars, and `qbox_prod` remain completely untouched.
+**Production Impact:** **Zero.** The live production VPS, `main`, starter money (`$2,500` cash / `$12,500` bank), `balanced_community` profile, live controls, security ConVars, and `qbox_prod` remain completely untouched.
 
 ---
 

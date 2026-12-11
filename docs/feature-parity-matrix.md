@@ -1,8 +1,8 @@
 # Feature-Parity Matrix & Competitive Backlog
 
-**Status:** Wave 1–3 Complete — **`71 / 73` deployed & server/automated-verified** on live OVHcloud VPS (`40.160.39.174:30120`, `100` active resources, `339` inventory items, `59` DB tables, `189 / 189` Lua VM unit tests passing). `2` items are explicitly scoped to optional/tier add-ons (custom streamed EUP requires Element Club Argentum+; extra third-party custom MLO interiors optional post-launch).  
-**Last Updated:** 2026-12-08  
-**Verification Note:** Automated static lint (`0` errors, `0` warnings), Lua AST (`70/70`), NUI JS checks, `189/189` Lua 5.3 VM tests, live FXServer boot/soak (`0` errors), and MariaDB restore drill (`59/59` tables) have all **passed**. **In-game GTA V client playtesting has not yet been performed** (owner is currently downloading GTA V / FiveM).  
+**Status:** Baseline Wave 1–3 complete (`71 / 73` live on `main` @ `3294ca2`, `100` active resources, `339` boot inventory items, `59` DB tables, `191` baseline Lua assertions) + **Ultimate City Expansion Wave A–L staged on branch `expansion/ultimate-city-v1`** (`22` custom `srp_*` modules, `86` DB tables, `331 / 331` Lua assertions passing, all `11` new flags defaulted `false`).  
+**Last Updated:** 2026-12-10  
+**Verification Note:** Automated static lint (`22` custom resources, `0` errors, `0` warnings), Lua 5.3 AST (`89 / 89`), `py_compile`, `331 / 331` Lua VM tests (`+140` expansion), disposable MariaDB `12.3.4` double-run migration (`59 → 86` tables, `0` bad expansion collations), command collision scan (`0` hits across `116` manifests), and baseline 1-player first-playtest fix pass (`73bb63f` / `5da04ff`) all passed. **All 11 staged expansion workstreams are `Awaiting gameplay verification` in a staging FXServer client session.** See [ultimate-expansion-test-results.md](file:///c:/Users/Shadow/Desktop/fivem/docs/ultimate-expansion-test-results.md).  
 **Policy:** Free open-source resources and original `GPL-3.0-or-later` code **only**. Zero paid scripts without approval. Strictly no leaked/pirated assets.
 
 > **Evidence caveat:** Server population (RPLookout 7-day averages, Nov 27–Dec 4 2026) and public resource names (`rpbase.org`) are **signals of prevalence**, not proof of feature-level player enjoyment. All custom `srp_*` modules target **`0.00 ms` idle client resmon** (zero `Wait(0)` loops; spatial interactions via `ox_target`).
@@ -111,3 +111,22 @@ All **17** custom `srp_*` modules are original **`GPL-3.0-or-later`** code; `knb
 | Entertainment & social life | 11 | 0 | 2 | 9 | 11 / 11 | Venues, DJ booths, studio/charts, arcade, 5 sports, events, seasonal pack |
 | Server infrastructure | 8 | 4 | 4 | 0 | 8 / 8 | txAdmin, hardening, `srp_config`, `srp_security`, `/ticket`, telemetry, backups, health-check |
 | **Total** | **73** | **26** | **36** | **11** | **71 / 73** | All in-scope free-tier features live; awaiting first GTA V client playtest |
+
+---
+
+## Tier P3 — Ultimate City Expansion (`expansion/ultimate-city-v1`, All Flags Default `false`)
+
+| Workstream | Feature Area | Classification | Status | Resource / Command(s) | Feature Flag | Notes / License Decision |
+| :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| **A** | Legal motorsport league, car clubs, sponsorships & time trials | `NEW` | Staged (flag OFF, awaiting playtest) | `srp_motorsports` (`/league`) | `motorsportLeaguesEnabled` | Original `GPL-3.0-or-later`; bank cash only (no racing crypto). `qbx_lapraces` & `qbx_streetraces` preserved. |
+| **A (opt)** | `Coffeelot/cw-racingapp` `v6.2.11` (`b3cc5dd4`) | `REPLACE` | Escalated (awaiting approval) | Pending gate `G1` | — | `GPL-3.0`; requires collation fix (`utf8mb4_unicode_ci`), crypto disabled, & track migration before replacing Qbox race scripts. |
+| **B+D** | Player-owned business supply chain & freight logistics | `NEW` | Staged (flag OFF, awaiting playtest) | `srp_commerce` (`/commerce`, `/freight`) | `commerceSupplyChainEnabled` | Original `GPL-3.0-or-later`; `tx_journal` compensation rollback. `murderface-shops` (`MIT` vs `LGPL-3.0` conflict) & `XS-Trucking` (ARR) deferred. |
+| **C** | Rotating daily/weekly civilian challenges & Lv.3/6/9 gear tiers | `EXTEND` | Staged (flag OFF, awaiting playtest) | `srp_activities` (`/activities`) | `civilianExpansionEnabled` | Original `GPL-3.0-or-later`; `baasha-jobs` deferred (no-redistribution custom license). |
+| **E** | Underwater salvage, clue trails, metal detecting & relic codex | `NEW` | Staged (flag OFF, awaiting playtest) | `srp_exploration` (`/explore`, `/detect`) | `explorationEnabled` | Original `GPL-3.0-or-later`; single-use tokens + `120 m/s` anti-teleport check. `tnMetalDetector` rejected (remote money exploit). |
+| **F** | Artist profiles, labels, immutable `10,000 bps` splits & concerts | `EXTEND` | Staged (flag OFF, awaiting playtest) | `srp_venues` (`/label`, `/concert`) | `musicIndustryExpansionEnabled` | Original `GPL-3.0-or-later`; reuses `xsound` DJ sync + `/streamer` mute mode + unique daily listener dedup. |
+| **G** | Score anti-spoof hardening & escrowed multiplayer tournaments | `EXTEND` | Staged (flag OFF for `/tourney`, hardening active) | `srp_sports` (`/tourney`) & `srp_leisure` | `competitiveTournamentsEnabled` | Nonce + min duration + `maxScorePerSec` active on both. **`doxdk/kl_pool` STRICTLY BLOCKED** (obfuscated `server/run.lua` / suspect provenance). |
+| **H** | 3-stage syndicate contracts, weekly gang objectives & LEO proxy fix | `EXTEND` | Staged (flag OFF, proxy fix active) | `srp_underworld` (`/contracts`) | `underworldExpansionEnabled` | Single `knb_cad` alert; zero weapons/ammo generated; preserves existing black market & scarcity. |
+| **I** | Isolated OneSync routing-bucket competitive arena scaffold | `NEW` | Staged (**LOCKED OFF**, awaiting 2P isolation test) | `srp_arenas` (`/arena`) | `arenasEnabled` | Original `GPL-3.0-or-later`; buckets `>= 4100`, DB pre-entry restore snapshots, zero RP wallet/inventory touch. `XS-Arena` (ARR) deferred. |
+| **J** | Unified read-only City Pulse activity discovery | `NEW` (reconciled PR #1) | Staged (flag OFF, awaiting playtest) | `srp_city_pulse` (`/citypulse`, `/pulse`) + `/guide` link | `cityPulseEnabled` | Reconciled PR #1 (`a31a1d1`) onto `srp_config` & `srp_security`; live counts only, `$0` browse reward. |
+| **K** | Unified scheduled calendar, 3-stage City Cup & reversible weather drills | `EXTEND` | Staged (flag OFF, seasonal atomicity fix active) | `srp_leisure` (`/calendar`) | `scheduledEventsEnabled` | Restores `GlobalState.weather` on end & `onResourceStop`. Atomic `INSERT IGNORE` seasonal spot claims. |
+| **L** | Diverse-action civic certifications & weekly career grants | `EXTEND` | Staged (flag OFF, awaiting playtest) | `srp_civic_rep` (`/certs`) | `civicOpportunitiesEnabled` | Anti-farming distinct action log; exports `HasCertification(src, certId)` to `srp_commerce`, `srp_venues`, `srp_exploration`. |

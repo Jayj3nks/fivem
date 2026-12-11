@@ -212,3 +212,59 @@ Follow this **in order** — it moves in one clean geographic loop starting at *
 ### Stop 10 — Needs 2nd Player or `group.admin` (Save for Next Pass)
 - [ ] **T29 — 2-Player checks:** Proximity voice & radio (`CAPS LOCK`), NPWD SMS/call, `/crew` `1.25×` co-op sale bonus, `/invoice` mutual-consent billing popup, `/charts` fan tip (online + offline claim), `/family` mutual-consent invite.
 - [ ] **T30 — Staff / Job checks (once granted `group.admin`):** `/admin` menu, `/tickets` claim & close Ticket `#1`, `/season winter` + `/seasonal` scavenger hunt + `/season none`, `/commend`, `/911 test` + `F10` `knb_cad` on `police` / `sasp` / `ambulance` / `fire`, `/docket` file/rule/expungement on `lawyer` & `judge`, `/turfs` capture on a gang, Pillbox NPC revive check-in.
+
+---
+
+## 5. Ultimate City Expansion — Staging Playtest Checklist (`E01–E20`)
+
+> **Branch:** `expansion/ultimate-city-v1` · **Run ONLY on a staging server + disposable DB** (after importing `sql/migrations/2026-12-10-ultimate-expansion.sql`). All `11` flags default to `"false"` — never deploy directly to production prior to completing this pass.
+
+### Staging Enable / Instant Rollback Snippet (`server.cfg`)
+```cfg
+# Load after srp_families (order preserves srp_config / srp_security / srp_groups):
+ensure srp_city_pulse
+ensure srp_commerce
+ensure srp_exploration
+ensure srp_motorsports
+ensure srp_arenas
+
+# Flip one wave at a time during staging ("false" disables immediately without wiping DB):
+setr srp_flag_cityPulseEnabled "false"
+setr srp_flag_scheduledEventsEnabled "false"
+setr srp_flag_civilianExpansionEnabled "false"
+setr srp_flag_commerceSupplyChainEnabled "false"
+setr srp_flag_explorationEnabled "false"
+setr srp_flag_musicIndustryExpansionEnabled "false"
+setr srp_flag_competitiveTournamentsEnabled "false"
+setr srp_flag_underworldExpansionEnabled "false"
+setr srp_flag_civicOpportunitiesEnabled "false"
+setr srp_flag_motorsportLeaguesEnabled "false"
+# DO NOT enable arenasEnabled in production until E19–E20 pass with 2 live players:
+setr srp_flag_arenasEnabled "false"
+```
+
+### Safe Boot & Default-OFF Checks
+- [ ] **E01 — Clean Cold Boot (All Flags `false`):** Boot staging FXServer with all `5` new `ensure` lines and every `srp_flag_*` unset/`"false"`. Confirm `0` server/client errors and `0.00 ms` idle across all `22` `srp_*` modules in `F8` → `resmon 1`.
+- [ ] **E02 — Default-OFF Gate Check:** Run `/citypulse`, `/calendar`, `/commerce`, `/freight`, `/explore`, `/detect`, `/label`, `/concert`, `/tourney`, `/contracts`, `/certs`, `/league`, and `/arena` — verify every single one politely reports disabled and no extra commerce blips clutter the map.
+- [ ] **E03 — Keybind & Baseline Preservation:** Confirm `M` (NPWD), `TAB` (inventory), `G` (engine), `F5` (emotes), `F6` (hotbar), `F10` (CAD), and `` ` `` (voice) behave identically to baseline, and starter cash (`$2,500`) / bank (`$12,500`) did not change.
+
+### 1-Player Wave Walkthrough (Enable Wave Flags One at a Time)
+- [ ] **E04 — City Pulse (`/citypulse`, `/pulse`, `/guide`):** Enable `cityPulseEnabled`. Verify `/guide` displays **Open City Pulse**, solo view shows `1` online, hides `min=2` `/crew`, shows truthful `0` live events, clicking a highlight launches the real command, and balance does not change from opening the menu.
+- [ ] **E05 — Unified Calendar & City Cup (`/calendar`):** Enable `scheduledEventsEnabled`. As admin, schedule a blank-title `city_cup` (loads 3-stage template) and a `disaster_drill` with `storm_rescue`. Launch the drill → confirm blip mirrors into `/events` and weather shifts to `THUNDER` → end drill → confirm pre-drill weather restores cleanly.
+- [ ] **E06 — Atomic Seasonal Hunt:** As admin, run `/season winter`, claim one spot in `/seasonal`, confirm immediate retry rejects duplicate payout, then restore `/season none`.
+- [ ] **E07 — Civilian Challenges (`/activities`):** Enable `civilianExpansionEnabled`. Open `/activities` → **Daily & Weekly Challenges / Gear Tiers**. Complete 5 `/harvest` gathers → claim `daily_harvest` → confirm bank increases once and second click is rejected.
+- [ ] **E08 — Commerce Supply Chain (`/commerce`, `/freight`):** Enable `commerceSupplyChainEnabled`. Harvest `srp_wheat` + `srp_tomato` → supply Grapeseed Regional Distributor → test bounded low-pop NPC fallback on `srp_corn` → claim BurgerShot Supply Co-op → verify out-of-bounds price is rejected and valid price saves → order wholesale freight → accept & deliver via `/freight` → prepare `srp_gourmet_burger` → buy 1 from storefront → check P&L totals and `Renewed-Banking` society transaction.
+- [ ] **E09 — Exploration, Salvage & Codex (`/explore`, `/detect`):** Enable `explorationEnabled`. Complete 1 metal-detect sweep and 1 shipwreck salvage (pair with `qbx_divegear`) → confirm cancel mid-progress awards nothing and re-salvaging the same wreck in the same rotation is blocked → complete a 3-stage clue trail and confirm relic unlocks once in codex.
+- [ ] **E10 — Music Labels, Splits & Concerts (`/label`, `/concert`):** Enable `musicIndustryExpansionEnabled`. Save artist profile, register a label, verify split sum `!= 10000` is rejected on a recorded track, book a concert with a direct `https://` audio URL, toggle live → verify `xsound` audio plays and `/streamer` mutes/unmutes cleanly → end concert and confirm audio stops.
+- [ ] **E11 — Hardened Score Nonces (`/arcade`, `/sports`):** Complete one Neon Snake game (`>3 s`) and one Bowling/Pool match (`>4 s`) via their normal NUI UIs → confirm scores still submit seamlessly with the automatic Lua session nonce and release cursor cleanly on `ESC`.
+- [ ] **E12 — Underworld 3-Stage Contracts (`/contracts`):** Enable `underworldExpansionEnabled`. Confirm `0` weapon/ammo items appear, complete `dock_ledger` stages 1→3, and confirm on-duty LEO receives at most **1** `knb_cad` alert on stage 2. (Also test gang weekly objective increment after capturing a `/turfs` zone.)
+- [ ] **E13 — Civic Certifications (`/certs`):** Enable `civicOpportunitiesEnabled`. Confirm earning `commercial_freight` is blocked with only 1 distinct activity type and unlocked once standing points + 2 distinct activity types are met. Verify weekly grant claims once per week.
+- [ ] **E14 — Motorsport League (`/league`):** Enable `motorsportLeaguesEnabled`. Charter a car club (deducts bank cash; confirm no alt currency exists), sponsor it as `mechanic`/`cardealer`, run `pier_sprint` through checkpoints 1 → 2 → 3 → verify time trial records and increments Class standings while `/createrace` (`qbx_streetraces`) and `qbx_lapraces` remain intact.
+- [ ] **E15 — Character Switch & Disconnect Persistence:** Disconnect, reconnect, and swap characters. Verify in-progress trails/contracts/trials cancel cleanly, zero nonces leak between characters, and DB rows (challenges, commerce stock/ledger, codex, labels, certs, club/standings) survive relog.
+- [ ] **E16 — Live `restart` & Missing Optional Deps:** Run `restart srp_commerce`, `restart srp_leisure`, `restart srp_venues`, `restart srp_exploration`, `restart srp_motorsports` while online → verify zero duplicate blips/zones and `0.00 ms` idle. Temporarily stop `xsound` and confirm `/concert` fails gracefully without script errors.
+
+### 2-Player Multiplayer Gates (Requires 2 Connected Clients)
+- [ ] **E17 — Co-op, Music Splits & Tickets (2P):** Confirm `/citypulse` reveals `/crew` at 2 players; complete a `/freight` run in a `/crew` within `120 m` (`1.25×` bonus); tip a 70/30 split track twice in one day (exact split payouts; unique stream increments only once; test offline producer `claimSplitRoyalties`); buy & redeem a `/concert` ticket once (confirm second scan rejected) and claim box-office revenue.
+- [ ] **E18 — Escrowed Sports Tournament (2P):** Enable `competitiveTournamentsEnabled`. Host a `$500` buy-in bowling `/tourney`, confirm start blocks at 1 player, join with Player 2 (`$1,000` escrow pot), submit verified scores, settle → confirm exact `$1,000` transfer with zero money minted; repeat with Cancel and confirm full `$500` refunds.
+- [ ] **E19 — Arena Bucket, Voice, Damage & Dispatch Isolation (2P — HARD GATE):** Enable `arenasEnabled` on **staging only**. Player 1 stays in main city (bucket `0`) while Player 2 creates a private `/arena` lobby (bucket `>= 4100`). Confirm: invisible to each other, cannot damage each other, `pma-voice` proximity does not bleed across buckets, wrong join code is rejected, spectator join/leave returns cleanly to bucket `0`, and no RP police dispatch triggers.
+- [ ] **E20 — Arena Crash/Reconnect, Unload, Resource Stop & Zero-Leak Check (2P — HARD GATE):** Record exact cash, bank, inventory items, weapons, and coordinates before entering `/arena`. Disconnect Player 2 uncleanly mid-lobby → confirm server slot cleared & reconnecting Player 2 teleports straight back to pre-arena RP coordinates in bucket `0`. Re-enter and run `stop srp_arenas` → confirm instant restore to bucket `0`, pre-arena coords, unarmed equip state, and bit-for-bit unchanged cash, bank, and `ox_inventory`.
