@@ -5,8 +5,12 @@ return {
 			id = 59, colour = 69, scale = 0.8
 		}, inventory = {
 			{ name = 'burger', price = 10 },
+			{ name = 'sandwich', price = 12 },
 			{ name = 'water', price = 10 },
 			{ name = 'cola', price = 10 },
+			{ name = 'sprunk', price = 10 },
+			{ name = 'coffee', price = 12 },
+			{ name = 'bandage', price = 30 },
 		}, locations = {
 			vec3(25.7, -1347.3, 29.49),
 			vec3(-3038.71, 585.9, 7.9),
@@ -39,7 +43,13 @@ return {
 		}, inventory = {
 			{ name = 'water', price = 10 },
 			{ name = 'cola', price = 10 },
+			{ name = 'sprunk', price = 10 },
 			{ name = 'burger', price = 15 },
+			{ name = 'sandwich', price = 15 },
+			{ name = 'beer', price = 15 },
+			{ name = 'whiskey', price = 35 },
+			{ name = 'vodka', price = 35 },
+			{ name = 'bandage', price = 30 },
 		}, locations = {
 			vec3(1135.808, -982.281, 46.415),
 			vec3(-1222.915, -906.983, 12.326),
@@ -54,7 +64,8 @@ return {
 			{ loc = vec3(-1486.67, -378.46, 40.26), length = 0.6, width = 0.5, heading = 133.77, minZ = 40.1, maxZ = 40.5, distance = 1.5 },
 			{ loc = vec3(-2967.0, 390.9, 15.14), length = 0.7, width = 0.5, heading = 85.23, minZ = 15.0, maxZ = 15.4, distance = 1.5 },
 			{ loc = vec3(1165.95, 2710.20, 38.26), length = 0.6, width = 0.5, heading = 178.84, minZ = 38.1, maxZ = 38.5, distance = 1.5 },
-			{ loc = vec3(1393.0, 3605.95, 35.11), length = 0.6, width = 0.6, heading = 200.0, minZ = 35.0, maxZ = 35.4, distance = 1.5 }
+			{ loc = vec3(1393.0, 3605.95, 35.11), length = 0.6, width = 0.6, heading = 200.0, minZ = 35.0, maxZ = 35.4, distance = 1.5 },
+			{ loc = vec3(-1393.409, -606.624, 30.319), length = 1.4, width = 1.4, heading = 303.0, minZ = 29.3, maxZ = 31.3, distance = 2.8 }
 		}
 	},
 
@@ -68,7 +79,8 @@ return {
 			vec3(2748.0, 3473.0, 55.67),
 			vec3(342.99, -1298.26, 32.51)
 		}, targets = {
-			{ loc = vec3(2746.8, 3473.13, 55.67), length = 0.6, width = 3.0, heading = 65.0, minZ = 55.0, maxZ = 56.8, distance = 3.0 }
+			{ loc = vec3(2746.8, 3473.13, 55.67), length = 0.6, width = 3.0, heading = 65.0, minZ = 55.0, maxZ = 56.8, distance = 3.0 },
+			{ loc = vec3(342.99, -1298.26, 32.51), length = 1.6, width = 1.6, heading = 180.0, minZ = 31.5, maxZ = 33.6, distance = 3.0 }
 		}
 	},
 
@@ -124,6 +136,25 @@ return {
 		}
 	},
 
+	HospitalPharmacy = {
+		name = 'Hospital Pharmacy',
+		blip = {
+			id = 403, colour = 2, scale = 0.75
+		}, inventory = {
+			{ name = 'bandage', price = 25 },
+			{ name = 'painkillers', price = 50 },
+			{ name = 'firstaid', price = 150 },
+			{ name = 'water', price = 10 },
+			{ name = 'coffee', price = 12 },
+		}, locations = {
+			vec3(307.0, -590.5, 43.29),
+			vec3(-256.8, 6327.6, 32.43),
+		}, targets = {
+			{ loc = vec3(307.0, -590.5, 43.29), length = 1.6, width = 1.6, heading = 70.0, minZ = 42.2, maxZ = 44.4, distance = 2.8 },
+			{ loc = vec3(-256.8, 6327.6, 32.43), length = 1.6, width = 1.6, heading = 315.0, minZ = 31.4, maxZ = 33.6, distance = 2.8 },
+		}
+	},
+
 	Medicine = {
 		name = 'Medicine Cabinet',
 		groups = {
@@ -132,12 +163,12 @@ return {
 		blip = {
 			id = 403, colour = 69, scale = 0.8
 		}, inventory = {
-			{ name = 'medikit', price = 26 },
+			{ name = 'firstaid', price = 26 },
 			{ name = 'bandage', price = 5 }
 		}, locations = {
 			vec3(306.3687, -601.5139, 43.28406)
 		}, targets = {
-
+			{ loc = vec3(306.37, -601.51, 43.28), length = 1.5, width = 1.5, heading = 70.0, minZ = 42.2, maxZ = 44.4, distance = 2.8 }
 		}
 	},
 
@@ -157,13 +188,36 @@ return {
 	},
 
 	VendingMachineDrinks = {
-		name = 'Vending Machine',
+		name = 'Drink Vending Machine',
 		inventory = {
 			{ name = 'water', price = 10 },
 			{ name = 'cola', price = 10 },
+			{ name = 'sprunk', price = 10 },
 		},
 		model = {
 			`prop_vend_soda_02`, `prop_vend_fridge01`, `prop_vend_water_01`, `prop_vend_soda_01`
+		}
+	},
+
+	VendingMachineSnacks = {
+		name = 'Snack Vending Machine',
+		inventory = {
+			{ name = 'sandwich', price = 12 },
+			{ name = 'burger', price = 12 },
+		},
+		model = {
+			`prop_vend_snak_01`, `prop_vend_snak_01_tu`
+		}
+	},
+
+	VendingMachineCoffee = {
+		name = 'Coffee Machine',
+		inventory = {
+			{ name = 'coffee', price = 10 },
+			{ name = 'water', price = 10 },
+		},
+		model = {
+			`prop_vend_coffe_01`
 		}
 	}
 }
