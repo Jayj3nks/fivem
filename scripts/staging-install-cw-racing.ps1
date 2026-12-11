@@ -68,19 +68,25 @@ foreach ($pkg in $packages) {
     Write-Output ("Verified {0} {1} (GPL-3.0, SHA-256 {2})" -f $pkg.Name, $pkg.Tag, $actualHash.Substring(0, 12))
 }
 
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+function Write-Utf8NoBom([string]$path, [string]$content) {
+    $clean = $content.TrimStart([char]0xFEFF)
+    [System.IO.File]::WriteAllText($path, $clean, $utf8NoBom)
+}
+
 # --- Isolated staging patches (never touch tracked repository resources/) ---
 
 # 1. cw-performance: uncomment @ox_lib/init.lua (required by client lib.notify / lib.addKeybind)
 $perfManifest = Join-Path $candDir 'cw-performance\fxmanifest.lua'
 $perfManifestTxt = Get-Content -LiteralPath $perfManifest -Raw -Encoding UTF8
 $perfManifestTxt = $perfManifestTxt -replace "--\s*'@ox_lib/init\.lua',", "'@ox_lib/init.lua',"
-Set-Content -LiteralPath $perfManifest -Value $perfManifestTxt -Encoding UTF8 -NoNewline
+Write-Utf8NoBom $perfManifest $perfManifestTxt
 
 # 2. cw-performance: unbind defaultKey 'LMENU' so LEFT ALT stays dedicated to ox_target (/checkscore remains enabled)
 $perfDraw = Join-Path $candDir 'cw-performance\client\drawtextDisplaying.lua'
 $perfDrawTxt = Get-Content -LiteralPath $perfDraw -Raw -Encoding UTF8
 $perfDrawTxt = $perfDrawTxt -replace "defaultKey\s*=\s*'LMENU'", "defaultKey = ''"
-Set-Content -LiteralPath $perfDraw -Value $perfDrawTxt -Encoding UTF8 -NoNewline
+Write-Utf8NoBom $perfDraw $perfDrawTxt
 
 # 3. cw-racingapp: disable cryptocurrency completely, pay in 'bank', keep ox_inventory/ox_target, enable commands for staging eval
 $raceCfg = Join-Path $candDir 'cw-racingapp\shared\config.lua'
@@ -96,13 +102,13 @@ $raceCfgTxt = $raceCfgTxt -replace "automationPayout\s*=\s*'racingcrypto'", "aut
 $raceCfgTxt = $raceCfgTxt -replace "participationPayout\s*=\s*'racingcrypto'", "participationPayout = 'bank'"
 $raceCfgTxt = $raceCfgTxt -replace "bountyPayout\s*=\s*'racingcrypto'", "bountyPayout = 'bank'"
 $raceCfgTxt = $raceCfgTxt -replace "(?m)^\s*\{\s*title\s*=\s*'RAC'\s*,\s*value\s*=\s*'racingcrypto'\s*\}\s*,?\r?\n", ""
-Set-Content -LiteralPath $raceCfg -Value $raceCfgTxt -Encoding UTF8 -NoNewline
+Write-Utf8NoBom $raceCfg $raceCfgTxt
 
 # 4. cw-racingapp Qbox bridge: use canonical ox_inventory:AddItem instead of deprecated player.Functions.AddItem
 $qboxBridge = Join-Path $candDir 'cw-racingapp\bridge\server\qbox.lua'
 $qboxBridgeTxt = Get-Content -LiteralPath $qboxBridge -Raw -Encoding UTF8
 $qboxBridgeTxt = $qboxBridgeTxt -replace 'return player\.Functions\.AddItem\(itemName,\s*amount,\s*nil,\s*metadata\)', 'return exports.ox_inventory:AddItem(tonumber(src), itemName, amount, metadata)'
-Set-Content -LiteralPath $qboxBridge -Value $qboxBridgeTxt -Encoding UTF8 -NoNewline
+Write-Utf8NoBom $qboxBridge $qboxBridgeTxt
 
 # Write marker file for quick verification
 $webDistOk = Test-Path -LiteralPath (Join-Path $candDir 'cw-racingapp\web\dist\index.html')

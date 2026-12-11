@@ -139,43 +139,74 @@ $mdbInitNeeded = -not (Test-Path -LiteralPath (Join-Path $mdbData 'mysql'))
 if ($mdbInitNeeded) {
     if (Test-Path -LiteralPath $mdbData) { Remove-Item -LiteralPath $mdbData -Recurse -Force }
     Write-Output "Initializing isolated staging MariaDB datadir at .local\staging\mariadb-data\..."
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     & (Join-Path $mdbBin 'mariadb-install-db.exe') "--datadir=$mdbData" "--default-user=false" *> (Join-Path $logDir 'mariadb-init.log')
-    if ($LASTEXITCODE -ne 0) { throw 'mariadb-install-db failed; inspect .local\staging\logs\mariadb-init.log' }
+    $initCode = $LASTEXITCODE; $ErrorActionPreference = $prevEap
+    if ($initCode -ne 0) { throw 'mariadb-install-db failed; inspect .local\staging\logs\mariadb-init.log' }
 }
 
+function Test-MariaDbPing([int]$portNum) {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & (Join-Path $mdbBin 'mariadb-admin.exe') --skip-ssl -h 127.0.0.1 -P $portNum -u root ping *> $null
+        return ($LASTEXITCODE -eq 0)
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+}
+
+function Invoke-MariaDbQuery([string]$sql) {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out = & $mdbExe --skip-ssl -h 127.0.0.1 -P $DbPort -u root -N -B -e $sql 2>$null
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+    if ($code -ne 0) { throw "MariaDB query failed (exit $code): $sql" }
+    return ($out -join "`n").Trim()
+}
+
+$mdbExe = Join-Path $mdbBin 'mariadb.exe'
 $mdbErrLog = Join-Path $logDir 'mariadb.err.log'
-& (Join-Path $mdbBin 'mariadb-admin.exe') -h 127.0.0.1 -P $DbPort -u root ping *> $null
 $mdbPid = 0
-if ($LASTEXITCODE -ne 0) {
+if (-not (Test-MariaDbPing $DbPort)) {
     $mdbProc = Start-Process -FilePath (Join-Path $mdbBin 'mariadbd.exe') `
         -ArgumentList "--datadir=$mdbData", "--bind-address=127.0.0.1", "--port=$DbPort", "--console", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci" `
         -PassThru -WindowStyle Hidden -RedirectStandardError $mdbErrLog
     $mdbPid = $mdbProc.Id
     $ready = $false
     for ($i = 0; $i -lt 30; $i++) {
-        & (Join-Path $mdbBin 'mariadb-admin.exe') -h 127.0.0.1 -P $DbPort -u root ping *> $null
-        if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+        if (Test-MariaDbPing $DbPort) { $ready = $true; break }
         Start-Sleep -Milliseconds 500
     }
     if (-not $ready) { throw 'Staging MariaDB failed to start; check .local\staging\logs\mariadb.err.log' }
 }
 
 # 2. Ensure dedicated database exists & apply non-destructive migrations
-$mdbExe = Join-Path $mdbBin 'mariadb.exe'
 function Invoke-SqlFile([string]$database, [string]$filePath) {
-    cmd /c "`"$mdbExe`" -h 127.0.0.1 -P $DbPort -u root --default-character-set=utf8mb4 $database < `"$filePath`""
-    if ($LASTEXITCODE -ne 0) { throw "SQL import failed ($database <- $filePath)" }
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        cmd /c "`"$mdbExe`" --skip-ssl -h 127.0.0.1 -P $DbPort -u root --default-character-set=utf8mb4 $database < `"$filePath`""
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+    if ($code -ne 0) { throw "SQL import failed ($database <- $filePath)" }
 }
 
 if ($ResetDb) {
     Write-Output "Resetting isolated staging database '$dbName' (production untouched)..."
-    & $mdbExe -h 127.0.0.1 -P $DbPort -u root -e "DROP DATABASE IF EXISTS ``$dbName``;"
+    [void](Invoke-MariaDbQuery "DROP DATABASE IF EXISTS ``$dbName``;")
 }
-$existingDb = (& $mdbExe -h 127.0.0.1 -P $DbPort -u root -N -B -e "SHOW DATABASES LIKE '$dbName';" 2>$null)
+$existingDb = Invoke-MariaDbQuery "SHOW DATABASES LIKE '$dbName';"
 $dbCreated = [string]::IsNullOrWhiteSpace($existingDb)
 if ($dbCreated) {
     Write-Output "Creating isolated database '$dbName' and loading baseline snapshot..."
-    & $mdbExe -h 127.0.0.1 -P $DbPort -u root -e "CREATE DATABASE ``$dbName`` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+    [void](Invoke-MariaDbQuery "CREATE DATABASE ``$dbName`` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;")
     Invoke-SqlFile $dbName (Join-Path $repoRoot 'sql\schema-snapshot.sql')
 }
 Write-Output "Applying idempotent expansion migration to '$dbName'..."
@@ -391,7 +422,7 @@ exec misc.cfg
 "@
 
 $cfgPath = Join-Path $fxDir 'server.staging.cfg'
-Set-Content -Path $cfgPath -Value $stagingCfg -Encoding UTF8
+[System.IO.File]::WriteAllText($cfgPath, $stagingCfg, (New-Object System.Text.UTF8Encoding($false)))
 
 $fxOutLog = Join-Path $logDir 'fxserver.log'
 $fxErrLog = Join-Path $logDir 'fxserver.err.log'
