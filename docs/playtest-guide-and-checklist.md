@@ -30,7 +30,7 @@
 
 ### D. Car Paint & Repair Garage (`qbx_customs` / `qbx_mechanicjob`) — FIXED
 - **Root cause at Vinewood/Burton LS Customs:** `qbx_mechanicjob/client/main.lua` registered its lift `plateZones` for **every** player and only checked `QBX.PlayerData.job.onduty` (missing `job.type == 'mechanic'`), so on-duty non-mechanics (like a bus driver) pressing **`E`** at Vinewood got hijacked and frozen onto the mechanic lift — and exiting cleared `qbx_customs`'s text UI. Guarded `plateZone` `inside` / `onEnter` / `onExit` and `registerGarageZone` `onExit` with `QBX.PlayerData.job.type == 'mechanic'`.
-- **Cash payment toast (`qbx_customs/server/main.lua`):** Added `exports.qbx_core:Notify(..., locale('notifications.success.paid', amount), 'success')` to the cash branch (previously bank-only).
+- **Cash payment toast (`qbx_customs/server/main.lua`):** Added `exports.qbx_core:Notify(source, ('You paid $%d in cash'):format(amount), 'success')` to the cash branch (previously bank-only, and separated from Qbox's bank-specific locale text).
 - **`vehiclehandler` repair sync (`qbx_customs/server/main.lua`):** Calls `exports.vehiclehandler:fixVehicle(veh, source)` after a paid repair so internal engine/body damage stays repaired cleanly.
 
 ### E. NPWD Phone, Hospital & HUD Defaults — FIXED

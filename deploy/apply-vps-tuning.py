@@ -754,14 +754,18 @@ local closestPlate = nil"""
 
 
 def patch_customs_server(txt: str) -> str:
+    txt = txt.replace(
+        "player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))\n        exports.qbx_core:Notify(source, locale('notifications.success.paid', amount), 'success')",
+        "player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))\n        exports.qbx_core:Notify(source, ('You paid $%d in cash'):format(amount), 'success')",
+    )
     old_cash = """    if cashBalance >= amount then
         player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))
         return true"""
     new_cash = """    if cashBalance >= amount then
         player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))
-        exports.qbx_core:Notify(source, locale('notifications.success.paid', amount), 'success')
+        exports.qbx_core:Notify(source, ('You paid $%d in cash'):format(amount), 'success')
         return true"""
-    txt = require_replace(txt, old_cash, new_cash, "RemoveMoney('cash', amount, locale('general.payReason'))\n        exports.qbx_core:Notify", "qbx_customs cash notify")
+    txt = require_replace(txt, old_cash, new_cash, "('You paid $%d in cash'):format(amount)", "qbx_customs cash notify")
 
     old_rep = """    local price = math.ceil(1000 - bodyHealth)
     return removeMoney(source, price)

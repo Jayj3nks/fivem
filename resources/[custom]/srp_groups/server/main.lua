@@ -275,11 +275,23 @@ lib.callback.register('srp_groups:endShift', function(source, quitJob)
     end
 
     local switchedUnemployed = false
-    if quitJob == true then
+    if quitJob == true or quitJob == 1 then
         local curJob = player.PlayerData.job and player.PlayerData.job.name
-        if curJob and curJob ~= 'unemployed' and type(player.Functions.SetJob) == 'function' then
-            player.Functions.SetJob('unemployed', 0)
-            switchedUnemployed = true
+        if curJob and curJob ~= 'unemployed' then
+            local okSet = false
+            if exports.qbx_core and exports.qbx_core.SetJob ~= nil then
+                local okCall, resCall = pcall(function()
+                    return exports.qbx_core:SetJob(source, 'unemployed', 0)
+                end)
+                okSet = okCall and (resCall ~= false)
+            end
+            if not okSet and player.Functions and player.Functions.SetJob ~= nil then
+                local okCall = pcall(function()
+                    player.Functions.SetJob('unemployed', 0)
+                end)
+                okSet = okCall
+            end
+            switchedUnemployed = okSet
         end
     end
 
