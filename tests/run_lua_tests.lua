@@ -37,9 +37,23 @@ local mockEntityStates = {}
 local mockKeysGiven = {}
 local mockSocietyAccounts = { mechanic = 1000 }
 local mockSocietyTx = {}
+local mockFailSocietyAdd = false
 local mockCadCalls = {}
 local mockFailAddItemName = nil
 local mockCanCarry = true
+local mockPedVehicles = {} -- [pedSrc] = { veh = id, seat = -1 }
+local mockVehicleCatalog = {
+    [1001] = { model = 'adder', name = 'Adder', category = 'super', type = 'automobile', hash = 1001 },
+    [1002] = { model = 'sultan', name = 'Sultan', category = 'sports', type = 'automobile', hash = 1002 },
+    [1003] = { model = 'blista', name = 'Blista', category = 'compacts', type = 'automobile', hash = 1003 },
+    [1004] = { model = 'maverick', name = 'Maverick', category = 'helicopters', type = 'heli', hash = 1004 },
+}
+local realOsTime = os.time
+local mockTimeOffset = 0
+os.time = function(t)
+    if t ~= nil then return realOsTime(t) end
+    return realOsTime() + mockTimeOffset
+end
 local mockCurrentResource = 'srp_config'
 local mockInvokingResource = nil
 local mockExports = {}
@@ -77,6 +91,7 @@ local mockDb = {
     commerceFreight = {},
     commerceLedger = {},
     commerceJournal = {},
+    commerceRefunds = {},
     commerceDrivers = {},
     codex = {},
     musicLabels = {},
@@ -154,6 +169,8 @@ function json.decode(str)
         return arr
     end
     local res = {}
+    for k, v in str:gmatch('"([^"]+)"%s*:%s*"([^"]*)"') do res[k] = v end
+    for k, v in str:gmatch('"([^"]+)"%s*:%s*(%-?%d+%.?%d*)') do res[k] = tonumber(v) end
     for k in str:gmatch('"([^"]+)"%s*:%s*true') do res[k] = true end
     for k in str:gmatch('"([^"]+)"%s*:%s*false') do res[k] = false end
     return res
@@ -193,6 +210,29 @@ function CreateVehicleServerSetter(model, vtype, x, y, z, w)
 end
 function SetVehicleNumberPlateText(ent, plate)
     if mockVehicles[ent] then mockVehicles[ent].plate = plate end
+end
+function GetVehicleNumberPlateText(ent)
+    return mockVehicles[ent] and mockVehicles[ent].plate or ''
+end
+function GetVehiclePedIsIn(ped)
+    local m = mockPedVehicles[ped]
+    if m and mockVehicles[m.veh] then return m.veh end
+    return 0
+end
+function GetPedInVehicleSeat(veh, seat)
+    for ped, m in pairs(mockPedVehicles) do
+        if m.veh == veh and m.seat == seat then return ped end
+    end
+    return 0
+end
+function GetEntityModel(ent)
+    return mockVehicles[ent] and mockVehicles[ent].modelHash or 0
+end
+function GetVehicleType(ent)
+    return mockVehicles[ent] and mockVehicles[ent].vtype or 'automobile'
+end
+function GetEntitySpeed(ent)
+    return mockVehicles[ent] and (mockVehicles[ent].speed or 0.0) or 0.0
 end
 function NetworkGetNetworkIdFromEntity(ent) return ent end
 function DeleteEntity(ent) mockVehicles[ent] = nil end
@@ -251,6 +291,9 @@ mockExports.qbx_core = {
         end
         return nil
     end,
+    GetVehiclesByHash = function(hash)
+        return mockVehicleCatalog[hash]
+    end,
 }
 mockExports.qbx_vehiclekeys = {
     GiveKeys = function(src, veh, skipNotif)
@@ -259,10 +302,16 @@ mockExports.qbx_vehiclekeys = {
     end,
 }
 mockExports['Renewed-Banking'] = {
-    GetJobAccount = function(job) return mockSocietyAccounts[job] ~= nil end,
+    GetJobAccount = function(job) return mockSocietyAccounts[job] ~= nil and { id = job, amount = mockSocietyAccounts[job] } or nil end,
+    getAccountMoney = function(job) return mockSocietyAccounts[job] ~= nil and mockSocietyAccounts[job] or false end,
     addAccountMoney = function(job, amt)
-        if mockSocietyAccounts[job] == nil then return false end
+        if mockFailSocietyAdd or mockSocietyAccounts[job] == nil then return false end
         mockSocietyAccounts[job] = mockSocietyAccounts[job] + amt
+        return true
+    end,
+    removeAccountMoney = function(job, amt)
+        if mockSocietyAccounts[job] == nil or mockSocietyAccounts[job] < amt then return false end
+        mockSocietyAccounts[job] = mockSocietyAccounts[job] - amt
         return true
     end,
     handleTransaction = function(acct, title, amt, reason, payer, issuer, ttype)
@@ -404,6 +453,12 @@ MySQL = {
                 end
                 return out
             -- Expansion tables (query.await)
+            elseif sql:find('FROM `srp_scheduled_events` WHERE `status` = ?', 1, true) then
+                local out = {}
+                for _, r in ipairs(mockDb.scheduled) do
+                    if r.status == params[1] then out[#out + 1] = r end
+                end
+                return out
             elseif sql:find('FROM `srp_scheduled_events`', 1, true) then
                 local out = {}
                 for _, r in ipairs(mockDb.scheduled) do
@@ -426,7 +481,7 @@ MySQL = {
                 return out
             elseif sql:find('INSERT IGNORE INTO `srp_commerce_businesses`', 1, true) then
                 if not mockDb.commerceBiz[params[1]] then
-                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4] }
+                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4], tagline = params[5], reputation = 0 }
                 end
             elseif sql:find('FROM `srp_commerce_businesses`', 1, true) then
                 local out = {}
@@ -472,6 +527,20 @@ MySQL = {
                 local out = {}
                 for _, r in ipairs(mockDb.commerceLedger) do if r.business_id == params[1] then out[#out + 1] = r end end
                 return out
+            elseif sql:find('FROM `srp_commerce_employees` WHERE `business_id`', 1, true) then
+                local out = {}
+                for _, r in pairs(mockDb.commerceEmp) do if r.business_id == params[1] then out[#out + 1] = r end end
+                return out
+            elseif sql:find('FROM `srp_commerce_tx_journal` WHERE `status` IN', 1, true) then
+                local want = {}
+                for i = 1, #params do want[params[i]] = true end
+                local out = {}
+                for _, r in pairs(mockDb.commerceJournal) do if want[r.status] then out[#out + 1] = r end end
+                return out
+            elseif sql:find('FROM `srp_commerce_pending_refunds` WHERE `citizenid`', 1, true) then
+                local out = {}
+                for _, r in ipairs(mockDb.commerceRefunds) do if r.citizenid == params[1] and r.status == params[2] then out[#out + 1] = r end end
+                return out
             elseif sql:find('FROM `srp_exploration_codex`', 1, true) then
                 local out = {}
                 for _, r in pairs(mockDb.codex) do if r.citizenid == params[1] then out[#out + 1] = r end end
@@ -502,7 +571,7 @@ MySQL = {
                 return out
             elseif sql:find('INSERT INTO `srp_tournament_entries`', 1, true) then
                 local k = params[1] .. ':' .. params[2]
-                mockDb.tourneyEntries[k] = { tournament_id = params[1], citizenid = params[2], player_name = params[3], best_score = 0, refunded = 0 }
+                mockDb.tourneyEntries[k] = { tournament_id = params[1], citizenid = params[2], player_name = params[3], best_score = 0, submitted = 0, refunded = 0 }
             elseif sql:find('FROM `srp_tournament_entries`', 1, true) then
                 local out = {}
                 for _, r in pairs(mockDb.tourneyEntries) do if r.tournament_id == params[1] then out[#out + 1] = r end end
@@ -617,6 +686,14 @@ MySQL = {
                 return mockDb.concerts[params[1]]
             elseif sql:find('FROM `srp_tournaments` WHERE `id`', 1, true) then
                 return mockDb.tournaments[params[1]]
+            elseif sql:find('FROM `srp_tournament_entries` WHERE `tournament_id` = ? AND `citizenid` = ?', 1, true) then
+                return mockDb.tourneyEntries[params[1] .. ':' .. params[2]]
+            elseif sql:find('SELECT COUNT(*) AS cnt FROM `srp_motorsport_trials`', 1, true) then
+                local cnt = 0
+                for _, r in ipairs(mockDb.msTrials) do
+                    if r.citizenid == params[1] and r.track_id == params[2] and r.day_key == params[3] then cnt = cnt + 1 end
+                end
+                return { cnt = cnt }
             elseif sql:find('FROM `srp_civic_certs` WHERE `citizenid`', 1, true) then
                 return mockDb.civicCerts[params[1] .. ':' .. params[2]]
             elseif sql:find('FROM `srp_motorsport_clubs` WHERE LOWER(`name`)', 1, true) then
@@ -786,9 +863,34 @@ MySQL = {
                 if mockDb.commerceJournal[params[1]] then return 0 end
                 mockDb.commerceJournal[params[1]] = { idempotency_key = params[1], tx_kind = params[2], citizenid = params[3], amount = params[4], status = params[5], payload_json = params[6] }
                 return 1
+            elseif sql:find('UPDATE `srp_commerce_tx_journal` SET `status` = ?, `payload_json` = ?, `note` = ?', 1, true) then
+                local j = mockDb.commerceJournal[params[4]]
+                if j then j.status = params[1]; j.payload_json = params[2]; j.note = params[3]; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_commerce_tx_journal`', 1, true) then
                 local j = mockDb.commerceJournal[params[3]]
                 if j then j.status = params[1]; j.note = params[2]; return 1 end
+                return 0
+            elseif sql:find('INSERT IGNORE INTO `srp_commerce_pending_refunds`', 1, true) then
+                for _, r in ipairs(mockDb.commerceRefunds) do if r.idempotency_key == params[1] then return 0 end end
+                local id = #mockDb.commerceRefunds + 1
+                mockDb.commerceRefunds[id] = { id = id, idempotency_key = params[1], citizenid = params[2], account = params[3], amount = params[4], reason = params[5], status = params[6] }
+                return 1
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ?, `claimed_at` = CURRENT_TIMESTAMP', 1, true) then
+                local r = mockDb.commerceRefunds[params[2]]
+                if r and r.citizenid == params[3] and r.status == params[4] then r.status = params[1]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_pending_refunds` SET `status` = ?, `claimed_at` = NULL', 1, true) then
+                local r = mockDb.commerceRefunds[params[2]]
+                if r then r.status = params[1]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `reputation`', 1, true) then
+                local b = mockDb.commerceBiz[params[2]]
+                if b then b.reputation = (b.reputation or 0) + params[1]; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `tagline`', 1, true) then
+                local b = mockDb.commerceBiz[params[2]]
+                if b then b.tagline = params[1]; return 1 end
                 return 0
             elseif sql:find('UPDATE `srp_commerce_stock` SET `quantity` = `quantity` - ?', 1, true) then
                 local s = mockDb.commerceStock[params[2] .. ':' .. params[3]]
@@ -875,8 +977,12 @@ MySQL = {
             elseif sql:find('INSERT IGNORE INTO `srp_tournament_entries`', 1, true) then
                 local k = params[1] .. ':' .. params[2]
                 if mockDb.tourneyEntries[k] then return 0 end
-                mockDb.tourneyEntries[k] = { tournament_id = params[1], citizenid = params[2], player_name = params[3], best_score = 0, refunded = 0 }
+                mockDb.tourneyEntries[k] = { tournament_id = params[1], citizenid = params[2], player_name = params[3], best_score = 0, submitted = 0, refunded = 0 }
                 return 1
+            elseif sql:find('UPDATE `srp_tournaments` SET `status` = ?, `started_at_unix` = ?', 1, true) then
+                local t = mockDb.tournaments[params[3]]
+                if t and t.status == params[4] then t.status = params[1]; t.started_at_unix = params[2]; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_tournaments` SET `escrow_pot`', 1, true) then
                 local t = mockDb.tournaments[params[2]]
                 if t then t.escrow_pot = t.escrow_pot + params[1]; return 1 end
@@ -901,6 +1007,10 @@ MySQL = {
             elseif sql:find('UPDATE `srp_tournaments` SET `payout_claimed` = 0', 1, true) then
                 local t = mockDb.tournaments[params[1]]
                 if t then t.payout_claimed = 0; return 1 end
+                return 0
+            elseif sql:find('UPDATE `srp_tournament_entries` SET `best_score` = ?, `submitted` = 1', 1, true) then
+                local e = mockDb.tourneyEntries[params[4] .. ':' .. params[5]]
+                if e and e.submitted == 0 then e.best_score = params[1]; e.submitted = 1; e.session_token = params[2]; e.validation_tier = params[3]; return 1 end
                 return 0
             elseif sql:find('UPDATE `srp_tournament_entries` SET `best_score`', 1, true) then
                 local e = mockDb.tourneyEntries[params[2] .. ':' .. params[3]]
@@ -984,7 +1094,7 @@ MySQL = {
                 return id
             elseif sql:find('INTO `srp_commerce_ledger`', 1, true) then
                 local id = #mockDb.commerceLedger + 1
-                mockDb.commerceLedger[id] = { id = id, business_id = params[1], entry_type = params[2], amount = params[3], actor_cid = params[4], note = params[5] }
+                mockDb.commerceLedger[id] = { id = id, business_id = params[1], entry_type = params[2], amount = params[3], treasury_mode = params[4], actor_cid = params[5], note = params[6] }
                 return id
             elseif sql:find('INTO `srp_music_labels`', 1, true) then
                 local id = #mockDb.musicLabels + 1
@@ -1007,7 +1117,7 @@ MySQL = {
                 return id
             elseif sql:find('INTO `srp_motorsport_trials`', 1, true) then
                 local id = #mockDb.msTrials + 1
-                mockDb.msTrials[id] = { id = id, track_id = params[1], vehicle_class = params[2], citizenid = params[3], driver_name = params[4], elapsed_ms = params[5] }
+                mockDb.msTrials[id] = { id = id, track_id = params[1], vehicle_class = params[2], model_name = params[3], day_key = params[4], citizenid = params[5], driver_name = params[6], elapsed_ms = params[7] }
                 return id
             end
             return 1
@@ -1768,7 +1878,7 @@ origPrint('--- Suite 16: Expansion flags default OFF ---')
 local newFlags = {
     'cityPulseEnabled', 'scheduledEventsEnabled', 'civilianExpansionEnabled',
     'commerceSupplyChainEnabled', 'explorationEnabled', 'musicIndustryExpansionEnabled',
-    'competitiveTournamentsEnabled', 'underworldExpansionEnabled', 'civicOpportunitiesEnabled',
+    'competitiveTournamentsEnabled', 'paidTournamentsEnabled', 'underworldExpansionEnabled', 'civicOpportunitiesEnabled',
     'motorsportLeaguesEnabled',
 }
 for _, fl in ipairs(newFlags) do
@@ -1807,6 +1917,8 @@ local bankBeforePulse = wBank[50]
 local pulseRes = mockCallbacks['srp_city_pulse:get'](50, true)
 assertTrue(pulseRes.enabled and pulseRes.activePlayers >= 2 and pulseRes.activeEvents == 0, 'City Pulse reports truthful live counts')
 assertEq(wBank[50], bankBeforePulse, 'opening City Pulse grants zero rewards')
+local noGearPicks = SRPCityPulseSelect(2, 1, function() return true end, function() return false end, function() return false end)
+assertTrue(noGearPicks[1].command == 'harvest' or noGearPicks[1].command == 'build', 'City Pulse prefers zero-tool starter activities when player carries no tools')
 
 -- ============================================================================
 -- 18. Workstream K — srp_leisure unified calendar, City Cup & drill weather restore
@@ -1867,39 +1979,52 @@ assertTrue(mockCallbacks['srp_civic_rep:claimOffer'](51, 'freight_grant').ok, 'c
 assertEq(mockCallbacks['srp_civic_rep:claimOffer'](51, 'freight_grant').ok, false, 'blocks duplicate weekly grant claim')
 
 -- ============================================================================
--- 21. Workstreams B+D — srp_commerce full vertical slice + tx journal rollback
+-- 21. Workstreams B+D — srp_commerce single treasury + WAL crash recovery
 -- ============================================================================
-origPrint('--- Suite 21: srp_commerce supply chain (Workstreams B+D) ---')
+do -- Suite 21 scope
+origPrint('--- Suite 21: srp_commerce supply chain & WAL recovery (Workstreams B+D) ---')
 mockConvars.srp_flag_commerceSupplyChainEnabled = 'true'
 mockGameTimer = 1700000
-mockSocietyAccounts.burgershot = 500
+-- burgershot HAS a Renewed-Banking job account -> 'society' mode is SOLE authoritative balance!
+mockSocietyAccounts.burgershot = 4000
+local internalMirrorStart = mockDb.commerceBiz.burgershot.balance
+assertEq(mockExports.srp_commerce.GetTreasuryMode('burgershot'), 'society', 'burgershot resolves to single authoritative society treasury')
+assertEq(mockExports.srp_commerce.GetTreasuryMode('beanmachine'), 'internal', 'beanmachine (no job acct) resolves to internal treasury')
 mockInventory[50] = { srp_wheat = 10, srp_tomato = 10 }
 mockPeds[50] = SRPCommerceConfig.distributor.coords
 assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_wheat', 8).ok, 'farmer supplied 8 wheat to regional distributor')
 assertTrue(mockCallbacks['srp_commerce:supplyDistributor'](50, 'srp_tomato', 8).ok, 'farmer supplied 8 tomato to regional distributor')
 assertTrue(mockCallbacks['srp_commerce:restockFallback'](50, 'srp_corn').ok, 'bounded low-pop NPC fallback tops distributor corn to cap')
 assertEq(mockCallbacks['srp_commerce:claimBusiness'](50, 'burgershot').ok, true, 'player 50 claimed BurgerShot Supply Co-op')
+assertTrue(mockCallbacks['srp_commerce:setBranding'](50, 'burgershot', 'Fresh Grapeseed patties daily.').ok, 'owner updated business branding tagline')
 assertEq(mockCallbacks['srp_commerce:setItemPrice'](51, 'burgershot', 'srp_gourmet_burger', 120).ok, false, 'non-member blocked from editing storefront price')
 assertEq(mockCallbacks['srp_commerce:setItemPrice'](50, 'burgershot', 'srp_gourmet_burger', 9999).ok, false, 'server rejects out-of-bounds retail price ($9999)')
 assertTrue(mockCallbacks['srp_commerce:setItemPrice'](50, 'burgershot', 'srp_gourmet_burger', 130).ok, 'owner updated Gourmet Burger price to $130')
-local ord1 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_wheat', 4)
-local ord2 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_tomato', 4)
-assertTrue(ord1.ok and ord2.ok, 'owner placed wholesale freight orders for wheat & tomato')
+local socBeforeOrd = mockSocietyAccounts.burgershot
+local ord1 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_wheat', 4, 'idemp_ord_0001')
+local ord2 = mockCallbacks['srp_commerce:createWholesaleOrder'](50, 'burgershot', 'srp_tomato', 4, 'idemp_ord_0002')
+assertTrue(ord1.ok and ord2.ok and ord1.treasuryMode == 'society', 'wholesale orders debit authoritative society treasury')
+assertEq(mockSocietyAccounts.burgershot, socBeforeOrd - ord1.wholesaleCost - ord2.wholesaleCost, 'society account decremented by exact wholesale total')
+assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance untouched in society mode (zero dual balance)')
 mockPeds[51] = SRPCommerceConfig.freightDepot.coords
 assertTrue(mockCallbacks['srp_commerce:acceptContract'](51, ord1.contractId).ok, 'certified driver accepted wheat freight')
 assertTrue(mockCallbacks['srp_commerce:acceptContract'](51, ord2.contractId).ok, 'certified driver accepted tomato freight')
 mockPeds[51] = SRPCommerceConfig.businesses.burgershot.coords
 assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord1.contractId).ok, 'driver delivered wheat to BurgerShot')
+assertEq(mockCallbacks['srp_commerce:completeContract'](51, ord1.contractId).ok, false, 'blocks duplicate freight completion settlement')
 assertTrue(mockCallbacks['srp_commerce:completeContract'](51, ord2.contractId).ok, 'driver delivered tomato to BurgerShot')
 mockPeds[50] = SRPCommerceConfig.businesses.burgershot.coords
 assertTrue(mockCallbacks['srp_commerce:prepareProduct'](50, 'burgershot', 'srp_gourmet_burger', 2).ok, 'owner prepared 2 batches (4x Gourmet Burger)')
+local socBeforeBuy = mockSocietyAccounts.burgershot
 local buyOk = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_0001')
-assertTrue(buyOk.ok and buyOk.totalCost == 130, 'customer purchased 1x Gourmet Burger at $130')
+assertTrue(buyOk.ok and buyOk.totalCost == 130 and buyOk.treasuryMode == 'society', 'customer purchased 1x Gourmet Burger at $130')
+assertEq(mockSocietyAccounts.burgershot, socBeforeBuy + 130, 'society treasury credited exactly +$130')
+assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance NOT also credited (duplicate spending power fixed!)')
 assertEq(mockDb.commerceJournal['buy:idemp_buy_0001'].status, 'committed', 'tx journal records committed purchase')
 local dupBuy = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_0001')
 assertEq(dupBuy.ok, false, 'rejects duplicate idempotency_key checkout')
 assertTrue(dupBuy.duplicate == true, 'flags duplicate idempotency replay explicitly')
--- Simulate ox_inventory:AddItem failure and confirm stock + funds compensation rollback
+-- Failed ox_inventory:AddItem compensation
 local stockBeforeFail = mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity
 local cashBeforeFail = wCash[51]
 local bankBeforeFail = wBank[51]
@@ -1910,12 +2035,55 @@ assertEq(failBuy.ok, false, 'checkout fails gracefully when ox_inventory:AddItem
 assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'compensation restores storefront stock on AddItem failure')
 assertEq(wCash[51] + wBank[51], cashBeforeFail + bankBeforeFail, 'compensation refunds exact customer balance on AddItem failure')
 assertEq(mockDb.commerceJournal['buy:idemp_buy_fail'].status, 'compensated', 'tx journal records compensated status')
+-- Failed Renewed-Banking credit after AddItem triggers item clawback + stock & customer reversal
+mockFailSocietyAdd = true
+local failSoc = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'burgershot', 'srp_gourmet_burger', 1, 'idemp_buy_socfail')
+mockFailSocietyAdd = false
+assertEq(failSoc.ok, false, 'checkout reverses cleanly when society treasury deposit fails')
+assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, stockBeforeFail, 'stock restored after society deposit failure clawback')
+assertEq(wCash[51] + wBank[51], cashBeforeFail + bankBeforeFail, 'customer refunded after society deposit failure clawback')
+-- Employee wage pays solely from society treasury (and rejects unregistered targets)
+mockGameTimer = mockGameTimer + 20000
+local unregWage = mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 200, 'idemp_wage_unreg')
+assertEq(unregWage.ok, false, 'blocks wage transfer to citizen not on business roster')
+assertTrue(unregWage.message and unregWage.message:find('roster', 1, true) ~= nil, 'unregistered wage specifically cites roster guard (not rate limit)')
+assertTrue(mockCallbacks['srp_commerce:setEmployee'](50, 'burgershot', 'CID51', 'staff', 200).ok, 'owner added CID51 to roster')
+local socBeforeWage = mockSocietyAccounts.burgershot
+local b51WagePre = wBank[51]
+assertTrue(mockCallbacks['srp_commerce:payWage'](50, 'burgershot', 'CID51', 200, 'idemp_wage_0001').ok, 'paid $200 wage from society treasury')
+assertEq(mockSocietyAccounts.burgershot, socBeforeWage - 200, 'society treasury debited -$200 for wage')
+assertEq(wBank[51], b51WagePre + 200, 'employee received $200 wage to bank')
+assertEq(mockDb.commerceBiz.burgershot.balance, internalMirrorStart, 'internal balance still untouched after society wage')
+-- Real WAL crash recovery test across interrupted states (incl. offline refund queue + claim)
+mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity = 1
+mockDb.commerceJournal['crash_pend'] = { idempotency_key = 'crash_pend', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'pending', payload_json = '{}' }
+mockDb.commerceJournal['crash_stk'] = { idempotency_key = 'crash_stk', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'stock_reserved', payload_json = json.encode({ stockOwner = 'burgershot', item = 'srp_gourmet_burger', qty = 2 }) }
+mockDb.commerceJournal['crash_deb_off'] = { idempotency_key = 'crash_deb_off', tx_kind = 'storefront_buy', citizenid = 'CID_OFF99', amount = 260, status = 'customer_debited', payload_json = json.encode({ stockOwner = 'burgershot', item = 'srp_gourmet_burger', qty = 1, payAccount = 'bank' }) }
+mockDb.commerceJournal['crash_grant'] = { idempotency_key = 'crash_grant', tx_kind = 'storefront_buy', citizenid = 'CID51', amount = 130, status = 'item_granted', payload_json = json.encode({ bizId = 'burgershot', job = 'burgershot', treasuryMode = 'society' }) }
+local socPreRec = mockSocietyAccounts.burgershot
+local recSummary = mockExports.srp_commerce.RecoverPendingTransactions()
+assertTrue(recSummary.ok and recSummary.scanned == 4, 'WAL recovery scanned all 4 interrupted crash records')
+assertEq(mockDb.commerceJournal['crash_pend'].status, 'compensated', 'WAL aborts pending tx cleanly')
+assertEq(mockDb.commerceJournal['crash_stk'].status, 'compensated', 'WAL compensates interrupted stock_reserved tx')
+assertEq(mockDb.commerceJournal['crash_deb_off'].status, 'refund_queued', 'WAL queues durable offline refund for disconnected customer')
+assertEq(mockDb.commerceStock['burgershot:srp_gourmet_burger'].quantity, 4, 'WAL restored exact reserved stock (+2 +1 = 4)')
+assertEq(mockDb.commerceJournal['crash_grant'].status, 'committed', 'WAL settles interrupted item_granted credit')
+assertEq(mockSocietyAccounts.burgershot, socPreRec + 130, 'WAL credited society treasury exactly once (+$130)')
+-- Offline player logs in and claims pending refund once
+local offBank = 100
+mockPlayers[59] = { PlayerData = { source = 59, citizenid = 'CID_OFF99', charinfo = { firstname = 'Sam', lastname = 'Offline' }, job = { name = 'unemployed' } }, Functions = { AddMoney = function(_, a) offBank = offBank + a; return true end, RemoveMoney = function() return true end } }
+local rClaim = mockCallbacks['srp_commerce:claimPendingRefunds'](59)
+assertTrue(rClaim.ok and rClaim.amount == 260 and offBank == 360, 'reconnected customer claimed exact $260 queued WAL refund')
+assertEq(mockCallbacks['srp_commerce:claimPendingRefunds'](59).ok, false, 'blocks duplicate claim of queued refund')
+mockPlayers[59] = nil
 local pl = mockCallbacks['srp_commerce:getProfitLoss'](50, 'burgershot')
-assertTrue(pl.ok and pl.revenue == 130 and pl.expenses > 0, 'P&L ledger tracks revenue & wholesale expense accurately')
+assertTrue(pl.ok and pl.revenue == 260 and pl.wages == 200 and pl.expenses > 0, 'P&L ledger mirror accurately tracks revenue, wages & wholesale')
+end
 
 -- ============================================================================
 -- 22. Workstream E — srp_exploration salvage, detect, teleport guard & trail
 -- ============================================================================
+do -- Suite 22 scope
 origPrint('--- Suite 22: srp_exploration (Workstream E) ---')
 mockConvars.srp_flag_explorationEnabled = 'true'
 mockGameTimer = 1800000
@@ -1946,10 +2114,12 @@ for si, st in ipairs(SRPExplorationConfig.trails[1].stages) do
     if si == 3 then assertTrue(adv.completed and adv.relic ~= nil, 'trail stage 3 completed & unlocked rare codex relic') end
 end
 assertEq(mockCallbacks['srp_exploration:getOverview'](51).discoveredCount, 1, 'codex persisted 1 unique discovered relic')
+end
 
 -- ============================================================================
 -- 23. Workstream F — srp_venues profiles, labels, immutable 10k bps splits & tickets
 -- ============================================================================
+do -- Suite 23 scope
 origPrint('--- Suite 23: srp_venues music expansion (Workstream F) ---')
 mockConvars.srp_flag_musicIndustryExpansionEnabled = 'true'
 mockGameTimer = 2200000
@@ -1977,13 +2147,28 @@ assertTrue(tkt.ok and type(tkt.ticketCode) == 'string', 'fan purchased unique co
 assertTrue(mockCallbacks['srp_venues:redeemConcertTicket'](50, 1, tkt.ticketCode).ok, 'host redeemed valid ticket once')
 assertEq(mockCallbacks['srp_venues:redeemConcertTicket'](50, 1, tkt.ticketCode).ok, false, 'blocks reusing already-redeemed ticket')
 assertTrue(mockCallbacks['srp_venues:claimConcertRevenue'](50, 1).amount == 100, 'host claimed $100 box-office revenue')
+end
 
 -- ============================================================================
--- 24. Workstream G — score rate/timing spoof guards & escrowed tournaments
+-- 24. Workstream G — honest score tiers, deterministic replay & bound tournaments
 -- ============================================================================
-origPrint('--- Suite 24: Score hardening & tournaments (Workstream G) ---')
+do -- Suite 24 scope
+origPrint('--- Suite 24: Score replay & bound tournaments (Workstream G) ---')
 mockConvars.srp_flag_competitiveTournamentsEnabled = 'true'
 mockGameTimer = 2300000
+-- Deterministic bowling & golf replay unit tests
+local bPerfOk, bPerfSc = mockExports.srp_sports.ReplayBowlingRolls({ 10,10,10,10,10,10,10,10,10,10,10,10 })
+assertTrue(bPerfOk and bPerfSc == 300, 'bowling replay computes 12 strikes = 300')
+local bOpenOk, bOpenSc = mockExports.srp_sports.ReplayBowlingRolls({ 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 })
+assertTrue(bOpenOk and bOpenSc == 80, 'bowling replay computes 20 fours = 80')
+assertEq(mockExports.srp_sports.ReplayBowlingRolls({ 10,10,10,10,10,10,10,10,10,10,10 }), false, 'bowling replay rejects incomplete 11-strike card')
+assertEq(mockExports.srp_sports.ReplayBowlingRolls({ 10,10,10,10,10,10,10,10,10,10,10,10,10 }), false, 'bowling replay rejects trailing 13th roll')
+assertEq(mockExports.srp_sports.ReplayBowlingRolls({ 7,6,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 }), false, 'bowling replay rejects illegal frame sum > 10')
+assertEq(mockExports.srp_sports.ReplayBowlingRolls({ 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,10,8,5 }), false, 'bowling replay rejects illegal 10th-frame bonus pins > 10')
+local gParOk, gParSc = mockExports.srp_sports.ReplayGolfStrokes({ 3,4,3,5,4,3,4,5,4 })
+assertTrue(gParOk and gParSc == 18, 'golf replay computes all-pars = 18 Stableford pts')
+assertEq(mockExports.srp_sports.ReplayGolfStrokes({ 3,4,3 }), false, 'golf replay rejects incomplete hole card')
+
 mockPeds[50] = SRPSportsConfig.sports.bowling.venues[1].coords
 mockPeds[51] = SRPSportsConfig.sports.bowling.venues[1].coords
 local fastS = mockCallbacks['srp_sports:startSession'](50, 'bowling')
@@ -1993,34 +2178,86 @@ mockGameTimer = mockGameTimer + 20000
 assertEq(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 150, 'badtok', 'forged_nonce').ok, false, 'rejects mismatched session nonce token')
 local rateS = mockCallbacks['srp_sports:startSession'](50, 'bowling')
 mockGameTimer = mockGameTimer + 4500
-assertEq(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 300, 'speedhack', rateS.sessionToken).ok, false, 'rejects implausible score-per-second rate (300 pts in 4.5s)')
--- Full escrowed tournament lifecycle (zero faucet creation)
+assertEq(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 300, 'speedhack', rateS.sessionToken).ok, false, 'rejects implausible score-per-second rate')
+-- Character-switch attempt rejected
+local swapS = mockCallbacks['srp_sports:startSession'](50, 'bowling')
+mockGameTimer = mockGameTimer + 20000
+mockPlayers[50].PlayerData.citizenid = 'CID_ALT'
+assertEq(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 80, 'swap', swapS.sessionToken).ok, false, 'rejects score submitted after character switch')
+mockPlayers[50].PlayerData.citizenid = 'CID50'
+-- Casual score does NOT claim verified = true
+local casS = mockCallbacks['srp_sports:startSession'](50, 'bowling')
+mockGameTimer = mockGameTimer + 20000
+local casRes = mockCallbacks['srp_sports:submitScore'](50, 'bowling', 80, 'casual', casS.sessionToken)
+assertTrue(casRes.ok and casRes.verified == nil and casRes.validationTier == 'plausibility_checked', 'casual score honestly tagged plausibility_checked (not verified)')
+-- Mismatched bowling proof rejected
+local misS = mockCallbacks['srp_sports:startSession'](50, 'bowling')
+mockGameTimer = mockGameTimer + 20000
+assertEq(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 250, 'lie', misS.sessionToken, { rolls = { 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 } }).ok, false, 'rejects fabricated score conflicting with bowling roll card')
+-- Paid buy-in tournament blocked while paidTournamentsEnabled = false
+assertEq(mockCallbacks['srp_sports:createTournament'](50, 'bowling', 'Blocked Cash Open', 500, 4).ok, false, 'blocks paid buy-in tournament while paidTournamentsEnabled is false')
+local freeTrn = mockCallbacks['srp_sports:createTournament'](50, 'pool', 'Free Friendly Pool', 0, 4)
+assertTrue(freeTrn.ok, 'allows $0 friendly bracket while paidTournamentsEnabled is false')
+-- Enable paidTournamentsEnabled on staging to test replay requirement + bound sessions + escrow
+mockConvars.srp_flag_paidTournamentsEnabled = 'true'
+assertEq(mockCallbacks['srp_sports:createTournament'](50, 'pool', 'Paid Pool Rejected', 500, 4).ok, false, 'blocks buy-in tournament for non-replayed sport (pool)')
 local trn = mockCallbacks['srp_sports:createTournament'](50, 'bowling', 'Pier Open', 500, 4)
-assertTrue(trn.ok and trn.escrowPot == 500, 'created $500 buy-in bowling tournament')
+assertTrue(trn.ok and trn.escrowPot == 500, 'created $500 buy-in bowling tournament when paid flag enabled')
 assertEq(mockCallbacks['srp_sports:startTournament'](50, trn.id).ok, false, 'blocks starting tournament with < 2 players')
 assertTrue(mockCallbacks['srp_sports:joinTournament'](51, trn.id).ok, 'player 51 joined and escrowed $500 ($1000 pot)')
 assertTrue(mockCallbacks['srp_sports:startTournament'](50, trn.id).ok, 'started 2-player tournament')
-local m50 = mockCallbacks['srp_sports:startSession'](50, 'bowling')
-local m51 = mockCallbacks['srp_sports:startSession'](51, 'bowling')
-mockGameTimer = mockGameTimer + 15000
-assertTrue(mockCallbacks['srp_sports:submitScore'](50, 'bowling', 180, 'ok', m50.sessionToken).ok, 'player 50 verified 180')
-assertTrue(mockCallbacks['srp_sports:submitScore'](51, 'bowling', 240, 'ok', m51.sessionToken).ok, 'player 51 verified 240')
-assertTrue(mockCallbacks['srp_sports:postVerifiedScore'](50, trn.id).ok, 'player 50 posted verified score')
-assertEq(mockCallbacks['srp_sports:postVerifiedScore'](50, trn.id).ok, false, 'verified match score cannot be replayed twice')
-assertTrue(mockCallbacks['srp_sports:postVerifiedScore'](51, trn.id).ok, 'player 51 posted verified score')
+-- Unbound casual session CANNOT be submitted to tournament
+local unbound = mockCallbacks['srp_sports:startSession'](50, 'bowling')
+mockGameTimer = mockGameTimer + 20000
+assertEq(mockCallbacks['srp_sports:submitTournamentScore'](50, trn.id, 80, 'cheat', unbound.sessionToken, { rolls = { 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 } }).ok, false, 'rejects unbound casual session on submitTournamentScore')
+-- Disconnect wipes bound tournament session
+local dropSess = mockCallbacks['srp_sports:startTournamentMatch'](50, trn.id)
+assertTrue(dropSess.ok, 'started bound tournament attempt for CID50')
+source = 50
+for _, fn in ipairs(mockEvents.playerDropped or {}) do fn() end
+mockGameTimer = mockGameTimer + 20000
+assertEq(mockCallbacks['srp_sports:submitTournamentScore'](50, trn.id, 80, 'postdrop', dropSess.sessionToken, { rolls = { 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 } }).ok, false, 'rejects tournament attempt after playerDropped')
+-- Cross-tournament binding check & missing proof rejection on paid bracket
+local m50 = mockCallbacks['srp_sports:startTournamentMatch'](50, trn.id)
+mockGameTimer = mockGameTimer + 20000
+assertEq(mockCallbacks['srp_sports:submitTournamentScore'](50, freeTrn.id, 80, 'wrongtid', m50.sessionToken, { rolls = { 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 } }).ok, false, 'rejects cross-tournament score submission')
+local m50NoProof = mockCallbacks['srp_sports:startTournamentMatch'](50, trn.id)
+mockGameTimer = mockGameTimer + 20000
+assertEq(mockCallbacks['srp_sports:submitTournamentScore'](50, trn.id, 80, 'noproof', m50NoProof.sessionToken).ok, false, 'requires deterministic roll proof for paid bowling bracket')
+-- Valid bound replay submissions (80 vs 300) + single-submission block
+mockGameTimer = mockGameTimer + 65000
+local b50Run = mockCallbacks['srp_sports:startTournamentMatch'](50, trn.id)
+local b51Run = mockCallbacks['srp_sports:startTournamentMatch'](51, trn.id)
+mockGameTimer = mockGameTimer + 25000
+local sub50 = mockCallbacks['srp_sports:submitTournamentScore'](50, trn.id, 80, '10 frames', b50Run.sessionToken, { rolls = { 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4 } })
+local sub51 = mockCallbacks['srp_sports:submitTournamentScore'](51, trn.id, 300, 'perfect', b51Run.sessionToken, { rolls = { 10,10,10,10,10,10,10,10,10,10,10,10 } })
+assertTrue(sub50.ok and sub50.validationTier == 'input_replayed', 'CID50 bound bowling attempt recorded via input_replayed')
+assertTrue(sub51.ok and sub51.validationTier == 'input_replayed', 'CID51 bound bowling attempt recorded via input_replayed')
+assertEq(mockCallbacks['srp_sports:startTournamentMatch'](50, trn.id).ok, false, 'blocks launching 2nd attempt after single submission')
 local b51Pre = wBank[51]
 local settled = mockCallbacks['srp_sports:settleTournament'](50, trn.id)
-assertTrue(settled.ok and settled.winnerCid == 'CID51' and settled.pot == 1000, 'settled tournament to highest verified scorer ($1000)')
+assertTrue(settled.ok and settled.winnerCid == 'CID51' and settled.pot == 1000, 'settled tournament to highest replayed scorer ($1000)')
 assertEq(wBank[51], b51Pre + 1000, 'winner received exact escrowed pot ($1000)')
--- Cancel & refund test
+assertEq(mockCallbacks['srp_sports:claimTournamentPrize'](51, trn.id).ok, false, 'blocks duplicate claim after online tournament payout')
+-- Cancel & refund test + offline failed-payout retry rollback
 local b50Can = wBank[50]
 local trn2 = mockCallbacks['srp_sports:createTournament'](50, 'bowling', 'Cancelled Cup', 300, 4)
 assertTrue(mockCallbacks['srp_sports:cancelTournament'](50, trn2.id).ok, 'cancelled open tournament')
 assertEq(wBank[50], b50Can, 'cancelled tournament fully refunded host buy-in')
+mockDb.tournaments[99] = { id = 99, sport_id = 'bowling', status = 'settled', winner_cid = 'CID50', escrow_pot = 700, payout_claimed = 0, buy_in = 350 }
+local origAdd50 = mockPlayers[50].Functions.AddMoney
+mockPlayers[50].Functions.AddMoney = function() return false end
+assertEq(mockCallbacks['srp_sports:claimTournamentPrize'](50, 99).ok, false, 'failed prize deposit returns error gracefully')
+assertEq(mockDb.tournaments[99].payout_claimed, 0, 'failed prize deposit rolls payout_claimed back to 0')
+mockPlayers[50].Functions.AddMoney = origAdd50
+assertEq(mockCallbacks['srp_sports:claimTournamentPrize'](50, 99).amount, 700, 'winner retries and claims preserved $700 prize')
+mockConvars.srp_flag_paidTournamentsEnabled = 'false'
+end
 
 -- ============================================================================
--- 25. Workstream H — srp_underworld 3-stage contracts & gang objectives
+-- 25. Workstream H — srp_underworld 3-stage branching contracts
 -- ============================================================================
+do -- Suite 25 scope
 origPrint('--- Suite 25: srp_underworld contracts (Workstream H) ---')
 mockConvars.srp_flag_underworldExpansionEnabled = 'true'
 mockGameTimer = 2400000
@@ -2032,15 +2269,18 @@ local op = mockCallbacks['srp_underworld:startContract'](50, 'dock_ledger')
 assertTrue(op.ok and op.stage == 1, 'started 3-stage underworld syndicate contract')
 for si, st in ipairs(SRPUnderworldConfig.opsContracts[1].stages) do
     mockPeds[50] = st.coords
-    local adv = mockCallbacks['srp_underworld:advanceContract'](50)
+    local adv = mockCallbacks['srp_underworld:advanceContract'](50, si == 2 and 'quiet' or nil)
     assertTrue(adv.ok, 'advanced syndicate contract stage ' .. si)
 end
-assertEq(#mockCadCalls, 1, 'multi-stage contract emits exactly 1 knb_cad police alert (no duplicates)')
+assertEq(#mockCadCalls, 1, 'multi-stage contract emits exactly 1 knb_cad police alert')
+assertEq(mockCadCalls[1].priority, 3, 'quiet breach approach lowers CAD alert priority to 3')
+end
 
 -- ============================================================================
--- 26. Workstream A — srp_motorsports trials
+-- 26. Workstream A — srp_motorsports OneSync vehicle & segment validation
 -- ============================================================================
-origPrint('--- Suite 26: srp_motorsports (Workstream A) ---')
+do -- Suite 26 scope
+origPrint('--- Suite 26: srp_motorsports vehicle validation (Workstream A) ---')
 mockConvars.srp_flag_motorsportLeaguesEnabled = 'true'
 mockGameTimer = 2500000
 local club = mockCallbacks['srp_motorsports:createClub'](50, 'Midnight Touge', 'MTG')
@@ -2049,21 +2289,70 @@ mockPlayers[51].PlayerData.job = { name = 'mechanic', onduty = true }
 assertTrue(mockCallbacks['srp_motorsports:sponsorClub'](51, 1, 1000).ok, 'mechanic sponsored car club for $1000')
 local track = SRPMotorsportsConfig.tracks.pier_sprint
 mockPeds[50] = track.checkpoints[1]
-assertTrue(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint', 'A').ok, 'started server-timed pier_sprint trial')
+-- On-foot rejected
+mockPedVehicles[50] = nil
+assertEq(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint', 'D').ok, false, 'rejects on-foot time trial start')
+-- Helper to put player 50 in a mocked OneSync vehicle
+local function placeInCar(pedId, vehId, hash, vtype, plate, seat, coords, speed)
+    mockVehicles[vehId] = { id = vehId, modelHash = hash, vtype = vtype, plate = plate, coords = coords, speed = speed or 25.0 }
+    mockPedVehicles[pedId] = { veh = vehId, seat = seat }
+    mockPeds[pedId] = coords
+end
+-- Passenger seat rejected
+placeInCar(50, 701, 1002, 'automobile', 'RACER01', 0, track.checkpoints[1], 0.0)
+assertEq(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, false, 'rejects passenger (seat 0) starting trial')
+-- Helicopter rejected
+placeInCar(50, 702, 1004, 'heli', 'CHOPPA1', -1, track.checkpoints[1], 0.0)
+assertEq(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, false, 'rejects ineligible helicopter vehicle type')
+-- Unregistered vehicle hash rejected
+placeInCar(50, 703, 99999, 'automobile', 'MOD999', -1, track.checkpoints[1], 0.0)
+assertEq(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, false, 'rejects model hash absent from qbx_core catalog')
+-- Client-claimed class spoof ignored (adder hash 1001 is super -> Class S even if client requests 'D')
+placeInCar(50, 704, 1001, 'automobile', 'FAST01', -1, track.checkpoints[1], 10.0)
+local spoofClass = mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint', 'D')
+assertTrue(spoofClass.ok and spoofClass.vehicleClass == 'S' and spoofClass.modelName == 'adder', 'derives authoritative Class S from adder hash (ignores spoofed D)')
+-- Mid-trial vehicle swap aborts trial
+mockGameTimer = mockGameTimer + 20000
+placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[2], 30.0)
+assertEq(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).aborted, true, 'aborts trial on mid-run vehicle swap')
+-- Segment teleport aborts trial (CP1->CP2 is ~600m; 2s = 300 m/s >> 70 m/s)
+mockTimeOffset = mockTimeOffset + 120
+placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[1], 10.0)
+assertTrue(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, 'started Sultan [Class A] trial after cooldown')
+mockGameTimer = mockGameTimer + 2000
+placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[2], 30.0)
+assertEq(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).aborted, true, 'aborts trial on impossible CP1->CP2 segment teleport')
+-- Exiting vehicle on-foot mid-run aborts trial
+mockTimeOffset = mockTimeOffset + 120
+placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[1], 10.0)
+assertTrue(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, 'started trial for exit-vehicle check')
+mockGameTimer = mockGameTimer + 20000
+mockPedVehicles[50] = nil
 mockPeds[50] = track.checkpoints[2]
-assertTrue(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).ok, 'cleared checkpoint 2/3')
-mockPeds[50] = track.checkpoints[3]
-mockGameTimer = mockGameTimer + 2000 -- 2s impossible teleport lap
-assertEq(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 3).ok, false, 'rejects impossible 2s lap below minElapsedMs')
-mockPeds[50] = track.checkpoints[1]
-assertTrue(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint', 'A').ok, 'restarted pier_sprint trial')
-mockPeds[50] = track.checkpoints[2]
-mockGameTimer = mockGameTimer + 10000
-assertTrue(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).ok, 'cleared checkpoint 2/3 on valid run')
-mockPeds[50] = track.checkpoints[3]
-mockGameTimer = mockGameTimer + 12000
-local finT = mockCallbacks['srp_motorsports:hitCheckpoint'](50, 3)
-assertTrue(finT.ok and finT.finished and finT.pointsAdded == 15, 'recorded valid 22.0s time trial (+15 league pts)')
+assertEq(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).aborted, true, 'aborts trial when crossing checkpoint on foot')
+-- Valid continuous runs + track cooldown + daily 3-run standings farming cap
+for runIdx = 1, 4 do
+    mockTimeOffset = mockTimeOffset + 120
+    mockGameTimer = mockGameTimer + 20000
+    placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[1], 15.0)
+    local stRun = mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint')
+    assertTrue(stRun.ok and stRun.vehicleClass == 'A', 'started valid Sultan run #' .. runIdx)
+    if runIdx == 1 then
+        assertEq(mockCallbacks['srp_motorsports:startTrial'](50, 'pier_sprint').ok, false, 'enforces 90s per-track cooldown')
+    end
+    mockGameTimer = mockGameTimer + 18000
+    placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[2], 38.0)
+    assertTrue(mockCallbacks['srp_motorsports:hitCheckpoint'](50, 2).ok, 'cleared CP2/3 on run #' .. runIdx)
+    mockGameTimer = mockGameTimer + 20000
+    placeInCar(50, 705, 1002, 'automobile', 'SWAP02', -1, track.checkpoints[3], 40.0)
+    local fin = mockCallbacks['srp_motorsports:hitCheckpoint'](50, 3)
+    if runIdx <= 3 then
+        assertTrue(fin.ok and fin.finished and fin.pointsAdded == 15, 'run #' .. runIdx .. ' awards +15 Class A standings pts')
+    else
+        assertTrue(fin.ok and fin.finished and fin.pointsAdded == 0 and fin.dailyCapReached, '4th daily run logs PB with 0 extra standings pts (anti-farming cap)')
+    end
+end
+end
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))
 if failed > 0 then os.exit(1) end
