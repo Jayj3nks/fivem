@@ -146,6 +146,23 @@ local function openGuideMenu()
         }
     end
 
+    if GetResourceState('srp_city_pulse') == 'started' then
+        local flagOk, pulseOn = pcall(function()
+            return exports.srp_config and exports.srp_config:GetFeatureFlag('cityPulseEnabled')
+        end)
+        if flagOk and pulseOn == true then
+            options[#options + 1] = {
+                title = 'Open City Pulse',
+                description = 'Discover solo & group activities tailored to current population (/citypulse).',
+                icon = 'signal',
+                arrow = true,
+                onSelect = function()
+                    ExecuteCommand('citypulse')
+                end,
+            }
+        end
+    end
+
     options[#options + 1] = {
         title = 'View Keybind Quick-Reference',
         description = ('Also available anytime via /%s'):format(SRPOnboardingConfig.keysCommand),
