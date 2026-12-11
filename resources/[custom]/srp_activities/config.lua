@@ -4,6 +4,25 @@
 SRPActivitiesConfig = {
     menuCommand = 'activities',
     minCooldownSeconds = 5, -- Server anti-macro guard between gathers
+    expansionFlag = 'civilianExpansionEnabled',
+
+    -- Skill-level equipment specialization tiers (active only when civilianExpansionEnabled = true)
+    equipmentMilestones = {
+        { minLevel = 3, tier = 'Apprentice Rig', rareMult = 1.10 },
+        { minLevel = 6, tier = 'Journeyman Kit', rareMult = 1.22 },
+        { minLevel = 9, tier = 'Master Specialist', rareMult = 1.35 },
+    },
+
+    -- Rotating daily/weekly civilian career challenges (active only when civilianExpansionEnabled = true)
+    challenges = {
+        { id = 'daily_harvest', period = 'daily', kind = 'gather', activity = 'farming', skill = 'farming', label = 'Daily Harvest Run', description = 'Complete 5 farming gathers.', target = 5, rewardBank = 450, rewardXp = 40 },
+        { id = 'daily_fish', period = 'daily', kind = 'gather', activity = 'fishing', skill = 'fishing', label = 'Daily Angler Quota', description = 'Complete 5 fishing catches.', target = 5, rewardBank = 550, rewardXp = 45 },
+        { id = 'daily_mine', period = 'daily', kind = 'gather', activity = 'mining', skill = 'mining', label = 'Daily Quarry Shift', description = 'Complete 5 quarry mining gathers.', target = 5, rewardBank = 600, rewardXp = 45 },
+        { id = 'daily_build', period = 'daily', kind = 'gather', activity = 'construction', skill = 'construction', label = 'Daily Builder Quota', description = 'Complete 5 construction assemblies.', target = 5, rewardBank = 500, rewardXp = 40 },
+        { id = 'daily_hunt', period = 'daily', kind = 'gather', activity = 'hunting', skill = 'hunting', label = 'Daily Tracker Contract', description = 'Complete 4 hunting gathers.', target = 4, rewardBank = 650, rewardXp = 50 },
+        { id = 'weekly_market_haul', period = 'weekly', kind = 'sell', activity = 'any', skill = 'farming', label = 'Weekly Market Supplier', description = 'Sell 30 gathered items across any outdoor buyer.', target = 30, rewardBank = 2400, rewardXp = 120 },
+        { id = 'weekly_coop_crew', period = 'weekly', kind = 'coop_sell', activity = 'any', skill = 'construction', label = 'Weekly Co-op Crew Haul', description = 'Sell 12 gathered items while working with an active /crew.', target = 12, rewardBank = 2800, rewardXp = 150, coopOnly = true },
+    },
 
     tools = {
         srp_fishingrod = { label = 'Fishing Rod', price = 350, icon = 'fish' },

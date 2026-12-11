@@ -83,17 +83,66 @@ local function openToolShopMenu()
     lib.showContext('srp_activities_tools')
 end
 
+local function openChallengesMenu()
+    local data = lib.callback.await('srp_activities:getChallenges', false)
+    if not data or not data.enabled then
+        lib.notify({ title = 'Career Challenges', description = (data and data.message) or 'Currently disabled.', type = 'inform' })
+        return
+    end
+    if data.throttled then return end
+    local options = {}
+    for i = 1, #(data.challenges or {}) do
+        local ch = data.challenges[i]
+        local ready = (ch.progress >= ch.target) and not ch.claimed
+        local tag = ch.claimed and '[CLAIMED] ' or (ready and '[CLAIM] ' or '')
+        options[#options + 1] = {
+            title = ('%s[%s] %s (%d/%d)'):format(tag, ch.period:upper(), ch.label, ch.progress, ch.target),
+            description = ('%s | Reward: $%d bank + %d %s XP'):format(ch.description, ch.rewardBank, ch.rewardXp, ch.skill),
+            icon = ch.claimed and 'circle-check' or (ready and 'gift' or 'bullseye'),
+            iconColor = ch.claimed and '#40c057' or (ready and '#fab005' or nil),
+            readOnly = not ready,
+            onSelect = ready and function()
+                local r = lib.callback.await('srp_activities:claimChallenge', false, ch.id)
+                lib.notify({ title = 'Career Challenges', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                openChallengesMenu()
+            end or nil,
+        }
+    end
+    for i = 1, #(data.milestones or {}) do
+        local m = data.milestones[i]
+        options[#options + 1] = {
+            title = ('Gear Tier — %s: %s (Lv.%d)'):format(m.activity, m.tier, m.level),
+            description = ('Rare discovery bonus multiplier: %.2fx (unlocks at Lv.3 / Lv.6 / Lv.9).'):format(m.rareMult),
+            icon = 'award',
+            readOnly = true,
+        }
+    end
+    lib.registerContext({ id = 'srp_activities_challenges', title = 'Daily & Weekly Challenges', menu = 'srp_activities_dir', options = options })
+    lib.showContext('srp_activities_challenges')
+end
+
 local function openActivitiesDirectory()
-    local options = {
-        {
-            title = 'Outfitter / Buy Tools (GPS)',
-            description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming & Construction are FREE!',
-            icon = 'toolbox',
-            onSelect = function()
-                local shop = SRPActivitiesConfig.toolShops[1]
-                setGps(shop.coords, shop.label)
-            end,
-        },
+    local options = {}
+    local flagOk, expOn = pcall(function()
+        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPActivitiesConfig.expansionFlag or 'civilianExpansionEnabled')
+    end)
+    if flagOk and expOn == true then
+        options[#options + 1] = {
+            title = 'Daily & Weekly Challenges / Gear Tiers',
+            description = 'View bonus career quotas and Lv.3 / Lv.6 / Lv.9 rare-find specializations.',
+            icon = 'trophy',
+            arrow = true,
+            onSelect = openChallengesMenu,
+        }
+    end
+    options[#options + 1] = {
+        title = 'Outfitter / Buy Tools (GPS)',
+        description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming & Construction are FREE!',
+        icon = 'toolbox',
+        onSelect = function()
+            local shop = SRPActivitiesConfig.toolShops[1]
+            setGps(shop.coords, shop.label)
+        end,
     }
     for id, act in pairs(SRPActivitiesConfig.activities) do
         options[#options + 1] = {

@@ -3,6 +3,57 @@
 -- skill XP bonus (srp_skills), 1.25x co-op bonus (srp_groups), and telemetry logging.
 
 local lastGatherMs = {} -- [src] = { [activityId] = GetGameTimer() }
+local challengeClaimLocks = {} -- ['period:id:cid'] = true
+
+local challengeById = {}
+for i = 1, #(SRPActivitiesConfig.challenges or {}) do
+    challengeById[SRPActivitiesConfig.challenges[i].id] = SRPActivitiesConfig.challenges[i]
+end
+
+local function isExpansionEnabled()
+    local ok, val = pcall(function()
+        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPActivitiesConfig.expansionFlag or 'civilianExpansionEnabled')
+    end)
+    return ok and val == true
+end
+
+local function getPeriodKey(period)
+    if period == 'weekly' then
+        return 'W:' .. tostring(os.date('!%Y-%W')):gsub('^!', '')
+    end
+    return 'D:' .. tostring(os.date('!%Y-%m-%d')):gsub('^!', '')
+end
+
+local function resolveMilestone(skillLevel)
+    local lvl = tonumber(skillLevel) or 1
+    local best = nil
+    for i = 1, #(SRPActivitiesConfig.equipmentMilestones or {}) do
+        local m = SRPActivitiesConfig.equipmentMilestones[i]
+        if lvl >= m.minLevel then
+            best = m
+        end
+    end
+    return best
+end
+
+local function incrementChallengeProgress(cid, kind, activityId, amount, isCoop)
+    if not cid or amount <= 0 or not isExpansionEnabled() then
+        return
+    end
+    local delta = math.floor(amount)
+    for i = 1, #(SRPActivitiesConfig.challenges or {}) do
+        local ch = SRPActivitiesConfig.challenges[i]
+        local matchKind = (ch.kind == kind) or (ch.kind == 'coop_sell' and kind == 'sell' and isCoop == true)
+        local matchAct = (ch.activity == 'any') or (ch.activity == activityId)
+        if matchKind and matchAct then
+            local pkey = getPeriodKey(ch.period)
+            MySQL.query.await(
+                'INSERT INTO `srp_activity_challenges` (`period_key`, `challenge_id`, `citizenid`, `progress`, `target`, `claimed`) VALUES (?, ?, ?, ?, ?, 0) ON DUPLICATE KEY UPDATE `progress` = LEAST(`target`, `progress` + VALUES(`progress`))',
+                { pkey, ch.id, cid, math.min(ch.target, delta), ch.target }
+            )
+        end
+    end
+end
 
 local function nearAnyZone(src, zones)
     if type(zones) ~= 'table' then return false end
@@ -15,10 +66,10 @@ local function nearAnyZone(src, zones)
     return false, nil
 end
 
-local function rollWeightedLoot(lootTable, skillLevel)
+local function rollWeightedLoot(lootTable, skillLevel, milestoneMult)
     local total = 0
     local weights = {}
-    local rareBoost = 1.0 + math.max(0, (skillLevel - 1) * 0.08)
+    local rareBoost = (1.0 + math.max(0, (skillLevel - 1) * 0.08)) * (milestoneMult or 1.0)
     for i = 1, #lootTable do
         local w = lootTable[i].weight
         if lootTable[i].rare then w = w * rareBoost end
@@ -153,7 +204,9 @@ lib.callback.register('srp_activities:completeGather', function(source, activity
     end
 
     local skillInfo = exports.srp_skills:GetSkill(source, act.skill)
-    local picked = rollWeightedLoot(act.loot, skillInfo and skillInfo.level or 1)
+    local skillLvl = skillInfo and skillInfo.level or 1
+    local milestone = isExpansionEnabled() and resolveMilestone(skillLvl) or nil
+    local picked = rollWeightedLoot(act.loot, skillLvl, milestone and milestone.rareMult or 1.0)
     local qty = math.random(picked.min or 1, picked.max or 1)
 
     if not exports.ox_inventory:CanCarryItem(source, picked.item, qty) then
@@ -168,6 +221,10 @@ lib.callback.register('srp_activities:completeGather', function(source, activity
     lastGatherMs[source][cleanId] = now
 
     local xpRes = exports.srp_skills:AddXP(source, act.skill, act.xpPerGather or 15)
+    local p = exports.qbx_core:GetPlayer(source)
+    if p and p.PlayerData and p.PlayerData.citizenid then
+        incrementChallengeProgress(p.PlayerData.citizenid, 'gather', cleanId, 1, false)
+    end
     return {
         ok = true,
         item = picked.item,
@@ -229,6 +286,7 @@ lib.callback.register('srp_activities:sellAll', function(source, activityId)
 
     player.Functions.AddMoney('cash', totalPay, 'srp-sell-' .. cleanId)
     logTelemetry('faucet', 'sell_' .. cleanId, totalPay, player.PlayerData.citizenid, isCoop)
+    incrementChallengeProgress(player.PlayerData.citizenid, 'sell', cleanId, totalItems, isCoop == true)
 
     if GetResourceState('srp_civic_rep') == 'started' then
         pcall(function()
@@ -244,6 +302,149 @@ lib.callback.register('srp_activities:sellAll', function(source, activityId)
         isCoop = isCoop,
         message = ('Sold %d item(s) for $%d%s'):format(totalItems, totalPay, tag),
     }
+end)
+
+lib.callback.register('srp_activities:getChallenges', function(source)
+    if not isExpansionEnabled() then
+        return { enabled = false, message = 'Civilian career challenges are currently disabled.' }
+    end
+    if not exports.srp_security:CheckRateLimit(source, 'activities:challenge') then
+        return { enabled = true, throttled = true, message = 'Wait a moment.' }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid then return { enabled = false, message = 'Character not loaded.' } end
+
+    local dailyKey = getPeriodKey('daily')
+    local weeklyKey = getPeriodKey('weekly')
+    local rows = MySQL.query.await(
+        'SELECT `period_key`, `challenge_id`, `progress`, `target`, `claimed` FROM `srp_activity_challenges` WHERE `citizenid` = ? AND `period_key` IN (?, ?)',
+        { cid, dailyKey, weeklyKey }
+    ) or {}
+    local byKey = {}
+    for i = 1, #rows do
+        byKey[rows[i].period_key .. ':' .. rows[i].challenge_id] = rows[i]
+    end
+
+    local list = {}
+    for i = 1, #(SRPActivitiesConfig.challenges or {}) do
+        local ch = SRPActivitiesConfig.challenges[i]
+        local pkey = ch.period == 'weekly' and weeklyKey or dailyKey
+        local row = byKey[pkey .. ':' .. ch.id]
+        list[#list + 1] = {
+            id = ch.id,
+            period = ch.period,
+            periodKey = pkey,
+            label = ch.label,
+            description = ch.description,
+            progress = row and math.min(ch.target, tonumber(row.progress) or 0) or 0,
+            target = ch.target,
+            claimed = row and tonumber(row.claimed) == 1 or false,
+            rewardBank = ch.rewardBank,
+            rewardXp = ch.rewardXp,
+            skill = ch.skill,
+        }
+    end
+
+    local milestones = {}
+    for actId, act in pairs(SRPActivitiesConfig.activities) do
+        local info = exports.srp_skills:GetSkill(source, act.skill)
+        local lvl = info and info.level or 1
+        local m = resolveMilestone(lvl)
+        milestones[#milestones + 1] = {
+            activity = act.label,
+            skill = act.skill,
+            level = lvl,
+            tier = m and m.tier or 'Standard Gear',
+            rareMult = m and m.rareMult or 1.0,
+        }
+    end
+    table.sort(milestones, function(a, b) return a.activity < b.activity end)
+
+    return {
+        enabled = true,
+        dailyKey = dailyKey,
+        weeklyKey = weeklyKey,
+        challenges = list,
+        milestones = milestones,
+    }
+end)
+
+lib.callback.register('srp_activities:claimChallenge', function(source, rawChallengeId)
+    if not isExpansionEnabled() then
+        return { ok = false, message = 'Civilian career challenges are currently disabled.' }
+    end
+    if not exports.srp_security:CheckRateLimit(source, 'activities:challenge') then
+        return { ok = false, message = 'Slow down a moment.' }
+    end
+    local okId, chId = exports.srp_security:AssertString(rawChallengeId, 2, 48)
+    local ch = okId and challengeById[chId] or nil
+    if not ch then
+        return { ok = false, message = 'Unknown challenge.' }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+
+    local pkey = getPeriodKey(ch.period)
+    local lockKey = pkey .. ':' .. ch.id .. ':' .. cid
+    if challengeClaimLocks[lockKey] then
+        return { ok = false, message = 'Claim already in progress.' }
+    end
+    challengeClaimLocks[lockKey] = true
+
+    local updated = MySQL.update.await(
+        'UPDATE `srp_activity_challenges` SET `claimed` = 1 WHERE `period_key` = ? AND `challenge_id` = ? AND `citizenid` = ? AND `claimed` = 0 AND `progress` >= ?',
+        { pkey, ch.id, cid, ch.target }
+    )
+    if (tonumber(updated) or 0) ~= 1 then
+        challengeClaimLocks[lockKey] = nil
+        return { ok = false, message = 'Challenge not completed yet or already claimed.' }
+    end
+
+    local legalMult = exports.srp_config:GetJobMultiplier(ch.coopOnly == true)
+    local reward = math.max(1, math.floor((ch.rewardBank * legalMult) + 0.5))
+    local paid = player.Functions.AddMoney('bank', reward, 'srp-challenge-' .. ch.id)
+    if paid == false then
+        MySQL.update.await(
+            'UPDATE `srp_activity_challenges` SET `claimed` = 0 WHERE `period_key` = ? AND `challenge_id` = ? AND `citizenid` = ?',
+            { pkey, ch.id, cid }
+        )
+        challengeClaimLocks[lockKey] = nil
+        return { ok = false, message = 'Bank payout failed; challenge claim rolled back.' }
+    end
+    challengeClaimLocks[lockKey] = nil
+
+    if ch.rewardXp and ch.rewardXp > 0 then
+        pcall(function() exports.srp_skills:AddXP(source, ch.skill, ch.rewardXp) end)
+    end
+    logTelemetry('faucet', 'challenge_' .. ch.id, reward, cid, ch.coopOnly == true)
+    return {
+        ok = true,
+        reward = reward,
+        rewardXp = ch.rewardXp or 0,
+        message = ('Claimed "%s": +$%d bank & +%d %s XP!'):format(ch.label, reward, ch.rewardXp or 0, ch.skill),
+    }
+end)
+
+MySQL.ready(function()
+    local ok, err = pcall(function()
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_activity_challenges` (
+                `period_key` VARCHAR(16) NOT NULL,
+                `challenge_id` VARCHAR(48) NOT NULL,
+                `citizenid` VARCHAR(50) NOT NULL,
+                `progress` INT UNSIGNED NOT NULL DEFAULT 0,
+                `target` INT UNSIGNED NOT NULL DEFAULT 1,
+                `claimed` TINYINT(1) NOT NULL DEFAULT 0,
+                `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`period_key`, `challenge_id`, `citizenid`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+    end)
+    if not ok then
+        print('[srp_activities] WARNING: Challenge table init failed: ' .. tostring(err))
+    end
 end)
 
 AddEventHandler('QBCore:Server:OnPlayerUnload', function(src)
