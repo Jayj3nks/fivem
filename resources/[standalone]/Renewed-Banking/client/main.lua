@@ -1,4 +1,5 @@
 local isVisible = false
+local openingBank = false
 local progressBar = Config.progressbar == 'circle' and lib.progressCircle or lib.progressBar
 PlayerPed = cache.ped
 
@@ -33,6 +34,8 @@ local function openBankUI(isAtm)
 end
 
 RegisterNetEvent('Renewed-Banking:client:openBankUI', function(data)
+    if isVisible or openingBank then return end
+    openingBank = true
     local txt = data.atm and locale('open_atm') or locale('open_bank')
     TaskStartScenarioInPlace(PlayerPed, 'PROP_HUMAN_ATM', 0, true)
     if progressBar({
@@ -50,10 +53,12 @@ RegisterNetEvent('Renewed-Banking:client:openBankUI', function(data)
             mouse = false,
         }
     }) then
+        openingBank = false
         openBankUI(data.atm)
         Wait(500)
         ClearPedTasksImmediately(PlayerPed)
     else
+        openingBank = false
         ClearPedTasksImmediately(PlayerPed)
         lib.notify({title = locale('bank_name'), description = locale('canceled'), type = 'error'})
     end
@@ -88,39 +93,75 @@ end)
 
 local pedSpawned = false
 local blips = {}
+local targetZones = {}
+local activeBankPrompt = nil
+
+local function hideBankPrompt(id)
+    if id == nil or activeBankPrompt == id then
+        if activeBankPrompt ~= nil then
+            lib.hideTextUI()
+            activeBankPrompt = nil
+        end
+    end
+end
+
+local function counterCoordsInFront(coords, offset)
+    local rad = math.rad(coords.w)
+    return vec3(
+        coords.x - math.sin(rad) * offset,
+        coords.y + math.cos(rad) * offset,
+        coords.z
+    )
+end
+
 function CreatePeds()
     if pedSpawned then return end
     for k = 1, #Config.peds do
-        local coords = Config.peds[k].coords
+        local pedCfg = Config.peds[k]
+        local coords = pedCfg.coords
+        local canManage = pedCfg.createAccounts == true
+        local frontCoords = counterCoordsInFront(coords, 1.5)
+        local targetOptions = {{
+            name = 'renewed_banking_accountmng_' .. k,
+            event = 'Renewed-Banking:client:accountManagmentMenu',
+            icon = 'fas fa-money-check',
+            label = locale('manage_bank'),
+            atm = false,
+            distance = 3.5,
+            canInteract = function(_, distance)
+                return distance < 3.5 and canManage and not isVisible and not openingBank
+            end
+        },{
+            name = 'renewed_banking_openui_' .. k,
+            event = 'Renewed-Banking:client:openBankUI',
+            icon = 'fas fa-money-check',
+            label = locale('view_bank'),
+            atm = false,
+            distance = 3.5,
+            canInteract = function(_, distance)
+                return distance < 3.5 and not isVisible and not openingBank
+            end
+        }}
+
+        -- Customer-side target sphere prevents Fleeca/Pacific counter glass from blocking ox_target raycasts.
+        targetZones[k] = exports.ox_target:addSphereZone({
+            coords = frontCoords,
+            radius = 2.0,
+            debug = false,
+            options = targetOptions
+        })
+
         local pedPoint = lib.points.new({
             coords = coords,
-            distance = 300,
-            model = joaat(Config.peds[k].model),
+            distance = 80,
+            model = joaat(pedCfg.model),
             heading = coords.w,
             ped = nil,
-            targetOptions = {{
-                name = 'renewed_banking_accountmng',
-                event = 'Renewed-Banking:client:accountManagmentMenu',
-                icon = 'fas fa-money-check',
-                label = locale('manage_bank'),
-                atm = false,
-                canInteract = function(_, distance)
-                    return distance < 4.5 and Config.peds[k].createAccounts
-                end
-            },{
-                name = 'renewed_banking_openui',
-                event = 'Renewed-Banking:client:openBankUI',
-                icon = 'fas fa-money-check',
-                label = locale('view_bank'),
-                atm = false,
-                canInteract = function(_, distance)
-                    return distance < 4.5
-                end
-            }}
+            targetOptions = targetOptions
         })
 
         function pedPoint:onEnter()
-            lib.requestModel(self.model, 10000)
+            if not lib.requestModel(self.model, 10000) then return end
 
             self.ped = CreatePed(0, self.model, self.coords.x, self.coords.y, self.coords.z-1, self.heading, false, false)
             SetEntityHeading(self.ped, self.heading)
@@ -134,11 +175,46 @@ function CreatePeds()
         end
 
         function pedPoint:onExit()
-            exports.ox_target:removeLocalEntity(self.ped, self.advanced and 'renewed_banking_accountmng' or 'renewed_banking_openui')
-            if DoesEntityExist(self.ped) then
+            if self.ped and DoesEntityExist(self.ped) then
+                exports.ox_target:removeLocalEntity(self.ped, {
+                    'renewed_banking_accountmng_' .. k,
+                    'renewed_banking_openui_' .. k
+                })
                 DeletePed(self.ped)
             end
             self.ped = nil
+        end
+
+        -- Proximity [E] fallback prompt at the front of the teller counter (0.00 ms idle away from banks).
+        local promptText = canManage
+            and ('[E] - %s  |  [G] - %s'):format(locale('view_bank'), locale('manage_bank'))
+            or ('[E] - %s'):format(locale('view_bank'))
+        local counterPoint = lib.points.new({
+            coords = frontCoords,
+            distance = 3.0,
+        })
+
+        function counterPoint:nearby()
+            local unavailable = isVisible or openingBank or IsPedInAnyVehicle(PlayerPed, false) or LocalPlayer.state.isDead
+            if unavailable then
+                hideBankPrompt(k)
+                return
+            end
+            if activeBankPrompt ~= k then
+                activeBankPrompt = k
+                lib.showTextUI(promptText, { icon = 'building-columns' })
+            end
+            if IsControlJustReleased(0, 38) then
+                hideBankPrompt(k)
+                TriggerEvent('Renewed-Banking:client:openBankUI', { atm = false })
+            elseif canManage and IsControlJustReleased(0, 47) then
+                hideBankPrompt(k)
+                TriggerEvent('Renewed-Banking:client:accountManagmentMenu')
+            end
+        end
+
+        function counterPoint:onExit()
+            hideBankPrompt(k)
         end
 
         blips[k] = AddBlipForCoord(coords.x, coords.y, coords.z-1)
@@ -156,16 +232,24 @@ end
 
 function DeletePeds()
     if not pedSpawned then return end
+    hideBankPrompt(nil)
+    for k, zoneId in pairs(targetZones) do
+        exports.ox_target:removeZone(zoneId)
+        targetZones[k] = nil
+    end
     local points = lib.points.getAllPoints()
     for i = 1, #points do
-        if DoesEntityExist(points[i].ped) then
+        if points[i].ped and DoesEntityExist(points[i].ped) then
             DeletePed(points[i].ped)
         end
         points[i]:remove()
     end
     for i = 1, #blips do
-        RemoveBlip(blips[i])
+        if DoesBlipExist(blips[i]) then
+            RemoveBlip(blips[i])
+        end
     end
+    blips = {}
     pedSpawned = false
 end
 
