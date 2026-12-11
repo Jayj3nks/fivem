@@ -71,7 +71,7 @@ local function hasNearbyAiCop(maxDist)
         local ped = peds[i]
         if ped ~= cache.ped and not IsPedAPlayer(ped) and not IsPedDeadOrDying(ped, true) then
             local pType = GetPedType(ped)
-            if pType == 6 or pType == 27 or IsPedInAnyPoliceVehicle(ped) then
+            if pType == 6 or pType == 27 or IsPedInAnyPoliceVehicle(ped) or Entity(ped).state.srpUndercoverCop == true then
                 if #(GetEntityCoords(ped) - pCoords) <= maxDist then
                     return true
                 end

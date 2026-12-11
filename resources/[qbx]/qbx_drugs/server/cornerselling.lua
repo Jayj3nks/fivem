@@ -65,12 +65,21 @@ RegisterNetEvent('qb-drugs:server:sellCornerDrugs', function()
     if player and offer and offer.expiresAt >= os.time()
         and exports.ox_inventory:GetItemCount(src, offer.item) >= offer.amount
         and exports.ox_inventory:RemoveItem(src, offer.item, offer.amount) then
-        exports.qbx_core:Notify(src, locale('success.offer_accepted'), 'success')
-        player.Functions.AddMoney('cash', offer.total, 'sold-cornerdrugs')
-        if config.policeCallChance >= math.random(1, 100) then
-            TriggerEvent('police:server:policeAlert', locale('info.possible_drug_dealing'), nil, src)
+        if (config.undercoverChance or 10) >= math.random(1, 100) then
+            exports.qbx_core:Notify(src, ('BUSTED! Undercover officer seized your %dx stash!'):format(offer.amount), 'error', 7000)
+            TriggerClientEvent('qb-drugs:client:undercoverSting', src)
+            TriggerEvent('police:server:policeAlert', 'Undercover buy-bust — suspect fleeing!', nil, src)
             if GlobalState.aiPoliceEnabled == true then
-                TriggerClientEvent('qbx_disableservices:client:addWantedLevel', src, 2, 'A witness called 911 on your corner sale!')
+                TriggerClientEvent('qbx_disableservices:client:addWantedLevel', src, 3, 'UNDERCOVER STING! Backup is en route!')
+            end
+        else
+            exports.qbx_core:Notify(src, locale('success.offer_accepted'), 'success')
+            player.Functions.AddMoney('cash', offer.total, 'sold-cornerdrugs')
+            if config.policeCallChance >= math.random(1, 100) then
+                TriggerEvent('police:server:policeAlert', locale('info.possible_drug_dealing'), nil, src)
+                if GlobalState.aiPoliceEnabled == true then
+                    TriggerClientEvent('qbx_disableservices:client:addWantedLevel', src, 2, 'A witness called 911 on your corner sale!')
+                end
             end
         end
     elseif player then

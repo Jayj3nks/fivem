@@ -8,6 +8,8 @@ local currentOfferDrug = nil
 local CurrentCops = 0
 local textDrawn = false
 local zoneMade = false
+local lastBuyerPed = nil
+local undercoverPed = nil
 
 local function tooFarAway()
     exports.qbx_core:Notify(locale('error.too_far_away'), 'error')
@@ -169,15 +171,18 @@ local function sellToPed(ped)
                                 icon = 'fas fa-hand-holding-dollar',
                                 label = locale('info.target_drug_offer', currentOfferDrug.amount, currentOfferDrug.chosen.label, currentOfferDrug.total),
                                 onSelect = function()
+                                    lastBuyerPed = ped
                                     TriggerServerEvent('qb-drugs:server:sellCornerDrugs')
                                     currentOfferDrug = nil
                                     hasTarget = false
                                     lib.playAnim(cache.ped, 'gestures@f@standing@casual', 'gesture_point', 3.0, 3.0, -1, 49, 0, false, false, false)
                                     Wait(650)
                                     ClearPedTasks(cache.ped)
-                                    SetPedKeepTask(ped, false)
-                                    SetEntityAsNoLongerNeeded(ped)
-                                    ClearPedTasksImmediately(ped)
+                                    if ped ~= undercoverPed then
+                                        SetPedKeepTask(ped, false)
+                                        SetEntityAsNoLongerNeeded(ped)
+                                        ClearPedTasksImmediately(ped)
+                                    end
                                     lastPed[#lastPed + 1] = ped
                                     exports.ox_target:removeEntity(targetPedSale, optionNamesTargetPed)
                                 end,
@@ -207,14 +212,17 @@ local function sellToPed(ped)
                         if IsControlJustPressed(0, 38) then
                             lib.hideTextUI()
                             textDrawn = false
+                            lastBuyerPed = ped
                             TriggerServerEvent('qb-drugs:server:sellCornerDrugs')
                             hasTarget = false
                             lib.playAnim(cache.ped, 'gestures@f@standing@casual', 'gesture_point', 3.0, 3.0, -1, 49, 0, false, false, false)
                             Wait(650)
                             ClearPedTasks(cache.ped)
-                            SetPedKeepTask(ped, false)
-                            SetEntityAsNoLongerNeeded(ped)
-                            ClearPedTasksImmediately(ped)
+                            if ped ~= undercoverPed then
+                                SetPedKeepTask(ped, false)
+                                SetEntityAsNoLongerNeeded(ped)
+                                ClearPedTasksImmediately(ped)
+                            end
                             lastPed[#lastPed + 1] = ped
                             break
                         end
@@ -310,6 +318,57 @@ RegisterCommand('selldrugs', function()
 end, false)
 TriggerEvent('chat:addSuggestion', '/cornersell', 'Toggle corner selling to nearby pedestrians')
 TriggerEvent('chat:addSuggestion', '/selldrugs', 'Toggle corner selling to nearby pedestrians')
+
+RegisterNetEvent('qb-drugs:client:undercoverSting', function()
+    if GetInvokingResource() then return end
+    cornerselling = false
+    hasTarget = false
+    currentOfferDrug = nil
+    if textDrawn then
+        lib.hideTextUI()
+        textDrawn = false
+    end
+
+    PlaySoundFrontend(-1, 'Beep_Red', 'DLC_HEIST_HACKING_SNAKE_SOUNDS', true)
+    local ped = lastBuyerPed
+    if not ped or not DoesEntityExist(ped) or IsPedDeadOrDying(ped, true) then return end
+
+    undercoverPed = ped
+    SetEntityAsMissionEntity(ped, true, true)
+    ClearPedTasksImmediately(ped)
+    SetPedDropsWeaponsWhenDead(ped, false)
+    SetPedAsCop(ped, true)
+    SetPedRelationshipGroupHash(ped, `COP`)
+    Entity(ped).state:set('srpUndercoverCop', true, false)
+    SetPedArmour(ped, 50)
+    SetPedAccuracy(ped, 40)
+    SetBlockingOfNonTemporaryEvents(ped, false)
+    SetPedFleeAttributes(ped, 0, false)
+    SetPedCombatAttributes(ped, 46, true)
+    SetPedCombatAttributes(ped, 5, true)
+    GiveWeaponToPed(ped, `WEAPON_COMBATPISTOL`, 60, false, true)
+    TaskCombatPed(ped, cache.ped, 0, 16)
+
+    local blip = AddBlipForEntity(ped)
+    SetBlipSprite(blip, 60)
+    SetBlipColour(blip, 3)
+    SetBlipScale(blip, 0.8)
+    SetBlipFlashes(blip, true)
+    BeginTextCommandSetBlipName('STRING')
+    AddTextComponentString('Undercover Officer')
+    EndTextCommandSetBlipName(blip)
+
+    CreateThread(function()
+        local deadline = GetGameTimer() + 45000
+        while DoesEntityExist(ped) and not IsPedDeadOrDying(ped, true) and GetGameTimer() < deadline do
+            if #(GetEntityCoords(ped) - GetEntityCoords(cache.ped)) > 150.0 then break end
+            Wait(1000)
+        end
+        if DoesBlipExist(blip) then RemoveBlip(blip) end
+        if DoesEntityExist(ped) then SetEntityAsNoLongerNeeded(ped) end
+        if undercoverPed == ped then undercoverPed = nil end
+    end)
+end)
 
 RegisterNetEvent('police:SetCopCount', function(amount)
     CurrentCops = amount
