@@ -107,6 +107,50 @@ SRPUnderworldConfig = {
                 { item = 'srp_iron_ore', qty = 2, label = 'Iron Ore' },
             },
         },
+        {
+            id = 'pack_joints',
+            label = 'Rolled Joints (x2)',
+            output = 'joint',
+            outputQty = 2,
+            xp = 14,
+            inputs = {
+                { item = 'weed_white-widow', qty = 1, label = 'White Widow Bag' },
+                { item = 'rolling_paper', qty = 2, label = 'Rolling Paper' },
+            },
+        },
+        {
+            id = 'pack_skunk_joints',
+            label = 'Skunk Rolled Joints (x3)',
+            output = 'joint',
+            outputQty = 3,
+            xp = 16,
+            inputs = {
+                { item = 'weed_skunk', qty = 1, label = 'Skunk Bag' },
+                { item = 'rolling_paper', qty = 2, label = 'Rolling Paper' },
+            },
+        },
+        {
+            id = 'break_weed_brick',
+            label = 'Bagged OG Kush (x10)',
+            output = 'weed_og-kush',
+            outputQty = 10,
+            xp = 24,
+            inputs = {
+                { item = 'weed_brick', qty = 1, label = 'Weed Brick' },
+                { item = 'empty_weed_bag', qty = 5, label = 'Empty Bag' },
+            },
+        },
+        {
+            id = 'break_coke_pack',
+            label = 'Bagged Street Packs (x10)',
+            output = 'cokebaggy',
+            outputQty = 10,
+            xp = 30,
+            inputs = {
+                { item = 'coke_small_brick', qty = 1, label = 'Small Brick' },
+                { item = 'empty_weed_bag', qty = 5, label = 'Empty Bag' },
+            },
+        },
     },
 
     -- Tiered vehicle boosting contracts (/boost) unlocked via srp_skills 'criminal' level

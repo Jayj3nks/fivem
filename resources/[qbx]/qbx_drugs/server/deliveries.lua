@@ -311,9 +311,26 @@ lib.addCommand('dealergoto', {
 end)
 
 
+local defaultDealers = {
+    { name = 'GrovePlug', coords = { x = 101.6, y = -1912.2, z = 21.4 }, time = { min = 0, max = 24 } },
+    { name = 'SandyPlug', coords = { x = 1545.2, y = 3796.9, z = 34.4 }, time = { min = 0, max = 24 } },
+}
+
 CreateThread(function()
     Wait(500)
     local dealers = MySQL.query.await('SELECT * FROM dealers')
+    if not dealers or #dealers == 0 then
+        for i = 1, #defaultDealers do
+            local d = defaultDealers[i]
+            MySQL.insert.await('INSERT INTO dealers (name, coords, time, createdby) VALUES (?, ?, ?, ?)', {
+                d.name,
+                json.encode(d.coords),
+                json.encode(d.time),
+                'system',
+            })
+        end
+        dealers = MySQL.query.await('SELECT * FROM dealers')
+    end
     if dealers and #dealers ~= 0 then
         for i = 1, #dealers do
             local data = dealers[i]

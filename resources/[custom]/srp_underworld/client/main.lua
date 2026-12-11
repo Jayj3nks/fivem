@@ -313,6 +313,18 @@ local function openTurfsMenu()
     lib.showContext('srp_turfs_menu')
 end
 
+local benchPoints = {}
+local activeUwPrompt = nil
+
+local function hideUwPrompt(key)
+    if key == nil or activeUwPrompt == key then
+        if activeUwPrompt ~= nil then
+            lib.hideTextUI()
+            activeUwPrompt = nil
+        end
+    end
+end
+
 CreateThread(function()
     local spot = lib.callback.await('srp_underworld:getMarketSpot', false)
     if spot and spot.coords then
@@ -353,8 +365,23 @@ CreateThread(function()
                 end
             end,
             onExit = function()
+                hideUwPrompt('market')
                 if contactPed and DoesEntityExist(contactPed) then DeleteEntity(contactPed) end
                 contactPed = nil
+            end,
+            nearby = function(self)
+                if self.currentDistance <= 2.5 and not IsNuiFocused() and not IsPauseMenuActive() then
+                    if activeUwPrompt ~= 'market' then
+                        activeUwPrompt = 'market'
+                        lib.showTextUI('[E] - Speak to Underground Contact', { icon = 'user-secret' })
+                    end
+                    if IsControlJustReleased(0, 38) then
+                        hideUwPrompt('market')
+                        openBlackMarketMenu()
+                    end
+                else
+                    hideUwPrompt('market')
+                end
             end,
         })
     end
@@ -368,6 +395,27 @@ CreateThread(function()
             },
         })
         if bzid then createdZones[#createdZones + 1] = bzid end
+        local bKey = 'bench_' .. b.id
+        benchPoints[#benchPoints + 1] = lib.points.new({
+            coords = b.coords,
+            distance = 12.0,
+            nearby = function(self)
+                DrawMarker(2, b.coords.x, b.coords.y, b.coords.z + 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.22, 0.22, 0.18, 250, 176, 5, 190, false, true, 2, false, nil, nil, false)
+                if self.currentDistance <= 2.6 and not IsNuiFocused() and not IsPauseMenuActive() then
+                    if activeUwPrompt ~= bKey then
+                        activeUwPrompt = bKey
+                        lib.showTextUI('[E] - Use ' .. b.label, { icon = 'wrench' })
+                    end
+                    if IsControlJustReleased(0, 38) then
+                        hideUwPrompt(bKey)
+                        openCraftingMenu()
+                    end
+                else
+                    hideUwPrompt(bKey)
+                end
+            end,
+            onExit = function() hideUwPrompt(bKey) end,
+        })
     end
 end)
 
@@ -445,7 +493,9 @@ AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     clearOpsNode()
     if contactPed and DoesEntityExist(contactPed) then DeleteEntity(contactPed); contactPed = nil end
+    hideUwPrompt(nil)
     if contactPoint then pcall(function() contactPoint:remove() end); contactPoint = nil end
+    for i = 1, #benchPoints do pcall(function() benchPoints[i]:remove() end) end
     setContractBlip(nil)
     for i = 1, #createdZones do
         pcall(function() exports.ox_target:removeZone(createdZones[i]) end)

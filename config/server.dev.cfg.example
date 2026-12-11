@@ -102,5 +102,7 @@ set npwd:framework "qbx"
 # ensure srp_commerce
 # ensure srp_exploration
 # ensure srp_motorsports
+# ensure srp_fitness
+# ensure srp_crew
 # exec permissions.cfg
 # exec misc.cfg

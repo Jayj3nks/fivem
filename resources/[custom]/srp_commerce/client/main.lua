@@ -496,7 +496,18 @@ local function cleanupStreamGroup(key)
     spawnedEntities[key] = nil
 end
 
-local function registerAmbientHub(key, coords, heading, pedModel, scenario, propModel, blipCfg, label, targetOptions)
+local activeHubPrompt = nil
+
+local function hideHubPrompt(key)
+    if key == nil or activeHubPrompt == key then
+        if activeHubPrompt ~= nil then
+            lib.hideTextUI()
+            activeHubPrompt = nil
+        end
+    end
+end
+
+local function registerAmbientHub(key, coords, heading, pedModel, scenario, propModel, blipCfg, label, targetOptions, onPrimary)
     local b = AddBlipForCoord(coords.x, coords.y, coords.z)
     SetBlipSprite(b, blipCfg.sprite)
     SetBlipColour(b, blipCfg.color)
@@ -537,7 +548,29 @@ local function registerAmbientHub(key, coords, heading, pedModel, scenario, prop
             end
             spawnedEntities[key] = group
         end,
-        onExit = function() cleanupStreamGroup(key) end,
+        nearby = function(self)
+            if self.currentDistance > 12.0 then
+                hideHubPrompt(key)
+                return
+            end
+            DrawMarker(2, coords.x, coords.y, coords.z + 0.15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.2, 64, 192, 87, 200, false, true, 2, false, nil, nil, false)
+            if self.currentDistance <= 2.6 and not busy and not IsNuiFocused() and not IsPauseMenuActive() and not IsPedInAnyVehicle(PlayerPedId(), false) then
+                if activeHubPrompt ~= key then
+                    activeHubPrompt = key
+                    lib.showTextUI(('[E] - %s'):format(label), { icon = 'store' })
+                end
+                if onPrimary and IsControlJustReleased(0, 38) then
+                    hideHubPrompt(key)
+                    onPrimary()
+                end
+            else
+                hideHubPrompt(key)
+            end
+        end,
+        onExit = function()
+            hideHubPrompt(key)
+            cleanupStreamGroup(key)
+        end,
     })
     streamPoints[#streamPoints + 1] = pt
 end
@@ -548,27 +581,32 @@ CreateThread(function()
     registerAmbientHub('dist', d.coords, d.heading, d.pedModel, d.scenario, d.propModel, d.blip, d.label, {
         { name = 'srp_comm_dist_open', icon = 'fa-solid fa-wheat-awn', label = 'Deliver Farm Crops / Wholesale Pool', onSelect = function() openCommerceMenu() end },
         { name = 'srp_comm_dist_freight', icon = 'fa-solid fa-truck-fast', label = 'Pick Up Freight Contract', onSelect = openFreightMenu },
-    })
+    }, function() openCommerceMenu() end)
     local f = SRPCommerceConfig.freightDepot
     registerAmbientHub('depot', f.coords, f.heading, f.pedModel, f.scenario, f.propModel, f.blip, f.label, {
         { name = 'srp_comm_depot_open', icon = 'fa-solid fa-truck', label = 'Open Freight Dispatch Board', onSelect = openFreightMenu },
-    })
+    }, openFreightMenu)
     for bizId, def in pairs(SRPCommerceConfig.businesses) do
         registerAmbientHub('biz_' .. bizId, def.coords, def.heading, def.pedModel, def.scenario, nil, def.blip, def.label, {
             { name = 'srp_comm_' .. bizId .. '_open', icon = 'fa-solid fa-store', label = 'Interact: ' .. def.label, onSelect = function() openCommerceMenu(bizId) end },
             { name = 'srp_comm_' .. bizId .. '_drop', icon = 'fa-solid fa-box', label = 'Sign Off Freight Delivery', onSelect = openFreightMenu },
-        })
+        }, function() openCommerceMenu(bizId) end)
     end
 end)
 
 RegisterCommand(SRPCommerceConfig.command, function() openCommerceMenu() end, false)
+RegisterCommand('biz', function() openCommerceMenu() end, false)
+RegisterCommand('business', function() openCommerceMenu() end, false)
 RegisterCommand(SRPCommerceConfig.freightCommand, openFreightMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPCommerceConfig.command, 'Open City Supply Chain & player-owned co-op businesses')
+TriggerEvent('chat:addSuggestion', '/biz', 'Browse, claim & manage player-owned businesses')
+TriggerEvent('chat:addSuggestion', '/business', 'Browse, claim & manage player-owned businesses')
 TriggerEvent('chat:addSuggestion', '/' .. SRPCommerceConfig.freightCommand, 'Open supply-chain freight delivery exchange')
 
-RegisterNetEvent('QBCore:Client:OnPlayerUnload', function() setFreightRoute(nil) end)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function() hideHubPrompt(nil); setFreightRoute(nil) end)
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
+    hideHubPrompt(nil)
     setFreightRoute(nil)
     for key in pairs(spawnedEntities) do cleanupStreamGroup(key) end
     for i = 1, #streamPoints do pcall(function() streamPoints[i]:remove() end) end

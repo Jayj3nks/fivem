@@ -416,6 +416,89 @@ function PreparePropertyMenu(propertyCoords)
     end
 end
 
+local listingBlips = {}
+
+local function refreshListingBlips()
+    for i = 1, #listingBlips do
+        if DoesBlipExist(listingBlips[i]) then RemoveBlip(listingBlips[i]) end
+    end
+    listingBlips = {}
+
+    local rows = lib.callback.await('qbx_properties:callback:listDirectory', false) or {}
+    local myCid = QBX.PlayerData and QBX.PlayerData.citizenid
+    for i = 1, #rows do
+        local r = rows[i]
+        if r.price > 0 then
+            local blip = AddBlipForCoord(r.coords.x, r.coords.y, r.coords.z)
+            SetBlipAsShortRange(blip, true)
+            SetBlipScale(blip, 0.72)
+            if r.owner == myCid then
+                SetBlipSprite(blip, 40)
+                SetBlipColour(blip, 3)
+                BeginTextCommandSetBlipName('STRING')
+                AddTextComponentString('[HOME] ' .. r.name)
+                EndTextCommandSetBlipName(blip)
+            elseif not r.owner then
+                SetBlipSprite(blip, 375)
+                SetBlipColour(blip, 2)
+                BeginTextCommandSetBlipName('STRING')
+                AddTextComponentString(('For Sale ($%d)'):format(r.price))
+                EndTextCommandSetBlipName(blip)
+            else
+                SetBlipSprite(blip, 40)
+                SetBlipColour(blip, 39)
+                BeginTextCommandSetBlipName('STRING')
+                AddTextComponentString(r.name .. ' (Owned)')
+                EndTextCommandSetBlipName(blip)
+            end
+            listingBlips[#listingBlips + 1] = blip
+        end
+    end
+end
+
+local function openPropertiesDirectory()
+    local rows = lib.callback.await('qbx_properties:callback:listDirectory', false) or {}
+    local myCid = QBX.PlayerData and QBX.PlayerData.citizenid
+    local options = {}
+    for i = 1, #rows do
+        local r = rows[i]
+        if r.price > 0 or r.owner == myCid then
+            local status = r.owner == myCid and 'OWNED BY YOU' or (not r.owner and ('FOR SALE — $%d'):format(r.price) or 'SOLD')
+            local garageTag = r.hasGarage and ' | Private Garage' or ''
+            options[#options + 1] = {
+                title = r.name,
+                description = status .. garageTag .. ' — Click to set GPS',
+                icon = r.owner == myCid and 'house-user' or (not r.owner and 'house-circle-check' or 'house-lock'),
+                iconColor = r.owner == myCid and '#339af0' or (not r.owner and '#40c057' or '#868e96'),
+                onSelect = function()
+                    SetNewWaypoint(r.coords.x + 0.0, r.coords.y + 0.0)
+                    exports.qbx_core:Notify('GPS set to ' .. r.name, 'inform')
+                end,
+            }
+        end
+    end
+    lib.registerContext({ id = 'qbx_properties_directory', title = 'Real Estate Directory', options = options })
+    lib.showContext('qbx_properties_directory')
+end
+
+RegisterCommand('properties', openPropertiesDirectory, false)
+RegisterCommand('houses', openPropertiesDirectory, false)
+TriggerEvent('chat:addSuggestion', '/properties', 'Browse homes for sale & your owned properties (sets GPS)')
+TriggerEvent('chat:addSuggestion', '/houses', 'Browse homes for sale & your owned properties (sets GPS)')
+
+RegisterNetEvent('qbx_properties:client:refreshBlips', function()
+    properties = lib.callback.await('qbx_properties:callback:loadProperties') or properties
+    refreshListingBlips()
+end)
+
+AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
+    CreateThread(function()
+        Wait(1000)
+        properties = lib.callback.await('qbx_properties:callback:loadProperties') or properties
+        refreshListingBlips()
+    end)
+end)
+
 CreateThread(function()
     for i = 1, #sharedConfig.apartmentOptions do
         local data = sharedConfig.apartmentOptions[i]
@@ -425,16 +508,23 @@ CreateThread(function()
         end
     end
 
-    properties = lib.callback.await('qbx_properties:callback:loadProperties')
+    properties = lib.callback.await('qbx_properties:callback:loadProperties') or {}
+    if LocalPlayer.state.isLoggedIn then
+        refreshListingBlips()
+    end
     while true do
         local sleep = 800
         local playerCoords = GetEntityCoords(cache.ped)
         for i = 1, #properties do
-            if #(playerCoords - properties[i].xyz) < 1.6 then
+            local dist = #(playerCoords - properties[i].xyz)
+            if dist < 12.0 then
                 sleep = 0
-                qbx.drawText3d({ coords = properties[i].xyz, text = locale('drawtext.view_property') })
-                if IsControlJustPressed(0, 38) then
-                    PreparePropertyMenu(properties[i])
+                DrawMarker(2, properties[i].x, properties[i].y, properties[i].z + 0.15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.2, 46, 204, 113, 200, false, true, 2, false, nil, nil, false)
+                if dist < 2.2 then
+                    qbx.drawText3d({ coords = properties[i].xyz, text = locale('drawtext.view_property') })
+                    if IsControlJustPressed(0, 38) then
+                        PreparePropertyMenu(properties[i])
+                    end
                 end
             end
         end

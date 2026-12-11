@@ -47,12 +47,12 @@ return {
         },
         {
             name = 'weed_white-widow_seed',
-            price = 15,
+            price = 20,
             amount = 150,
             info = {},
             type = 'item',
             slot = 6,
-            minrep = 100,
+            minrep = 0,
         },
         {
             name = 'weed_skunk_seed',
@@ -90,8 +90,54 @@ return {
             slot = 10,
             minrep = 180,
         },
+        {
+            name = 'rolling_paper',
+            price = 5,
+            amount = 250,
+            info = {},
+            type = 'item',
+            slot = 11,
+            minrep = 0,
+        },
+        {
+            name = 'empty_weed_bag',
+            price = 5,
+            amount = 250,
+            info = {},
+            type = 'item',
+            slot = 12,
+            minrep = 0,
+        },
+        {
+            name = 'weed_nutrition',
+            price = 25,
+            amount = 150,
+            info = {},
+            type = 'item',
+            slot = 13,
+            minrep = 0,
+        },
+        {
+            name = 'weed_brick',
+            price = 200,
+            amount = 50,
+            info = {},
+            type = 'item',
+            slot = 14,
+            minrep = 0,
+        },
+        {
+            name = 'coke_small_brick',
+            price = 280,
+            amount = 40,
+            info = {},
+            type = 'item',
+            slot = 15,
+            minrep = 0,
+        },
     },
     cornerSellingDrugsList = {
+        'joint',
         'weed_white-widow',
         'weed_skunk',
         'weed_purple-haze',
@@ -100,7 +146,9 @@ return {
         'weed_ak47',
         'crack_baggy',
         'cokebaggy',
-        'meth'
+        'meth',
+        'xtcbaggy',
+        'oxy'
     },
     cornerSellingDrugsPrice = {
         ['weed_white-widow'] = {
@@ -138,6 +186,18 @@ return {
         ['meth'] = {
             min = 18,
             max = 40,
+        },
+        ['joint'] = {
+            min = 24,
+            max = 42,
+        },
+        ['xtcbaggy'] = {
+            min = 32,
+            max = 60,
+        },
+        ['oxy'] = {
+            min = 28,
+            max = 52,
         },
     },
     scamChance = 25,

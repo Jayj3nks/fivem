@@ -135,6 +135,70 @@ AddEventHandler('QBCore:Server:OnPlayerUnload', function(source)
     exitProperty(source, true)
 end)
 
+lib.callback.register('qbx_properties:callback:listDirectory', function()
+    local rows = MySQL.query.await('SELECT id, property_name, coords, price, owner, interior, (garage IS NOT NULL) AS hasGarage FROM properties ORDER BY price ASC, id ASC')
+    local out = {}
+    for i = 1, #(rows or {}) do
+        local r = rows[i]
+        local c = json.decode(r.coords)
+        if c then
+            out[#out + 1] = {
+                id = r.id,
+                name = r.property_name,
+                coords = vec3(c.x, c.y, c.z),
+                price = r.price or 0,
+                owner = r.owner,
+                interior = r.interior,
+                hasGarage = r.hasGarage == 1 or r.hasGarage == true,
+            }
+        end
+    end
+    return out
+end)
+
+local function seedDefaultListings()
+    local listings = sharedConfig.defaultListings
+    if not listings then return end
+    local inserted = 0
+    for i = 1, #listings do
+        local l = listings[i]
+        local interior = sharedConfig.interiors[l.interior]
+        if interior then
+            local exists = MySQL.scalar.await('SELECT id FROM properties WHERE property_name = ? LIMIT 1', { l.name })
+            if not exists then
+                local interactData = {
+                    { type = 'logout', coords = interior.logout },
+                    { type = 'clothing', coords = interior.clothing },
+                    { type = 'exit', coords = interior.exit },
+                }
+                local stashData = {
+                    {
+                        coords = interior.stash,
+                        slots = config.apartmentStash.slots,
+                        maxWeight = config.apartmentStash.maxWeight,
+                    },
+                }
+                MySQL.insert.await(
+                    'INSERT INTO `properties` (`coords`, `property_name`, `price`, `interior`, `interact_options`, `stash_options`, `rent_interval`, `garage`) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)',
+                    {
+                        json.encode(l.coords),
+                        l.name,
+                        l.price,
+                        l.interior,
+                        json.encode(interactData),
+                        json.encode(stashData),
+                        l.garage and json.encode(l.garage) or nil,
+                    }
+                )
+                inserted += 1
+            end
+        end
+    end
+    if inserted > 0 then
+        lib.print.info(('Seeded %d purchasable properties.'):format(inserted))
+    end
+end
+
 lib.callback.register('qbx_properties:callback:loadProperties', function()
     local result = MySQL.query.await('SELECT coords FROM properties GROUP BY coords')
     local properties = {}
@@ -467,7 +531,8 @@ RegisterNetEvent('qbx_properties:server:rentProperty', function(propertyId)
 
     exports.qbx_core:Notify(playerSource, string.format('Successfully started renting %s', property.property_name), 'success')
     MySQL.update('UPDATE properties SET owner = ? WHERE id = ?', {player.PlayerData.citizenid, propertyId})
-    startRentThread()
+    startRentThread(propertyId)
+    TriggerClientEvent('qbx_properties:client:refreshBlips', -1)
 
     logger.log({
         source = playerSource,
@@ -486,8 +551,20 @@ RegisterNetEvent('qbx_properties:server:buyProperty', function(propertyId)
 
     if #(playerCoords - vec3(propertyCoords.x, propertyCoords.y, propertyCoords.z)) > 8.0 or property.owner then return end
 
-    if not player.Functions.RemoveMoney('cash', property.price, string.format('Purchased %s', property.property_name)) and not player.Functions.RemoveMoney('bank', property.price, string.format('Purchased %s', property.property_name)) then
+    local paidAccount = nil
+    if player.Functions.RemoveMoney('cash', property.price, string.format('Purchased %s', property.property_name)) then
+        paidAccount = 'cash'
+    elseif player.Functions.RemoveMoney('bank', property.price, string.format('Purchased %s', property.property_name)) then
+        paidAccount = 'bank'
+    else
         exports.qbx_core:Notify(playerSource, 'Not enough money to purchase property.', 'error')
+        return
+    end
+
+    local updated = MySQL.update.await('UPDATE properties SET owner = ? WHERE id = ? AND owner IS NULL', {player.PlayerData.citizenid, propertyId})
+    if not updated or updated < 1 then
+        player.Functions.AddMoney(paidAccount, property.price, string.format('Refund %s', property.property_name))
+        exports.qbx_core:Notify(playerSource, 'This property was just purchased by someone else.', 'error')
         return
     end
 
@@ -495,8 +572,8 @@ RegisterNetEvent('qbx_properties:server:buyProperty', function(propertyId)
         registerGarage(property.property_name, player.PlayerData.citizenid, json.decode(property.keyholders), json.decode(property.garage))
     end
 
-    MySQL.update('UPDATE properties SET owner = ? WHERE id = ?', {player.PlayerData.citizenid, propertyId})
-    exports.qbx_core:Notify(playerSource, string.format('Successfully purchased %s for $%s', property.property_name, property.price))
+    exports.qbx_core:Notify(playerSource, string.format('Successfully purchased %s for $%s', property.property_name, property.price), 'success')
+    TriggerClientEvent('qbx_properties:client:refreshBlips', -1)
 
     logger.log({
         source = playerSource,
@@ -520,6 +597,7 @@ Citizen.CreateThreadNow(function()
         startRentThread(properties[i].id)
     end
 
+    seedDefaultListings()
     registerGarages()
 end)
 

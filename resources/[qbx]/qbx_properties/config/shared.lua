@@ -104,5 +104,79 @@ return {
             stash = vec3(265.96, -999.37, -99.01),
             logout = vec3(262.91, -1002.92, -99.01)
         },
+    },
+
+    -- Starter catalog seeded non-destructively (one-time purchase, no recurring upkeep/rent).
+    defaultListings = {
+        {
+            name = 'Forum Drive Starter Bungalow',
+            interior = 'GTAOHouseLow1',
+            price = 18000,
+            coords = vec3(-14.87, -1441.18, 31.19),
+            garage = vec4(-22.4, -1434.2, 30.65, 180.0),
+        },
+        {
+            name = 'Grove Street Cottage',
+            interior = 'GTAOHouseLow1',
+            price = 20000,
+            coords = vec3(114.4, -1961.1, 21.33),
+            garage = vec4(104.7, -1956.8, 20.75, 45.0),
+        },
+        {
+            name = 'Sandy Shores Desert Home',
+            interior = 'GTAOHouseLow1',
+            price = 22000,
+            coords = vec3(1879.9, 3922.2, 33.21),
+            garage = vec4(1874.2, 3915.4, 33.0, 208.0),
+        },
+        {
+            name = 'Paleto Bay Procopio House',
+            interior = 'GTAOHouseMid1',
+            price = 38000,
+            coords = vec3(-367.5, 6341.4, 29.85),
+            garage = vec4(-376.1, 6343.6, 29.84, 38.0),
+        },
+        {
+            name = 'Mirror Park Townhouse',
+            interior = 'GTAOHouseMid1',
+            price = 48000,
+            coords = vec3(979.6, -716.2, 58.22),
+            garage = vec4(970.4, -712.7, 57.62, 130.0),
+        },
+        {
+            name = 'Vespucci Canals Flat',
+            interior = 'GTAOHouseMid1',
+            price = 55000,
+            coords = vec3(-1103.5, -1059.3, 2.15),
+            garage = vec4(-1108.9, -1051.2, 2.15, 210.0),
+        },
+        {
+            name = 'Del Perro Heights Suite 4',
+            interior = 'DellPerroHeightsApt4',
+            price = 75000,
+            coords = vec3(-1442.2, -545.1, 34.74),
+            garage = vec4(-1462.6, -523.7, 34.2, 35.0),
+        },
+        {
+            name = 'Richards Majestic Suite 2',
+            interior = 'RichardMajesticApt2',
+            price = 95000,
+            coords = vec3(-931.6, -384.2, 38.96),
+            garage = vec4(-941.4, -396.3, 38.4, 205.0),
+        },
+        {
+            name = 'Tinsel Towers Penthouse 42',
+            interior = 'TinselTowersApt42',
+            price = 120000,
+            coords = vec3(-619.4, 41.2, 43.59),
+            garage = vec4(-610.2, 31.4, 43.1, 180.0),
+        },
+        {
+            name = '4 Integrity Way Duplex 30',
+            interior = '4IntegrityWayApt30',
+            price = 140000,
+            coords = vec3(-41.9, -581.5, 37.95),
+            garage = vec4(-34.1, -607.2, 35.1, 160.0),
+        },
     }
 }

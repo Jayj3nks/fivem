@@ -264,7 +264,12 @@ local function toggleSelling()
                 local coords = GetEntityCoords(cache.ped)
                 if not hasTarget then
                     local closestPed = lib.getClosestPed(coords, 15.0)
-                    if closestPed ~= nil and not IsPedInAnyVehicle(closestPed, false) and GetPedType(closestPed) ~= 28 then
+                    if closestPed ~= nil
+                        and not IsPedInAnyVehicle(closestPed, false)
+                        and not IsPedDeadOrDying(closestPed, true)
+                        and GetPedType(closestPed) ~= 28
+                        and not Entity(closestPed).state.srpCrewMember
+                        and GetPedGroupIndex(closestPed) ~= GetPedGroupIndex(cache.ped) then
                         sellToPed(closestPed)
                     end
                 end
@@ -297,10 +302,14 @@ RegisterNetEvent('qb-drugs:client:cornerselling', function()
     end
 end)
 
--- This is a debug to ensure it works
--- RegisterCommand('startSelling', function(source, args)
---     TriggerEvent('qb-drugs:client:cornerselling')
--- end)
+RegisterCommand('cornersell', function()
+    TriggerEvent('qb-drugs:client:cornerselling')
+end, false)
+RegisterCommand('selldrugs', function()
+    TriggerEvent('qb-drugs:client:cornerselling')
+end, false)
+TriggerEvent('chat:addSuggestion', '/cornersell', 'Toggle corner selling to nearby pedestrians')
+TriggerEvent('chat:addSuggestion', '/selldrugs', 'Toggle corner selling to nearby pedestrians')
 
 RegisterNetEvent('police:SetCopCount', function(amount)
     CurrentCops = amount
