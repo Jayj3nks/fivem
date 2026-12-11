@@ -27,6 +27,7 @@ dependencies {
     'oxmysql',
     'ox_lib',
     'ox_inventory',
+    'ox_target',
     'qbx_core',
     'srp_config',
     'srp_groups',
