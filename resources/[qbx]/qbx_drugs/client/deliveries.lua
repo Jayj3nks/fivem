@@ -8,6 +8,8 @@ local deliveryTimeout = 0
 local waitingKeyPress = false
 local dealerCombo = false
 local drugDeliveryZone
+local dealerPoints, dealerPeds, dealerBlips = {}, {}, {}
+local requestDelivery
 
 ---@diagnostic disable-next-line: param-type-mismatch
 AddStateBagChangeHandler('isLoggedIn', nil, function(_, _, value)
@@ -31,19 +33,69 @@ local function getClosestDealer()
     end
 end
 
----@todo Move to ox_inventory Shop
-local function openDealerShop()
-    getClosestDealer()
-    local repItems = {}
-    repItems.label = sharedConfig.dealers[currentDealer].name
-    repItems.items = {}
-    repItems.slots = 30
-    for k, _ in pairs(sharedConfig.dealers[currentDealer].products) do
-        if QBX.PlayerData.metadata.dealerrep >= sharedConfig.dealers[currentDealer].products[k].minrep then
-            repItems.items[k] = sharedConfig.dealers[currentDealer].products[k]
+local function openDealerShop(dealerKey)
+    local name = dealerKey or currentDealer
+    if not name then
+        getClosestDealer()
+        name = currentDealer
+    end
+    local dealer = name and sharedConfig.dealers[name]
+    if not dealer then return end
+
+    local rep = tonumber(QBX.PlayerData and QBX.PlayerData.metadata and QBX.PlayerData.metadata.dealerrep) or 0
+    local options = {}
+    for slot, p in pairs(dealer.products or {}) do
+        if rep >= (p.minrep or 0) then
+            local itemDef = exports.ox_inventory:Items(p.name)
+            local label = (itemDef and itemDef.label) or p.name
+            options[#options + 1] = {
+                slot = slot,
+                title = ('%s — $%d cash'):format(label, p.price),
+                description = ('Stock: %d | Min Rep: %d'):format(p.amount or 0, p.minrep or 0),
+                icon = 'cannabis',
+                disabled = (p.amount or 0) <= 0,
+                onSelect = function()
+                    local inp = lib.inputDialog('Buy ' .. label, {
+                        { type = 'number', label = 'Quantity (cash)', default = 5, min = 1, max = math.min(50, p.amount or 1), required = true },
+                    })
+                    if not inp then return end
+                    local res = lib.callback.await('qb-drugs:server:buyDealerItem', false, name, slot, inp[1])
+                    exports.qbx_core:Notify((res and res.message) or 'Done.', (res and res.ok) and 'success' or 'error')
+                end,
+            }
         end
     end
-    TriggerServerEvent('inventory:server:OpenInventory', 'shop', 'Dealer_'..sharedConfig.dealers[currentDealer].name, repItems)
+    table.sort(options, function(a, b) return a.slot < b.slot end)
+    lib.registerContext({ id = 'qbx_drugs_dealer_shop', title = 'Plug: ' .. dealer.name, options = options })
+    lib.showContext('qbx_drugs_dealer_shop')
+end
+
+local function openDealerMenu(dealerKey)
+    currentDealer = dealerKey
+    local dealer = sharedConfig.dealers[dealerKey]
+    if not dealer then return end
+    lib.registerContext({
+        id = 'qbx_drugs_dealer_menu',
+        title = dealer.name,
+        options = {
+            {
+                title = 'Buy Supplies / Product (Cash)',
+                description = 'Seeds, bags, papers, nutrition, starter product & bricks.',
+                icon = 'bag-shopping',
+                onSelect = function() openDealerShop(dealerKey) end,
+            },
+            {
+                title = 'Request Bulk Delivery Drop',
+                description = 'Run a drop-off mission to build dealer reputation.',
+                icon = 'truck-fast',
+                onSelect = function()
+                    currentDealer = dealerKey
+                    requestDelivery()
+                end,
+            },
+        },
+    })
+    lib.showContext('qbx_drugs_dealer_menu')
 end
 
 local function knockDoorAnim(home)
@@ -101,7 +153,7 @@ local function knockDealerDoor()
     end
 end
 
-local function requestDelivery()
+requestDelivery = function()
     if not waitingDelivery then
         getClosestDealer()
         if not currentDealer then return end
@@ -274,40 +326,107 @@ function InitZones()
             })
         end
     else
-        ---@TODO Move to ox_lib Zoning
+        if dealerPoints then
+            for i = 1, #dealerPoints do pcall(function() dealerPoints[i]:remove() end) end
+        end
+        if dealerPeds then
+            for _, ped in pairs(dealerPeds) do
+                if DoesEntityExist(ped) then DeleteEntity(ped) end
+            end
+        end
+        if dealerBlips then
+            for i = 1, #dealerBlips do
+                if DoesBlipExist(dealerBlips[i]) then RemoveBlip(dealerBlips[i]) end
+            end
+        end
+        dealerPoints, dealerPeds, dealerBlips = {}, {}, {}
 
-        --[[ local dealerPoly = {}
-        for k, v in pairs(sharedConfig.dealers) do
-            dealerPoly[#dealerPoly+1] = BoxZone:Create(vector3(v.coords.x, v.coords.y, v.coords.z), 1.5, 1.5, {
-                heading = -20,
-                name='dealer_'..k,
-                debugPoly = false,
-                minZ = v.coords.z - 1,
-                maxZ = v.coords.z + 1,
+        for k, v in pairs(sharedConfig.dealers or {}) do
+            local dCoords = vec3(v.coords.x, v.coords.y, v.coords.z)
+            local blip = AddBlipForCoord(dCoords.x, dCoords.y, dCoords.z)
+            SetBlipSprite(blip, 140)
+            SetBlipColour(blip, 2)
+            SetBlipScale(blip, 0.72)
+            SetBlipAsShortRange(blip, true)
+            BeginTextCommandSetBlipName('STRING')
+            AddTextComponentString('Street Plug: ' .. tostring(v.name or k))
+            EndTextCommandSetBlipName(blip)
+            dealerBlips[#dealerBlips + 1] = blip
+
+            local shown = false
+            dealerPoints[#dealerPoints + 1] = lib.points.new({
+                coords = dCoords,
+                distance = 55.0,
+                onEnter = function()
+                    if dealerPeds[k] and DoesEntityExist(dealerPeds[k]) then return end
+                    local model = joaat('s_m_y_dealer_01')
+                    if not lib.requestModel(model, 5000) then return end
+                    local ped = CreatePed(4, model, dCoords.x, dCoords.y, dCoords.z - 1.0, 0.0, false, true)
+                    SetModelAsNoLongerNeeded(model)
+                    FreezeEntityPosition(ped, true)
+                    SetEntityInvincible(ped, true)
+                    SetBlockingOfNonTemporaryEvents(ped, true)
+                    TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_SMOKING', 0, true)
+                    dealerPeds[k] = ped
+                end,
+                nearby = function(self)
+                    if self.currentDistance > 12.0 then
+                        if shown then lib.hideTextUI(); shown = false end
+                        return
+                    end
+                    DrawMarker(2, dCoords.x, dCoords.y, dCoords.z + 0.15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.22, 0.22, 0.18, 64, 192, 87, 200, false, true, 2, false, nil, nil, false)
+                    if self.currentDistance <= 2.6 and not IsNuiFocused() and not IsPauseMenuActive() and not IsPedInAnyVehicle(cache.ped, false) then
+                        if not shown then
+                            lib.showTextUI(('[E] - Speak to %s'):format(v.name or k), { icon = 'cannabis' })
+                            shown = true
+                        end
+                        if IsControlJustReleased(0, 38) then
+                            lib.hideTextUI()
+                            shown = false
+                            openDealerMenu(k)
+                        end
+                    elseif shown then
+                        lib.hideTextUI()
+                        shown = false
+                    end
+                end,
+                onExit = function()
+                    if shown then lib.hideTextUI(); shown = false end
+                    if dealerPeds[k] and DoesEntityExist(dealerPeds[k]) then
+                        DeleteEntity(dealerPeds[k])
+                    end
+                    dealerPeds[k] = nil
+                end,
             })
         end
-
-        if table.type(dealerPoly) == 'empty' then return end
-
-        dealerCombo = ComboZone:Create(dealerPoly, {name = 'dealerPoly'})
-        dealerCombo:onPlayerInOut(function(isPointInside)
-            if isPointInside then
-                if not dealerIsHome then
-                    lib.showTextUI(locale('info.knock_button'), { position = 'left-center' })
-                    AwaitingInput()
-                elseif dealerIsHome then
-                    lib.showTextUI(locale('info.other_dealers_button'), { position = 'left-center' })
-                    AwaitingInput()
-                end
-            else
-                waitingKeyPress = false
-                lib.hideTextUI()
-            end
-        end) ]]--
-
         return
     end
 end
+
+CreateThread(function()
+    Wait(800)
+    if LocalPlayer.state.isLoggedIn then
+        sharedConfig.dealers = lib.callback.await('qb-drugs:server:RequestConfig', false) or {}
+        InitZones()
+    end
+end)
+
+AddEventHandler('onResourceStop', function(res)
+    if res ~= cache.resource then return end
+    if dealerPoints then
+        for i = 1, #dealerPoints do pcall(function() dealerPoints[i]:remove() end) end
+    end
+    if dealerPeds then
+        for _, ped in pairs(dealerPeds) do
+            if DoesEntityExist(ped) then DeleteEntity(ped) end
+        end
+    end
+    if dealerBlips then
+        for i = 1, #dealerBlips do
+            if DoesBlipExist(dealerBlips[i]) then RemoveBlip(dealerBlips[i]) end
+        end
+    end
+end)
 
 -- Events
 

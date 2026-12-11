@@ -30,6 +30,61 @@ lib.callback.register('qb-drugs:server:RequestConfig', function()
     return sharedConfig.dealers
 end)
 
+lib.callback.register('qb-drugs:server:buyDealerItem', function(source, dealerName, slot, qty)
+    if type(dealerName) ~= 'string' or type(slot) ~= 'number' or slot % 1 ~= 0 then
+        return { ok = false, message = 'Invalid selection.' }
+    end
+    qty = math.floor(tonumber(qty) or 0)
+    if qty < 1 or qty > 50 then
+        return { ok = false, message = 'Quantity must be between 1 and 50.' }
+    end
+
+    local dealerData = sharedConfig.dealers[dealerName]
+    if not dealerData or not isPlayerNear(source, dealerData.coords, 6.0) then
+        return { ok = false, message = 'Move closer to the plug.' }
+    end
+
+    local player = exports.qbx_core:GetPlayer(source)
+    if not player then
+        return { ok = false, message = 'Player unavailable.' }
+    end
+
+    local product = dealerData.products and dealerData.products[slot]
+    local rep = tonumber(player.PlayerData.metadata.dealerrep) or 0
+    if not product or rep < (product.minrep or 0) or (product.amount or 0) < qty then
+        return { ok = false, message = locale('error.item_unavailable') }
+    end
+
+    local itemDef = exports.ox_inventory:Items(product.name)
+    if not itemDef then
+        return { ok = false, message = 'Item is not registered.' }
+    end
+
+    if not exports.ox_inventory:CanCarryItem(source, product.name, qty) then
+        return { ok = false, message = 'Not enough inventory space.' }
+    end
+
+    local total = product.price * qty
+    if not player.Functions.RemoveMoney('cash', total, 'dealer-buy-' .. product.name) then
+        return { ok = false, message = ('Need $%d cash on hand.'):format(total) }
+    end
+
+    local added = exports.ox_inventory:AddItem(source, product.name, qty)
+    if not added then
+        player.Functions.AddMoney('cash', total, 'dealer-refund-' .. product.name)
+        return { ok = false, message = 'Could not deliver item — cash refunded.' }
+    end
+
+    product.amount -= qty
+    if product.amount < 0 then product.amount = 0 end
+    TriggerClientEvent('qb-drugs:client:setDealerItems', -1, { slot = slot }, qty, dealerName)
+    return {
+        ok = true,
+        remaining = product.amount,
+        message = ('Bought %dx %s for $%d cash.'):format(qty, itemDef.label or product.name, total),
+    }
+end)
+
 RegisterNetEvent('qb-drugs:server:randomPoliceAlert', function()
     local src = source
     local player = exports.qbx_core:GetPlayer(src)
