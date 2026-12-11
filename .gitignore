@@ -18,20 +18,25 @@ secrets/
 *.p12
 server.cfg
 server.local.cfg
+permissions.cfg
 permissions.local.cfg
 
 # Backups, database dumps, archives, and logs
 /backups/
 *.sql
+!sql/*.sql
 !sql/migrations/*.sql
 !sql/seed/*.sql
-!resources/**/sql/*.sql
+!resources/**/*.sql
+!server-data/**/*.sql
 *.sql.gz
 *.zip
+!resources/**/*.zip
 *.7z
 *.tar.gz
 *.tar.xz
 *.log
+!resources/**/*.log
 logs/
 tmp/
 *.tmp
@@ -41,14 +46,14 @@ tmp/
 Thumbs.db
 desktop.ini
 *.swp
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-.idea/
+/.vscode/*
+!/.vscode/extensions.json
+!/.vscode/settings.json
+/.idea/
 
-# Node / Python / web build artifacts
-node_modules/
-dist/
-.turbo/
+# Node / Python / web build artifacts (repo root only; keep compiled NUI dist/ bundles inside FiveM resources/)
+/node_modules/
+/dist/
+/.turbo/
 __pycache__/
 *.py[cod]

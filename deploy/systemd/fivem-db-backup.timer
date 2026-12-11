@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily FiveM MariaDB Backup (04:15 UTC)
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

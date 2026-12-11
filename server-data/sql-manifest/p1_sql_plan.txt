@@ -1,0 +1,9 @@
+/opt/fivem/server-data/sql-manifest/knb_cad_safe.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_vehiclesales/qbx_vehiclesales.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_lapraces/qbx_lapraces.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_weed/sql/qbx_weed.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_drugs/qbx_drugs.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_properties/decorations.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_properties/property.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_properties/property_garages.sql
+/opt/fivem/server-data/resources/[qbx]/qbx_weed/sql/migration.sql

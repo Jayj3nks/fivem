@@ -1,0 +1,125 @@
+setr scully_emotemenu:ragdollKey ""
+## [!] Server Listing Configuration Moved to Cfx Portal [!]
+## To configure server listing metadata, please go to https://portal.cfx.re/servers
+## The following ConVars cannot be configured in this file:
+## - sv_projectName, sv_projectDesc, sv_hostname, locale, tags
+## - banner_connecting, banner_detail, load_server_icon
+
+## You CAN edit the following:
+sv_licenseKey "REPLACE_SV_LICENSE_KEY"
+sv_maxclients 48
+set mysql_connection_string "mysql://qbox_prod:REPLACE_DB_PASSWORD@127.0.0.1:3306/qbox_prod?charset=utf8mb4"
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+
+# Hardening ConVars (verified on FXServer b38435 + ox_lib v3.43.0)
+sv_scriptHookAllowed 0
+set sv_requestParanoia 1
+set sv_filterRequestControl 2
+set sv_enableNetworkedSounds false
+set sv_enablePhoneCalls false
+set sv_stateBagStrictMode true
+set sv_protectServerEntities true
+set sv_enableNetworkedScriptEntityStates false
+set mysql_slow_query_warning 200
+
+sv_enforceGameBuild 3258
+set steam_webApiKey "none"
+
+# Chat Config
+set resources_useSystemChat true
+set qbx_chat:joinMessage "^2%s joined the server"
+set qbx_chat:quitMessage "^1%s left the server (%s)"
+
+# Import Voice Config
+exec voice.cfg
+
+## Qbox Config
+setr qb_locale "en"
+setr qbx:enableBridge "true" # When true, enables the qb-core bridge for qbx_core
+set qbx:enableQueue "true" # When true, enables qbx_core's built-in queue system
+set qbx:bucketLockdownMode "inactive" # Sets the lockdown mode as inactive read here: https://docs.fivem.net/natives/?_0xA0F2201F
+set qbx:discordLink "discord.gg/qbox" # Sets the servers discord link
+set qbx:max_jobs_per_player 1 # Sets the number of jobs per player
+set qbx:max_gangs_per_player 1 # Sets the number of gangs per player
+set qbx:setjob_replaces "true" # When true, the SetJob function deletes the previous primary job of the player before setting the new one
+set qbx:setgang_replaces "true" # When true, the SetGang function deletes the previous primary gang of the player before setting the new one
+set qbx:cleanPlayerGroups "true" # When true, on server startup, the database will be checked for any groups/grades players have that are not in config files and removes them from the database if so
+set qbx:allowMethodOverrides "true" # When true, enables the ability of resources to override existing methods in the player object
+set qbx:disableOverrideWarning "false" # When true, disables warnings from resources overriding existing methods in the player object
+setr qbx:enableVehiclePersistence "false" # When true, player vehicles marked for persistence will be respawned when deleted
+setr qbx:vehiclePersistenceType "semi" # When "full", player vehicles will also be respawned after server restarts, when "semi", they will only respawn when deleted
+set qbx:acknowledge "false" # When true, disables the default service message
+setr qbx:enableGroupManagement "false" # When true, allows bosses to manage job/gang grades. Specifically the grade name.
+
+# Message displayed to players in the chat after loading in
+setr qbx:motd "<p style='padding: 1rem; background-color: #141517; border: 1px solid #373a40; border-radius: 0.5rem; text-align: center;'><span style='color: rgb(241, 229, 66); font-weight: bold;'>Welcome to the City!</span><br>Type <b>/guide</b> for your starter checklist &amp; bonus, <b>/keys</b> for controls, or <b>/rentals</b> for a starter ride.</p>"
+
+# illenium-appearance locale config
+setr illenium-appearance:locale "en"
+
+# Renewed-Weathersync config
+setr weather_disablecd true
+
+# Import Ox Resources Config
+exec ox.cfg
+
+# NPWD config
+set npwd:framework "qbx"
+# fill them in if you want extra phone functionality https://projecterror.dev/docs/npwd/start/installation#setting-up-camera-functionality
+set SCREENSHOT_BASIC_TOKEN ""
+set NPWD_AUDIO_TOKEN ""
+
+# loadscreen config
+setr loadscreen:externalShutdown true
+set loadscreen:primaryColor "#f1e542"
+set loadscreen:shadowColor "#1a18077f"
+
+# These resources will start by default
+ensure mapmanager
+ensure chat
+ensure spawnmanager
+ensure baseevents
+
+# Qbox & Extra stuff
+ensure ox_lib
+ensure qbx_core
+ensure ox_target
+ensure [ox]
+ensure [qbx]
+ensure [standalone]
+ensure [voice]
+ensure [assets]
+
+ensure [npwd-apps]
+ensure qbx_npwd
+ensure npwd
+
+# Custom original modules (synced from repo resources/[custom])
+setr srp_economy_profile "balanced_community"
+set srp_security_enforce "true"
+ensure srp_config
+ensure srp_security
+ensure srp_telemetry
+ensure srp_skills
+ensure srp_groups
+ensure srp_civic_rep
+ensure srp_onboarding
+ensure srp_dispatch_lite
+ensure srp_reports
+ensure srp_rentals
+ensure srp_activities
+ensure srp_venues
+ensure srp_leisure
+ensure srp_sports
+ensure srp_underworld
+ensure srp_doj
+ensure srp_families
+
+## Permissions ##
+# Grant owner ACE principals here (or link txAdmin via SSH tunnel)
+exec permissions.cfg
+
+## Miscellaneous ##
+exec misc.cfg

@@ -1,0 +1,12 @@
+[Unit]
+Description=FiveM MariaDB Rotating Backup (qbox_prod)
+After=mariadb.service
+Requires=mariadb.service
+
+[Service]
+Type=oneshot
+User=fivem
+Group=fivem
+ExecStart=/opt/fivem/backup-db.sh /opt/fivem/.db.env
+Nice=10
+IOSchedulingClass=idle

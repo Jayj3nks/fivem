@@ -1,0 +1,27 @@
+[Unit]
+Description=FiveM Qbox RP Server (FXServer b38435)
+After=network-online.target mariadb.service
+Wants=network-online.target
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=fivem
+Group=fivem
+WorkingDirectory=/opt/fivem/server-data
+RuntimeDirectory=fivem
+RuntimeDirectoryMode=0750
+ExecStart=/bin/bash -c 'rm -f /run/fivem/console.fifo && mkfifo -m 600 /run/fivem/console.fifo && exec 3<>/run/fivem/console.fifo && exec /opt/fivem/server/run.sh +exec server.cfg <&3'
+KillSignal=SIGINT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fivem
+
+[Install]
+WantedBy=multi-user.target
