@@ -5,6 +5,14 @@ SRPVenuesConfig = {
     chartsCommand = 'charts',
     streamerCommand = 'streamer',
     invoiceCommand = 'invoice',
+    labelCommand = 'label',
+    concertCommand = 'concert',
+    musicExpansionFlag = 'musicIndustryExpansionEnabled',
+    labelCreationFee = 5000,
+    maxTicketPrice = 1000,
+    maxConcertCapacity = 100,
+    promoterConcertCapacity = 200,
+    maxCollaboratorSplits = 5,
 
     -- Mutual-consent player-to-player business billing (/invoice)
     invoiceMaxAmount = 25000,

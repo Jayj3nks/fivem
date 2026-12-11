@@ -3,12 +3,23 @@
 
 SRPSportsConfig = {
     command = 'sports',
+    tournamentCommand = 'tourney',
+    tournamentFlag = 'competitiveTournamentsEnabled',
+    paidTournamentFlag = 'paidTournamentsEnabled', -- Separate hard lock for buy_in > 0 competitions
+    tournamentMaxDurationSec = 3600,
+    replaySupportedSports = { bowling = true, golf = true },
+    golfPars = { 3, 4, 3, 5, 4, 3, 4, 5, 4 },
+    maxBuyIn = 5000,
+    minPlayers = 2,
+    maxPlayers = 8,
 
     sports = {
         bowling = {
             label = 'Bowling (10 Frames)',
             fee = 50,
             maxScore = 300, -- Perfect game cap
+            minDurationMs = 4000,
+            maxScorePerSec = 25,
             unit = 'pts',
             icon = 'bowling-ball',
             blip = { sprite = 106, color = 26, scale = 0.72 },
@@ -21,6 +32,8 @@ SRPSportsConfig = {
             label = '8-Ball Pool / Billiards',
             fee = 35,
             maxScore = 1500,
+            minDurationMs = 4000,
+            maxScorePerSec = 90,
             unit = 'pts',
             icon = 'circle-dot',
             blip = { sprite = 93, color = 2, scale = 0.68 },
@@ -34,6 +47,8 @@ SRPSportsConfig = {
             label = 'Los Santos Golf (9 Holes)',
             fee = 75,
             maxScore = 54, -- Stableford points max (6 per hole x 9)
+            minDurationMs = 5000,
+            maxScorePerSec = 8,
             unit = 'pts',
             icon = 'golf-ball-tee',
             blip = { sprite = 109, color = 2, scale = 0.78 },
@@ -45,6 +60,8 @@ SRPSportsConfig = {
             label = 'Basketball 3-Point Shootout',
             fee = 20,
             maxScore = 120,
+            minDurationMs = 4000,
+            maxScorePerSec = 15,
             unit = 'pts',
             icon = 'basketball',
             blip = { sprite = 311, color = 47, scale = 0.72 },
@@ -57,6 +74,8 @@ SRPSportsConfig = {
             label = 'Tennis Rally Match',
             fee = 25,
             maxScore = 2500,
+            minDurationMs = 4000,
+            maxScorePerSec = 140,
             unit = 'pts',
             icon = 'table-tennis-paddle-ball',
             blip = { sprite = 122, color = 5, scale = 0.72 },

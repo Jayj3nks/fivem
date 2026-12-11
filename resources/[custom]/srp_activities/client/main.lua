@@ -3,6 +3,39 @@
 local busy = false
 local createdBlips = {}
 local createdZones = {}
+local ambientPoints = {}
+local ambientPeds = {}
+
+local function playActSfx(name, set)
+    pcall(PlaySoundFrontend, -1, name, set, false)
+end
+
+local function addAmbientNpc(key, coords, model, scenario)
+    local pt = lib.points.new({
+        coords = vec3(coords.x, coords.y, coords.z),
+        distance = 55.0,
+        onEnter = function()
+            if ambientPeds[key] and DoesEntityExist(ambientPeds[key]) then return end
+            local h = joaat(model)
+            if lib.requestModel(h, 4000) then
+                local ped = CreatePed(4, h, coords.x, coords.y, coords.z - 1.0, 0.0, false, true)
+                SetEntityAsMissionEntity(ped, true, false)
+                FreezeEntityPosition(ped, true)
+                SetEntityInvincible(ped, true)
+                SetBlockingOfNonTemporaryEvents(ped, true)
+                if scenario then TaskStartScenarioInPlace(ped, scenario, 0, true) end
+                SetModelAsNoLongerNeeded(h)
+                ambientPeds[key] = ped
+            end
+        end,
+        onExit = function()
+            local ped = ambientPeds[key]
+            if ped and DoesEntityExist(ped) then DeleteEntity(ped) end
+            ambientPeds[key] = nil
+        end,
+    })
+    ambientPoints[#ambientPoints + 1] = pt
+end
 
 local function addBlip(coords, sprite, color, scale, label)
     local b = AddBlipForCoord(coords.x, coords.y, coords.z)
@@ -53,6 +86,9 @@ local function runGather(activityId)
         })
         if done then
             local res = lib.callback.await('srp_activities:completeGather', false, activityId)
+            if res and res.ok then
+                playActSfx(res.rare and 'FIRST_PLACE' or 'CHECKPOINT_NORMAL', 'HUD_MINI_GAME_SOUNDSET')
+            end
             lib.notify({
                 title = act.label,
                 description = (res and res.message) or 'Nothing found.',
@@ -60,6 +96,7 @@ local function runGather(activityId)
             })
         end
     else
+        playActSfx('CHECKPOINT_MISSED', 'HUD_MINI_GAME_SOUNDSET')
         lib.notify({ title = act.label, description = 'Missed the timing — try again!', type = 'error' })
     end
 
@@ -83,17 +120,68 @@ local function openToolShopMenu()
     lib.showContext('srp_activities_tools')
 end
 
+local function openChallengesMenu()
+    local data = lib.callback.await('srp_activities:getChallenges', false)
+    if not data or not data.enabled then
+        lib.notify({ title = 'Career Challenges', description = (data and data.message) or 'Currently disabled.', type = 'inform' })
+        return
+    end
+    if data.throttled then return end
+    local options = {}
+    for i = 1, #(data.challenges or {}) do
+        local ch = data.challenges[i]
+        local ready = (ch.progress >= ch.target) and not ch.claimed
+        local tag = ch.claimed and '[CLAIMED] ' or (ready and '[CLAIM] ' or '')
+        options[#options + 1] = {
+            title = ('%s[%s] %s (%d/%d)'):format(tag, ch.period:upper(), ch.label, ch.progress, ch.target),
+            description = ('%s | Reward: $%d bank + %d %s XP'):format(ch.description, ch.rewardBank, ch.rewardXp, ch.skill),
+            progress = ch.target > 0 and math.floor((ch.progress / ch.target) * 100) or 0,
+            colorScheme = ch.claimed and 'green' or (ready and 'yellow' or 'blue'),
+            icon = ch.claimed and 'circle-check' or (ready and 'gift' or 'bullseye'),
+            iconColor = ch.claimed and '#40c057' or (ready and '#fab005' or nil),
+            readOnly = not ready,
+            onSelect = ready and function()
+                local r = lib.callback.await('srp_activities:claimChallenge', false, ch.id)
+                lib.notify({ title = 'Career Challenges', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                openChallengesMenu()
+            end or nil,
+        }
+    end
+    for i = 1, #(data.milestones or {}) do
+        local m = data.milestones[i]
+        options[#options + 1] = {
+            title = ('Gear Tier — %s: %s (Lv.%d)'):format(m.activity, m.tier, m.level),
+            description = ('Rare discovery bonus multiplier: %.2fx (unlocks at Lv.3 / Lv.6 / Lv.9).'):format(m.rareMult),
+            icon = 'award',
+            readOnly = true,
+        }
+    end
+    lib.registerContext({ id = 'srp_activities_challenges', title = 'Daily & Weekly Challenges', menu = 'srp_activities_dir', options = options })
+    lib.showContext('srp_activities_challenges')
+end
+
 local function openActivitiesDirectory()
-    local options = {
-        {
-            title = 'Outfitter / Buy Tools (GPS)',
-            description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming & Construction are FREE!',
-            icon = 'toolbox',
-            onSelect = function()
-                local shop = SRPActivitiesConfig.toolShops[1]
-                setGps(shop.coords, shop.label)
-            end,
-        },
+    local options = {}
+    local flagOk, expOn = pcall(function()
+        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPActivitiesConfig.expansionFlag or 'civilianExpansionEnabled')
+    end)
+    if flagOk and expOn == true then
+        options[#options + 1] = {
+            title = 'Daily & Weekly Challenges / Gear Tiers',
+            description = 'View bonus career quotas and Lv.3 / Lv.6 / Lv.9 rare-find specializations.',
+            icon = 'trophy',
+            arrow = true,
+            onSelect = openChallengesMenu,
+        }
+    end
+    options[#options + 1] = {
+        title = 'Outfitter / Buy Tools (GPS)',
+        description = 'Fishing Rod ($350), Mining Pickaxe ($450), Skinning Knife ($400). Farming & Construction are FREE!',
+        icon = 'toolbox',
+        onSelect = function()
+            local shop = SRPActivitiesConfig.toolShops[1]
+            setGps(shop.coords, shop.label)
+        end,
     }
     for id, act in pairs(SRPActivitiesConfig.activities) do
         options[#options + 1] = {
@@ -144,6 +232,7 @@ CreateThread(function()
     for i = 1, #SRPActivitiesConfig.toolShops do
         local shop = SRPActivitiesConfig.toolShops[i]
         addBlip(shop.coords, 566, 5, 0.65, shop.label)
+        addAmbientNpc('shop_' .. i, shop.coords, 's_m_y_construct_02', 'WORLD_HUMAN_CLIPBOARD')
         local zid = exports.ox_target:addSphereZone({
             coords = shop.coords,
             radius = 2.5,
@@ -165,6 +254,8 @@ CreateThread(function()
             addBlip(z.coords, act.blip.sprite, act.blip.color, act.blip.scale, z.label)
         end
         addBlip(act.buyer.coords, act.buyer.blip.sprite, act.buyer.blip.color, act.buyer.blip.scale, act.buyer.label)
+        local buyerModel = id == 'fishing' and 's_m_m_linecook' or (id == 'hunting' and 'cs_hunter' or (id == 'farming' and 'a_m_m_farmer_01' or 's_m_y_dockwork_01'))
+        addAmbientNpc('buyer_' .. id, act.buyer.coords, buyerModel, 'WORLD_HUMAN_STAND_IMPATIENT')
         local bzid = exports.ox_target:addSphereZone({
             coords = act.buyer.coords,
             radius = 2.8,
@@ -175,6 +266,9 @@ CreateThread(function()
                     label = ('Sell %s Haul'):format(act.label),
                     onSelect = function()
                         local res = lib.callback.await('srp_activities:sellAll', false, id)
+                        if res and res.ok then
+                            playActSfx('LOCAL_PLYR_CASH_COUNTER_COMPLETE', 'DLC_HEISTS_GENERAL_FRONTEND_SOUNDS')
+                        end
                         lib.notify({ title = act.buyer.label, description = res and res.message or 'Done', type = res and res.ok and 'success' or 'error' })
                     end,
                 },
@@ -192,6 +286,11 @@ TriggerEvent('chat:addSuggestion', '/' .. SRPActivitiesConfig.menuCommand, 'GPS 
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
+    for k, ped in pairs(ambientPeds) do
+        if ped and DoesEntityExist(ped) then DeleteEntity(ped) end
+        ambientPeds[k] = nil
+    end
+    for i = 1, #ambientPoints do pcall(function() ambientPoints[i]:remove() end) end
     for i = 1, #createdZones do
         pcall(function() exports.ox_target:removeZone(createdZones[i]) end)
     end

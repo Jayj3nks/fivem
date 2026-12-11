@@ -21,6 +21,25 @@ local activeDj = {}
 -- Pending mutual-consent P2P invoices: [invoiceId] = { id, fromSrc, fromCid, fromName, targetSrc, amount, reason, societyJob, expiresAt }
 local pendingInvoices = {}
 local nextInvoiceId = 1
+local ticketSeq = 0
+
+local function isMusicExtEnabled()
+    local ok, base = pcall(function() return exports.srp_config and exports.srp_config:GetFeatureFlag('musicIndustry') end)
+    local ok2, ext = pcall(function() return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPVenuesConfig.musicExpansionFlag or 'musicIndustryExpansionEnabled') end)
+    return ok and base == true and ok2 and ext == true
+end
+
+local function todayUtcKey()
+    return tostring(os.date('!%Y-%m-%d')):gsub('^!', '')
+end
+
+local function hasPromoterCert(src)
+    if GetResourceState('srp_civic_rep') ~= 'started' then return false end
+    local ok, res = pcall(function()
+        return exports.srp_civic_rep and exports.srp_civic_rep:HasCertification(src, 'event_promoter')
+    end)
+    return ok and res == true
+end
 
 local function isSafeAudioUrl(url)
     if type(url) ~= 'string' or #url < 12 or #url > 300 then return false end
@@ -334,6 +353,67 @@ lib.callback.register('srp_venues:supportTrack', function(source, rawTrackId, ra
         or fan.Functions.RemoveMoney('cash', amt, 'srp-music-tip-' .. tid)
     if not paid then return { ok = false, message = ('Need $%d to support this track.'):format(amt) } end
 
+    -- Extended music industry path (unique daily listener dedup + immutable 10,000 bps royalty splits)
+    if isMusicExtEnabled() then
+        local splits = MySQL.query.await(
+            'SELECT `recipient_cid`, `share_bps` FROM `srp_music_splits` WHERE `track_id` = ? ORDER BY `share_bps` DESC, `recipient_cid` ASC',
+            { tid }
+        ) or {}
+        if #splits > 0 then
+            local sumBps = 0
+            for i = 1, #splits do
+                if splits[i].recipient_cid == fan.PlayerData.citizenid then
+                    fan.Functions.AddMoney('bank', amt, 'srp-music-tip-self-refund')
+                    return { ok = false, message = 'Collaborators cannot tip their own split track.' }
+                end
+                sumBps = sumBps + (tonumber(splits[i].share_bps) or 0)
+            end
+            if sumBps == 10000 then
+                local uniq = MySQL.update.await(
+                    'INSERT IGNORE INTO `srp_music_streams` (`track_id`, `listener_cid`, `day_key`) VALUES (?, ?, ?)',
+                    { tid, fan.PlayerData.citizenid, todayUtcKey() }
+                )
+                local streamInc = (tonumber(uniq) or 0) == 1 and 1 or 0
+                MySQL.update.await(
+                    'UPDATE `srp_music_tracks` SET `streams` = `streams` + ?, `royalties_earned` = `royalties_earned` + ? WHERE `id` = ?',
+                    { streamInc, amt, tid }
+                )
+                local allocated = 0
+                local payouts = {}
+                for i = 1, #splits do
+                    local share = math.floor((amt * tonumber(splits[i].share_bps)) / 10000)
+                    payouts[i] = { cid = splits[i].recipient_cid, amount = share }
+                    allocated = allocated + share
+                end
+                payouts[1].amount = payouts[1].amount + (amt - allocated)
+                for i = 1, #payouts do
+                    local pShare = payouts[i]
+                    if pShare.amount > 0 then
+                        local recip = exports.qbx_core:GetPlayerByCitizenId(pShare.cid)
+                        if recip and recip.Functions.AddMoney('bank', pShare.amount, 'srp-music-split-' .. tid) ~= false then
+                            TriggerClientEvent('ox_lib:notify', recip.PlayerData.source, {
+                                title = 'Royalty Split Received',
+                                description = ('+$%d split royalty for "%s".'):format(pShare.amount, track.title),
+                                type = 'success',
+                            })
+                        else
+                            MySQL.update.await(
+                                'UPDATE `srp_music_splits` SET `pending_payout` = `pending_payout` + ? WHERE `track_id` = ? AND `recipient_cid` = ?',
+                                { pShare.amount, tid, pShare.cid }
+                            )
+                        end
+                    end
+                end
+                return {
+                    ok = true,
+                    splitCount = #payouts,
+                    uniqueStreamCounted = streamInc == 1,
+                    message = ('Tipped $%d to "%s" across %d collaborator split(s).'):format(amt, track.title, #payouts),
+                }
+            end
+        end
+    end
+
     -- Pay artist bank account if online; otherwise accumulate safely in pending_royalties for next-login claim
     local artistPlayer = exports.qbx_core:GetPlayerByCitizenId(track.artist_cid)
     if artistPlayer then
@@ -557,13 +637,433 @@ MySQL.ready(function()
         MySQL.query.await('ALTER TABLE `srp_music_tracks` ADD COLUMN IF NOT EXISTS `pending_royalties` INT UNSIGNED NOT NULL DEFAULT 0')
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_music_charts` ON `srp_music_tracks` (`streams`, `royalties_earned`)')
         MySQL.query.await('CREATE INDEX IF NOT EXISTS `idx_srp_music_artist` ON `srp_music_tracks` (`artist_cid`)')
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_labels` (
+                `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `name` VARCHAR(48) NOT NULL,
+                `owner_cid` VARCHAR(50) NOT NULL,
+                `owner_name` VARCHAR(80) NOT NULL,
+                `default_cut_bps` SMALLINT UNSIGNED NOT NULL DEFAULT 1500,
+                `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `uq_srp_music_label_name` (`name`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_profiles` (
+                `citizenid` VARCHAR(50) NOT NULL,
+                `stage_name` VARCHAR(48) NOT NULL,
+                `primary_genre` VARCHAR(32) NOT NULL DEFAULT 'Hip-Hop',
+                `bio` VARCHAR(180) NOT NULL DEFAULT '',
+                `label_id` BIGINT UNSIGNED NULL,
+                `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (`citizenid`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_splits` (
+                `track_id` BIGINT UNSIGNED NOT NULL,
+                `recipient_cid` VARCHAR(50) NOT NULL,
+                `role_label` VARCHAR(32) NOT NULL DEFAULT 'artist',
+                `share_bps` SMALLINT UNSIGNED NOT NULL,
+                `pending_payout` INT UNSIGNED NOT NULL DEFAULT 0,
+                `locked` TINYINT(1) NOT NULL DEFAULT 1,
+                PRIMARY KEY (`track_id`, `recipient_cid`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_streams` (
+                `track_id` BIGINT UNSIGNED NOT NULL,
+                `listener_cid` VARCHAR(50) NOT NULL,
+                `day_key` VARCHAR(16) NOT NULL,
+                `streamed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`track_id`, `listener_cid`, `day_key`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_concerts` (
+                `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `venue_id` VARCHAR(32) NOT NULL,
+                `title` VARCHAR(64) NOT NULL,
+                `host_cid` VARCHAR(50) NOT NULL,
+                `host_name` VARCHAR(80) NOT NULL,
+                `starts_at_label` VARCHAR(48) NOT NULL,
+                `ticket_price` INT UNSIGNED NOT NULL DEFAULT 0,
+                `capacity` SMALLINT UNSIGNED NOT NULL DEFAULT 50,
+                `tickets_sold` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+                `revenue_pending` INT UNSIGNED NOT NULL DEFAULT 0,
+                `status` VARCHAR(16) NOT NULL DEFAULT 'scheduled',
+                `stream_url` VARCHAR(300) NULL,
+                `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
+        MySQL.query.await([[
+            CREATE TABLE IF NOT EXISTS `srp_music_tickets` (
+                `ticket_code` VARCHAR(48) NOT NULL,
+                `concert_id` BIGINT UNSIGNED NOT NULL,
+                `buyer_cid` VARCHAR(50) NOT NULL,
+                `buyer_name` VARCHAR(80) NOT NULL,
+                `redeemed` TINYINT(1) NOT NULL DEFAULT 0,
+                `redeemed_at` TIMESTAMP NULL,
+                `purchased_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`ticket_code`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ]])
     end)
     if ok then
-        print(('[srp_venues] Ready (%d venues, %d studio(s), /venues, /charts, /invoice, /streamer).'):format(
+        print(('[srp_venues] Ready (%d venues, %d studio(s), /venues, /charts, /invoice, /streamer, /label, /concert).'):format(
             #SRPVenuesConfig.venues,
             #SRPVenuesConfig.studios
         ))
     else
         print('[srp_venues] WARNING: Schema check failed: ' .. tostring(err))
     end
+end)
+
+-- ============================================================================
+-- Music Industry Expansion: Profiles, Labels, Immutable Splits & Concerts (Workstream F)
+-- Gated by musicIndustry AND musicIndustryExpansionEnabled (default OFF).
+-- ============================================================================
+lib.callback.register('srp_venues:getMusicHub', function(source)
+    if not isMusicExtEnabled() then
+        return { enabled = false, message = 'Expanded music labels & splits are currently disabled.' }
+    end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { enabled = false, message = 'Character not loaded.' } end
+    local profile = MySQL.single.await('SELECT `stage_name`, `primary_genre`, `bio`, `label_id` FROM `srp_music_profiles` WHERE `citizenid` = ?', { cid })
+    local labels = MySQL.query.await('SELECT `id`, `name`, `owner_name`, `default_cut_bps` FROM `srp_music_labels` ORDER BY `id` DESC LIMIT 20') or {}
+    local splitAgg = MySQL.single.await('SELECT COALESCE(SUM(`pending_payout`), 0) AS total_pending FROM `srp_music_splits` WHERE `recipient_cid` = ? AND `pending_payout` > 0', { cid })
+    local allTracks = MySQL.query.await(
+        'SELECT `id`, `artist_cid`, `artist_name`, `title`, `genre`, `streams`, `royalties_earned` FROM `srp_music_tracks` ORDER BY `streams` DESC, `royalties_earned` DESC LIMIT 50'
+    ) or {}
+    local myTracks = {}
+    local fameScore = 0
+    local artistScores = {}
+    for i = 1, #allTracks do
+        local t = allTracks[i]
+        local sc = ((tonumber(t.streams) or 0) * 10) + (tonumber(t.royalties_earned) or 0)
+        local key = t.artist_cid or t.artist_name
+        if not artistScores[key] then
+            artistScores[key] = { name = t.artist_name, score = 0, tracks = 0 }
+        end
+        artistScores[key].score = artistScores[key].score + sc
+        artistScores[key].tracks = artistScores[key].tracks + 1
+        if t.artist_cid == cid then
+            fameScore = fameScore + sc
+            myTracks[#myTracks + 1] = { id = t.id, title = t.title, genre = t.genre, streams = t.streams }
+        end
+    end
+    local awards = {}
+    for _, v in pairs(artistScores) do awards[#awards + 1] = v end
+    table.sort(awards, function(a, b) if a.score ~= b.score then return a.score > b.score end return tostring(a.name) < tostring(b.name) end)
+    while #awards > 3 do awards[#awards] = nil end
+    local fameTier = fameScore >= 1500 and 'City Icon' or (fameScore >= 600 and 'Club Headliner' or (fameScore >= 200 and 'Local Act' or 'Bedroom Artist'))
+    return {
+        enabled = true,
+        profile = profile,
+        labels = labels,
+        myTracks = myTracks,
+        fameScore = fameScore,
+        fameTier = fameTier,
+        awards = awards,
+        pendingSplitRoyalties = splitAgg and tonumber(splitAgg.total_pending) or 0,
+    }
+end)
+
+lib.callback.register('srp_venues:setArtistProfile', function(source, rawStageName, rawGenre, rawBio)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Music industry expansion disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okN, stageName = exports.srp_security:AssertString(rawStageName, 2, 44)
+    if not okN then return { ok = false, message = 'Stage name must be 2–44 characters.' } end
+    local genre = validGenres[rawGenre] and rawGenre or 'Hip-Hop'
+    local bio = exports.srp_security:SanitizeText(tostring(rawBio or ''), 175)
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    MySQL.query.await(
+        'INSERT INTO `srp_music_profiles` (`citizenid`, `stage_name`, `primary_genre`, `bio`) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE `stage_name` = VALUES(`stage_name`), `primary_genre` = VALUES(`primary_genre`), `bio` = VALUES(`bio`)',
+        { cid, stageName, genre, bio }
+    )
+    return { ok = true, message = ('Saved artist profile "%s" (%s).'):format(stageName, genre) }
+end)
+
+lib.callback.register('srp_venues:createLabel', function(source, rawName, rawCutBps)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Music industry expansion disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okN, name = exports.srp_security:AssertString(rawName, 3, 44)
+    if not okN then return { ok = false, message = 'Label name must be 3–44 characters.' } end
+    local cutBps = math.floor(tonumber(rawCutBps) or 1500)
+    if cutBps < 0 or cutBps > 5000 then
+        return { ok = false, message = 'Default label cut must be 0–5000 bps (0%–50%).' }
+    end
+    local existing = MySQL.single.await('SELECT `id` FROM `srp_music_labels` WHERE LOWER(`name`) = LOWER(?)', { name })
+    if existing then return { ok = false, message = 'A record label with that name already exists.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local fee = SRPVenuesConfig.labelCreationFee or 5000
+    if not p.Functions.RemoveMoney('bank', fee, 'srp-music-label-create') then
+        return { ok = false, message = ('Need $%d bank to register a record label.'):format(fee) }
+    end
+    local ownerName = getCharName(p, source)
+    local id = MySQL.insert.await(
+        'INSERT INTO `srp_music_labels` (`name`, `owner_cid`, `owner_name`, `default_cut_bps`) VALUES (?, ?, ?, ?)',
+        { name, cid, ownerName, cutBps }
+    )
+    logTel('sink', 'music_label_register', fee, cid)
+    return { ok = true, labelId = id, message = ('Registered record label "%s" (%.1f%% default cut).'):format(name, cutBps / 100) }
+end)
+
+-- Register immutable collaborator royalty splits on a track (SUM of share_bps MUST equal 10000)
+lib.callback.register('srp_venues:setTrackSplits', function(source, rawTrackId, rawSplits)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Music industry expansion disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okId, tid = exports.srp_security:AssertPositiveInt(tonumber(rawTrackId))
+    if not okId or type(rawSplits) ~= 'table' or #rawSplits < 1 or #rawSplits > (SRPVenuesConfig.maxCollaboratorSplits or 5) then
+        return { ok = false, message = 'Provide 1–5 collaborator split entries.' }
+    end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+
+    local track = MySQL.single.await('SELECT `id`, `artist_cid`, `title` FROM `srp_music_tracks` WHERE `id` = ?', { tid })
+    if not track or track.artist_cid ~= cid then
+        return { ok = false, message = 'Only the track\'s primary artist can set royalty splits.' }
+    end
+    local existing = MySQL.query.await('SELECT `recipient_cid` FROM `srp_music_splits` WHERE `track_id` = ?', { tid }) or {}
+    if #existing > 0 then
+        return { ok = false, message = 'Royalty splits for this track are already locked and immutable.' }
+    end
+
+    local totalBps = 0
+    local seen = {}
+    local clean = {}
+    for i = 1, #rawSplits do
+        local entry = rawSplits[i]
+        if type(entry) ~= 'table' then return { ok = false, message = 'Malformed split entry.' } end
+        local okC, rcid = exports.srp_security:AssertString(entry.citizenid, 3, 50)
+        local okB, bps = exports.srp_security:AssertPositiveInt(tonumber(entry.share_bps), 10000)
+        if not okC or not okB then
+            return { ok = false, message = 'Each split requires a valid citizenid and share_bps (1–10000).' }
+        end
+        if seen[rcid] then
+            return { ok = false, message = 'Duplicate collaborator citizenid in split sheet.' }
+        end
+        seen[rcid] = true
+        totalBps = totalBps + bps
+        local role = exports.srp_security:SanitizeText(tostring(entry.role or 'collaborator'), 28)
+        clean[#clean + 1] = { citizenid = rcid, role = role ~= '' and role or 'collaborator', share_bps = bps }
+    end
+    if totalBps ~= 10000 then
+        return { ok = false, message = ('Royalty split basis points must equal exactly 10000 (100%%); got %d.'):format(totalBps) }
+    end
+
+    for i = 1, #clean do
+        MySQL.query.await(
+            'INSERT INTO `srp_music_splits` (`track_id`, `recipient_cid`, `role_label`, `share_bps`, `pending_payout`, `locked`) VALUES (?, ?, ?, ?, 0, 1)',
+            { tid, clean[i].citizenid, clean[i].role, clean[i].share_bps }
+        )
+    end
+    return { ok = true, count = #clean, message = ('Locked immutable royalty split sheet (%d recipients, 100.00%%) on "%s".'):format(#clean, track.title) }
+end)
+
+lib.callback.register('srp_venues:claimSplitRoyalties', function(source)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Music industry expansion disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:royalties') then return { ok = false, message = 'Slow down.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local rows = MySQL.query.await(
+        'SELECT `track_id`, `pending_payout` FROM `srp_music_splits` WHERE `recipient_cid` = ? AND `pending_payout` > 0',
+        { cid }
+    ) or {}
+    if #rows == 0 then return { ok = false, message = 'No pending collaborator split royalties.' } end
+    local total = 0
+    local taken = {}
+    for i = 1, #rows do
+        local tid = tonumber(rows[i].track_id)
+        local amt = math.floor(tonumber(rows[i].pending_payout) or 0)
+        if tid and amt > 0 then
+            local upd = MySQL.update.await(
+                'UPDATE `srp_music_splits` SET `pending_payout` = `pending_payout` - ? WHERE `track_id` = ? AND `recipient_cid` = ? AND `pending_payout` >= ?',
+                { amt, tid, cid, amt }
+            )
+            if (tonumber(upd) or 0) == 1 then
+                total = total + amt
+                taken[#taken + 1] = { track_id = tid, amt = amt }
+            end
+        end
+    end
+    if total <= 0 then return { ok = false, message = 'No pending collaborator split royalties.' } end
+    if p.Functions.AddMoney('bank', total, 'srp-music-split-claim') == false then
+        for i = 1, #taken do
+            MySQL.update.await(
+                'UPDATE `srp_music_splits` SET `pending_payout` = `pending_payout` + ? WHERE `track_id` = ? AND `recipient_cid` = ?',
+                { taken[i].amt, taken[i].track_id, cid }
+            )
+        end
+        return { ok = false, message = 'Bank deposit failed; split royalties preserved.' }
+    end
+    return { ok = true, amount = total, message = ('Claimed $%d in collaborator royalty splits!'):format(total) }
+end)
+
+lib.callback.register('srp_venues:getConcerts', function(source)
+    if not isMusicExtEnabled() then return { enabled = false, message = 'Concert ticketing is currently disabled.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid or nil
+    local rows = MySQL.query.await(
+        'SELECT `id`, `venue_id`, `title`, `host_cid`, `host_name`, `starts_at_label`, `ticket_price`, `capacity`, `tickets_sold`, `revenue_pending`, `status`, `stream_url` FROM `srp_music_concerts` WHERE `status` IN (?, ?) ORDER BY `id` DESC LIMIT 20',
+        { 'scheduled', 'live' }
+    ) or {}
+    return { enabled = true, viewerCid = cid, isPromoter = hasPromoterCert(source), concerts = rows }
+end)
+
+lib.callback.register('srp_venues:createConcert', function(source, rawVenueId, rawTitle, rawStartsAt, rawPrice, rawCap, rawUrl)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Concert ticketing is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okV, vid = exports.srp_security:AssertString(rawVenueId, 2, 32)
+    local venue = okV and venueById[vid] or nil
+    if not venue or not venue.djBooth then return { ok = false, message = 'Select a venue with a DJ / concert stage.' } end
+    local okT, title = exports.srp_security:AssertString(rawTitle, 3, 60)
+    local okS, startsAt = exports.srp_security:AssertString(rawStartsAt, 3, 44)
+    if not okT or not okS then return { ok = false, message = 'Enter a valid title and showtime.' } end
+    local price = math.floor(tonumber(rawPrice) or 0)
+    if price < 0 or price > (SRPVenuesConfig.maxTicketPrice or 1000) then
+        return { ok = false, message = ('Ticket price must be $0–$%d.'):format(SRPVenuesConfig.maxTicketPrice or 1000) }
+    end
+    local maxCap = hasPromoterCert(source) and (SRPVenuesConfig.promoterConcertCapacity or 200) or (SRPVenuesConfig.maxConcertCapacity or 100)
+    local cap = math.max(5, math.min(maxCap, math.floor(tonumber(rawCap) or 40)))
+    local url = nil
+    if type(rawUrl) == 'string' and rawUrl ~= '' then
+        if not isSafeAudioUrl(rawUrl) then return { ok = false, message = 'Concert stream URL must be a valid https:// link.' } end
+        url = rawUrl
+    end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    local id = MySQL.insert.await(
+        'INSERT INTO `srp_music_concerts` (`venue_id`, `title`, `host_cid`, `host_name`, `starts_at_label`, `ticket_price`, `capacity`, `tickets_sold`, `revenue_pending`, `status`, `stream_url`) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)',
+        { vid, title, cid, getCharName(p, source), startsAt, price, cap, 'scheduled', url }
+    )
+    return { ok = true, concertId = id, capacity = cap, message = ('Posted concert "%s" at %s ($%d, cap %d).'):format(title, venue.label, price, cap) }
+end)
+
+lib.callback.register('srp_venues:setConcertState', function(source, rawConcertId, nextState)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Concert ticketing disabled.' } end
+    local okId, cidNum = exports.srp_security:AssertPositiveInt(tonumber(rawConcertId))
+    if not okId or (nextState ~= 'live' and nextState ~= 'ended') then return { ok = false, message = 'Invalid state.' } end
+    local row = MySQL.single.await('SELECT `id`, `venue_id`, `title`, `host_cid`, `host_name`, `stream_url`, `status` FROM `srp_music_concerts` WHERE `id` = ?', { cidNum })
+    if not row then return { ok = false, message = 'Concert not found.' } end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if row.host_cid ~= cid and not exports.srp_security:AssertAdmin(source, 'admin') then
+        return { ok = false, message = 'Only the concert host or an admin can change show state.' }
+    end
+    MySQL.update.await('UPDATE `srp_music_concerts` SET `status` = ? WHERE `id` = ?', { nextState, cidNum })
+    local venue = venueById[row.venue_id]
+    if venue and venue.djBooth then
+        if nextState == 'live' and row.stream_url and isSafeAudioUrl(row.stream_url) then
+            local state = {
+                boothId = 'srp_dj_' .. row.venue_id,
+                venueLabel = venue.label,
+                url = row.stream_url,
+                volume = SRPVenuesConfig.djDefaultVolume or 0.35,
+                range = math.min(60.0, (venue.djBooth.soundRange or 32.0) + 12.0),
+                coords = { x = venue.djBooth.coords.x, y = venue.djBooth.coords.y, z = venue.djBooth.coords.z },
+                djName = row.host_name,
+            }
+            activeDj[row.venue_id] = state
+            TriggerClientEvent('srp_venues:client:djSync', -1, row.venue_id, state)
+        elseif nextState == 'ended' then
+            activeDj[row.venue_id] = nil
+            TriggerClientEvent('srp_venues:client:djSync', -1, row.venue_id, nil)
+        end
+    end
+    return { ok = true, status = nextState, message = ('Concert "%s" is now %s.'):format(row.title, nextState) }
+end)
+
+lib.callback.register('srp_venues:buyConcertTicket', function(source, rawConcertId)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Concert ticketing disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okId, concertId = exports.srp_security:AssertPositiveInt(tonumber(rawConcertId))
+    if not okId then return { ok = false, message = 'Invalid concert.' } end
+    local row = MySQL.single.await('SELECT `id`, `title`, `host_cid`, `ticket_price`, `capacity`, `tickets_sold`, `status` FROM `srp_music_concerts` WHERE `id` = ?', { concertId })
+    if not row or (row.status ~= 'scheduled' and row.status ~= 'live') then
+        return { ok = false, message = 'Ticket sales are closed for this concert.' }
+    end
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not cid then return { ok = false, message = 'Character not loaded.' } end
+    if row.host_cid == cid then return { ok = false, message = 'Hosts cannot purchase their own tickets.' } end
+
+    local reserved = MySQL.update.await(
+        'UPDATE `srp_music_concerts` SET `tickets_sold` = `tickets_sold` + 1 WHERE `id` = ? AND `tickets_sold` < `capacity` AND `status` IN (?, ?)',
+        { concertId, 'scheduled', 'live' }
+    )
+    if (tonumber(reserved) or 0) ~= 1 then
+        return { ok = false, message = 'This concert is sold out.' }
+    end
+    local price = math.floor(tonumber(row.ticket_price) or 0)
+    if price > 0 then
+        local paid = p.Functions.RemoveMoney('bank', price, 'srp-concert-ticket-' .. concertId)
+            or p.Functions.RemoveMoney('cash', price, 'srp-concert-ticket-' .. concertId)
+        if not paid then
+            MySQL.update.await('UPDATE `srp_music_concerts` SET `tickets_sold` = `tickets_sold` - 1 WHERE `id` = ? AND `tickets_sold` > 0', { concertId })
+            return { ok = false, message = ('Need $%d for a ticket.'):format(price) }
+        end
+        MySQL.update.await('UPDATE `srp_music_concerts` SET `revenue_pending` = `revenue_pending` + ? WHERE `id` = ?', { price, concertId })
+    end
+    ticketSeq = ticketSeq + 1
+    local code = ('SRP-C%d-%d-%d'):format(concertId, ticketSeq, math.random(1000, 9999))
+    MySQL.insert.await(
+        'INSERT INTO `srp_music_tickets` (`ticket_code`, `concert_id`, `buyer_cid`, `buyer_name`, `redeemed`) VALUES (?, ?, ?, ?, 0)',
+        { code, concertId, cid, getCharName(p, source) }
+    )
+    return { ok = true, ticketCode = code, message = ('Ticket issued for "%s": %s'):format(row.title, code) }
+end)
+
+lib.callback.register('srp_venues:redeemConcertTicket', function(source, rawConcertId, rawCode)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Concert ticketing disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'venues:music_ext') then return { ok = false, message = 'Slow down.' } end
+    local okId, concertId = exports.srp_security:AssertPositiveInt(tonumber(rawConcertId))
+    local okC, code = exports.srp_security:AssertString(rawCode, 6, 48)
+    if not okId or not okC then return { ok = false, message = 'Invalid concert or ticket code.' } end
+    local concert = MySQL.single.await('SELECT `host_cid` FROM `srp_music_concerts` WHERE `id` = ?', { concertId })
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not concert or (concert.host_cid ~= cid and not exports.srp_security:AssertAdmin(source, 'admin')) then
+        return { ok = false, message = 'Only the concert host or an admin can scan tickets.' }
+    end
+    local updated = MySQL.update.await(
+        'UPDATE `srp_music_tickets` SET `redeemed` = 1, `redeemed_at` = CURRENT_TIMESTAMP WHERE `ticket_code` = ? AND `concert_id` = ? AND `redeemed` = 0',
+        { code, concertId }
+    )
+    if (tonumber(updated) or 0) ~= 1 then
+        return { ok = false, message = 'Ticket invalid or already redeemed.' }
+    end
+    return { ok = true, message = ('Ticket %s validated and checked in!'):format(code) }
+end)
+
+lib.callback.register('srp_venues:claimConcertRevenue', function(source, rawConcertId)
+    if not isMusicExtEnabled() then return { ok = false, message = 'Concert ticketing disabled.' } end
+    local okId, concertId = exports.srp_security:AssertPositiveInt(tonumber(rawConcertId))
+    if not okId then return { ok = false, message = 'Invalid concert.' } end
+    local row = MySQL.single.await('SELECT `host_cid`, `revenue_pending`, `title` FROM `srp_music_concerts` WHERE `id` = ?', { concertId })
+    local p = exports.qbx_core:GetPlayer(source)
+    local cid = p and p.PlayerData and p.PlayerData.citizenid
+    if not row or row.host_cid ~= cid then return { ok = false, message = 'Only the host can claim box-office revenue.' } end
+    local amt = math.floor(tonumber(row.revenue_pending) or 0)
+    if amt <= 0 then return { ok = false, message = 'No pending box-office revenue.' } end
+    local upd = MySQL.update.await(
+        'UPDATE `srp_music_concerts` SET `revenue_pending` = `revenue_pending` - ? WHERE `id` = ? AND `host_cid` = ? AND `revenue_pending` >= ?',
+        { amt, concertId, cid, amt }
+    )
+    if (tonumber(upd) or 0) ~= 1 then return { ok = false, message = 'Revenue already claimed.' } end
+    if p.Functions.AddMoney('bank', amt, 'srp-concert-boxoffice-' .. concertId) == false then
+        MySQL.update.await('UPDATE `srp_music_concerts` SET `revenue_pending` = `revenue_pending` + ? WHERE `id` = ?', { amt, concertId })
+        return { ok = false, message = 'Bank deposit failed; box-office balance preserved.' }
+    end
+    return { ok = true, amount = amt, message = ('Collected $%d ticket revenue from "%s"!'):format(amt, row.title) }
 end)

@@ -44,6 +44,20 @@ set mysql_slow_query_warning 200
 setr srp_economy_profile "balanced_community"
 set srp_security_enforce "true"
 
+# Ultimate City Expansion feature flags (ALL default to "false" — flip in staging only after verification)
+# setr srp_flag_cityPulseEnabled "false"
+# setr srp_flag_scheduledEventsEnabled "false"
+# setr srp_flag_civilianExpansionEnabled "false"
+# setr srp_flag_commerceSupplyChainEnabled "false"
+# setr srp_flag_explorationEnabled "false"
+# setr srp_flag_musicIndustryExpansionEnabled "false"
+# setr srp_flag_competitiveTournamentsEnabled "false"
+# Keep paidTournamentsEnabled "false" — client NUI minigames cannot prevent bot-crafted inputs:
+# setr srp_flag_paidTournamentsEnabled "false"
+# setr srp_flag_underworldExpansionEnabled "false"
+# setr srp_flag_civicOpportunitiesEnabled "false"
+# setr srp_flag_motorsportLeaguesEnabled "false"
+
 # NPWD 3.16.0 framework binding
 set npwd:framework "qbx"
 
@@ -82,5 +96,10 @@ set npwd:framework "qbx"
 # ensure srp_underworld
 # ensure srp_doj
 # ensure srp_families
+# Optional Ultimate City Expansion modules (disabled by default via srp_flag_* flags above):
+# ensure srp_city_pulse
+# ensure srp_commerce
+# ensure srp_exploration
+# ensure srp_motorsports
 # exec permissions.cfg
 # exec misc.cfg

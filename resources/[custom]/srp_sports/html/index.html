@@ -193,16 +193,19 @@
     });
   }
 
-  function finishMatch(finalScore, summary) {
+  function finishMatch(finalScore, summary, proof) {
     if (submitted || !activeSport) return;
     submitted = true;
     const clean = Math.max(0, Math.round(finalScore));
     bannerEl.style.display = 'block';
-    bannerEl.textContent = 'Final: ' + clean + ' ' + scoreUnit + (summary ? ' (' + summary + ')' : '') + ' — Saved!';
+    bannerEl.textContent = 'Final: ' + clean + ' ' + scoreUnit + (summary ? ' (' + summary + ')' : '') + ' — Submitting...';
     if (clean > 0) {
-      postNui('submitScore', { sportId: activeSport, score: clean, summary: summary || '' }).then(function (res) {
+      postNui('submitScore', { sportId: activeSport, score: clean, summary: summary || '', proof: proof || null }).then(function (res) {
         if (res && Array.isArray(res.leaderboard)) renderBoard(res.leaderboard);
+        bannerEl.textContent = 'Final: ' + clean + ' ' + scoreUnit + (summary ? ' (' + summary + ')' : '') + (res && res.ok ? ' — Recorded!' : ' — Not recorded.');
       });
+    } else {
+      bannerEl.textContent = 'Final: 0 ' + scoreUnit;
     }
   }
 
@@ -301,9 +304,9 @@
           } else if (state.ballInFrame === 2) {
             if (state.standing === 0) { state.standing = 10; state.tenthExtra = true; statusEl.textContent = '10th Frame bonus ball!'; }
             if (state.tenthExtra) { state.ballInFrame = 3; }
-            else { state.done = true; finishMatch(sc, '10 frames'); }
+            else { state.done = true; finishMatch(sc, '10 frames', { rolls: state.rolls.slice() }); }
           } else {
-            state.done = true; finishMatch(sc, '10 frames');
+            state.done = true; finishMatch(sc, '10 frames', { rolls: state.rolls.slice() });
           }
         }
         state.phase = 'aim';
@@ -490,7 +493,7 @@
     actionBtn.textContent = 'Swing Club (SPACE)';
     const pars = [3, 4, 3, 5, 4, 3, 4, 5, 4];
     state = {
-      pars: pars, hole: 0, stroke: 0, dist: 165, wind: Math.round((Math.random() - 0.5) * 12),
+      pars: pars, hole: 0, stroke: 0, holeStrokes: [], dist: 165, wind: Math.round((Math.random() - 0.5) * 12),
       points: 0, totalStrokes: 0, phase: 'power', power: 0.2, pDir: 1, acc: 0, aDir: 1, done: false
     };
     state.dist = pars[0] * 55;
@@ -513,12 +516,13 @@
         const diff = state.stroke - par;
         const stableford = Math.max(0, Math.min(6, 2 - diff));
         state.points += stableford;
+        state.holeStrokes.push(state.stroke);
         const label = diff <= -2 ? 'EAGLE!' : diff === -1 ? 'BIRDIE!' : diff === 0 ? 'PAR' : diff === 1 ? 'BOGEY' : '+' + diff;
         state.hole++;
         if (state.hole >= 9) {
           state.done = true;
           statusEl.textContent = 'Finished Hole 9 (' + label + ')!';
-          finishMatch(state.points, state.totalStrokes + ' strokes');
+          finishMatch(state.points, state.totalStrokes + ' strokes', { strokes: state.holeStrokes.slice() });
         } else {
           state.stroke = 0;
           state.dist = state.pars[state.hole] * 55 + Math.floor(Math.random() * 25);

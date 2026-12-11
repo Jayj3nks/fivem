@@ -45,6 +45,18 @@ SRPSecurityConfig = {
         ['families:action'] = { maxHits = 8, windowMs = 15000 },
         ['civic:action'] = { maxHits = 8, windowMs = 15000 },
         ['economy:payout'] = { maxHits = 4, windowMs = 10000 },
+        -- Ultimate City Expansion presets (total stays well under maxActionKeysPerPlayer = 64)
+        ['citypulse:get'] = { maxHits = 6, windowMs = 10000 },
+        ['leisure:calendar'] = { maxHits = 8, windowMs = 15000 },
+        ['activities:challenge'] = { maxHits = 8, windowMs = 15000 },
+        ['commerce:action'] = { maxHits = 10, windowMs = 15000 },
+        ['commerce:freight'] = { maxHits = 8, windowMs = 15000 },
+        ['exploration:action'] = { maxHits = 8, windowMs = 15000 },
+        ['venues:music_ext'] = { maxHits = 8, windowMs = 15000 },
+        ['sports:tourney'] = { maxHits = 8, windowMs = 15000 },
+        ['underworld:contract'] = { maxHits = 6, windowMs = 20000 },
+        ['civic:cert'] = { maxHits = 8, windowMs = 15000 },
+        ['motorsports:action'] = { maxHits = 8, windowMs = 15000 },
     },
 
     -- Hard cap on distinct rate-limit bucket keys tracked per connected source

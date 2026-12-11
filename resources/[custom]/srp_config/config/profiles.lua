@@ -23,6 +23,18 @@ SRPProfiles = {
         musicIndustry = true,          -- Recording studios, track catalog, royalty charts (toggle via ConVar)
         civicReputation = true,        -- Positive civic actions + subtle capped Good Samaritan rebates (srp_civic_rep)
         telemetryEnabled = true,       -- srp_telemetry faucet/sink & retention logging
+        -- Ultimate City Expansion flags (ALL disabled by default until staged gameplay verification passes)
+        cityPulseEnabled = false,             -- Workstream J: srp_city_pulse unified read-only activity discovery
+        scheduledEventsEnabled = false,       -- Workstream K: srp_leisure unified calendar, City Cup & safe drills
+        civilianExpansionEnabled = false,     -- Workstream C: srp_activities daily/weekly challenges & gear milestones
+        commerceSupplyChainEnabled = false,   -- Workstreams B+D: srp_commerce player business supply chain & freight
+        explorationEnabled = false,           -- Workstream E: srp_exploration salvage, clue trails, metal detecting & codex
+        musicIndustryExpansionEnabled = false,-- Workstream F: srp_venues profiles, labels, immutable royalty splits & concerts
+        competitiveTournamentsEnabled = false,-- Workstream G: srp_sports friendly (free $0) bound-session tournaments
+        paidTournamentsEnabled = false,       -- Workstream G: financial buy-in tournaments (keep OFF; see trust-boundary audit)
+        underworldExpansionEnabled = false,   -- Workstream H: srp_underworld 3-stage co-op contracts & gang objectives
+        civicOpportunitiesEnabled = false,    -- Workstream L: srp_civic_rep earned certifications & rotating offers
+        motorsportLeaguesEnabled = false,     -- Workstream A: srp_motorsports clubs, sponsorships & timed trials
     },
 
     profiles = {
