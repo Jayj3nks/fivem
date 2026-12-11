@@ -156,6 +156,18 @@ local function openEventsMenu()
                             end,
                         },
                     }
+                    if ev.category == 'city_cup' and SRPLeisureConfig.cityCupTemplate then
+                        for _, stg in ipairs(SRPLeisureConfig.cityCupTemplate.stages or {}) do
+                            sub[#sub + 1] = {
+                                title = 'GPS -> ' .. stg.label,
+                                icon = 'flag-checkered',
+                                onSelect = function()
+                                    SetNewWaypoint(stg.coords.x + 0.0, stg.coords.y + 0.0)
+                                    lib.notify({ title = 'City Cup Stage', description = stg.label, type = 'inform' })
+                                end,
+                            }
+                        end
+                    end
                     if ev.hostCid == data.viewerCid or data.isAdmin then
                         sub[#sub + 1] = {
                             title = 'End Event & Clear Blip',
@@ -204,6 +216,28 @@ CreateThread(function()
 
     local data = lib.callback.await('srp_leisure:getEvents', false)
     if data and data.events then rebuildEventBlips(data.events) end
+
+    -- Physical Community Event Board interaction kiosk at Legion Square Plaza (zero polling loops)
+    local bkid = exports.ox_target:addSphereZone({
+        coords = vec3(198.4, -935.2, 30.7),
+        radius = 2.6,
+        options = {
+            { name = 'srp_plaza_events', icon = 'fa-solid fa-bullhorn', label = 'Community Events & Car Meets', onSelect = openEventsMenu },
+            {
+                name = 'srp_plaza_calendar',
+                icon = 'fa-solid fa-calendar-days',
+                label = 'Upcoming City Calendar & City Cup',
+                canInteract = function()
+                    local ok, on = pcall(function()
+                        return exports.srp_config and exports.srp_config:GetFeatureFlag(SRPLeisureConfig.scheduledEventsFlag or 'scheduledEventsEnabled')
+                    end)
+                    return ok and on == true
+                end,
+                onSelect = function() ExecuteCommand(SRPLeisureConfig.calendarCommand or 'calendar') end,
+            },
+        },
+    })
+    if bkid then arcadeZones[#arcadeZones + 1] = bkid end
 end)
 
 local function openSeasonalMenu()
@@ -345,6 +379,18 @@ local function openCalendarMenu()
                             end,
                         },
                     }
+                    if ev.category == 'city_cup' and SRPLeisureConfig.cityCupTemplate then
+                        for _, stg in ipairs(SRPLeisureConfig.cityCupTemplate.stages or {}) do
+                            sub[#sub + 1] = {
+                                title = 'GPS -> ' .. stg.label,
+                                icon = 'flag-checkered',
+                                onSelect = function()
+                                    SetNewWaypoint(stg.coords.x + 0.0, stg.coords.y + 0.0)
+                                    lib.notify({ title = 'City Cup Stage', description = stg.label, type = 'inform' })
+                                end,
+                            }
+                        end
+                    end
                     if data.isAdmin and ev.status == 'scheduled' then
                         sub[#sub + 1] = {
                             title = 'Admin: Launch Live Now',

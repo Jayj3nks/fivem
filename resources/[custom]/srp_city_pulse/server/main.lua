@@ -83,6 +83,35 @@ local function getNextSkillGoal(src)
     return best
 end
 
+local function getScheduledEventCount()
+    if not isResourceRunning('srp_leisure') or not checkFlag('scheduledEventsEnabled') then
+        return 0
+    end
+    if exports.srp_leisure and exports.srp_leisure.GetScheduledEventCount ~= nil then
+        local ok, count = pcall(function()
+            return exports.srp_leisure:GetScheduledEventCount()
+        end)
+        if ok and type(count) == 'number' and count >= 0 then
+            return math.floor(count)
+        end
+    end
+    return 0
+end
+
+local function makeEquipmentChecker(src)
+    if not isResourceRunning('ox_inventory') then return nil end
+    local cache = {}
+    return function(itemName)
+        if cache[itemName] ~= nil then return cache[itemName] end
+        local ok, cnt = pcall(function()
+            return exports.ox_inventory:Search(src, 'count', itemName)
+        end)
+        local owned = ok and (tonumber(cnt) or 0) >= 1
+        cache[itemName] = owned
+        return owned
+    end
+end
+
 lib.callback.register('srp_city_pulse:get', function(source, includeAll)
     if not source or source <= 0 then
         return { enabled = false }
@@ -106,16 +135,18 @@ lib.callback.register('srp_city_pulse:get', function(source, includeAll)
     local activePlayers = countLoadedCharacters()
     local rotSec = math.max(60, tonumber(SRPCityPulseConfig.rotationSeconds) or 1800)
     local slot = math.floor(os.time() / rotSec)
-    local highlights = SRPCityPulseSelect(slot, activePlayers, isResourceRunning, checkFlag)
+    local hasItemFn = makeEquipmentChecker(source)
+    local highlights = SRPCityPulseSelect(slot, activePlayers, isResourceRunning, checkFlag, hasItemFn)
 
     return {
         enabled = true,
         slot = slot,
         activePlayers = activePlayers,
         activeEvents = getActiveEventCount(),
+        scheduledEvents = getScheduledEventCount(),
         nextSkillGoal = getNextSkillGoal(source),
         activities = highlights,
-        allEligible = includeAll == true and SRPCityPulseListEligible(activePlayers, isResourceRunning, checkFlag) or nil,
+        allEligible = includeAll == true and SRPCityPulseListEligible(activePlayers, isResourceRunning, checkFlag, hasItemFn) or nil,
         note = 'Counts reflect live loaded characters and active events only.',
     }
 end)

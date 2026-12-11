@@ -836,3 +836,11 @@ exports('GetActiveEventCount', function()
     for _ in pairs(activeEvents) do n = n + 1 end
     return n
 end)
+exports('GetScheduledEventCount', function()
+    if not isCalendarEnabled() then return 0 end
+    local rows = MySQL.query.await(
+        'SELECT `id` FROM `srp_scheduled_events` WHERE `status` = ?',
+        { 'scheduled' }
+    ) or {}
+    return #rows
+end)
