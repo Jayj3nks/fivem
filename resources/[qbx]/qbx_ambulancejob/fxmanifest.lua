@@ -17,11 +17,11 @@ dependencies {
 shared_scripts {
 	'@ox_lib/init.lua',
 	'@qbx_core/modules/lib.lua',
+	'@qbx_medical/shared/main.lua',
 }
 
 client_scripts {
 	'@qbx_core/modules/playerdata.lua',
-	'@qbx_medical/shared/main.lua',
 	'client/*.lua',
 }
 

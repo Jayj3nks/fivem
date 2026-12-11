@@ -52,12 +52,14 @@ handleRequestingEms = function()
     if doctorCount == 0 and sharedConfig.aiEms and sharedConfig.aiEms.enabled then
         if not EmsNotified then
             qbx.drawText2d({ text = ('PRESS [~r~G~s~] TO CALL AI EMS ($~g~%d~s~)'):format(sharedConfig.aiEms.cost), coords = vec2(1.0, 1.40), scale = 0.6 })
-            if not requestingAiEms and IsControlJustPressed(0, 47) then
+            if not requestingAiEms and IsControlPressed(0, 47) then
                 requestingAiEms = true
                 CreateThread(function()
                     local res = lib.callback.await('qbx_ambulancejob:server:requestAiEms', false)
                     if res and res.ok then
                         EmsNotified = true
+                    else
+                        Wait(1500)
                     end
                     requestingAiEms = false
                 end)

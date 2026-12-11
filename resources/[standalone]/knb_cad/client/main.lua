@@ -213,7 +213,11 @@ end)
 ------------------------------------------------------------------ Civilian call commands
 function Cad.publicCall(kind, anon, msg)
     if not msg or msg == '' then
-        return lib.notify({ description = L('client.usage_call', kind .. (anon and 'a' or '')), type = 'error' })
+        if kind == '911' and not anon and LocalPlayer.state.isDead then
+            msg = 'Medical emergency - person down'
+        else
+            return lib.notify({ description = L('client.usage_call', kind .. (anon and 'a' or '')), type = 'error' })
+        end
     end
     local loc = Cad.location()
     local r = lib.callback.await('cad:publicCall', false,

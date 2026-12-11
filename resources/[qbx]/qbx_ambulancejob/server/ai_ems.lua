@@ -1,6 +1,7 @@
 local serverConfig = require 'config.server'
 local sharedConfig = require 'config.shared'
 local deathStateCfg = require('@qbx_medical.config.shared').deathState
+local deathStateBag = DEATH_STATE_STATE_BAG or 'qbx_medical:deathState'
 local aiCfg = sharedConfig.aiEms
 
 ---@type table<number, { token: string, readyAt: number, startedAt: number, origin: vector3, bucket: number }>
@@ -10,8 +11,13 @@ local lastCompletedAt = {}
 local tokenSeq = 0
 
 local function isDowned(src)
-    local state = Player(src).state[DEATH_STATE_STATE_BAG]
-    return state == deathStateCfg.LAST_STAND or state == deathStateCfg.DEAD
+    local state = Player(src).state[deathStateBag]
+    if state == deathStateCfg.LAST_STAND or state == deathStateCfg.DEAD then
+        return true
+    end
+    local player = exports.qbx_core:GetPlayer(src)
+    local meta = player and player.PlayerData and player.PlayerData.metadata
+    return meta ~= nil and (meta.inlaststand == true or meta.isdead == true)
 end
 
 local function cancelDispatch(src, notifyClient)
@@ -176,8 +182,8 @@ AddEventHandler('knb_cad:server:publicCall', function(src, kind)
     TryDispatchAiEms(src, true)
 end)
 
-AddStateBagChangeHandler(DEATH_STATE_STATE_BAG, nil, function(bagName, _, value)
-    if value ~= deathStateCfg.ALIVE then return end
+AddStateBagChangeHandler(deathStateBag, nil, function(bagName, _, value)
+    if value ~= deathStateCfg.ALIVE or type(bagName) ~= 'string' then return end
     local src = GetPlayerFromStateBagName(bagName)
     if src and src > 0 and activeDispatches[src] then
         cancelDispatch(src, true)
@@ -193,3 +199,5 @@ AddEventHandler('playerDropped', function()
     activeDispatches[source] = nil
     lastCompletedAt[source] = nil
 end)
+
+lib.print.info(('AI EMS fallback ready (enabled=%s, cost=$%d, bag=%s)'):format(tostring(aiCfg and aiCfg.enabled == true), aiCfg and aiCfg.cost or 0, deathStateBag))

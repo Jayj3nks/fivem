@@ -270,8 +270,10 @@ RegisterNetEvent('qbx_ambulancejob:client:dispatchAiEms', function(token)
         Wait(500)
 
         exports.qbx_core:Notify('Paramedic is treating your wounds...', 'inform')
-        if lib.requestAnimDict(HealAnimDict, 5000) then
-            TaskPlayAnim(activePed, HealAnimDict, HealAnim, 8.0, -8.0, -1, 1, 0, false, false, false)
+        local animDict = HealAnimDict or 'mini@cpr@char_a@cpr_str'
+        local animClip = HealAnim or 'cpr_pumpchest'
+        if lib.requestAnimDict(animDict, 5000) then
+            TaskPlayAnim(activePed, animDict, animClip, 8.0, -8.0, -1, 1, 0, false, false, false)
         end
 
         local treatEnd = GetGameTimer() + aiCfg.treatDurationMs
