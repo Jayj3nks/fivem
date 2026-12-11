@@ -48,5 +48,56 @@ RegisterCommand(SRPCivicRepConfig.commendCommand, function()
     lib.notify({ title = 'Commendation', description = res and res.message or 'Done', type = res and res.ok and 'success' or 'error' })
 end, false)
 
+local function openCertsMenu()
+    local data = lib.callback.await('srp_civic_rep:getOpportunities', false)
+    if not data or not data.enabled then
+        lib.notify({ title = 'Certifications', description = (data and data.message) or 'Currently disabled.', type = 'inform' })
+        return
+    end
+    local options = {
+        {
+            title = ('Standing: %d pts | Distinct Activities: %d'):format(data.points or 0, data.distinctActions or 0),
+            description = 'Certifications require varied verified community contributions (anti-farming).',
+            icon = 'shield-check',
+            readOnly = true,
+        },
+    }
+    for i = 1, #(data.certs or {}) do
+        local c = data.certs[i]
+        local tag = c.owned and '[CERTIFIED] ' or (c.eligible and '[ELIGIBLE] ' or '[LOCKED] ')
+        options[#options + 1] = {
+            title = ('%s%s ($%d fee)'):format(tag, c.label, c.fee or 0),
+            description = ('%s (Req: %d pts, %d activity types)'):format(c.description, c.minPoints, c.minDistinctActions),
+            icon = c.owned and 'certificate' or 'graduation-cap',
+            iconColor = c.owned and '#40c057' or (c.eligible and '#fab005' or nil),
+            readOnly = not c.eligible,
+            onSelect = c.eligible and function()
+                local r = lib.callback.await('srp_civic_rep:earnCertification', false, c.id)
+                lib.notify({ title = 'Certifications', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                openCertsMenu()
+            end or nil,
+        }
+    end
+    for i = 1, #(data.offers or {}) do
+        local o = data.offers[i]
+        local tag = o.claimed and '[CLAIMED] ' or (o.eligible and '[CLAIM] ' or '[LOCKED] ')
+        options[#options + 1] = {
+            title = ('%sGrant: %s ($%d)'):format(tag, o.label, o.rewardBank or 0),
+            description = ('Weekly grant | Req: %s + %d pts'):format(o.requiredCert, o.minPoints),
+            icon = 'briefcase',
+            readOnly = not o.eligible,
+            onSelect = o.eligible and function()
+                local r = lib.callback.await('srp_civic_rep:claimOffer', false, o.id)
+                lib.notify({ title = 'Career Grant', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                openCertsMenu()
+            end or nil,
+        }
+    end
+    lib.registerContext({ id = 'srp_civic_certs_menu', title = 'Civic Certifications & Grants', options = options })
+    lib.showContext('srp_civic_certs_menu')
+end
+
+RegisterCommand(SRPCivicRepConfig.certsCommand or 'certs', openCertsMenu, false)
 TriggerEvent('chat:addSuggestion', '/' .. SRPCivicRepConfig.command, 'View your Los Santos civic reputation standing')
 TriggerEvent('chat:addSuggestion', '/' .. SRPCivicRepConfig.commendCommand, 'Staff only: commend a player for positive RP')
+TriggerEvent('chat:addSuggestion', '/' .. (SRPCivicRepConfig.certsCommand or 'certs'), 'View & earn civic certifications and weekly career grants')
