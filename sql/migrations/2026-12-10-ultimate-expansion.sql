@@ -56,9 +56,14 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_businesses` (
     `owner_cid` VARCHAR(50) NULL,
     `owner_name` VARCHAR(80) NULL,
     `balance` INT NOT NULL DEFAULT 0,
+    `tagline` VARCHAR(96) NULL,
+    `reputation` INT UNSIGNED NOT NULL DEFAULT 0,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`business_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `tagline` VARCHAR(96) NULL;
+ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `reputation` INT UNSIGNED NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_employees` (
     `business_id` VARCHAR(32) NOT NULL,
@@ -102,11 +107,14 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_ledger` (
     `business_id` VARCHAR(32) NOT NULL,
     `entry_type` VARCHAR(24) NOT NULL,
     `amount` INT NOT NULL,
+    `treasury_mode` VARCHAR(16) NOT NULL DEFAULT 'internal',
     `actor_cid` VARCHAR(50) NOT NULL,
     `note` VARCHAR(160) NOT NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `srp_commerce_ledger` ADD COLUMN IF NOT EXISTS `treasury_mode` VARCHAR(16) NOT NULL DEFAULT 'internal';
 
 CREATE INDEX IF NOT EXISTS `idx_srp_ledger_biz` ON `srp_commerce_ledger` (`business_id`, `id`);
 
@@ -115,13 +123,29 @@ CREATE TABLE IF NOT EXISTS `srp_commerce_tx_journal` (
     `tx_kind` VARCHAR(32) NOT NULL,
     `citizenid` VARCHAR(50) NOT NULL,
     `amount` INT NOT NULL DEFAULT 0,
-    `status` VARCHAR(16) NOT NULL DEFAULT 'pending',
+    `status` VARCHAR(24) NOT NULL DEFAULT 'pending',
     `payload_json` TEXT NULL,
     `note` VARCHAR(200) NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`idempotency_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `srp_commerce_pending_refunds` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `idempotency_key` VARCHAR(96) NOT NULL,
+    `citizenid` VARCHAR(50) NOT NULL,
+    `account` VARCHAR(16) NOT NULL DEFAULT 'bank',
+    `amount` INT UNSIGNED NOT NULL,
+    `reason` VARCHAR(120) NOT NULL,
+    `status` VARCHAR(16) NOT NULL DEFAULT 'pending',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `claimed_at` TIMESTAMP NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_srp_comm_refund_key` (`idempotency_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE INDEX IF NOT EXISTS `idx_srp_comm_refund_cid` ON `srp_commerce_pending_refunds` (`citizenid`, `status`);
 
 CREATE TABLE IF NOT EXISTS `srp_commerce_drivers` (
     `citizenid` VARCHAR(50) NOT NULL,
