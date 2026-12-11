@@ -55,12 +55,13 @@ exports('KillPlayer', OnDeath)
 
 local function respawn()
     local success = lib.callback.await('qbx_medical:server:respawn')
-    if not success then return end
+    if not success then return false end
     if QBX.PlayerData.metadata.ishandcuffed then
         TriggerEvent('police:client:GetCuffed', -1)
     end
     TriggerEvent('police:client:DeEscort')
     plyState.invBusy = false
+    return true
 end
 
 ---Allow player to respawn
@@ -68,10 +69,9 @@ function CheckForRespawn()
     RespawnHoldTime = 5
     while DeathState == sharedConfig.deathState.DEAD do
         if IsControlPressed(0, 38) and RespawnHoldTime <= 1 and allowRespawn then
-            respawn()
-            return
-        end
-        if IsControlPressed(0, 38) then
+            if respawn() then return end
+            RespawnHoldTime = 5
+        elseif IsControlPressed(0, 38) then
             RespawnHoldTime -= 1
         end
         if IsControlReleased(0, 38) then
@@ -82,8 +82,8 @@ function CheckForRespawn()
         end
         DeathTime -= 1
         if DeathTime <= 0 and allowRespawn then
-            respawn()
-            return
+            if respawn() then return end
+            DeathTime = 5
         end
         Wait(1000)
     end

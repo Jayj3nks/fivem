@@ -32,7 +32,8 @@ set sv_requestParanoia 1
 set sv_filterRequestControl 2
 set sv_enableNetworkedSounds false
 set sv_enablePhoneCalls false
-set sv_stateBagStrictMode true
+# Keep false: 43 upstream client state:set(..., true) calls (qbx_medical deathState/bleed/injuries, pma-voice, qbx_core, scully_emotemenu, xt-prison) are silently dropped on the server under strict mode (default false still limits writes to a player's own bag and owned entities)
+set sv_stateBagStrictMode false
 set sv_protectServerEntities true
 set sv_enableNetworkedScriptEntityStates false
 

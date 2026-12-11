@@ -57,7 +57,8 @@ set sv_requestParanoia 3
 set sv_filterRequestControl 4
 set sv_enableNetworkedSounds false
 set sv_enablePhoneCalls false
-set sv_stateBagStrictMode true
+# Keep false: upstream Qbox/qbx_medical/pma-voice/scully_emotemenu/xt-prison rely on player/owner-scoped client state:set(..., true)
+set sv_stateBagStrictMode false
 set sv_protectServerEntities true
 set sv_enableNetworkedScriptEntityStates false
 set mysql_slow_query_warning 200
