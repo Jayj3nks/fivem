@@ -201,7 +201,7 @@ return {
         },
     },
     scamChance = 25,
-    policeCallChance = 15,
+    policeCallChance = 35,
     useMarkedBills = false,
     deliveryRepGain = 1,
     deliveryRepLoss = 1,

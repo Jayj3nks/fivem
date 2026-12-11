@@ -60,6 +60,120 @@ AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
     end)
 end)
 
+local lastWantedLevel = 0
+local lastWantedAt = 0
+local arrestPending = false
+
+local function hasNearbyAiCop(maxDist)
+    local pCoords = GetEntityCoords(cache.ped)
+    local peds = GetGamePool('CPed')
+    for i = 1, #peds do
+        local ped = peds[i]
+        if ped ~= cache.ped and not IsPedAPlayer(ped) and not IsPedDeadOrDying(ped, true) then
+            local pType = GetPedType(ped)
+            if pType == 6 or pType == 27 or IsPedInAnyPoliceVehicle(ped) then
+                if #(GetEntityCoords(ped) - pCoords) <= maxDist then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function isLocalDowned()
+    local state = LocalPlayer.state['qbx_medical:deathState']
+    return state == 2 or state == 3
+end
+
+local function tryAiPoliceArrest()
+    if arrestPending or GlobalState.aiPoliceEnabled ~= true then return end
+    if (tonumber(LocalPlayer.state.jailTime) or 0) > 0 then return end
+
+    local curStars = GetPlayerWantedLevel(cache.playerId) or 0
+    local stars = curStars
+    if stars < 1 and lastWantedLevel > 0 and (GetGameTimer() - lastWantedAt) <= 12000 then
+        stars = lastWantedLevel
+    end
+    if stars < 1 then return end
+
+    arrestPending = true
+    CreateThread(function()
+        local warned = false
+        local deadline = GetGameTimer() + 15000
+        local captured = false
+
+        while GlobalState.aiPoliceEnabled == true and isLocalDowned() and GetGameTimer() < deadline do
+            if hasNearbyAiCop(25.0) then
+                if not warned then
+                    warned = true
+                    exports.qbx_core:Notify('LSPD has you pinned down — booking you into custody...', 'error', 4000)
+                end
+                Wait(3500)
+                if GlobalState.aiPoliceEnabled == true and isLocalDowned() then
+                    captured = true
+                end
+                break
+            elseif not warned and hasNearbyAiCop(65.0) then
+                warned = true
+                exports.qbx_core:Notify('LSPD units are closing in to arrest you...', 'error', 4500)
+            end
+            Wait(600)
+        end
+
+        if captured then
+            ClearPlayerWantedLevel(cache.playerId)
+            SetPlayerWantedLevelNow(cache.playerId, false)
+            lastWantedLevel = 0
+            DoScreenFadeOut(700)
+            Wait(800)
+            lib.callback.await('qbx_disableservices:server:aiArrest', false, stars)
+            Wait(600)
+            if IsScreenFadedOut() or IsScreenFadingOut() then
+                DoScreenFadeIn(800)
+            end
+        end
+
+        arrestPending = false
+    end)
+end
+
+RegisterNetEvent('qbx_disableservices:client:addWantedLevel', function(minStars, reason)
+    if GetInvokingResource() or GlobalState.aiPoliceEnabled ~= true then return end
+    local target = math.min(5, math.max(1, math.floor(tonumber(minStars) or 1)))
+    local playerId = cache.playerId
+    local cur = GetPlayerWantedLevel(playerId) or 0
+    if cur < target then
+        SetPlayerWantedLevel(playerId, target, false)
+        SetPlayerWantedLevelNow(playerId, false)
+        lastWantedLevel = target
+        lastWantedAt = GetGameTimer()
+    end
+    if type(reason) == 'string' and reason ~= '' then
+        exports.qbx_core:Notify(reason, 'error', 6000)
+    end
+end)
+
+AddEventHandler('qbx_medical:client:onPlayerLaststand', tryAiPoliceArrest)
+AddEventHandler('qbx_medical:client:onPlayerDied', tryAiPoliceArrest)
+
+CreateThread(function()
+    while true do
+        if GlobalState.aiPoliceEnabled == true and LocalPlayer.state.isLoggedIn and not isLocalDowned() then
+            local w = GetPlayerWantedLevel(cache.playerId) or 0
+            if w > 0 then
+                lastWantedLevel = w
+                lastWantedAt = GetGameTimer()
+            elseif lastWantedLevel > 0 and (GetGameTimer() - lastWantedAt) > 12000 then
+                lastWantedLevel = 0
+            end
+            Wait(1000)
+        else
+            Wait(2500)
+        end
+    end
+end)
+
 CreateThread(function()
     -- Wait briefly so sibling submodules (qbx_ignore, qbx_hudcomponents) finish startup initialization.
     Wait(250)

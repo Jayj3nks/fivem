@@ -69,6 +69,9 @@ RegisterNetEvent('qb-drugs:server:sellCornerDrugs', function()
         player.Functions.AddMoney('cash', offer.total, 'sold-cornerdrugs')
         if config.policeCallChance >= math.random(1, 100) then
             TriggerEvent('police:server:policeAlert', locale('info.possible_drug_dealing'), nil, src)
+            if GlobalState.aiPoliceEnabled == true then
+                TriggerClientEvent('qbx_disableservices:client:addWantedLevel', src, 2, 'A witness called 911 on your corner sale!')
+            end
         end
     elseif player then
         TriggerClientEvent('qb-drugs:client:cornerselling', src)

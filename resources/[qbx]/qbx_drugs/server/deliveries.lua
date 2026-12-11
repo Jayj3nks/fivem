@@ -97,6 +97,9 @@ RegisterNetEvent('qb-drugs:server:randomPoliceAlert', function()
 
     if config.policeCallChance >= math.random(1, 100) then
         TriggerEvent('police:server:policeAlert', locale('info.possible_drug_dealing'), nil, player.PlayerData.source)
+        if GlobalState.aiPoliceEnabled == true then
+            TriggerClientEvent('qbx_disableservices:client:addWantedLevel', player.PlayerData.source, 2, 'Someone reported your drop-off to the police!')
+        end
     end
 end)
 
