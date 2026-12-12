@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- Server-authoritative slot & billing enforcement for srp_crew.
+-- Server-authoritative slot & billing enforcement for San Andreas-style street NPC recruitment.
 
 local rolesById = {}
 for i = 1, #SRPCrewConfig.roles do
@@ -39,18 +39,6 @@ local function squadCount(src)
     return n
 end
 
-local function isNearRecruiter(src)
-    local ped = GetPlayerPed(src)
-    if ped == 0 then return false end
-    local coords = GetEntityCoords(ped)
-    for i = 1, #SRPCrewConfig.recruiters do
-        if #(coords - SRPCrewConfig.recruiters[i].coords) <= SRPCrewConfig.recruitRadius then
-            return true
-        end
-    end
-    return false
-end
-
 lib.callback.register('srp_crew:getState', function(source)
     local lvl = getCriminalLevel(source)
     return {
@@ -68,13 +56,9 @@ lib.callback.register('srp_crew:hire', function(source, roleId)
     local player = exports.qbx_core:GetPlayer(source)
     if not player then return { ok = false, message = 'Player unavailable.' } end
 
-    if not isNearRecruiter(source) then
-        return { ok = false, message = 'Head to a Crew Contact blip to recruit.' }
-    end
-
     local now = GetGameTimer()
     if lastHireAt[source] and (now - lastHireAt[source]) < SRPCrewConfig.recruitCooldownMs then
-        return { ok = false, message = 'Hold on a second before recruiting another member.' }
+        return { ok = false, message = 'Wait a moment before recruiting another homie.' }
     end
 
     local lvl = getCriminalLevel(source)
@@ -84,13 +68,14 @@ lib.callback.register('srp_crew:hire', function(source, roleId)
 
     local maxSlots = getMaxSlots(lvl)
     if squadCount(source) >= maxSlots then
-        return { ok = false, message = ('Crew full (%d/%d). Dismiss a member or raise criminal level.'):format(squadCount(source), maxSlots) }
+        return { ok = false, message = ('Squad full (%d/%d). Dismiss someone in /%s or raise criminal level.'):format(squadCount(source), maxSlots, SRPCrewConfig.command) }
     end
 
+    local bankBal = tonumber(player.PlayerData.money and player.PlayerData.money.bank) or 0
     local paid = player.Functions.RemoveMoney('cash', role.cost, 'srp-crew-hire-' .. role.id)
-        or player.Functions.RemoveMoney('bank', role.cost, 'srp-crew-hire-' .. role.id)
+        or (bankBal >= role.cost and player.Functions.RemoveMoney('bank', role.cost, 'srp-crew-hire-' .. role.id))
     if not paid then
-        return { ok = false, message = ('Need $%d (cash or bank) to recruit %s.'):format(role.cost, role.label) }
+        return { ok = false, message = ('Need $%d (cash or positive bank balance) to recruit %s.'):format(role.cost, role.label) }
     end
 
     lastHireAt[source] = now
@@ -99,14 +84,13 @@ lib.callback.register('srp_crew:hire', function(source, roleId)
     activeSquads[source] = activeSquads[source] or {}
     activeSquads[source][memberId] = { role = role.id, hiredAt = now }
 
-    local model = role.models[math.random(1, #role.models)]
     return {
         ok = true,
+        maxSlots = maxSlots,
         member = {
             id = memberId,
             roleId = role.id,
             label = role.label,
-            model = model,
             health = role.health,
             armor = role.armor,
             weapon = role.weapon,
@@ -136,4 +120,4 @@ AddEventHandler('playerDropped', function()
     lastHireAt[source] = nil
 end)
 
-lib.print.info(('srp_crew ready (%d recruiters, /%s).'):format(#SRPCrewConfig.recruiters, SRPCrewConfig.command))
+lib.print.info(('srp_crew ready (San Andreas street recruitment active, /%s).'):format(SRPCrewConfig.command))

@@ -63,6 +63,9 @@ local function alertPolice()
 
     if math.random() <= chance then
         TriggerServerEvent('police:server:policeAlert')
+        if GlobalState.aiPoliceEnabled == true then
+            TriggerEvent('qbx_disableservices:client:addWantedLevel', 2, 'Store silent alarm tripped — LSPD dispatched!')
+        end
     end
 end
 

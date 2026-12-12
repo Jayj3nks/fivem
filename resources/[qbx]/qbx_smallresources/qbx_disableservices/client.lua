@@ -139,7 +139,8 @@ local function tryAiPoliceArrest()
 end
 
 RegisterNetEvent('qbx_disableservices:client:addWantedLevel', function(minStars, reason)
-    if GetInvokingResource() or GlobalState.aiPoliceEnabled ~= true then return end
+    local invoker = GetInvokingResource()
+    if (invoker ~= nil and invoker ~= 'qbx_storerobbery') or GlobalState.aiPoliceEnabled ~= true then return end
     local target = math.min(5, math.max(1, math.floor(tonumber(minStars) or 1)))
     local playerId = cache.playerId
     local cur = GetPlayerWantedLevel(playerId) or 0
@@ -173,6 +174,54 @@ CreateThread(function()
         end
     end
 end)
+
+-- Unlock vanilla Mission Row PD interior/exterior doors whenever a player is inside the station footprint (0.00 ms idle away from MRPD).
+local mrpdCenter = vec3(445.0, -990.0, 30.7)
+local mrpdDoorModels = {
+    [`v_ilev_ph_door01`] = true,
+    [`v_ilev_ph_door001`] = true,
+    [`v_ilev_ph_door002`] = true,
+    [`v_ilev_ph_gendoor002`] = true,
+    [`v_ilev_ph_gendoor004`] = true,
+    [`v_ilev_ph_gendoor005`] = true,
+    [`v_ilev_ph_gendoor006`] = true,
+    [`v_ilev_ph_cellgate`] = true,
+    [`v_ilev_arm_secdoor`] = true,
+    [`v_ilev_rc_door2`] = true,
+    [`v_ilev_gtdoor`] = true,
+    [`v_ilev_gtdoor02`] = true,
+}
+
+local function unlockVanillaMrpdDoors()
+    local objects = GetGamePool('CObject')
+    for i = 1, #objects do
+        local obj = objects[i]
+        if DoesEntityExist(obj) then
+            local model = GetEntityModel(obj)
+            if mrpdDoorModels[model] then
+                local c = GetEntityCoords(obj)
+                if #(c - mrpdCenter) <= 55.0 then
+                    FreezeEntityPosition(obj, false)
+                    SetStateOfClosestDoorOfType(model, c.x, c.y, c.z, false, 0.0, false)
+                end
+            end
+        end
+    end
+end
+
+local mrpdPoint = lib.points.new({
+    coords = mrpdCenter,
+    distance = 55.0,
+    onEnter = function()
+        unlockVanillaMrpdDoors()
+        CreateThread(function()
+            while mrpdPoint and mrpdPoint.isClosest and mrpdPoint.currentDistance and mrpdPoint.currentDistance <= 55.0 do
+                Wait(3000)
+                unlockVanillaMrpdDoors()
+            end
+        end)
+    end,
+})
 
 CreateThread(function()
     -- Wait briefly so sibling submodules (qbx_ignore, qbx_hudcomponents) finish startup initialization.

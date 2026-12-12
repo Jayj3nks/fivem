@@ -45,7 +45,7 @@ RegisterNetEvent('thermite:UseThermite', function()
         TriggerServerEvent('evidence:server:CreateFingerDrop', pos)
         local dist = #(pos - powerStationConfig[closestStation].coords)
         if dist < 1.5 then
-            if CurrentCops >= config.minThermitePolice then
+            if CurrentCops >= config.minThermitePolice or GlobalState.aiPoliceEnabled == true then
                 if not powerStationConfig[closestStation].hit then
                     lib.playAnim(cache.ped, 'weapon@w_sp_jerrycan', 'fire', 3.0, 3.9, 180, 49, 0, false, false, false)
                     SetNuiFocus(true, true)
@@ -66,7 +66,7 @@ RegisterNetEvent('thermite:UseThermite', function()
             TriggerServerEvent('evidence:server:CreateFingerDrop', pos)
         end
         TriggerServerEvent('evidence:server:CreateFingerDrop', pos)
-        if CurrentCops >= config.minThermitePolice then
+        if CurrentCops >= config.minThermitePolice or GlobalState.aiPoliceEnabled == true then
             currentGate = CurrentThermiteGate
             lib.playAnim(cache.ped, 'weapon@w_sp_jerrycan', 'fire', 3.0, 3.9, -1, 49, 0, false, false, false)
             SetNuiFocus(true, true)

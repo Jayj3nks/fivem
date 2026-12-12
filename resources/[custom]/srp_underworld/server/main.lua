@@ -113,6 +113,14 @@ local function countOnlinePolice()
     return total
 end
 
+local function isAiPoliceFallback()
+    return GlobalState ~= nil and GlobalState.aiPoliceEnabled == true
+end
+
+local function hasRequiredPolice(minPol)
+    return isAiPoliceFallback() or countOnlinePolice() >= minPol
+end
+
 local function safeDeleteBoostVehicle(entity)
     if not entity or entity == 0 then return end
     if type(DoesEntityExist) == 'function' and DoesEntityExist(entity) then
@@ -331,7 +339,7 @@ lib.callback.register('srp_underworld:getBoostStatus', function(source)
             minPolice = minPol,
             basePay = t.basePay,
             unlocked = lvl >= t.minLevel,
-            policeMet = leo >= minPol,
+            policeMet = hasRequiredPolice(minPol),
         }
     end
     return {
@@ -378,7 +386,7 @@ lib.callback.register('srp_underworld:startBoost', function(source, rawTier)
     end
 
     local minPol = tonumber(exports.srp_config:Get('crime.minPolice.' .. tdef.policeKey, 0)) or 0
-    if countOnlinePolice() < minPol then
+    if not hasRequiredPolice(minPol) then
         return { ok = false, message = ('Requires at least %d on-duty officer(s) for Class %s.'):format(minPol, rawTier) }
     end
 
@@ -456,6 +464,9 @@ lib.callback.register('srp_underworld:hackBoostVehicle', function(source)
                 jobs = { 'leo' },
             })
         end)
+    elseif isAiPoliceFallback() then
+        local stars = (b.tier == 'A' or b.tier == 'B') and 3 or 2
+        TriggerClientEvent('qbx_disableservices:client:addWantedLevel', source, stars, ('Tracker ping tripped on stolen %s — LSPD alerted!'):format(b.model:upper()))
     end
 
     return { ok = true, dropoff = b.dropoff, message = ('Ignition bypassed! Deliver to %s.'):format(b.dropoff.label) }
@@ -651,7 +662,7 @@ lib.callback.register('srp_underworld:getContracts', function(source)
             minPolice = minPol,
             basePay = c.basePay,
             unlocked = lvl >= c.minLevel,
-            policeMet = leo >= minPol,
+            policeMet = hasRequiredPolice(minPol),
         }
     end
     local act = activeContracts[source]
@@ -725,7 +736,7 @@ lib.callback.register('srp_underworld:startContract', function(source, rawId)
         return { ok = false, message = ('Requires Underworld Level %d.'):format(def.minLevel) }
     end
     local minPol = tonumber(exports.srp_config:Get('crime.minPolice.' .. def.policeKey, 0)) or 0
-    if countOnlinePolice() < minPol then
+    if not hasRequiredPolice(minPol) then
         return { ok = false, message = ('Requires at least %d on-duty officer(s).'):format(minPol) }
     end
     contractCooldowns[cid] = now
@@ -776,6 +787,10 @@ lib.callback.register('srp_underworld:advanceContract', function(source, rawAppr
                 jobs = { 'leo' },
             })
         end)
+    elseif st.alert and not act.alerted and isAiPoliceFallback() then
+        act.alerted = true
+        local stars = approach == 'quiet' and 2 or 3
+        TriggerClientEvent('qbx_disableservices:client:addWantedLevel', source, stars, 'Relay breach alarm tripped — LSPD responding!')
     end
 
     if act.stage < #def.stages then

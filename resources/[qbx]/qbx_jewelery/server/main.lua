@@ -53,7 +53,7 @@ lib.callback.register('qbx_jewelery:callback:electricalbox', function(source)
         exports.qbx_core:Notify(source, locale('notify.noitem', ITEMS[sharedConfig.doorlock.requiredItem].label), 'error')
         return
     end
-    if amount < config.minimumPolice then
+    if amount < config.minimumPolice and GlobalState.aiPoliceEnabled ~= true then
         if config.notEnoughPoliceNotify then
             exports.qbx_core:Notify(source, locale('notify.nopolice', config.minimumPolice), 'error')
         end
@@ -138,6 +138,9 @@ local function fireAlarm(source)
     if alarmFired then return end
 
     TriggerEvent('police:server:policeAlert', locale('notify.police'), 1, source)
+    if GlobalState.aiPoliceEnabled == true then
+        TriggerClientEvent('qbx_disableservices:client:addWantedLevel', source, 3, 'Vangelico silent alarm tripped — LSPD responding!')
+    end
     TriggerEvent('qb-scoreboard:server:SetActivityBusy', 'jewellery', true)
     TriggerClientEvent('qbx_jewelery:client:alarm', -1)
     alarmFired = true

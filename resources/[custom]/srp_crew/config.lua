@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- Shared configuration for srp_crew (NPC street crew recruitment).
+-- Shared configuration for srp_crew (San Andreas-style street NPC crew recruitment).
 
 SRPCrewConfig = {
     command = 'squad',
-    recruitRadius = 8.0,
-    recruitCooldownMs = 4000,
+    recruitCooldownMs = 3000,
+    streetPromptDistance = 2.4,
 
     -- Max simultaneous NPC members scaled by srp_skills 'criminal' level
     maxSlotsByLevel = {
@@ -15,46 +15,37 @@ SRPCrewConfig = {
 
     roles = {
         {
-            id = 'lookout',
-            label = 'Street Lookout',
-            description = 'Unarmed runner who follows you and keeps watch on your corner.',
-            cost = 350,
+            id = 'homie',
+            label = 'Street Homie',
+            description = 'Recruit right off the block — unarmed runner who follows & guards your corner.',
+            cost = 150,
             minLevel = 1,
             health = 200,
             armor = 0,
             weapon = nil,
-            models = { 'g_m_y_famca_01', 'g_m_y_famdnf_01', 'a_m_y_stlat_01' },
-            icon = 'eye',
+            icon = 'user-plus',
         },
         {
             id = 'muscle',
-            label = 'Corner Muscle',
-            description = 'Tougher backup carrying a non-droppable bat (defends you if attacked).',
-            cost = 650,
+            label = 'Corner Muscle (Bat)',
+            description = 'Hands them a non-droppable bat & extra grit to back you up if attacked.',
+            cost = 400,
             minLevel = 1,
             health = 240,
             armor = 25,
             weapon = 'WEAPON_BAT',
-            models = { 'g_m_y_famfor_01', 'g_m_y_mexgoon_01', 'g_m_y_ballaeast_01' },
             icon = 'hand-fist',
         },
         {
             id = 'enforcer',
-            label = 'Heavy Enforcer',
-            description = 'Seasoned bodyguard carrying a non-droppable sidearm (defensive stance only).',
-            cost = 1200,
+            label = 'Heavy Enforcer (Pistol)',
+            description = 'Equips a non-droppable sidearm & vest — defensive stance (backs you up in fights).',
+            cost = 800,
             minLevel = 1,
             health = 260,
             armor = 50,
             weapon = 'WEAPON_PISTOL',
-            models = { 'g_m_y_ballasout_01', 'g_m_y_mexgoon_03', 'g_m_y_salvagoon_01' },
             icon = 'shield-halved',
         },
-    },
-
-    recruiters = {
-        { id = 'grove', label = 'Grove Street Crew Contact', coords = vec3(96.2, -1932.5, 20.8), heading = 320.0, model = 'g_m_y_famfor_01' },
-        { id = 'vespucci', label = 'Vespucci Canals Crew Contact', coords = vec3(-1101.8, -1263.4, 5.2), heading = 30.0, model = 'g_m_y_mexgoon_02' },
-        { id = 'sandy', label = 'Sandy Shores Crew Contact', coords = vec3(1734.6, 3709.1, 34.1), heading = 200.0, model = 'g_m_y_lost_02' },
     },
 }

@@ -49,7 +49,7 @@ RegisterNetEvent('qbx_truckrobbery:server:startMission', function()
 	end
 
 	local numCops = exports.qbx_core:GetDutyCountType('leo')
-	if numCops < config.numRequiredPolice then
+	if numCops < config.numRequiredPolice and GlobalState.aiPoliceEnabled ~= true then
 		exports.qbx_core:Notify(src, locale('error.active_police', config.numRequiredPolice), 'error')
 		return
 	end

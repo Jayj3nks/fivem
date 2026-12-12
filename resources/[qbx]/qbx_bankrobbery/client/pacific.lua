@@ -22,7 +22,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardB', function()
     local isBusy = lib.callback.await('qbx_bankrobbery:server:isRobberyActive', false)
     if isBusy then return exports.qbx_core:Notify(locale('error.security_lock_active'), 'error', 5500) end
 
-    if CurrentCops < config.minPacificPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error') end
+    if CurrentCops < config.minPacificPolice and GlobalState.aiPoliceEnabled ~= true then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error') end
     if pacificConfig.isOpened then return exports.qbx_core:Notify(locale('error.bank_already_open'), 'error') end
 
     if lib.progressBar({
@@ -57,7 +57,7 @@ RegisterNetEvent('electronickit:UseElectronickit', function()
     if not inElectronickitZone then return end
     local isBusy = lib.callback.await('qbx_bankrobbery:server:isRobberyActive', false)
     if not isBusy then
-        if CurrentCops >= config.minPacificPolice then
+        if CurrentCops >= config.minPacificPolice or GlobalState.aiPoliceEnabled == true then
             if not pacificConfig.isOpened then
                 local hasItems = (exports.ox_inventory:Search('count', 'trojan_usb') > 0) and (exports.ox_inventory:Search('count', 'electronickit') > 0)
                 if hasItems then
@@ -218,7 +218,7 @@ CreateThread(function()
                     if IsControlJustPressed(0, 38) then
                         lib.hideTextUI()
                         Wait(500)
-                        if CurrentCops >= config.minPacificPolice then
+                        if CurrentCops >= config.minPacificPolice or GlobalState.aiPoliceEnabled == true then
                             OpenLocker('pacific', currentLocker)
                         else
                             exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error')

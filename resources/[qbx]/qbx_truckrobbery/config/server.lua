@@ -56,5 +56,8 @@ return {
             TriggerClientEvent('police:client:policeAlert', copSrc, coords, msg)
             TriggerClientEvent('qb-phone:client:addPoliceAlert', copSrc, alertData)
         end
+        if src and GlobalState.aiPoliceEnabled == true then
+            TriggerClientEvent('qbx_disableservices:client:addWantedLevel', src, 3, 'Armored truck panic beacon — LSPD & SWAT dispatched!')
+        end
     end
 }

@@ -12,7 +12,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardA', function()
     local isBusy = lib.callback.await('qbx_bankrobbery:server:isRobberyActive', false)
     if isBusy then return exports.qbx_core:Notify(locale('error.security_lock_active'), 'error', 5500) end
 
-    if CurrentCops < config.minPaletoPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPaletoPolice}), 'error') end
+    if CurrentCops < config.minPaletoPolice and GlobalState.aiPoliceEnabled ~= true then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPaletoPolice}), 'error') end
     if paletoConfig.isOpened then return exports.qbx_core:Notify(locale('error.bank_already_open'), 'error') end
 
     if lib.progressBar({
@@ -130,7 +130,7 @@ CreateThread(function()
                     if IsControlJustPressed(0, 38) then
                         lib.hideTextUI()
                         Wait(500)
-                        if CurrentCops >= config.minPaletoPolice then
+                        if CurrentCops >= config.minPaletoPolice or GlobalState.aiPoliceEnabled == true then
                             OpenLocker('paleto', currentLocker)
                         else
                             exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPaletoPolice}), 'error')

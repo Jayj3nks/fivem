@@ -14,6 +14,7 @@ local undercoverPed = nil
 local function tooFarAway()
     exports.qbx_core:Notify(locale('error.too_far_away'), 'error')
     cornerselling = false
+    LocalPlayer.state:set('srpCornerSelling', false, false)
     hasTarget = false
     currentOfferDrug = nil
 end
@@ -265,6 +266,7 @@ end
 local function toggleSelling()
     if not cornerselling then
         cornerselling = true
+        LocalPlayer.state:set('srpCornerSelling', true, false)
         exports.qbx_core:Notify(locale('info.started_selling_drugs'))
         local startLocation = GetEntityCoords(cache.ped)
         CreateThread(function()
@@ -292,6 +294,7 @@ local function toggleSelling()
         stealingPed = nil
         stealData = {}
         cornerselling = false
+        LocalPlayer.state:set('srpCornerSelling', false, false)
         exports.qbx_core:Notify(locale('info.stopped_selling_drugs'))
     end
 end
@@ -322,6 +325,7 @@ TriggerEvent('chat:addSuggestion', '/selldrugs', 'Toggle corner selling to nearb
 RegisterNetEvent('qb-drugs:client:undercoverSting', function()
     if GetInvokingResource() then return end
     cornerselling = false
+    LocalPlayer.state:set('srpCornerSelling', false, false)
     hasTarget = false
     currentOfferDrug = nil
     if textDrawn then

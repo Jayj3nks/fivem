@@ -46,6 +46,7 @@ local function getBankEntryCoords(bankId, bank)
 end
 
 local function hasRequiredPolice(bankType)
+    if GlobalState.aiPoliceEnabled == true then return true end
     local required = bankType == 'paleto' and clientConfig.minPaletoPolice
         or bankType == 'pacific' and clientConfig.minPacificPolice
         or clientConfig.minFleecaPolice
@@ -418,6 +419,10 @@ RegisterNetEvent('qbx_bankrobbery:server:callCops', function(alertType, bankId)
         end
     end
     TriggerEvent('police:server:policeAlert', locale(robberyAlertLocales[alertType]), nil, source)
+    if GlobalState.aiPoliceEnabled == true then
+        local stars = alertType == 'pacific' and 5 or (alertType == 'paleto' and 4 or 3)
+        TriggerClientEvent('qbx_disableservices:client:addWantedLevel', source, stars, 'Bank vault alarm triggered — LSPD & SWAT responding!')
+    end
 
     SetTimeout(clientConfig.outlawCooldown * 60000, function()
         robberyAlarms[alarmId] = nil
@@ -541,7 +546,7 @@ lib.callback.register('thermite:server:check', function(source, succeeded)
 
     local kind, id = getThermiteTarget(GetEntityCoords(ped))
     local policeCount = exports.qbx_core:GetDutyCountType('leo')
-    if not kind or policeCount < clientConfig.minThermitePolice then return false end
+    if not kind or (policeCount < clientConfig.minThermitePolice and GlobalState.aiPoliceEnabled ~= true) then return false end
     if not exports.ox_inventory:RemoveItem(source, 'thermite', 1) then return false end
 
     thermiteAuthorizations[source] = {
