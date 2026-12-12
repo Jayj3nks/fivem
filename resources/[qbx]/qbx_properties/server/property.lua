@@ -497,7 +497,8 @@ local function startRentThread(propertyId)
                 if player.PlayerData.money.bank < 0 then break end
                 exports.qbx_core:SaveOffline(player.PlayerData)
             else
-                if not player.Functions.RemoveMoney('bank', property.price, string.format('Rent for %s', property.property_name)) then
+                local bankBal = (player.Functions.GetMoney and player.Functions.GetMoney('bank')) or (player.PlayerData.money and player.PlayerData.money.bank) or 0
+                if bankBal < property.price or not player.Functions.RemoveMoney('bank', property.price, string.format('Rent for %s', property.property_name)) then
                     exports.qbx_core:Notify(player.PlayerData.source, string.format('Not enough money to pay rent for %s', property.property_name), 'error')
                     break
                 end
@@ -552,9 +553,10 @@ RegisterNetEvent('qbx_properties:server:buyProperty', function(propertyId)
     if #(playerCoords - vec3(propertyCoords.x, propertyCoords.y, propertyCoords.z)) > 8.0 or property.owner then return end
 
     local paidAccount = nil
+    local bankBal = (player.Functions.GetMoney and player.Functions.GetMoney('bank')) or (player.PlayerData.money and player.PlayerData.money.bank) or 0
     if player.Functions.RemoveMoney('cash', property.price, string.format('Purchased %s', property.property_name)) then
         paidAccount = 'cash'
-    elseif player.Functions.RemoveMoney('bank', property.price, string.format('Purchased %s', property.property_name)) then
+    elseif bankBal >= property.price and player.Functions.RemoveMoney('bank', property.price, string.format('Purchased %s', property.property_name)) then
         paidAccount = 'bank'
     else
         exports.qbx_core:Notify(playerSource, 'Not enough money to purchase property.', 'error')

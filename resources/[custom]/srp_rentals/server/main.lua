@@ -148,8 +148,10 @@ lib.callback.register('srp_rentals:rent', function(source, kioskId, model)
     local cid = player.PlayerData.citizenid
     local price = computePrice(vdef.price)
 
+    local bankBal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+        or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
     local paid = player.Functions.RemoveMoney('cash', price, 'srp-rental-' .. cleanModel)
-        or player.Functions.RemoveMoney('bank', price, 'srp-rental-' .. cleanModel)
+        or (type(bankBal) == 'number' and bankBal >= price and player.Functions.RemoveMoney('bank', price, 'srp-rental-' .. cleanModel))
     if not paid then
         return { ok = false, message = ('Need $%d (cash or bank) to rent %s.'):format(price, vdef.label) }
     end

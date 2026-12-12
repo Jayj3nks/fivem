@@ -325,6 +325,13 @@ end
 -- External player money wrappers return strict tri-state: 'ok' | 'declined' | 'error'
 local function callPlayerRemoveMoney(player, account, amount, reason)
     local okCall, res = pcall(function()
+        if account == 'bank' then
+            local bal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+                or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
+            if type(bal) ~= 'number' or bal < amount then
+                return false
+            end
+        end
         return player.Functions.RemoveMoney(account, amount, reason)
     end)
     if not okCall then return 'error' end

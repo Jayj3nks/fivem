@@ -150,7 +150,14 @@ lib.callback.register('garbagejob:server:spawnVehicle', function(source, spawnIn
     if lib.getClosestVehicle(spawnCoords.xyz, 2.5, false) then return end
 
     vehicleSpawns[citizenId] = true
-    if not player.Functions.RemoveMoney('bank', sharedConfig.truckPrice, 'garbage-deposit') then
+    local bankBal = (player.Functions.GetMoney and player.Functions.GetMoney('bank')) or (player.PlayerData.money and player.PlayerData.money.bank) or 0
+    local depositAccount = nil
+    if bankBal >= sharedConfig.truckPrice and player.Functions.RemoveMoney('bank', sharedConfig.truckPrice, 'garbage-deposit') then
+        depositAccount = 'bank'
+    elseif player.Functions.RemoveMoney('cash', sharedConfig.truckPrice, 'garbage-deposit') then
+        depositAccount = 'cash'
+    end
+    if not depositAccount then
         vehicleSpawns[citizenId] = nil
         exports.qbx_core:Notify(source, locale('error.not_enough', sharedConfig.truckPrice), 'error')
         return
@@ -164,7 +171,7 @@ lib.callback.register('garbagejob:server:spawnVehicle', function(source, spawnIn
     vehicleSpawns[citizenId] = nil
 
     if not success or not netId or not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then
-        player.Functions.AddMoney('bank', sharedConfig.truckPrice, 'garbage-deposit-refund')
+        player.Functions.AddMoney(depositAccount, sharedConfig.truckPrice, 'garbage-deposit-refund')
         return
     end
 

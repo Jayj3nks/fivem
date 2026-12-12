@@ -33,6 +33,14 @@ local function todayUtcKey()
     return tostring(os.date('!%Y-%m-%d')):gsub('^!', '')
 end
 
+local function removeBankNoOverdraft(player, amount, reason)
+    if amount <= 0 then return true end
+    local bal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+        or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
+    if type(bal) ~= 'number' or bal < amount then return false end
+    return player.Functions.RemoveMoney('bank', amount, reason)
+end
+
 local function hasPromoterCert(src)
     if GetResourceState('srp_civic_rep') ~= 'started' then return false end
     local ok, res = pcall(function()
@@ -101,7 +109,7 @@ lib.callback.register('srp_venues:orderItem', function(source, venueId, itemName
     end
 
     local paid = player.Functions.RemoveMoney('cash', total, 'srp-venue-' .. cleanV)
-        or player.Functions.RemoveMoney('bank', total, 'srp-venue-' .. cleanV)
+        or removeBankNoOverdraft(player, total, 'srp-venue-' .. cleanV)
     if not paid then
         return { ok = false, message = ('Need $%d for %dx %s.'):format(total, qty, menuItem.label) }
     end
@@ -211,7 +219,7 @@ lib.callback.register('srp_venues:recordTrack', function(source, studioId, rawTi
     if not player or not player.PlayerData then return { ok = false, message = 'Character not loaded.' } end
 
     local fee = SRPVenuesConfig.studioSessionFee or 250
-    local paid = player.Functions.RemoveMoney('bank', fee, 'srp-studio-session')
+    local paid = removeBankNoOverdraft(player, fee, 'srp-studio-session')
         or player.Functions.RemoveMoney('cash', fee, 'srp-studio-session')
     if not paid then
         return { ok = false, message = ('Studio session costs $%d.'):format(fee) }
@@ -349,7 +357,7 @@ lib.callback.register('srp_venues:supportTrack', function(source, rawTrackId, ra
         return { ok = false, message = 'You cannot tip your own track!' }
     end
 
-    local paid = fan.Functions.RemoveMoney('bank', amt, 'srp-music-tip-' .. tid)
+    local paid = removeBankNoOverdraft(fan, amt, 'srp-music-tip-' .. tid)
         or fan.Functions.RemoveMoney('cash', amt, 'srp-music-tip-' .. tid)
     if not paid then return { ok = false, message = ('Need $%d to support this track.'):format(amt) } end
 
@@ -562,7 +570,7 @@ lib.callback.register('srp_venues:respondInvoice', function(source, rawId, accep
     end
     local payerName = getCharName(customer, source)
 
-    local paid = customer.Functions.RemoveMoney('bank', inv.amount, 'srp-invoice-' .. id)
+    local paid = removeBankNoOverdraft(customer, inv.amount, 'srp-invoice-' .. id)
         or customer.Functions.RemoveMoney('cash', inv.amount, 'srp-invoice-' .. id)
     if not paid then
         return { ok = false, message = ('Insufficient funds ($%d required).'):format(inv.amount) }
@@ -804,7 +812,7 @@ lib.callback.register('srp_venues:createLabel', function(source, rawName, rawCut
     local cid = p and p.PlayerData and p.PlayerData.citizenid
     if not cid then return { ok = false, message = 'Character not loaded.' } end
     local fee = SRPVenuesConfig.labelCreationFee or 5000
-    if not p.Functions.RemoveMoney('bank', fee, 'srp-music-label-create') then
+    if not removeBankNoOverdraft(p, fee, 'srp-music-label-create') then
         return { ok = false, message = ('Need $%d bank to register a record label.'):format(fee) }
     end
     local ownerName = getCharName(p, source)
@@ -1007,7 +1015,7 @@ lib.callback.register('srp_venues:buyConcertTicket', function(source, rawConcert
     end
     local price = math.floor(tonumber(row.ticket_price) or 0)
     if price > 0 then
-        local paid = p.Functions.RemoveMoney('bank', price, 'srp-concert-ticket-' .. concertId)
+        local paid = removeBankNoOverdraft(p, price, 'srp-concert-ticket-' .. concertId)
             or p.Functions.RemoveMoney('cash', price, 'srp-concert-ticket-' .. concertId)
         if not paid then
             MySQL.update.await('UPDATE `srp_music_concerts` SET `tickets_sold` = `tickets_sold` - 1 WHERE `id` = ? AND `tickets_sold` > 0', { concertId })

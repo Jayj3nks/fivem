@@ -22,7 +22,8 @@ RegisterNetEvent('qbx_carwash:server:startWash', function(netId)
 
     local wash = {}
     activeWashes[src] = wash
-    if player.Functions.RemoveMoney('cash', price, locale('reason')) or player.Functions.RemoveMoney('bank', price, locale('reason')) then
+    local bankBal = (player.Functions.GetMoney and player.Functions.GetMoney('bank')) or (player.PlayerData.money and player.PlayerData.money.bank) or 0
+    if player.Functions.RemoveMoney('cash', price, locale('reason')) or (bankBal >= price and player.Functions.RemoveMoney('bank', price, locale('reason'))) then
         SetTimeout(6000, function()
             if DoesEntityExist(vehicle) and NetworkGetNetworkIdFromEntity(vehicle) == netId then
                 SetVehicleDirtLevel(vehicle, 0.0)

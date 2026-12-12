@@ -103,8 +103,10 @@ lib.callback.register('srp_leisure:startArcade', function(source, gameId)
 
     local fee = SRPLeisureConfig.arcadeCoinFee or 25
     if fee > 0 then
+        local bankBal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+            or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
         local paid = player.Functions.RemoveMoney('cash', fee, 'srp-arcade-' .. cleanGame)
-            or player.Functions.RemoveMoney('bank', fee, 'srp-arcade-' .. cleanGame)
+            or (type(bankBal) == 'number' and bankBal >= fee and player.Functions.RemoveMoney('bank', fee, 'srp-arcade-' .. cleanGame))
         if not paid then
             return { ok = false, message = ('Need $%d for an arcade token.'):format(fee) }
         end

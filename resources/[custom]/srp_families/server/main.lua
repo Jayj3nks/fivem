@@ -85,7 +85,9 @@ lib.callback.register('srp_families:create', function(source, rawName, rawMotto)
 
     local fee = SRPFamiliesConfig.registryFee or 500
     if fee > 0 then
-        local paid = player.Functions.RemoveMoney('bank', fee, 'srp-family-registry')
+        local bankBal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+            or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
+        local paid = (type(bankBal) == 'number' and bankBal >= fee and player.Functions.RemoveMoney('bank', fee, 'srp-family-registry'))
             or player.Functions.RemoveMoney('cash', fee, 'srp-family-registry')
         if not paid then return { ok = false, message = ('Need $%d to register a family household.'):format(fee) } end
     end

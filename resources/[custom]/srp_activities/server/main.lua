@@ -126,8 +126,10 @@ lib.callback.register('srp_activities:buyTool', function(source, toolId)
         return { ok = false, message = 'Your inventory is too full.' }
     end
 
+    local bankBal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+        or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
     local paid = player.Functions.RemoveMoney('cash', price, 'srp-tool-' .. cleanTool)
-        or player.Functions.RemoveMoney('bank', price, 'srp-tool-' .. cleanTool)
+        or (type(bankBal) == 'number' and bankBal >= price and player.Functions.RemoveMoney('bank', price, 'srp-tool-' .. cleanTool))
     if not paid then
         return { ok = false, message = ('Need $%d (cash or bank) to buy %s.'):format(price, def.label) }
     end

@@ -1626,6 +1626,9 @@ local function makeRichPlayer(src, cid, fname)
     return {
         PlayerData = { source = src, citizenid = cid, charinfo = { firstname = fname, lastname = 'Tester' }, job = { name = 'unemployed', onduty = false } },
         Functions = {
+            GetMoney = function(acct)
+                return acct == 'bank' and wBank[src] or wCash[src]
+            end,
             AddMoney = function(acct, amt)
                 if acct == 'bank' then wBank[src] = wBank[src] + amt else wCash[src] = wCash[src] + amt end
                 return true
@@ -2650,6 +2653,76 @@ mockConvars.srp_staging_tools_enabled = nil
 mockConvars.srp_staging_tools_ack = nil
 mockConvars.sv_master1 = nil
 mockConvars.sv_maxclients = nil
+end
+
+do -- Suite 28: Realistic Qbox bank overdraft protection on voluntary purchases
+origPrint('--- Suite 28: Bank Overdraft Guard (keep debt for bills/fines only) ---')
+local odCash, odBank = 0, -250
+mockPlayers[77] = {
+    PlayerData = {
+        source = 77,
+        citizenid = 'CID_OD77',
+        charinfo = { firstname = 'Debt', lastname = 'Tester' },
+        job = { name = 'unemployed', onduty = false },
+        money = { cash = odCash, bank = odBank },
+    },
+    Functions = {
+        GetMoney = function(acct) return acct == 'bank' and odBank or odCash end,
+        AddMoney = function(acct, amt)
+            if acct == 'bank' then odBank = odBank + amt; mockPlayers[77].PlayerData.money.bank = odBank
+            else odCash = odCash + amt; mockPlayers[77].PlayerData.money.cash = odCash end
+            return true
+        end,
+        -- Mimics live Qbox dontAllowMinus = { 'cash', 'crypto' }: bank RemoveMoney ALWAYS succeeds!
+        RemoveMoney = function(acct, amt)
+            if acct == 'bank' then
+                odBank = odBank - amt; mockPlayers[77].PlayerData.money.bank = odBank
+                return true
+            else
+                if odCash < amt then return false end
+                odCash = odCash - amt; mockPlayers[77].PlayerData.money.cash = odCash
+                return true
+            end
+        end,
+    },
+}
+mockPeds[77] = vector3(0, 0, 0)
+mockGameTimer = mockGameTimer + 60000
+
+-- Business claim ($15k+) blocked when bank is negative (reaches debiting_customer -> insufficient_funds)
+local odClaim = mockCallbacks['srp_commerce:claimBusiness'](77, 'vinewoodtap', 'od-claim-1')
+assertTrue(odClaim.ok == false and tostring(odClaim.message):find('Need %$', 1) ~= nil, 'commerce claimBusiness blocks bank overdraft')
+-- Record label ($5k) blocked when bank is negative
+local odLabel = mockCallbacks['srp_venues:createLabel'](77, 'Debt Records', 1500)
+assertTrue(odLabel.ok == false and tostring(odLabel.message):find('Need %$', 1) ~= nil, 'venues createLabel blocks bank overdraft')
+-- Music tip (P2P money-printer prevention!) blocked when bank is negative
+local odTip = mockCallbacks['srp_venues:supportTrack'](77, 1, 500)
+assertTrue(odTip.ok == false and tostring(odTip.message):find('Need %$', 1) ~= nil, 'venues supportTrack blocks bank overdraft')
+-- Car club charter ($4k) blocked when bank is negative
+local odClub = mockCallbacks['srp_motorsports:createClub'](77, 'Debt Club', 'DBT')
+assertTrue(odClub.ok == false and tostring(odClub.message):find('Need %$', 1) ~= nil, 'motorsports createClub blocks bank overdraft')
+-- Family registry ($500) blocked when bank is negative
+local odFam = mockCallbacks['srp_families:create'](77, 'Debt Family', 'No overdraft')
+assertTrue(odFam.ok == false and tostring(odFam.message):find('Need %$', 1) ~= nil, 'families create blocks bank overdraft')
+-- Vehicle rental blocked when bank is negative
+mockPeds[77] = SRPRentalsConfig.kiosks[1].coords
+local odRent = mockCallbacks['srp_rentals:rent'](77, SRPRentalsConfig.kiosks[1].id, SRPRentalsConfig.vehicles[1].model)
+assertTrue(odRent.ok == false and tostring(odRent.message):find('Need %$', 1) ~= nil, 'rentals rent blocks bank overdraft')
+-- Activity tool purchase blocked when bank is negative
+mockPeds[77] = SRPActivitiesConfig.toolShops[1].coords
+local odTool = mockCallbacks['srp_activities:buyTool'](77, 'srp_fishingrod')
+assertTrue(odTool.ok == false and tostring(odTool.message):find('Need %$', 1) ~= nil, 'activities buyTool blocks bank overdraft')
+-- Arcade token blocked when bank is negative
+mockPeds[77] = SRPLeisureConfig.arcadeLocations[1].coords
+local odArc = mockCallbacks['srp_leisure:startArcade'](77, 'reflex')
+assertTrue(odArc.ok == false and tostring(odArc.message):find('Need %$', 1) ~= nil, 'leisure startArcade blocks bank overdraft')
+-- Sports entry blocked when bank is negative
+mockPeds[77] = SRPSportsConfig.sports.bowling.venues[1].coords
+local odSport = mockCallbacks['srp_sports:startSession'](77, 'bowling')
+assertTrue(odSport.ok == false and tostring(odSport.message):find('Need %$', 1) ~= nil, 'sports startSession blocks bank overdraft')
+-- Bank debt must remain untouched (-250) after all rejected overdraft attempts
+assertEq(odBank, -250, 'bank balance untouched after all rejected voluntary overdraft attempts')
+mockPlayers[77] = nil
 end
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))

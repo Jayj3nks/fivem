@@ -354,7 +354,9 @@ lib.callback.register('srp_civic_rep:earnCertification', function(source, rawCer
         return { ok = false, message = ('Requires %d distinct verified civic activity types (have %d).'):format(def.minDistinctActions, #actions) }
     end
     local fee = math.max(0, math.floor(tonumber(def.fee) or 0))
-    if fee > 0 and not p.Functions.RemoveMoney('bank', fee, 'srp-civic-cert-' .. rawCertId) then
+    local bankBal = (p.Functions and p.Functions.GetMoney and p.Functions.GetMoney('bank'))
+        or (p.PlayerData and p.PlayerData.money and p.PlayerData.money.bank)
+    if fee > 0 and (type(bankBal) ~= 'number' or bankBal < fee or not p.Functions.RemoveMoney('bank', fee, 'srp-civic-cert-' .. rawCertId)) then
         return { ok = false, message = ('Need $%d bank for certification exam & filing fee.'):format(fee) }
     end
     local ins = MySQL.update.await('INSERT IGNORE INTO `srp_civic_certs` (`citizenid`, `cert_id`) VALUES (?, ?)', { cid, rawCertId })

@@ -31,6 +31,14 @@ local function normalizePlate(raw)
     return tostring(raw or ''):gsub('^%s+', ''):gsub('%s+$', ''):upper()
 end
 
+local function removeBankNoOverdraft(player, amount, reason)
+    if amount <= 0 then return true end
+    local bal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+        or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
+    if type(bal) ~= 'number' or bal < amount then return false end
+    return player.Functions.RemoveMoney('bank', amount, reason)
+end
+
 local function getCharName(player, src)
     local ci = player and player.PlayerData and player.PlayerData.charinfo
     if type(ci) == 'table' and (ci.firstname or ci.lastname) then
@@ -226,7 +234,7 @@ lib.callback.register('srp_motorsports:createClub', function(source, rawName, ra
     local cid = p and p.PlayerData and p.PlayerData.citizenid
     if not cid then return { ok = false, message = 'Character not loaded.' } end
     local fee = SRPMotorsportsConfig.clubCreationFee or 4000
-    if not p.Functions.RemoveMoney('bank', fee, 'srp-motorsport-club-create') then
+    if not removeBankNoOverdraft(p, fee, 'srp-motorsport-club-create') then
         return { ok = false, message = ('Need $%d bank to charter a car club.'):format(fee) }
     end
     local id = MySQL.insert.await(
@@ -256,7 +264,7 @@ lib.callback.register('srp_motorsports:sponsorClub', function(source, rawClubId,
     if not (SRPMotorsportsConfig.sponsorJobs and SRPMotorsportsConfig.sponsorJobs[jobName]) then
         return { ok = false, message = 'Only mechanic or cardealer businesses can issue official club sponsorships.' }
     end
-    if not p.Functions.RemoveMoney('bank', amt, 'srp-motorsport-sponsor-' .. clubId) then
+    if not removeBankNoOverdraft(p, amt, 'srp-motorsport-sponsor-' .. clubId) then
         return { ok = false, message = ('Need $%d bank to fund sponsorship.'):format(amt) }
     end
     MySQL.update.await(

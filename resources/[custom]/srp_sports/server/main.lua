@@ -31,6 +31,14 @@ local function isIntInRange(v, lo, hi)
     return type(v) == 'number' and v == v and math.floor(v) == v and v >= lo and v <= hi
 end
 
+local function removeBankNoOverdraft(player, amount, reason)
+    if amount <= 0 then return true end
+    local bal = (player.Functions and player.Functions.GetMoney and player.Functions.GetMoney('bank'))
+        or (player.PlayerData and player.PlayerData.money and player.PlayerData.money.bank)
+    if type(bal) ~= 'number' or bal < amount then return false end
+    return player.Functions.RemoveMoney('bank', amount, reason)
+end
+
 -- Deterministic USBC 10-frame bowling roll replay.
 local function replayBowlingRolls(rolls)
     if type(rolls) ~= 'table' or #rolls < 12 or #rolls > 21 then
@@ -229,7 +237,7 @@ lib.callback.register('srp_sports:startSession', function(source, rawSportId)
     local fee = tonumber(sdef.fee) or 0
     if fee > 0 then
         local paid = player.Functions.RemoveMoney('cash', fee, 'srp-sport-' .. sportId)
-            or player.Functions.RemoveMoney('bank', fee, 'srp-sport-' .. sportId)
+            or removeBankNoOverdraft(player, fee, 'srp-sport-' .. sportId)
         if not paid then
             return { ok = false, message = ('Need $%d entry fee for %s.'):format(fee, sdef.label) }
         end
@@ -341,7 +349,7 @@ lib.callback.register('srp_sports:createTournament', function(source, rawSportId
     local p = exports.qbx_core:GetPlayer(source)
     local cid = p and p.PlayerData and p.PlayerData.citizenid
     if not cid then return { ok = false, message = 'Character not loaded.' } end
-    if buyIn > 0 and not p.Functions.RemoveMoney('bank', buyIn, 'srp-tourney-create') then
+    if buyIn > 0 and not removeBankNoOverdraft(p, buyIn, 'srp-tourney-create') then
         return { ok = false, message = ('Need $%d bank for your tournament buy-in.'):format(buyIn) }
     end
     local hostName = getCharName(p, source)
@@ -388,7 +396,7 @@ lib.callback.register('srp_sports:joinTournament', function(source, rawId)
             return { ok = false, message = 'You are already entered.' }
         end
     end
-    if buyIn > 0 and not p.Functions.RemoveMoney('bank', buyIn, 'srp-tourney-join-' .. tid) then
+    if buyIn > 0 and not removeBankNoOverdraft(p, buyIn, 'srp-tourney-join-' .. tid) then
         tourneyLocks[tid] = nil
         return { ok = false, message = ('Need $%d bank for entry escrow.'):format(buyIn) }
     end
