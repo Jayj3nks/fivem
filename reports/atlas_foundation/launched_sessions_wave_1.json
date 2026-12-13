@@ -1,0 +1,52 @@
+﻿[
+    {
+        "Num":  "09",
+        "Worktree":  "atlas-integration",
+        "Wave":  "wave-1",
+        "ConversationId":  "d618a064-1df7-49f1-938f-a19e59c69530",
+        "RunState":  "RUN_STATE_RUNNING",
+        "Title":  "Project Atlas | 09 atlas-integration",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration",
+        "ReferencesPath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\09-atlas-integration"
+    },
+    {
+        "Num":  "01",
+        "Worktree":  "atlas-stgeorge",
+        "Wave":  "wave-1",
+        "ConversationId":  "78544d2a-6b2b-4ef3-8a51-a88c17e62d4f",
+        "RunState":  "RUN_STATE_RUNNING",
+        "Title":  "Project Atlas | 01 atlas-stgeorge",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge",
+        "ReferencesPath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References"
+    },
+    {
+        "Num":  "02",
+        "Worktree":  "atlas-curtis",
+        "Wave":  "wave-1",
+        "ConversationId":  "a5733827-a10e-4b8c-80f8-7782e9eda4a8",
+        "RunState":  "RUN_STATE_RUNNING",
+        "Title":  "Project Atlas | 02 atlas-curtis",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis",
+        "ReferencesPath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References"
+    },
+    {
+        "Num":  "03",
+        "Worktree":  "atlas-stapleton",
+        "Wave":  "wave-1",
+        "ConversationId":  "3f088793-9847-4acb-81df-c18882125457",
+        "RunState":  "RUN_STATE_RUNNING",
+        "Title":  "Project Atlas | 03 atlas-stapleton",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton",
+        "ReferencesPath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References"
+    },
+    {
+        "Num":  "08",
+        "Worktree":  "atlas-environment",
+        "Wave":  "wave-1",
+        "ConversationId":  "24a08484-f738-4f8b-aad9-9f21bbb9f18d",
+        "RunState":  "RUN_STATE_RUNNING",
+        "Title":  "Project Atlas | 08 atlas-environment",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment",
+        "ReferencesPath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\08-atlas-environment"
+    }
+]
