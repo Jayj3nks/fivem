@@ -1,0 +1,47 @@
+﻿{
+    "timestamp_utc":  "2026-12-13T17:42:06.6859368Z",
+    "mode":  "pilot_isolated",
+    "port":  30132,
+    "harness_ready_seen":  true,
+    "sentinel":  {
+                     "ready":  true,
+                     "disabled":  "",
+                     "mode":  "pilot_isolated",
+                     "stops":  7,
+                     "targets":  71
+                 },
+    "exited_cleanly":  true,
+    "exit_code":  null,
+    "started_resource_lines_tail":  15,
+    "stdout_log":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\build\\atlas-integration\\staging_server\\logs\\smoke_pilot_isolated.stdout.log",
+    "stderr_log":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\build\\atlas-integration\\staging_server\\logs\\smoke_pilot_isolated.stderr.log",
+    "stdout_tail":  [
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0m\u001b[32mScanning resources.\u001b[0m",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0m\u001b[32mFound 34 resources.\u001b[0m",
+                        "\u001b[38;5;66m[          svadhesive] \u001b[0m\u001b[0mAuthenticating server license key...",
+                        "\u001b[38;5;66m[          svadhesive] \u001b[0m\u001b[0mServer license key authentication succeeded. Welcome!",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_world_clear",
+                        "\u001b[38;5;161m[    c-scripting-core] \u001b[0m\u001b[0mCreating script environments for si_dev_spawn",
+                        "\u001b[38;5;18m[ script:si_dev_spawn] \u001b[0m\u001b[0m\u001b[32m[StatenIsland]\u001b[0m si_dev_spawn active (isolated local dev server â€” port 30130).",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_dev_spawn",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_vanilla_refs",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_slod_horizon",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_north_shore",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_east_shore",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_mid_island",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_west_shore",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_south_shore_east",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_south_shore_west",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_water",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_clean_minimap",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource si_navigation",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource atlas_pilot_stapleton",
+                        "\u001b[38;5;161m[    c-scripting-core] \u001b[0m\u001b[0mCreating script environments for atlas_integration",
+                        "\u001b[38;5;83m[script:atlas_integra] \u001b[0m\u001b[0m\u001b[32m[AtlasIntegration]\u001b[0m Staging QA harness READY (mode=pilot_isolated, disabled=, targets=71, stops=7).",
+                        "\u001b[38;5;186m[ citizen-server-main] \u001b[0m\u001b[0m-\u003e Quitting: Quit command executed.",
+                        "\u001b[38;5;83m[           resources] \u001b[0m\u001b[0mStarted resource atlas_integration"
+                    ],
+    "stderr_tail":  {
+
+                    }
+}

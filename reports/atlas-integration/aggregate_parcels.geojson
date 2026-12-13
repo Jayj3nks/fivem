@@ -1,0 +1,1546 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0822103,
+          40.6458102
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_school_curtis_high_school_w1_bin5166146",
+        "nyc_bin": "5166146",
+        "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 1)",
+        "assigned_worktree": "atlas-curtis",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+          "STEEP_SLOPE_10.4PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0819445,
+          40.6454898
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_school_curtis_high_school_w2_bin5106483",
+        "nyc_bin": "5106483",
+        "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 2)",
+        "assigned_worktree": "atlas-curtis",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+          "STEEP_SLOPE_7.0PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0826707,
+          40.6459944
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_school_curtis_high_school_w3_bin5165063",
+        "nyc_bin": "5165063",
+        "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 3)",
+        "assigned_worktree": "atlas-curtis",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+          "STEEP_SLOPE_20.8PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1648608,
+          40.6330772
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b01_bin5110007",
+        "nyc_bin": "5110007",
+        "building_name": "Mariners Harbor Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_007_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1643725,
+          40.6330901
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b02_bin5110016",
+        "nyc_bin": "5110016",
+        "building_name": "Mariners Harbor Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1638836,
+          40.6331035
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b03_bin5110014",
+        "nyc_bin": "5110014",
+        "building_name": "Mariners Harbor Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1633953,
+          40.6331163
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b04_bin5110012",
+        "nyc_bin": "5110012",
+        "building_name": "Mariners Harbor Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1627553,
+          40.6329215
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b05_bin5109114",
+        "nyc_bin": "5109114",
+        "building_name": "Mariners Harbor Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1621016,
+          40.6331668
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b06_bin5110121",
+        "nyc_bin": "5110121",
+        "building_name": "Mariners Harbor Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1622825,
+          40.6326235
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b07_bin5109118",
+        "nyc_bin": "5109118",
+        "building_name": "Mariners Harbor Houses \u2014 Building 7",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.162047,
+          40.6320253
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b08_bin5109119",
+        "nyc_bin": "5109119",
+        "building_name": "Mariners Harbor Houses \u2014 Building 8",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1626239,
+          40.632093
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b09_bin5109120",
+        "nyc_bin": "5109120",
+        "building_name": "Mariners Harbor Houses \u2014 Building 9",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.163344,
+          40.6325366
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b10_bin5109121",
+        "nyc_bin": "5109121",
+        "building_name": "Mariners Harbor Houses \u2014 Building 10",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1640503,
+          40.632389
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b11_bin5109122",
+        "nyc_bin": "5109122",
+        "building_name": "Mariners Harbor Houses \u2014 Building 11",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1646339,
+          40.6325004
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b12_bin5109123",
+        "nyc_bin": "5109123",
+        "building_name": "Mariners Harbor Houses \u2014 Building 12",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1649168,
+          40.631807
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b13_bin5109989",
+        "nyc_bin": "5109989",
+        "building_name": "Mariners Harbor Houses \u2014 Building 13",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_007_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1643069,
+          40.6317374
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b14_bin5109128",
+        "nyc_bin": "5109128",
+        "building_name": "Mariners Harbor Houses \u2014 Building 14",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.163913,
+          40.6314861
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b15_bin5109127",
+        "nyc_bin": "5109127",
+        "building_name": "Mariners Harbor Houses \u2014 Building 15",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.163387,
+          40.6313548
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b16_bin5109126",
+        "nyc_bin": "5109126",
+        "building_name": "Mariners Harbor Houses \u2014 Building 16",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1626812,
+          40.6314063
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b17_bin5109125",
+        "nyc_bin": "5109125",
+        "building_name": "Mariners Harbor Houses \u2014 Building 17",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1620723,
+          40.6313126
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b18_bin5109124",
+        "nyc_bin": "5109124",
+        "building_name": "Mariners Harbor Houses \u2014 Building 18",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1620974,
+          40.6305826
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b19_bin5109129",
+        "nyc_bin": "5109129",
+        "building_name": "Mariners Harbor Houses \u2014 Building 19",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1625628,
+          40.6305918
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b20_bin5109130",
+        "nyc_bin": "5109130",
+        "building_name": "Mariners Harbor Houses \u2014 Building 20",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1630265,
+          40.6306794
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b21_bin5109131",
+        "nyc_bin": "5109131",
+        "building_name": "Mariners Harbor Houses \u2014 Building 21",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1634923,
+          40.6306887
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_mariners_harbor_houses_b22_bin5109132",
+        "nyc_bin": "5109132",
+        "building_name": "Mariners Harbor Houses \u2014 Building 22",
+        "assigned_worktree": "atlas-mariners",
+        "tile_id": "tile_008_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0972264,
+          40.642417
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_cassidy_lafayette_houses_b01_bin5001763",
+        "nyc_bin": "5001763",
+        "building_name": "Cassidy Lafayette Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_013_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0964108,
+          40.6423122
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_cassidy_lafayette_houses_b02_bin5001762",
+        "nyc_bin": "5001762",
+        "building_name": "Cassidy Lafayette Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_013_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+          "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0964108,
+          40.6423122
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_cassidy_lafayette_houses_b03_bin5001762",
+        "nyc_bin": "5001762",
+        "building_name": "Cassidy Lafayette Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_013_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+          "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0956502,
+          40.6425648
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_cassidy_lafayette_houses_b04_bin5001761",
+        "nyc_bin": "5001761",
+        "building_name": "Cassidy Lafayette Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_013_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0877259,
+          40.647127
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b01_bin5113004",
+        "nyc_bin": "5113004",
+        "building_name": "Richmond Terrace Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0883112,
+          40.6467602
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b02_bin5108497",
+        "nyc_bin": "5108497",
+        "building_name": "Richmond Terrace Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0880173,
+          40.6462311
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b03_bin5108498",
+        "nyc_bin": "5108498",
+        "building_name": "Richmond Terrace Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_5.2PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0877562,
+          40.6457902
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b04_bin5108499",
+        "nyc_bin": "5108499",
+        "building_name": "Richmond Terrace Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_6.2PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0867424,
+          40.6446241
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b05_bin5113003",
+        "nyc_bin": "5113003",
+        "building_name": "Richmond Terrace Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_8.3PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0863397,
+          40.6441171
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_richmond_terrace_houses_b06_bin5108496",
+        "nyc_bin": "5108496",
+        "building_name": "Richmond Terrace Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-richmond",
+        "tile_id": "tile_014_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1030414,
+          40.587292
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b01_bin5116737",
+        "nyc_bin": "5116737",
+        "building_name": "Berry Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_7.7PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1022318,
+          40.5879602
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b02_bin5109572",
+        "nyc_bin": "5109572",
+        "building_name": "Berry Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_6.9PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1015945,
+          40.5880337
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b03_bin5109567",
+        "nyc_bin": "5109567",
+        "building_name": "Berry Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_5.0PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1008543,
+          40.5876255
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b04_bin5109568",
+        "nyc_bin": "5109568",
+        "building_name": "Berry Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.101245,
+          40.5869305
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b05_bin5109569",
+        "nyc_bin": "5109569",
+        "building_name": "Berry Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_010",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.101583,
+          40.5862113
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b06_bin5109570",
+        "nyc_bin": "5109570",
+        "building_name": "Berry Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_010",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1022268,
+          40.5864271
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b07_bin5109574",
+        "nyc_bin": "5109574",
+        "building_name": "Berry Houses \u2014 Building 7",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_010",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1028804,
+          40.5868942
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_berry_houses_b08_bin5109573",
+        "nyc_bin": "5109573",
+        "building_name": "Berry Houses \u2014 Building 8",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_013_010",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_5.5PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0618589,
+          40.6129332
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_new_lane_area_b01_bin5042254",
+        "nyc_bin": "5042254",
+        "building_name": "New Lane Area \u2014 Building 1",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_016_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0778124,
+          40.5947403
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b01_bin5116731",
+        "nyc_bin": "5116731",
+        "building_name": "South Beach Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0782175,
+          40.5952911
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b02_bin5109511",
+        "nyc_bin": "5109511",
+        "building_name": "South Beach Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0785857,
+          40.5959346
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b03_bin5109510",
+        "nyc_bin": "5109510",
+        "building_name": "South Beach Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0789077,
+          40.59644
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b04_bin5109508",
+        "nyc_bin": "5109508",
+        "building_name": "South Beach Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_012",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0797947,
+          40.5961146
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b05_bin5109509",
+        "nyc_bin": "5109509",
+        "building_name": "South Beach Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0794757,
+          40.5956083
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b06_bin5109513",
+        "nyc_bin": "5109513",
+        "building_name": "South Beach Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0790397,
+          40.5949997
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b07_bin5109514",
+        "nyc_bin": "5109514",
+        "building_name": "South Beach Houses \u2014 Building 7",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0786101,
+          40.5944719
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_south_beach_houses_b08_bin5109512",
+        "nyc_bin": "5109512",
+        "building_name": "South Beach Houses \u2014 Building 8",
+        "assigned_worktree": "atlas-southbeach",
+        "tile_id": "tile_015_011",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_8.2PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.082179,
+          40.6230926
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b01_bin5157567",
+        "nyc_bin": "5157567",
+        "building_name": "Stapleton Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_014_014",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0812428,
+          40.6233895
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b02_bin5108859",
+        "nyc_bin": "5108859",
+        "building_name": "Stapleton Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_015_015",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0818287,
+          40.6223925
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b03_bin5108861",
+        "nyc_bin": "5108861",
+        "building_name": "Stapleton Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_014_014",
+        "integration_status": "PILOT_DISABLED",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0817327,
+          40.6216312
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b04_bin5108862",
+        "nyc_bin": "5108862",
+        "building_name": "Stapleton Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_014_014",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.080652,
+          40.6222989
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b05_bin5108863",
+        "nyc_bin": "5108863",
+        "building_name": "Stapleton Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_015_014",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": false,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0805105,
+          40.6215376
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_stapleton_houses_b06_bin5113114",
+        "nyc_bin": "5113114",
+        "building_name": "Stapleton Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-stapleton",
+        "tile_id": "tile_015_014",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0760467,
+          40.6424163
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_borough_hall_10_richmond_bin5000063",
+        "nyc_bin": "5000063",
+        "building_name": "Staten Island Borough Hall (10 Richmond Terrace)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0771486,
+          40.642883
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_costantino_130_stuyvesant_bin5000085",
+        "nyc_bin": "5000085",
+        "building_name": "Mark A. Costantino Judicial Center (130 Stuyvesant Place)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_11.3PCT_REQUIRES_STEPPED_PLINTH",
+          "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0770156,
+          40.639998
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_courthouse_26_central_w1_bin5151736",
+        "nyc_bin": "5151736",
+        "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 1)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+          "STEEP_SLOPE_7.1PCT_REQUIRES_STEPPED_PLINTH",
+          "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0772696,
+          40.6407742
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_courthouse_26_central_w2_bin5151735",
+        "nyc_bin": "5151735",
+        "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 2)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_016",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+          "STEEP_SLOPE_7.6PCT_REQUIRES_STEPPED_PLINTH",
+          "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0778032,
+          40.6450508
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_family_100_richmond_bin5000090",
+        "nyc_bin": "5000090",
+        "building_name": "Staten Island Family Court (100 Richmond Terrace)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_8.0PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0765756,
+          40.643013
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_civic_stgeorge_supreme_18_richmond_bin5000064",
+        "nyc_bin": "5000064",
+        "building_name": "Richmond County Supreme Courthouse (Historic, 18 Richmond Terrace)",
+        "assigned_worktree": "atlas-stgeorge",
+        "tile_id": "tile_015_017",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": [
+          "STEEP_SLOPE_11.4PCT_REQUIRES_STEPPED_PLINTH"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1200571,
+          40.6080537
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b01_bin5110030",
+        "nyc_bin": "5110030",
+        "building_name": "Todt Hill Houses \u2014 Building 1",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1201903,
+          40.6072879
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b02_bin5108963",
+        "nyc_bin": "5108963",
+        "building_name": "Todt Hill Houses \u2014 Building 2",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1203383,
+          40.6067581
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b03_bin5108964",
+        "nyc_bin": "5108964",
+        "building_name": "Todt Hill Houses \u2014 Building 3",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1191752,
+          40.6069208
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b04_bin5108965",
+        "nyc_bin": "5108965",
+        "building_name": "Todt Hill Houses \u2014 Building 4",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1186948,
+          40.6072652
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b05_bin5108962",
+        "nyc_bin": "5108962",
+        "building_name": "Todt Hill Houses \u2014 Building 5",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1190658,
+          40.6080664
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b06_bin5108961",
+        "nyc_bin": "5108961",
+        "building_name": "Todt Hill Houses \u2014 Building 6",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1187039,
+          40.608652
+        ]
+      },
+      "properties": {
+        "building_uid": "comm_res_todt_hill_houses_b07_bin5108960",
+        "nyc_bin": "5108960",
+        "building_name": "Todt Hill Houses \u2014 Building 7",
+        "assigned_worktree": "atlas-todthill",
+        "tile_id": "tile_011_013",
+        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "runtime_status": "PENDING_CLIENT_SESSION",
+        "has_v32_proxy": true,
+        "reconciliation_flags": []
+      }
+    }
+  ]
+}

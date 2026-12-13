@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-13T17:48:37Z",
+  "head_sha": "98de0f6204daa7cc3f7749e454ebb197f71ab47f",
+  "foundation_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
+  "snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "hardware_reference": {
+    "cpu": "AMD EPYC 7543P (8 logical CPUs)",
+    "ram_gb": 28,
+    "gpu": "NVIDIA RTX A4500 (19.2 GB VRAM)",
+    "target_game_build": "b3258 (OneSync Infinity)"
+  },
+  "thresholds": {
+    "avg_fps_min_hard": 60,
+    "avg_fps_target": 90,
+    "one_pct_low_fps_min": 45,
+    "p99_frame_time_ms_max": 16.6,
+    "client_idle_script_ms_target": 0.0,
+    "client_idle_script_ms_hard": 0.05,
+    "mapdatastore_budget_cap": 11850,
+    "mapdatastore_hard_cap": 12000,
+    "single_file_hard_cap_mb": 16.0,
+    "pgrawstreamer_non_ytd_cap": 65535
+  },
+  "measured_offline_and_historical": {
+    "v31_playtest4_historical": {
+      "source": "PERFORMANCE_BUDGET.md \u00a71",
+      "live_fps_range": "120-261 FPS (0 crashes, 0 freezes over 28 min)",
+      "one_pct_low": "Not logged in Playtest #4",
+      "vram_snapshot_gb": "1.6 / 19.2 GB",
+      "ram_free_snapshot_gb": 15.2,
+      "stream_payload_mb": 3833.67,
+      "max_file_mb": 10.842,
+      "mapdatastore_ymaps": 11637,
+      "pgrawstreamer_non_ytd": 29058
+    },
+    "v32_baseline_offline_measured": {
+      "ymap_files": 11634,
+      "non_ytd_files": 27209,
+      "ytd_files": 26,
+      "stream_payload_mb": 2508.54,
+      "max_single_file_mb": 9.421,
+      "max_single_file_rel": "si_clean_north_shore/col_si_v3_t014_016_q11_gnd.ybn",
+      "landmarks_additional_ymaps": 9,
+      "empirical_client_logs": [
+        {
+          "log_file": "CitizenFX_log_2026-12-13T160626.log",
+          "exists": true,
+          "total_lines": 16530,
+          "client_process_tag": "b3889_GTAProce",
+          "profile": "25_clean_full_island_190",
+          "spawn_info": "MainThrd/ [StatenIsland] Spawned on Clove Rd [profile=25_clean_full_island_190] (groundFound=true, groundZ=54.52, t=3402ms, fly=false). Commands: /car, /landmark, /tp, /fly, /respawn, /coords, /checkground, /diag",
+          "first_movement": "MainThrd/ [StatenIsland][DIAG] First movement succeeded at +13973ms after spawn! pos=(3729.12, 5202.76, 55.52) fps=275.8 worstFrameMs=8.0",
+          "deferred_reload_map_store_count": 1,
+          "load_objects_now_warnings_ms": [
+            10859,
+            5531
+          ],
+          "perf_windows": 162,
+          "duration_t_range_s": [
+            8,
+            813
+          ],
+          "collision_loaded_windows": "162/162",
+          "collision_loaded_pct": 100.0,
+          "fps": {
+            "min": 122.9,
+            "p01_1pct_low": 128.49,
+            "p05": 139.12,
+            "median": 193.25,
+            "mean": 206.75,
+            "max": 360.7
+          },
+          "frame_time_avg_ms": {
+            "min": 2.77,
+            "median": 5.18,
+            "p95": 7.19,
+            "p99": 7.78,
+            "max": 8.14
+          },
+          "worst_window_spike_ms": {
+            "median": 9.05,
+            "p95": 13.69,
+            "max": 66.7
+          }
+        },
+        {
+          "log_file": "CitizenFX_log_2026-12-13T142622.log",
+          "exists": true,
+          "total_lines": 16835,
+          "client_process_tag": "b3889_GTAProce",
+          "profile": "25_clean_full_island_190",
+          "spawn_info": "MainThrd/ [StatenIsland] Spawned on Clove Rd [profile=25_clean_full_island_190] (groundFound=true, groundZ=54.52, t=4201ms, fly=false). Commands: /car, /landmark, /tp, /fly, /respawn, /coords, /checkground, /diag",
+          "first_movement": "MainThrd/ [StatenIsland][DIAG] First movement succeeded at +60802ms after spawn! pos=(3728.99, 5202.65, 55.52) fps=261.7 worstFrameMs=5.6",
+          "deferred_reload_map_store_count": 1,
+          "load_objects_now_warnings_ms": [
+            11125,
+            5156
+          ],
+          "perf_windows": 517,
+          "duration_t_range_s": [
+            9,
+            2591
+          ],
+          "collision_loaded_windows": "517/517",
+          "collision_loaded_pct": 100.0,
+          "fps": {
+            "min": 77.1,
+            "p01_1pct_low": 90.15,
+            "p05": 95.68,
+            "median": 116.2,
+            "mean": 127.77,
+            "max": 317.4
+          },
+          "frame_time_avg_ms": {
+            "min": 3.15,
+            "median": 8.61,
+            "p95": 10.45,
+            "p99": 11.09,
+            "max": 12.97
+          },
+          "worst_window_spike_ms": {
+            "median": 13.2,
+            "p95": 52.86,
+            "max": 66.7
+          }
+        }
+      ]
+    },
+    "phase0_pilot_bin5108861_isolated": {
+      "source": "PILOT_TEST_RESULTS.md & baseline_inventory.json",
+      "enabled_in_combined_staging": false,
+      "stream_payload_mb": 0.811,
+      "max_file_kb": 779.27,
+      "ymap_delta": "+2 (_ext + _milo_, isolated mode only)",
+      "non_ytd_delta": "+10 files",
+      "offline_checks": "17/17 checks, 11/11 rage-cli binaries, 3/3 3D renders PASSED",
+      "live_client_walkthrough": "PENDING_CLIENT_SESSION"
+    },
+    "current_combined_staging_delta": {
+      "accepted_district_batches": 0,
+      "atlas_added_ymaps": 0,
+      "projected_mapdatastore_used": 11634,
+      "mapdatastore_headroom_remaining": 366,
+      "atlas_non_ytd_files": 0,
+      "projected_pgrawstreamer_non_ytd": 27209,
+      "atlas_stream_payload_mb": 0.0,
+      "script_harness_idle_design": "0.00 ms (no Wait(0) tick thread unless /atlas_bench active; strictly gated by atlas_staging_enabled)"
+    }
+  },
+  "client_benchmark_ingestion": {
+    "saved_client_bench_files": [],
+    "saved_interior_transition_files": [],
+    "route_stops": [
+      {
+        "stop_id": "stop_01_st_george_ferry_plaza",
+        "label": "St. George Ferry Plaza & Approach",
+        "worktree": "atlas-stgeorge",
+        "coords_fivem": [
+          6852.0,
+          7825.0,
+          3.3
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_02_st_george_civic_core",
+        "label": "Borough Hall & St. George Courthouses (10/18/100 Richmond Terr, 26 Central, 130 Stuyvesant)",
+        "worktree": "atlas-stgeorge",
+        "coords_fivem": [
+          6550.0,
+          7632.0,
+          19.5
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_03_curtis_high_school",
+        "label": "Curtis High School Campus (105 Hamilton Ave)",
+        "worktree": "atlas-curtis",
+        "coords_fivem": [
+          6045.0,
+          7990.0,
+          41.0
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_04_richmond_cassidy",
+        "label": "Richmond Terrace & Cassidy-Lafayette Houses",
+        "worktree": "atlas-richmond",
+        "coords_fivem": [
+          5620.0,
+          7920.0,
+          12.5
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_05_stapleton_houses",
+        "label": "Stapleton Houses (BIN 5108861 Corridor)",
+        "worktree": "atlas-stapleton",
+        "coords_fivem": [
+          6076.17,
+          5409.51,
+          11.2
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_06_todt_hill_houses",
+        "label": "Todt Hill Houses (Steep Hillside Parcel)",
+        "worktree": "atlas-todthill",
+        "coords_fivem": [
+          2880.0,
+          3780.0,
+          79.0
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      },
+      {
+        "stop_id": "stop_07_berry_south_beach",
+        "label": "Berry Houses, 70 New Lane & South Beach",
+        "worktree": "atlas-southbeach",
+        "coords_fivem": [
+          6320.0,
+          2400.0,
+          10.5
+        ],
+        "cold_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "warm_run": "PENDING_CLIENT_SESSION (blocked by single-PC concurrent FiveM.exe rule)",
+        "one_pct_low_fps": "PENDING_CLIENT_SESSION",
+        "p95_p99_ms": "PENDING_CLIENT_SESSION",
+        "vram_ram_mb": "PENDING_CLIENT_SESSION",
+        "streaming_stalls": "PENDING_CLIENT_SESSION",
+        "missing_collisions": "PENDING_CLIENT_SESSION",
+        "profiler_script_ms": "PENDING_CLIENT_SESSION"
+      }
+    ],
+    "client_session_status": "PENDING_CLIENT_SESSION"
+  }
+}

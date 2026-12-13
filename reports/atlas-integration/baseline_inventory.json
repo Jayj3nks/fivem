@@ -1,32 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T17:24:20Z",
-  "foundation_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
+  "generated_utc": "2026-12-13T17:48:19Z",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "thresholds": {
-    "client_avg_fps_hard_min": 60.0,
-    "client_avg_fps_target": 90.0,
-    "client_1pct_low_fps_hard_min": 45.0,
-    "client_p99_frametime_ms_target": 16.6,
-    "client_idle_script_ms_hard_max": 0.05,
-    "client_idle_script_ms_target": 0.0,
-    "mapdata_store_hard_cap": 12000,
-    "mapdata_store_target_max": 11850,
-    "pgrawstreamer_non_ytd_cap": 65535,
-    "pgrawstreamer_ytd_cap": 65535,
-    "max_single_rsc7_file_mb": 16.0,
-    "target_single_rsc7_file_mb": 8.0,
-    "max_verts_per_geometry_hard": 65535,
-    "max_verts_per_geometry_target": 55000,
-    "client_payload_delta_hard_max_mb": 400.0,
-    "client_payload_delta_target_mb": 180.0,
-    "max_ymap_extent_span_m": 2500.0
-  },
-  "production_gameplay_baseline": {
-    "role": "Production Fifth Boro Qbox Gameplay Stack (Los Santos live VPS 40.160.39.174:30120)",
-    "untouched_guarantee": true,
-    "sanitized_cfg_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\server-data\\server.cfg.sanitized",
-    "sanitized_ensure_entries": [
+  "foundation_tag": "atlas-foundation-v1.0",
+  "foundation_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
+  "fifth_boro_gameplay_baseline": {
+    "sanitized_cfg": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\server-data\\server.cfg.sanitized",
+    "cfg_ensure_entries": [
       "mapmanager",
       "chat",
       "spawnmanager",
@@ -60,9 +40,8 @@
       "srp_doj",
       "srp_families"
     ],
-    "p0_locked_resources_count": 51,
-    "p1_locked_resources_count": 28,
-    "custom_srp_modules_in_worktree": [
+    "srp_custom_module_count": 23,
+    "srp_custom_modules": [
       "srp_activities",
       "srp_city_pulse",
       "srp_civic_rep",
@@ -87,12 +66,11 @@
       "srp_underworld",
       "srp_venues"
     ],
-    "custom_srp_modules_count": 23
+    "documented_vps_active_resources": 100
   },
-  "staten_island_v32_baseline": {
-    "profile_name": "25_clean_full_island_190.cfg",
+  "v32_map_baseline_profile_25": {
     "profile_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\profiles_native\\25_clean_full_island_190.cfg",
-    "ensured_resources": [
+    "resource_order": [
       "si_world_clear",
       "si_dev_spawn",
       "si_clean_vanilla_refs",
@@ -107,1537 +85,561 @@
       "si_clean_minimap",
       "si_navigation"
     ],
-    "totals": {
-      "resource_count": 13,
-      "files": 27257,
-      "bytes": 2631947588,
-      "ymap": 11634,
-      "ybn": 14167,
-      "ytyp": 8,
-      "ydr": 766,
-      "ytd": 26,
-      "ynd": 627,
-      "non_ytd_stream_files": 27209,
-      "ytd_stream_files": 26,
-      "max_file_bytes": 9878887,
-      "max_file_name": "si_clean_north_shore/col_si_v3_t014_016_q11_gnd.ybn",
-      "size_mb": 2510.02,
-      "max_file_mb": 9.421,
-      "mapdata_store_free_slots_of_12000": 366,
-      "mapdata_store_target_headroom_of_11850": 216
-    },
     "resources": [
       {
         "resource_name": "si_world_clear",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_world_clear",
-        "found": true,
-        "files": 24545,
-        "bytes": 9196346,
-        "ymap": 11084,
-        "ybn": 13407,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 50,
-        "ymf": 0,
-        "non_ytd_stream_files": 24541,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 26201,
-        "max_file_name": "water.xml",
-        "size_mb": 8.77,
-        "max_file_mb": 0.025,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 11084,
+        "ytyp_count": 0,
+        "ybn_count": 13407,
+        "ydr_count": 0,
+        "ytd_count": 0,
+        "ynd_count": 50,
+        "non_ytd_stream_files": 24541,
+        "total_stream_mb": 8.741,
+        "max_single_file_mb": 0.001,
+        "max_single_file_name": "bkr_biker_interior_placement_interior_4_biker_dlc_int_ware03_milo_.ymap"
       },
       {
         "resource_name": "si_dev_spawn",
-        "category": "[core]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[core]\\si_dev_spawn",
-        "found": true,
-        "files": 3,
-        "bytes": 20794,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 19782,
-        "max_file_name": "client.lua",
-        "size_mb": 0.02,
-        "max_file_mb": 0.019,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 0,
+        "ytyp_count": 0,
+        "ybn_count": 0,
+        "ydr_count": 0,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 0,
+        "total_stream_mb": 0.0,
+        "max_single_file_mb": 0.0,
+        "max_single_file_name": ""
       },
       {
         "resource_name": "si_clean_vanilla_refs",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_vanilla_refs",
-        "found": true,
-        "files": 2,
-        "bytes": 11013,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 1,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 1,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 10679,
-        "max_file_name": "si_v3_vanilla_refs.ytyp",
-        "size_mb": 0.011,
-        "max_file_mb": 0.01,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 0,
+        "ytyp_count": 1,
+        "ybn_count": 0,
+        "ydr_count": 0,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 1,
+        "total_stream_mb": 0.01,
+        "max_single_file_mb": 0.01,
+        "max_single_file_name": "si_v3_vanilla_refs.ytyp"
       },
       {
         "resource_name": "si_clean_slod_horizon",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_slod_horizon",
-        "found": true,
-        "files": 12,
-        "bytes": 5846726,
-        "ymap": 2,
-        "ybn": 0,
-        "ytyp": 1,
-        "ydr": 6,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 10,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 1152460,
-        "max_file_name": "si_v3_slod_north_shore.ydr",
-        "size_mb": 5.576,
-        "max_file_mb": 1.099,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 2,
+        "ytyp_count": 1,
+        "ybn_count": 0,
+        "ydr_count": 6,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 10,
+        "total_stream_mb": 5.576,
+        "max_single_file_mb": 1.099,
+        "max_single_file_name": "si_v3_slod_north_shore.ydr"
       },
       {
         "resource_name": "si_clean_north_shore",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore",
-        "found": true,
-        "files": 473,
-        "bytes": 788639043,
-        "ymap": 125,
-        "ybn": 172,
-        "ytyp": 1,
-        "ydr": 172,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 471,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 9878887,
-        "max_file_name": "col_si_v3_t014_016_q11_gnd.ybn",
-        "size_mb": 752.105,
-        "max_file_mb": 9.421,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 125,
+        "ytyp_count": 1,
+        "ybn_count": 172,
+        "ydr_count": 172,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 471,
+        "total_stream_mb": 752.105,
+        "max_single_file_mb": 9.421,
+        "max_single_file_name": "col_si_v3_t014_016_q11_gnd.ybn"
       },
       {
         "resource_name": "si_clean_east_shore",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_east_shore",
-        "found": true,
-        "files": 286,
-        "bytes": 402686965,
-        "ymap": 74,
-        "ybn": 104,
-        "ytyp": 1,
-        "ydr": 104,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 284,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 9537256,
-        "max_file_name": "col_si_v3_t015_011_q11_gnd.ybn",
-        "size_mb": 384.032,
-        "max_file_mb": 9.095,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 74,
+        "ytyp_count": 1,
+        "ybn_count": 104,
+        "ydr_count": 104,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 284,
+        "total_stream_mb": 384.032,
+        "max_single_file_mb": 9.095,
+        "max_single_file_name": "col_si_v3_t015_011_q11_gnd.ybn"
       },
       {
         "resource_name": "si_clean_mid_island",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_mid_island",
-        "found": true,
-        "files": 278,
-        "bytes": 363756794,
-        "ymap": 74,
-        "ybn": 100,
-        "ytyp": 1,
-        "ydr": 100,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 276,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 6543642,
-        "max_file_name": "col_si_v3_t011_009_q01_gnd.ybn",
-        "size_mb": 346.906,
-        "max_file_mb": 6.241,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 74,
+        "ytyp_count": 1,
+        "ybn_count": 100,
+        "ydr_count": 100,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 276,
+        "total_stream_mb": 346.905,
+        "max_single_file_mb": 6.241,
+        "max_single_file_name": "col_si_v3_t011_009_q01_gnd.ybn"
       },
       {
         "resource_name": "si_clean_west_shore",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_west_shore",
-        "found": true,
-        "files": 422,
-        "bytes": 315442103,
-        "ymap": 106,
-        "ybn": 156,
-        "ytyp": 1,
-        "ydr": 156,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 420,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 5384259,
-        "max_file_name": "col_si_v3_t006_008_q10_gnd.ybn",
-        "size_mb": 300.829,
-        "max_file_mb": 5.135,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 106,
+        "ytyp_count": 1,
+        "ybn_count": 156,
+        "ydr_count": 156,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 420,
+        "total_stream_mb": 300.829,
+        "max_single_file_mb": 5.135,
+        "max_single_file_name": "col_si_v3_t006_008_q10_gnd.ybn"
       },
       {
         "resource_name": "si_clean_south_shore_east",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_south_shore_east",
-        "found": true,
-        "files": 244,
-        "bytes": 295223636,
-        "ymap": 64,
-        "ybn": 88,
-        "ytyp": 1,
-        "ydr": 88,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 242,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 6621226,
-        "max_file_name": "col_si_v3_t008_006_q11_gnd.ybn",
-        "size_mb": 281.547,
-        "max_file_mb": 6.314,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 64,
+        "ytyp_count": 1,
+        "ybn_count": 88,
+        "ydr_count": 88,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 242,
+        "total_stream_mb": 281.547,
+        "max_single_file_mb": 6.314,
+        "max_single_file_name": "col_si_v3_t008_006_q11_gnd.ybn"
       },
       {
         "resource_name": "si_clean_south_shore_west",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_south_shore_west",
-        "found": true,
-        "files": 389,
-        "bytes": 447896342,
-        "ymap": 105,
-        "ybn": 140,
-        "ytyp": 1,
-        "ydr": 140,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 387,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 8517134,
-        "max_file_name": "col_si_v3_t003_006_q11_gnd.ybn",
-        "size_mb": 427.147,
-        "max_file_mb": 8.123,
         "has_fxmanifest": true,
-        "has_manifest_ymf": true
+        "has_manifest_ymf": true,
+        "ymap_count": 105,
+        "ytyp_count": 1,
+        "ybn_count": 140,
+        "ydr_count": 140,
+        "ytd_count": 1,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 387,
+        "total_stream_mb": 427.147,
+        "max_single_file_mb": 8.123,
+        "max_single_file_name": "col_si_v3_t003_006_q11_gnd.ybn"
       },
       {
         "resource_name": "si_clean_water",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_water",
-        "found": true,
-        "files": 2,
-        "bytes": 141561,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 141248,
-        "max_file_name": "water.xml",
-        "size_mb": 0.135,
-        "max_file_mb": 0.135,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 0,
+        "ytyp_count": 0,
+        "ybn_count": 0,
+        "ydr_count": 0,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 0,
+        "total_stream_mb": 0.0,
+        "max_single_file_mb": 0.0,
+        "max_single_file_name": ""
       },
       {
         "resource_name": "si_clean_minimap",
-        "category": "[clean]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_minimap",
-        "found": true,
-        "files": 14,
-        "bytes": 866659,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 13,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 13,
-        "max_file_bytes": 97532,
-        "max_file_name": "minimap_sea_2_0.ytd",
-        "size_mb": 0.827,
-        "max_file_mb": 0.093,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 0,
+        "ytyp_count": 0,
+        "ybn_count": 0,
+        "ydr_count": 0,
+        "ytd_count": 13,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 0,
+        "total_stream_mb": 0.826,
+        "max_single_file_mb": 0.093,
+        "max_single_file_name": "minimap_sea_2_0.ytd"
       },
       {
         "resource_name": "si_navigation",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_navigation",
-        "found": true,
-        "files": 587,
-        "bytes": 2219606,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 6,
-        "ynd": 577,
-        "ymf": 0,
-        "non_ytd_stream_files": 577,
-        "ytd_stream_files": 6,
-        "max_file_bytes": 978229,
-        "max_file_name": "minimap_staten_island.png",
-        "size_mb": 2.117,
-        "max_file_mb": 0.933,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 0,
+        "ytyp_count": 0,
+        "ybn_count": 0,
+        "ydr_count": 0,
+        "ytd_count": 6,
+        "ynd_count": 577,
+        "non_ytd_stream_files": 577,
+        "total_stream_mb": 0.817,
+        "max_single_file_mb": 0.08,
+        "max_single_file_name": "minimap_sea_1_1.ytd"
       }
-    ]
+    ],
+    "totals": {
+      "resource_count": 13,
+      "ymap_files_on_disk": 11634,
+      "mapdatastore_cap": 12000,
+      "mapdatastore_free_headroom": 366,
+      "mapdatastore_utilization_pct": 96.95,
+      "non_ytd_stream_files": 27209,
+      "pgrawstreamer_non_ytd_cap": 65535,
+      "ytd_stream_files": 26,
+      "ybn_files": 14167,
+      "ydr_files": 766,
+      "ytyp_files": 8,
+      "ynd_files": 627,
+      "total_stream_mb": 2508.54,
+      "max_single_file_mb": 9.421,
+      "max_single_file": "si_clean_north_shore/col_si_v3_t014_016_q11_gnd.ybn"
+    }
   },
-  "staten_island_v32_with_polymorph_landmarks": {
-    "profile_name": "26_clean_full_island_with_landmarks.cfg",
+  "v32_polymorph_landmarks_profile_26": {
     "profile_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\profiles_native\\26_clean_full_island_with_landmarks.cfg",
-    "ensured_resources": [
-      "si_world_clear",
-      "si_dev_spawn",
-      "si_clean_vanilla_refs",
-      "si_clean_slod_horizon",
-      "si_clean_north_shore",
-      "si_clean_east_shore",
-      "si_clean_mid_island",
-      "si_clean_west_shore",
-      "si_clean_south_shore_east",
-      "si_clean_south_shore_west",
-      "si_clean_water",
-      "si_clean_minimap",
-      "si_navigation",
+    "additional_resources": [
       "si_mlo_st_george_terminal",
       "si_ferry_gangways",
       "si_ollis_ferry",
       "si_mlo_staten_island_mall"
     ],
-    "totals": {
-      "resource_count": 17,
-      "files": 27293,
-      "bytes": 2642350211,
-      "ymap": 11643,
-      "ybn": 14173,
-      "ytyp": 12,
-      "ydr": 773,
-      "ytd": 26,
-      "ynd": 627,
-      "non_ytd_stream_files": 27237,
-      "ytd_stream_files": 26,
-      "max_file_bytes": 9878887,
-      "max_file_name": "si_clean_north_shore/col_si_v3_t014_016_q11_gnd.ybn",
-      "size_mb": 2519.94,
-      "max_file_mb": 9.421,
-      "mapdata_store_free_slots_of_12000": 357,
-      "mapdata_store_target_headroom_of_11850": 207
-    },
-    "resources": [
-      {
-        "resource_name": "si_world_clear",
-        "category": "[world]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_world_clear",
-        "found": true,
-        "files": 24545,
-        "bytes": 9196346,
-        "ymap": 11084,
-        "ybn": 13407,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 50,
-        "ymf": 0,
-        "non_ytd_stream_files": 24541,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 26201,
-        "max_file_name": "water.xml",
-        "size_mb": 8.77,
-        "max_file_mb": 0.025,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
-      {
-        "resource_name": "si_dev_spawn",
-        "category": "[core]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[core]\\si_dev_spawn",
-        "found": true,
-        "files": 3,
-        "bytes": 20794,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 19782,
-        "max_file_name": "client.lua",
-        "size_mb": 0.02,
-        "max_file_mb": 0.019,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
-      {
-        "resource_name": "si_clean_vanilla_refs",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_vanilla_refs",
-        "found": true,
-        "files": 2,
-        "bytes": 11013,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 1,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 1,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 10679,
-        "max_file_name": "si_v3_vanilla_refs.ytyp",
-        "size_mb": 0.011,
-        "max_file_mb": 0.01,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
-      {
-        "resource_name": "si_clean_slod_horizon",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_slod_horizon",
-        "found": true,
-        "files": 12,
-        "bytes": 5846726,
-        "ymap": 2,
-        "ybn": 0,
-        "ytyp": 1,
-        "ydr": 6,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 10,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 1152460,
-        "max_file_name": "si_v3_slod_north_shore.ydr",
-        "size_mb": 5.576,
-        "max_file_mb": 1.099,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_north_shore",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore",
-        "found": true,
-        "files": 473,
-        "bytes": 788639043,
-        "ymap": 125,
-        "ybn": 172,
-        "ytyp": 1,
-        "ydr": 172,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 471,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 9878887,
-        "max_file_name": "col_si_v3_t014_016_q11_gnd.ybn",
-        "size_mb": 752.105,
-        "max_file_mb": 9.421,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_east_shore",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_east_shore",
-        "found": true,
-        "files": 286,
-        "bytes": 402686965,
-        "ymap": 74,
-        "ybn": 104,
-        "ytyp": 1,
-        "ydr": 104,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 284,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 9537256,
-        "max_file_name": "col_si_v3_t015_011_q11_gnd.ybn",
-        "size_mb": 384.032,
-        "max_file_mb": 9.095,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_mid_island",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_mid_island",
-        "found": true,
-        "files": 278,
-        "bytes": 363756794,
-        "ymap": 74,
-        "ybn": 100,
-        "ytyp": 1,
-        "ydr": 100,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 276,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 6543642,
-        "max_file_name": "col_si_v3_t011_009_q01_gnd.ybn",
-        "size_mb": 346.906,
-        "max_file_mb": 6.241,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_west_shore",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_west_shore",
-        "found": true,
-        "files": 422,
-        "bytes": 315442103,
-        "ymap": 106,
-        "ybn": 156,
-        "ytyp": 1,
-        "ydr": 156,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 420,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 5384259,
-        "max_file_name": "col_si_v3_t006_008_q10_gnd.ybn",
-        "size_mb": 300.829,
-        "max_file_mb": 5.135,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_south_shore_east",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_south_shore_east",
-        "found": true,
-        "files": 244,
-        "bytes": 295223636,
-        "ymap": 64,
-        "ybn": 88,
-        "ytyp": 1,
-        "ydr": 88,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 242,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 6621226,
-        "max_file_name": "col_si_v3_t008_006_q11_gnd.ybn",
-        "size_mb": 281.547,
-        "max_file_mb": 6.314,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_south_shore_west",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_south_shore_west",
-        "found": true,
-        "files": 389,
-        "bytes": 447896342,
-        "ymap": 105,
-        "ybn": 140,
-        "ytyp": 1,
-        "ydr": 140,
-        "ytd": 1,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 387,
-        "ytd_stream_files": 1,
-        "max_file_bytes": 8517134,
-        "max_file_name": "col_si_v3_t003_006_q11_gnd.ybn",
-        "size_mb": 427.147,
-        "max_file_mb": 8.123,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": true
-      },
-      {
-        "resource_name": "si_clean_water",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_water",
-        "found": true,
-        "files": 2,
-        "bytes": 141561,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 141248,
-        "max_file_name": "water.xml",
-        "size_mb": 0.135,
-        "max_file_mb": 0.135,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
-      {
-        "resource_name": "si_clean_minimap",
-        "category": "[clean]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_minimap",
-        "found": true,
-        "files": 14,
-        "bytes": 866659,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 13,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 0,
-        "ytd_stream_files": 13,
-        "max_file_bytes": 97532,
-        "max_file_name": "minimap_sea_2_0.ytd",
-        "size_mb": 0.827,
-        "max_file_mb": 0.093,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
-      {
-        "resource_name": "si_navigation",
-        "category": "[world]",
-        "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_navigation",
-        "found": true,
-        "files": 587,
-        "bytes": 2219606,
-        "ymap": 0,
-        "ybn": 0,
-        "ytyp": 0,
-        "ydr": 0,
-        "ytd": 6,
-        "ynd": 577,
-        "ymf": 0,
-        "non_ytd_stream_files": 577,
-        "ytd_stream_files": 6,
-        "max_file_bytes": 978229,
-        "max_file_name": "minimap_staten_island.png",
-        "size_mb": 2.117,
-        "max_file_mb": 0.933,
-        "has_fxmanifest": true,
-        "has_manifest_ymf": false
-      },
+    "summaries": [
       {
         "resource_name": "si_mlo_st_george_terminal",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_mlo_st_george_terminal",
-        "found": true,
-        "files": 11,
-        "bytes": 2948841,
-        "ymap": 3,
-        "ybn": 2,
-        "ytyp": 1,
-        "ydr": 2,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 9,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 1650254,
-        "max_file_name": "si_mlo_st_george_terminal_ext.ydr",
-        "size_mb": 2.812,
-        "max_file_mb": 1.574,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 3,
+        "ytyp_count": 1,
+        "ybn_count": 2,
+        "ydr_count": 2,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 9,
+        "total_stream_mb": 2.812,
+        "max_single_file_mb": 1.574,
+        "max_single_file_name": "si_mlo_st_george_terminal_ext.ydr"
       },
       {
         "resource_name": "si_ferry_gangways",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_ferry_gangways",
-        "found": true,
-        "files": 6,
-        "bytes": 2327689,
-        "ymap": 1,
-        "ybn": 1,
-        "ytyp": 1,
-        "ydr": 1,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 4,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 2324454,
-        "max_file_name": "si_ferry_gangways_ext.ydr",
-        "size_mb": 2.22,
-        "max_file_mb": 2.217,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 1,
+        "ytyp_count": 1,
+        "ybn_count": 1,
+        "ydr_count": 1,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 4,
+        "total_stream_mb": 2.219,
+        "max_single_file_mb": 2.217,
+        "max_single_file_name": "si_ferry_gangways_ext.ydr"
       },
       {
         "resource_name": "si_ollis_ferry",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_ollis_ferry",
-        "found": true,
-        "files": 8,
-        "bytes": 2716708,
-        "ymap": 2,
-        "ybn": 1,
-        "ytyp": 1,
-        "ydr": 2,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 0,
-        "non_ytd_stream_files": 6,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 2576522,
-        "max_file_name": "si_ollis_ferry_ext_2.ydr",
-        "size_mb": 2.591,
-        "max_file_mb": 2.457,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 2,
+        "ytyp_count": 1,
+        "ybn_count": 1,
+        "ydr_count": 2,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 6,
+        "total_stream_mb": 2.59,
+        "max_single_file_mb": 2.457,
+        "max_single_file_name": "si_ollis_ferry_ext_2.ydr"
       },
       {
         "resource_name": "si_mlo_staten_island_mall",
-        "category": "[world]",
         "path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[world]\\si_mlo_staten_island_mall",
-        "found": true,
-        "files": 11,
-        "bytes": 2409385,
-        "ymap": 3,
-        "ybn": 2,
-        "ytyp": 1,
-        "ydr": 2,
-        "ytd": 0,
-        "ynd": 0,
-        "ymf": 1,
-        "non_ytd_stream_files": 9,
-        "ytd_stream_files": 0,
-        "max_file_bytes": 1053575,
-        "max_file_name": "si_mlo_staten_island_mall_ext.ydr",
-        "size_mb": 2.298,
-        "max_file_mb": 1.005,
         "has_fxmanifest": true,
-        "has_manifest_ymf": false
+        "has_manifest_ymf": false,
+        "ymap_count": 3,
+        "ytyp_count": 1,
+        "ybn_count": 2,
+        "ydr_count": 2,
+        "ytd_count": 0,
+        "ynd_count": 0,
+        "non_ytd_stream_files": 9,
+        "total_stream_mb": 2.297,
+        "max_single_file_mb": 1.005,
+        "max_single_file_name": "si_mlo_staten_island_mall_ext.ydr"
       }
+    ],
+    "additional_ymap_count": 9
+  },
+  "phase0_pilot_baseline": {
+    "resource_name": "atlas_pilot_stapleton",
+    "enabled_in_production": false,
+    "stream_summary": {
+      "resource_name": "atlas_pilot_stapleton",
+      "path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\resources\\[atlas]\\atlas_pilot_stapleton",
+      "has_fxmanifest": true,
+      "has_manifest_ymf": true,
+      "ymap_count": 2,
+      "ytyp_count": 1,
+      "ybn_count": 2,
+      "ydr_count": 4,
+      "ytd_count": 1,
+      "ynd_count": 0,
+      "non_ytd_stream_files": 10,
+      "total_stream_mb": 0.811,
+      "max_single_file_mb": 0.761,
+      "max_single_file_name": "atf_shared_arch.ytd"
+    }
+  },
+  "commissioned_targets_v32_proxy_coverage": {
+    "gpkg_rows_checked": 71,
+    "rows_with_v32_proxy_present": 41,
+    "rows_missing_in_v32_raw_tiles": 30,
+    "bins_with_v32_proxy": [
+      "5000063",
+      "5000064",
+      "5000085",
+      "5000090",
+      "5042254",
+      "5106483",
+      "5108859",
+      "5108862",
+      "5108960",
+      "5108961",
+      "5108962",
+      "5108963",
+      "5108964",
+      "5108965",
+      "5109129",
+      "5109130",
+      "5109131",
+      "5109132",
+      "5109508",
+      "5109509",
+      "5109510",
+      "5109511",
+      "5109512",
+      "5109513",
+      "5109514",
+      "5109567",
+      "5109568",
+      "5109569",
+      "5109570",
+      "5109572",
+      "5109573",
+      "5109574",
+      "5110030",
+      "5113114",
+      "5116731",
+      "5116737",
+      "5151735",
+      "5151736",
+      "5157567",
+      "5165063",
+      "5166146"
+    ],
+    "bins_missing_in_v32": [
+      "5001761",
+      "5001762",
+      "5001763",
+      "5108496",
+      "5108497",
+      "5108498",
+      "5108499",
+      "5108861",
+      "5108863",
+      "5109114",
+      "5109118",
+      "5109119",
+      "5109120",
+      "5109121",
+      "5109122",
+      "5109123",
+      "5109124",
+      "5109125",
+      "5109126",
+      "5109127",
+      "5109128",
+      "5109989",
+      "5110007",
+      "5110012",
+      "5110014",
+      "5110016",
+      "5110121",
+      "5113003",
+      "5113004"
     ]
   },
-  "polymorph_cut_summary": {
-    "ydr_tris_removed": 38180,
-    "ybn_prims_removed": 36858,
-    "files_modified": 11
-  },
-  "commissioned_v32_proxy_coverage": {
-    "checked_footprints": 71,
-    "v32_proxy_present_count": 41,
-    "v32_proxy_missing_count": 30,
-    "by_worktree": {
-      "atlas-curtis": {
-        "present": 3,
-        "missing": 0
-      },
-      "atlas-mariners": {
-        "present": 4,
-        "missing": 18
-      },
-      "atlas-richmond": {
-        "present": 0,
-        "missing": 10
-      },
-      "atlas-southbeach": {
-        "present": 17,
-        "missing": 0
-      },
-      "atlas-stapleton": {
-        "present": 4,
-        "missing": 2
-      },
-      "atlas-stgeorge": {
-        "present": 6,
-        "missing": 0
-      },
-      "atlas-todthill": {
-        "present": 7,
-        "missing": 0
-      }
+  "locked_benchmark_route": [
+    {
+      "stop_id": "stop_01_st_george_ferry_plaza",
+      "label": "St. George Ferry Plaza & Approach",
+      "worktree": "atlas-stgeorge",
+      "fivem_xyz": [
+        6852.0,
+        7825.0,
+        3.3
+      ],
+      "yaw_deg": 307.0,
+      "skyline_view_xyz": [
+        6967.0,
+        7869.0,
+        14.0
+      ],
+      "checks": [
+        "cold_start",
+        "ferry_skyline",
+        "day_night",
+        "shore_seam"
+      ]
     },
-    "footprints": [
-      {
-        "building_uid": "comm_school_curtis_high_school_w1_bin5166146",
-        "nyc_bin": "5166146",
-        "assigned_worktree": "atlas-curtis",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_07_wtrbuild01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_school_curtis_high_school_w2_bin5106483",
-        "nyc_bin": "5106483",
-        "assigned_worktree": "atlas-curtis",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_bh1_35_campusbuild_01a\")",
-          "CombinedHashString(\"si_v3_ref_hw1_07_wtrbuild01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_school_curtis_high_school_w3_bin5165063",
-        "nyc_bin": "5165063",
-        "assigned_worktree": "atlas-curtis",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_07_wtrbuild01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b01_bin5110007",
-        "nyc_bin": "5110007",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_007_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b02_bin5110016",
-        "nyc_bin": "5110016",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b03_bin5110014",
-        "nyc_bin": "5110014",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b04_bin5110012",
-        "nyc_bin": "5110012",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b05_bin5109114",
-        "nyc_bin": "5109114",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b06_bin5110121",
-        "nyc_bin": "5110121",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b07_bin5109118",
-        "nyc_bin": "5109118",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b08_bin5109119",
-        "nyc_bin": "5109119",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b09_bin5109120",
-        "nyc_bin": "5109120",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b10_bin5109121",
-        "nyc_bin": "5109121",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b11_bin5109122",
-        "nyc_bin": "5109122",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b12_bin5109123",
-        "nyc_bin": "5109123",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_016",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b13_bin5109989",
-        "nyc_bin": "5109989",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_007_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b14_bin5109128",
-        "nyc_bin": "5109128",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b15_bin5109127",
-        "nyc_bin": "5109127",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b16_bin5109126",
-        "nyc_bin": "5109126",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b17_bin5109125",
-        "nyc_bin": "5109125",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b18_bin5109124",
-        "nyc_bin": "5109124",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b19_bin5109129",
-        "nyc_bin": "5109129",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b20_bin5109130",
-        "nyc_bin": "5109130",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b21_bin5109131",
-        "nyc_bin": "5109131",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_mariners_harbor_houses_b22_bin5109132",
-        "nyc_bin": "5109132",
-        "assigned_worktree": "atlas-mariners",
-        "tile_id": "tile_008_015",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_cassidy_lafayette_houses_b01_bin5001763",
-        "nyc_bin": "5001763",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_013_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_cassidy_lafayette_houses_b02_bin5001762",
-        "nyc_bin": "5001762",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_013_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_cassidy_lafayette_houses_b03_bin5001762",
-        "nyc_bin": "5001762",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_013_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_cassidy_lafayette_houses_b04_bin5001761",
-        "nyc_bin": "5001761",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_013_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b01_bin5113004",
-        "nyc_bin": "5113004",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b02_bin5108497",
-        "nyc_bin": "5108497",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b03_bin5108498",
-        "nyc_bin": "5108498",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b04_bin5108499",
-        "nyc_bin": "5108499",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b05_bin5113003",
-        "nyc_bin": "5113003",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_richmond_terrace_houses_b06_bin5108496",
-        "nyc_bin": "5108496",
-        "assigned_worktree": "atlas-richmond",
-        "tile_id": "tile_014_017",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b01_bin5116737",
-        "nyc_bin": "5116737",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_ss1_13_build01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b02_bin5109572",
-        "nyc_bin": "5109572",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b03_bin5109567",
-        "nyc_bin": "5109567",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b04_bin5109568",
-        "nyc_bin": "5109568",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b05_bin5109569",
-        "nyc_bin": "5109569",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_010",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b06_bin5109570",
-        "nyc_bin": "5109570",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_010",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b07_bin5109574",
-        "nyc_bin": "5109574",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_010",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_berry_houses_b08_bin5109573",
-        "nyc_bin": "5109573",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_013_010",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_new_lane_area_b01_bin5042254",
-        "nyc_bin": "5042254",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_016_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_sm_18_build4\")",
-          "CombinedHashString(\"si_v3_ref_kt1_11_apt_02\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b01_bin5116731",
-        "nyc_bin": "5116731",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b02_bin5109511",
-        "nyc_bin": "5109511",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b03_bin5109510",
-        "nyc_bin": "5109510",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b04_bin5109508",
-        "nyc_bin": "5109508",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_012",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b05_bin5109509",
-        "nyc_bin": "5109509",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_ss1_13_build01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b06_bin5109513",
-        "nyc_bin": "5109513",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b07_bin5109514",
-        "nyc_bin": "5109514",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_south_beach_houses_b08_bin5109512",
-        "nyc_bin": "5109512",
-        "assigned_worktree": "atlas-southbeach",
-        "tile_id": "tile_015_011",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b01_bin5157567",
-        "nyc_bin": "5157567",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_014_014",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_kt1_11_apt_02\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b02_bin5108859",
-        "nyc_bin": "5108859",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_015_015",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b03_bin5108861",
-        "nyc_bin": "5108861",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_014_014",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b04_bin5108862",
-        "nyc_bin": "5108862",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_014_014",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_ss1_13_build01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b05_bin5108863",
-        "nyc_bin": "5108863",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_015_014",
-        "v32_proxy_present_within_4m": false,
-        "v32_proxy_entity_count": 0,
-        "v32_proxy_archetypes": []
-      },
-      {
-        "building_uid": "comm_res_stapleton_houses_b06_bin5113114",
-        "nyc_bin": "5113114",
-        "assigned_worktree": "atlas-stapleton",
-        "tile_id": "tile_015_014",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_borough_hall_10_richmond_bin5000063",
-        "nyc_bin": "5000063",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_bh1_35_library_main\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_costantino_130_stuyvesant_bin5000085",
-        "nyc_bin": "5000085",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_bh1_07_bank\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_courthouse_26_central_w1_bin5151736",
-        "nyc_bin": "5151736",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_016",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_kt1_11_apt_02\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_courthouse_26_central_w2_bin5151735",
-        "nyc_bin": "5151735",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_016",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_bh1_07_bank\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_family_100_richmond_bin5000090",
-        "nyc_bin": "5000090",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_ch1_02_house_001\")"
-        ]
-      },
-      {
-        "building_uid": "comm_civic_stgeorge_supreme_18_richmond_bin5000064",
-        "nyc_bin": "5000064",
-        "assigned_worktree": "atlas-stgeorge",
-        "tile_id": "tile_015_017",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 1,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_07_wtrbuild01\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b01_bin5110030",
-        "nyc_bin": "5110030",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b02_bin5108963",
-        "nyc_bin": "5108963",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b03_bin5108964",
-        "nyc_bin": "5108964",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b04_bin5108965",
-        "nyc_bin": "5108965",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b05_bin5108962",
-        "nyc_bin": "5108962",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b06_bin5108961",
-        "nyc_bin": "5108961",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      },
-      {
-        "building_uid": "comm_res_todt_hill_houses_b07_bin5108960",
-        "nyc_bin": "5108960",
-        "assigned_worktree": "atlas-todthill",
-        "tile_id": "tile_011_013",
-        "v32_proxy_present_within_4m": true,
-        "v32_proxy_entity_count": 2,
-        "v32_proxy_archetypes": [
-          "CombinedHashString(\"si_v3_ref_hw1_06_build04cm\")",
-          "CombinedHashString(\"si_v3_ref_dt1_23_build2\")"
-        ]
-      }
-    ]
-  },
+    {
+      "stop_id": "stop_02_st_george_civic_core",
+      "label": "Borough Hall & St. George Courthouses (10/18/100 Richmond Terr, 26 Central, 130 Stuyvesant)",
+      "worktree": "atlas-stgeorge",
+      "fivem_xyz": [
+        6550.0,
+        7632.0,
+        19.5
+      ],
+      "yaw_deg": 125.0,
+      "skyline_view_xyz": [
+        6660.0,
+        7740.0,
+        22.0
+      ],
+      "checks": [
+        "rapid_approach",
+        "collision",
+        "mlo_transitions",
+        "night_lighting"
+      ]
+    },
+    {
+      "stop_id": "stop_03_curtis_high_school",
+      "label": "Curtis High School Campus (105 Hamilton Ave)",
+      "worktree": "atlas-curtis",
+      "fivem_xyz": [
+        6045.0,
+        7990.0,
+        41.0
+      ],
+      "yaw_deg": 240.0,
+      "skyline_view_xyz": [
+        6250.0,
+        7920.0,
+        46.0
+      ],
+      "checks": [
+        "slope_grounding",
+        "campus_wings",
+        "seam_curtis_stgeorge"
+      ]
+    },
+    {
+      "stop_id": "stop_04_richmond_cassidy",
+      "label": "Richmond Terrace & Cassidy-Lafayette Houses",
+      "worktree": "atlas-richmond",
+      "fivem_xyz": [
+        5620.0,
+        7920.0,
+        12.5
+      ],
+      "yaw_deg": 210.0,
+      "skyline_view_xyz": [
+        5850.0,
+        7980.0,
+        26.0
+      ],
+      "checks": [
+        "shared_bin_dedup",
+        "seam_curtis_richmond",
+        "lod_transitions"
+      ]
+    },
+    {
+      "stop_id": "stop_05_stapleton_houses",
+      "label": "Stapleton Houses (BIN 5108861 Corridor)",
+      "worktree": "atlas-stapleton",
+      "fivem_xyz": [
+        6076.17,
+        5409.51,
+        11.2
+      ],
+      "yaw_deg": 22.4,
+      "skyline_view_xyz": [
+        6450.0,
+        6300.0,
+        18.0
+      ],
+      "checks": [
+        "pilot_exclusion",
+        "mlo_portal_0",
+        "stair_wedge",
+        "instance_isolation"
+      ]
+    },
+    {
+      "stop_id": "stop_06_todt_hill_houses",
+      "label": "Todt Hill Houses (Steep Hillside Parcel)",
+      "worktree": "atlas-todthill",
+      "fivem_xyz": [
+        2880.0,
+        3780.0,
+        79.0
+      ],
+      "yaw_deg": 145.0,
+      "skyline_view_xyz": [
+        3600.0,
+        5500.0,
+        70.0
+      ],
+      "checks": [
+        "stepped_plinth",
+        "level_floors",
+        "collision"
+      ]
+    },
+    {
+      "stop_id": "stop_07_berry_south_beach",
+      "label": "Berry Houses, 70 New Lane & South Beach",
+      "worktree": "atlas-southbeach",
+      "fivem_xyz": [
+        6320.0,
+        2400.0,
+        10.5
+      ],
+      "yaw_deg": 90.0,
+      "skyline_view_xyz": [
+        7348.0,
+        1685.0,
+        12.0
+      ],
+      "checks": [
+        "coastal_water",
+        "long_distance_slod",
+        "warm_run_end"
+      ]
+    }
+  ],
   "empirical_client_baseline_logs": [
     {
       "log_file": "CitizenFX_log_2026-12-13T160626.log",
@@ -1652,21 +654,10 @@
         10859,
         5531
       ],
-      "early_exit_traps": [],
       "perf_windows": 162,
       "duration_t_range_s": [
         8,
         813
-      ],
-      "start_pos": [
-        3729.6,
-        5202.1,
-        55.5
-      ],
-      "end_pos": [
-        8499.3,
-        3315.5,
-        -3.0
       ],
       "collision_loaded_windows": "162/162",
       "collision_loaded_pct": 100.0,
@@ -1704,21 +695,10 @@
         11125,
         5156
       ],
-      "early_exit_traps": [],
       "perf_windows": 517,
       "duration_t_range_s": [
         9,
         2591
-      ],
-      "start_pos": [
-        3729.6,
-        5202.1,
-        55.5
-      ],
-      "end_pos": [
-        5778.8,
-        6701.1,
-        52.1
       ],
       "collision_loaded_windows": "517/517",
       "collision_loaded_pct": 100.0,

@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-13T17:48:32Z",
+  "worktree_id": "atlas-stgeorge",
+  "candidate_sha": "60defe342045cc9edf16bf4185973b42f0d22528",
+  "status": "REJECTED_RETURN_TO_OWNER",
+  "finding_count": 1,
+  "findings": [
+    {
+      "category": "MISSING_FRAGMENT",
+      "detail": "Missing fragments/atlas-stgeorge/fragment.json in candidate 60defe3420"
+    }
+  ]
+}

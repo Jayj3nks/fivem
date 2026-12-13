@@ -1,0 +1,26 @@
+{
+  "baseline_ymaps": 11634,
+  "reconciled_records": 68,
+  "reconciled_footprints": 71,
+  "maps": {
+    "island_map_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\aggregate_parcel_map.png",
+    "north_shore_map_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\north_shore_parcel_map.png",
+    "geojson_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\aggregate_parcels.geojson",
+    "island_parcels_plotted": 114054,
+    "oob_ynd_parcels": 563,
+    "commissioned_targets_plotted": 71
+  },
+  "fragments_valid": true,
+  "aggregate_audit_valid": true,
+  "aggregate_audit_errors": 0,
+  "staging_port": 30132,
+  "branches_scanned": 9,
+  "client_benchmark_status": "PENDING_CLIENT_SESSION",
+  "handoff_docs": {
+    "performance_comparison_json": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\performance_comparison.json",
+    "performance_comparison_md": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\PERFORMANCE_COMPARISON.md",
+    "task_ledger_md": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\TASK_LEDGER.md",
+    "handoff_md": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration\\reports\\atlas-integration\\KNOWN_LIMITATIONS_AND_HANDOFF.md",
+    "client_session_status": "PENDING_CLIENT_SESSION"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-integration",
+  "branch": "atlas-integration",
+  "asset_prefix": "atint_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:30:00Z",
+  "replaced_bins": [],
+  "resources": [
+    {
+      "resource_name": "atlas_integration",
+      "resource_path": "resources/[atlas]/atlas_integration",
+      "enabled": false,
+      "staging_only": true,
+      "disabled_reason": "Staging/benchmark QA harness only; enabled exclusively by isolated staging profiles (`atlas_staging_enabled true`), never in production.",
+      "bins": [],
+      "archetypes": []
+    }
+  ]
+}

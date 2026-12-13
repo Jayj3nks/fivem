@@ -1,0 +1,4973 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-13T17:48:29Z",
+  "counts_summary": {
+    "commissioned_target_records_total": 68,
+    "residential_csv_records": 62,
+    "residential_unique_bins": 61,
+    "residential_unique_physical_structures": 61,
+    "civic_and_school_unique_sites": 6,
+    "civic_and_school_wing_footprints": 9,
+    "total_unique_physical_bins": 70,
+    "total_gpkg_footprint_rows": 71,
+    "mlo_instances_enabled_in_staging": 0,
+    "mlo_instances_disabled_pilot": 1,
+    "status_breakdown_by_footprint": {
+      "PENDING_WORKTREE_DELIVERY": 70,
+      "PILOT_DISABLED": 1
+    }
+  },
+  "nycha_databook_reconciliation": [
+    {
+      "development": "Berry Houses",
+      "csv_building_records": 8,
+      "unique_csv_bins": 8,
+      "nycha_databook_stairhalls": 16,
+      "nycha_databook_apartments": 506,
+      "nycha_databook_stories": "6",
+      "nycha_databook_completion": "1950-10-27"
+    },
+    {
+      "development": "Cassidy Lafayette Houses",
+      "csv_building_records": 4,
+      "unique_csv_bins": 3,
+      "nycha_databook_stairhalls": 4,
+      "nycha_databook_apartments": 380,
+      "nycha_databook_stories": "6",
+      "nycha_databook_completion": "1971-09-30"
+    },
+    {
+      "development": "Mariners Harbor Houses",
+      "csv_building_records": 22,
+      "unique_csv_bins": 22,
+      "nycha_databook_stairhalls": 32,
+      "nycha_databook_apartments": 607,
+      "nycha_databook_stories": "3\u20136",
+      "nycha_databook_completion": "1954-09-03"
+    },
+    {
+      "development": "New Lane Area",
+      "csv_building_records": 1,
+      "unique_csv_bins": 1,
+      "nycha_databook_stairhalls": 2,
+      "nycha_databook_apartments": 277,
+      "nycha_databook_stories": "10",
+      "nycha_databook_completion": "1984-07-12"
+    },
+    {
+      "development": "Richmond Terrace Houses",
+      "csv_building_records": 6,
+      "unique_csv_bins": 6,
+      "nycha_databook_stairhalls": 6,
+      "nycha_databook_apartments": 489,
+      "nycha_databook_stories": "8",
+      "nycha_databook_completion": "1964-04-30"
+    },
+    {
+      "development": "South Beach Houses",
+      "csv_building_records": 8,
+      "unique_csv_bins": 8,
+      "nycha_databook_stairhalls": 15,
+      "nycha_databook_apartments": 422,
+      "nycha_databook_stories": "6",
+      "nycha_databook_completion": "1950-03-20"
+    },
+    {
+      "development": "Stapleton Houses",
+      "csv_building_records": 6,
+      "unique_csv_bins": 6,
+      "nycha_databook_stairhalls": 12,
+      "nycha_databook_apartments": 693,
+      "nycha_databook_stories": "1\u20148",
+      "nycha_databook_completion": "1962-05-31"
+    },
+    {
+      "development": "Todt Hill Houses",
+      "csv_building_records": 7,
+      "unique_csv_bins": 7,
+      "nycha_databook_stairhalls": 14,
+      "nycha_databook_apartments": 502,
+      "nycha_databook_stories": "6",
+      "nycha_databook_completion": "1950-06-01"
+    }
+  ],
+  "mlo_instances": [
+    {
+      "resource_name": "atlas_pilot_stapleton",
+      "enabled_in_staging": false,
+      "ymap": "atf_pilot_bin5108861_milo_.ymap",
+      "archetype_name": "combinedhashstring(\"atf_pilot_bin5108861_mlo\")",
+      "guid": 213450973,
+      "position_fivem": [
+        6076.172,
+        5409.506,
+        10.572
+      ],
+      "mlo_details": {
+        "ytyp": "atf_pilot_bin5108861.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 6
+      }
+    }
+  ],
+  "reconciliation_flags_count": 20,
+  "reconciliation_flags": [
+    {
+      "building_uid": "comm_school_curtis_high_school_w1_bin5166146",
+      "nyc_bin": "5166146",
+      "flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_10.4PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_school_curtis_high_school_w2_bin5106483",
+      "nyc_bin": "5106483",
+      "flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_7.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_school_curtis_high_school_w3_bin5165063",
+      "nyc_bin": "5165063",
+      "flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_20.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b02_bin5001762",
+      "nyc_bin": "5001762",
+      "flags": [
+        "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+        "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+      ]
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b03_bin5001762",
+      "nyc_bin": "5001762",
+      "flags": [
+        "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+        "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b03_bin5108498",
+      "nyc_bin": "5108498",
+      "flags": [
+        "STEEP_SLOPE_5.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b04_bin5108499",
+      "nyc_bin": "5108499",
+      "flags": [
+        "STEEP_SLOPE_6.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b05_bin5113003",
+      "nyc_bin": "5113003",
+      "flags": [
+        "STEEP_SLOPE_8.3PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b06_bin5108496",
+      "nyc_bin": "5108496",
+      "flags": [
+        "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b01_bin5116737",
+      "nyc_bin": "5116737",
+      "flags": [
+        "STEEP_SLOPE_7.7PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b02_bin5109572",
+      "nyc_bin": "5109572",
+      "flags": [
+        "STEEP_SLOPE_6.9PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b03_bin5109567",
+      "nyc_bin": "5109567",
+      "flags": [
+        "STEEP_SLOPE_5.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b08_bin5109573",
+      "nyc_bin": "5109573",
+      "flags": [
+        "STEEP_SLOPE_5.5PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b08_bin5109512",
+      "nyc_bin": "5109512",
+      "flags": [
+        "STEEP_SLOPE_8.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_borough_hall_10_richmond_bin5000063",
+      "nyc_bin": "5000063",
+      "flags": [
+        "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_costantino_130_stuyvesant_bin5000085",
+      "nyc_bin": "5000085",
+      "flags": [
+        "STEEP_SLOPE_11.3PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_courthouse_26_central_w1_bin5151736",
+      "nyc_bin": "5151736",
+      "flags": [
+        "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+        "STEEP_SLOPE_7.1PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_courthouse_26_central_w2_bin5151735",
+      "nyc_bin": "5151735",
+      "flags": [
+        "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+        "STEEP_SLOPE_7.6PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_family_100_richmond_bin5000090",
+      "nyc_bin": "5000090",
+      "flags": [
+        "STEEP_SLOPE_8.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_supreme_18_richmond_bin5000064",
+      "nyc_bin": "5000064",
+      "flags": [
+        "STEEP_SLOPE_11.4PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    }
+  ],
+  "site_records_68": [
+    {
+      "record_index": 1,
+      "target_id": "res_berry_houses_b01_bin5116737",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "1",
+      "nyc_bin": "5116737",
+      "addresses": "1754 RICHMOND ROAD / 1742 RICHMOND ROAD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 2,
+      "target_id": "res_berry_houses_b02_bin5109572",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "2",
+      "nyc_bin": "5109572",
+      "addresses": "1726 RICHMOND ROAD / 1718 RICHMOND ROAD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 3,
+      "target_id": "res_berry_houses_b03_bin5109567",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "3",
+      "nyc_bin": "5109567",
+      "addresses": "30 DONGAN HILLS AVENUE / 34 DONGAN HILLS AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 4,
+      "target_id": "res_berry_houses_b04_bin5109568",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "4",
+      "nyc_bin": "5109568",
+      "addresses": "40 DONGAN HILLS AVENUE / 50 DONGAN HILLS AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 5,
+      "target_id": "res_berry_houses_b05_bin5109569",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "5",
+      "nyc_bin": "5109569",
+      "addresses": "209 JEFFERSON STREET / 219 JEFFERSON STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 6,
+      "target_id": "res_berry_houses_b06_bin5109570",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "6",
+      "nyc_bin": "5109570",
+      "addresses": "235 JEFFERSON STREET / 239 JEFFERSON STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 7,
+      "target_id": "res_berry_houses_b07_bin5109574",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "7",
+      "nyc_bin": "5109574",
+      "addresses": "51 SEAVER AVENUE / 45 SEAVER AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 8,
+      "target_id": "res_berry_houses_b08_bin5109573",
+      "record_type": "residential",
+      "development": "Berry Houses",
+      "building_number": "8",
+      "nyc_bin": "5109573",
+      "addresses": "29 SEAVER AVENUE / 21 SEAVER AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 9,
+      "target_id": "res_cassidy_lafayette_houses_b01_bin5001763",
+      "record_type": "residential",
+      "development": "Cassidy Lafayette Houses",
+      "building_number": "1",
+      "nyc_bin": "5001763",
+      "addresses": "145 CASSIDY PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 10,
+      "target_id": "res_cassidy_lafayette_houses_b02_bin5001762",
+      "record_type": "residential",
+      "development": "Cassidy Lafayette Houses",
+      "building_number": "2",
+      "nyc_bin": "5001762",
+      "addresses": "135 CASSIDY PLACE",
+      "shared_bin_in_csv": true,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 11,
+      "target_id": "res_cassidy_lafayette_houses_b03_bin5001762",
+      "record_type": "residential",
+      "development": "Cassidy Lafayette Houses",
+      "building_number": "3",
+      "nyc_bin": "5001762",
+      "addresses": "115 CASSIDY PLACE",
+      "shared_bin_in_csv": true,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 12,
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "record_type": "residential",
+      "development": "Cassidy Lafayette Houses",
+      "building_number": "4",
+      "nyc_bin": "5001761",
+      "addresses": "105 CASSIDY PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 13,
+      "target_id": "res_mariners_harbor_houses_b01_bin5110007",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "1",
+      "nyc_bin": "5110007",
+      "addresses": "311 GRANDVIEW AVENUE / 80 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 14,
+      "target_id": "res_mariners_harbor_houses_b02_bin5110016",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "2",
+      "nyc_bin": "5110016",
+      "addresses": "74 ROXBURY STREET / 62 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 15,
+      "target_id": "res_mariners_harbor_houses_b03_bin5110014",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "3",
+      "nyc_bin": "5110014",
+      "addresses": "56 ROXBURY STREET / 50 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 16,
+      "target_id": "res_mariners_harbor_houses_b04_bin5110012",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "4",
+      "nyc_bin": "5110012",
+      "addresses": "46 ROXBURY STREET / 40 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 17,
+      "target_id": "res_mariners_harbor_houses_b05_bin5109114",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "5",
+      "nyc_bin": "5109114",
+      "addresses": "20 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 18,
+      "target_id": "res_mariners_harbor_houses_b06_bin5110121",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "6",
+      "nyc_bin": "5110121",
+      "addresses": "14 ROXBURY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 19,
+      "target_id": "res_mariners_harbor_houses_b07_bin5109118",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "7",
+      "nyc_bin": "5109118",
+      "addresses": "178 LOCKMAN AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 20,
+      "target_id": "res_mariners_harbor_houses_b08_bin5109119",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "8",
+      "nyc_bin": "5109119",
+      "addresses": "208 LOCKMAN AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 21,
+      "target_id": "res_mariners_harbor_houses_b09_bin5109120",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "9",
+      "nyc_bin": "5109120",
+      "addresses": "139 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 22,
+      "target_id": "res_mariners_harbor_houses_b10_bin5109121",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "10",
+      "nyc_bin": "5109121",
+      "addresses": "153 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 23,
+      "target_id": "res_mariners_harbor_houses_b11_bin5109122",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "11",
+      "nyc_bin": "5109122",
+      "addresses": "173 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 24,
+      "target_id": "res_mariners_harbor_houses_b12_bin5109123",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "12",
+      "nyc_bin": "5109123",
+      "addresses": "331 GRANDVIEW AVENUE / 179 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 25,
+      "target_id": "res_mariners_harbor_houses_b13_bin5109989",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "13",
+      "nyc_bin": "5109989",
+      "addresses": "361 GRANDVIEW AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 26,
+      "target_id": "res_mariners_harbor_houses_b14_bin5109128",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "14",
+      "nyc_bin": "5109128",
+      "addresses": "168 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 27,
+      "target_id": "res_mariners_harbor_houses_b15_bin5109127",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "15",
+      "nyc_bin": "5109127",
+      "addresses": "150 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 28,
+      "target_id": "res_mariners_harbor_houses_b16_bin5109126",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "16",
+      "nyc_bin": "5109126",
+      "addresses": "142 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 29,
+      "target_id": "res_mariners_harbor_houses_b17_bin5109125",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "17",
+      "nyc_bin": "5109125",
+      "addresses": "124 BRABANT STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 30,
+      "target_id": "res_mariners_harbor_houses_b18_bin5109124",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "18",
+      "nyc_bin": "5109124",
+      "addresses": "110 BRABANT STREET / 240 LOCKMAN AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 31,
+      "target_id": "res_mariners_harbor_houses_b19_bin5109129",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "19",
+      "nyc_bin": "5109129",
+      "addresses": "161 CONTINENTAL PLACE / 264 LOCKMAN AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 32,
+      "target_id": "res_mariners_harbor_houses_b20_bin5109130",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "20",
+      "nyc_bin": "5109130",
+      "addresses": "177 CONTINENTAL PLACE / 169 CONTINENTAL PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 33,
+      "target_id": "res_mariners_harbor_houses_b21_bin5109131",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "21",
+      "nyc_bin": "5109131",
+      "addresses": "189 CONTINENTAL PLACE / 183 CONTINENTAL PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 34,
+      "target_id": "res_mariners_harbor_houses_b22_bin5109132",
+      "record_type": "residential",
+      "development": "Mariners Harbor Houses",
+      "building_number": "22",
+      "nyc_bin": "5109132",
+      "addresses": "201 CONTINENTAL PLACE / 195 CONTINENTAL PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-mariners",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 35,
+      "target_id": "res_new_lane_area_b01_bin5042254",
+      "record_type": "residential",
+      "development": "New Lane Area",
+      "building_number": "1",
+      "nyc_bin": "5042254",
+      "addresses": "70 NEW LANE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 36,
+      "target_id": "res_richmond_terrace_houses_b01_bin5113004",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "1",
+      "nyc_bin": "5113004",
+      "addresses": "456 RICHMOND TERRACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 37,
+      "target_id": "res_richmond_terrace_houses_b02_bin5108497",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "2",
+      "nyc_bin": "5108497",
+      "addresses": "476 RICHMOND TERRACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 38,
+      "target_id": "res_richmond_terrace_houses_b03_bin5108498",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "3",
+      "nyc_bin": "5108498",
+      "addresses": "61 JERSEY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 39,
+      "target_id": "res_richmond_terrace_houses_b04_bin5108499",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "4",
+      "nyc_bin": "5108499",
+      "addresses": "81 JERSEY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 40,
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "5",
+      "nyc_bin": "5113003",
+      "addresses": "131 JERSEY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 41,
+      "target_id": "res_richmond_terrace_houses_b06_bin5108496",
+      "record_type": "residential",
+      "development": "Richmond Terrace Houses",
+      "building_number": "6",
+      "nyc_bin": "5108496",
+      "addresses": "151 JERSEY STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-richmond",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 42,
+      "target_id": "res_south_beach_houses_b01_bin5116731",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "1",
+      "nyc_bin": "5116731",
+      "addresses": "160 LAMPORT BOULEVARD / 150 LAMPORT BOULEVARD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 43,
+      "target_id": "res_south_beach_houses_b02_bin5109511",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "2",
+      "nyc_bin": "5109511",
+      "addresses": "130 LAMPORT BOULEVARD / 122 LAMPORT BOULEVARD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 44,
+      "target_id": "res_south_beach_houses_b03_bin5109510",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "3",
+      "nyc_bin": "5109510",
+      "addresses": "108 LAMPORT BOULEVARD / 100 LAMPORT BOULEVARD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 45,
+      "target_id": "res_south_beach_houses_b04_bin5109508",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "4",
+      "nyc_bin": "5109508",
+      "addresses": "100 KRAMER STREET / 106 KRAMER STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 46,
+      "target_id": "res_south_beach_houses_b05_bin5109509",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "5",
+      "nyc_bin": "5109509",
+      "addresses": "126 KRAMER STREET / 132 KRAMER STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 47,
+      "target_id": "res_south_beach_houses_b06_bin5109513",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "6",
+      "nyc_bin": "5109513",
+      "addresses": "121 NORWAY AVENUE / 129 NORWAY AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 48,
+      "target_id": "res_south_beach_houses_b07_bin5109514",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "7",
+      "nyc_bin": "5109514",
+      "addresses": "141 NORWAY AVENUE / 147 NORWAY AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 49,
+      "target_id": "res_south_beach_houses_b08_bin5109512",
+      "record_type": "residential",
+      "development": "South Beach Houses",
+      "building_number": "8",
+      "nyc_bin": "5109512",
+      "addresses": "555 MCCLEAN AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-southbeach",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 50,
+      "target_id": "res_stapleton_houses_b01_bin5157567",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "1",
+      "nyc_bin": "5157567",
+      "addresses": "181 GORDON STREET / 197 GORDON STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 51,
+      "target_id": "res_stapleton_houses_b02_bin5108859",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "2",
+      "nyc_bin": "5108859",
+      "addresses": "212 BROAD STREET / 218 BROAD STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 52,
+      "target_id": "res_stapleton_houses_b03_bin5108861",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "3",
+      "nyc_bin": "5108861",
+      "addresses": "27 WARREN STREET / 29 WARREN STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PILOT_DISABLED",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 53,
+      "target_id": "res_stapleton_houses_b04_bin5108862",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "4",
+      "nyc_bin": "5108862",
+      "addresses": "45 WARREN STREET / 67 WARREN STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 54,
+      "target_id": "res_stapleton_houses_b05_bin5108863",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "5",
+      "nyc_bin": "5108863",
+      "addresses": "77 HILL STREET / 75 HILL STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 55,
+      "target_id": "res_stapleton_houses_b06_bin5113114",
+      "record_type": "residential",
+      "development": "Stapleton Houses",
+      "building_number": "6",
+      "nyc_bin": "5113114",
+      "addresses": "67 HILL STREET / 51 HILL STREET",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stapleton",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 56,
+      "target_id": "res_todt_hill_houses_b01_bin5110030",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "1",
+      "nyc_bin": "5110030",
+      "addresses": "773 MANOR ROAD / 761 MANOR ROAD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 57,
+      "target_id": "res_todt_hill_houses_b02_bin5108963",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "2",
+      "nyc_bin": "5108963",
+      "addresses": "801 MANOR ROAD / 791 MANOR ROAD",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 58,
+      "target_id": "res_todt_hill_houses_b03_bin5108964",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "3",
+      "nyc_bin": "5108964",
+      "addresses": "275 WESTWOOD AVENUE / 289 WESTWOOD AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 59,
+      "target_id": "res_todt_hill_houses_b04_bin5108965",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "4",
+      "nyc_bin": "5108965",
+      "addresses": "247 WESTWOOD AVENUE / 263 WESTWOOD AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 60,
+      "target_id": "res_todt_hill_houses_b05_bin5108962",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "5",
+      "nyc_bin": "5108962",
+      "addresses": "231 WESTWOOD AVENUE / 235 WESTWOOD AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 61,
+      "target_id": "res_todt_hill_houses_b06_bin5108961",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "6",
+      "nyc_bin": "5108961",
+      "addresses": "34 LA GUARDIA AVENUE / 204 SCHMIDTS LANE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 62,
+      "target_id": "res_todt_hill_houses_b07_bin5108960",
+      "record_type": "residential",
+      "development": "Todt Hill Houses",
+      "building_number": "7",
+      "nyc_bin": "5108960",
+      "addresses": "20 LA GUARDIA AVENUE / 176 SCHMIDTS LANE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-todthill",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 63,
+      "target_id": "civic_stgeorge_supreme_18_richmond",
+      "record_type": "civic_or_school",
+      "development": "Richmond County Supreme Courthouse (Historic, 18 Richmond Terrace)",
+      "building_number": "campus",
+      "nyc_bin": "5000064",
+      "addresses": "18 RICHMOND TERRACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stgeorge",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 64,
+      "target_id": "civic_stgeorge_family_100_richmond",
+      "record_type": "civic_or_school",
+      "development": "Staten Island Family Court (100 Richmond Terrace)",
+      "building_number": "campus",
+      "nyc_bin": "5000090",
+      "addresses": "100 RICHMOND TERRACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stgeorge",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 65,
+      "target_id": "civic_stgeorge_courthouse_26_central",
+      "record_type": "civic_or_school",
+      "development": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave)",
+      "building_number": "campus",
+      "nyc_bin": "5151735,5151736",
+      "addresses": "22 CENTRAL AVENUE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 2,
+      "worktree": "atlas-stgeorge",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 66,
+      "target_id": "civic_stgeorge_costantino_130_stuyvesant",
+      "record_type": "civic_or_school",
+      "development": "Mark A. Costantino Judicial Center (130 Stuyvesant Place)",
+      "building_number": "campus",
+      "nyc_bin": "5000085",
+      "addresses": "130 STUYVESANT PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stgeorge",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 67,
+      "target_id": "civic_stgeorge_borough_hall_10_richmond",
+      "record_type": "civic_or_school",
+      "development": "Staten Island Borough Hall (10 Richmond Terrace)",
+      "building_number": "campus",
+      "nyc_bin": "5000063",
+      "addresses": "10 RICHMOND TERRACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 1,
+      "worktree": "atlas-stgeorge",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    },
+    {
+      "record_index": 68,
+      "target_id": "school_curtis_high_school",
+      "record_type": "civic_or_school",
+      "development": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place)",
+      "building_number": "campus",
+      "nyc_bin": "5106483,5165063,5166146",
+      "addresses": "105 ST MARKS PLACE",
+      "shared_bin_in_csv": false,
+      "wing_footprint_count": 3,
+      "worktree": "atlas-curtis",
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION"
+    }
+  ],
+  "footprint_records_71": [
+    {
+      "building_uid": "comm_school_curtis_high_school_w1_bin5166146",
+      "commissioned_target_id": "school_curtis_high_school",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-curtis",
+      "expected_resource": "atlas_curtis",
+      "nyc_bin": "5166146",
+      "bbl": "5000220001",
+      "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 1)",
+      "development_name": "atlas-curtis",
+      "address": "105 ST MARKS PLACE",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        6046.32,
+        8010.006,
+        39.352
+      ],
+      "epsg32118_en": [
+        293046.32,
+        53210.006
+      ],
+      "wgs84_latlon": [
+        40.6458102,
+        -74.0822103
+      ],
+      "footprint_area_m2": 76.28,
+      "avail_width_m": 11.073,
+      "avail_depth_m": 6.889,
+      "height_m": 4.732,
+      "floor_count": 3.0,
+      "ground_slope_pct": 10.385,
+      "orientation_deg": -9.447,
+      "entrance_fivem_xyz": [
+        6052.347,
+        8012.495,
+        38.202
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_07_wtrbuild01",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_10.4PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_school_curtis_high_school_w2_bin5106483",
+      "commissioned_target_id": "school_curtis_high_school",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-curtis",
+      "expected_resource": "atlas_curtis",
+      "nyc_bin": "5106483",
+      "bbl": "5000220001",
+      "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 2)",
+      "development_name": "atlas-curtis",
+      "address": "105 ST MARKS PLACE",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        6068.772,
+        7974.405,
+        39.285
+      ],
+      "epsg32118_en": [
+        293068.772,
+        53174.405
+      ],
+      "wgs84_latlon": [
+        40.6454898,
+        -74.0819445
+      ],
+      "footprint_area_m2": 7278.5,
+      "avail_width_m": 168.213,
+      "avail_depth_m": 114.024,
+      "height_m": 29.706,
+      "floor_count": 3.0,
+      "ground_slope_pct": 6.994,
+      "orientation_deg": -80.945,
+      "entrance_fivem_xyz": [
+        6114.027,
+        7989.683,
+        38.457
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_bh1_35_campusbuild_01a",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_7.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_school_curtis_high_school_w3_bin5165063",
+      "commissioned_target_id": "school_curtis_high_school",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-curtis",
+      "expected_resource": "atlas_curtis",
+      "nyc_bin": "5165063",
+      "bbl": "5000220001",
+      "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 3)",
+      "development_name": "atlas-curtis",
+      "address": "105 ST MARKS PLACE",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        6007.395,
+        8030.491,
+        39.288
+      ],
+      "epsg32118_en": [
+        293007.395,
+        53230.491
+      ],
+      "wgs84_latlon": [
+        40.6459944,
+        -74.0826707
+      ],
+      "footprint_area_m2": 180.21,
+      "avail_width_m": 35.548,
+      "avail_depth_m": 6.95,
+      "height_m": 5.685,
+      "floor_count": 3.0,
+      "ground_slope_pct": 20.843,
+      "orientation_deg": -16.714,
+      "entrance_fivem_xyz": [
+        6026.057,
+        8027.393,
+        39.284
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_07_wtrbuild01",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
+        "STEEP_SLOPE_20.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b01_bin5110007",
+      "commissioned_target_id": "res_mariners_harbor_houses_b01_bin5110007",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5110007",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 1",
+      "development_name": "Mariners Harbor Houses",
+      "address": "311 GRANDVIEW AVENUE / 80 ROXBURY STREET",
+      "tile_id": "tile_007_016",
+      "fivem_xyz": [
+        -947.249,
+        6605.897,
+        10.267
+      ],
+      "epsg32118_en": [
+        286052.751,
+        51805.897
+      ],
+      "wgs84_latlon": [
+        40.6330772,
+        -74.1648608
+      ],
+      "footprint_area_m2": 535.72,
+      "avail_width_m": 45.597,
+      "avail_depth_m": 20.774,
+      "height_m": 9.807,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.098,
+      "orientation_deg": 77.169,
+      "entrance_fivem_xyz": [
+        -941.412,
+        6598.568,
+        10.89
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b02_bin5110016",
+      "commissioned_target_id": "res_mariners_harbor_houses_b02_bin5110016",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5110016",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 2",
+      "development_name": "Mariners Harbor Houses",
+      "address": "74 ROXBURY STREET / 62 ROXBURY STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -905.933,
+        6607.254,
+        10.893
+      ],
+      "epsg32118_en": [
+        286094.067,
+        51807.254
+      ],
+      "wgs84_latlon": [
+        40.6330901,
+        -74.1643725
+      ],
+      "footprint_area_m2": 533.73,
+      "avail_width_m": 45.526,
+      "avail_depth_m": 20.824,
+      "height_m": 9.883,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.852,
+      "orientation_deg": 77.217,
+      "entrance_fivem_xyz": [
+        -918.477,
+        6599.007,
+        11.094
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b03_bin5110014",
+      "commissioned_target_id": "res_mariners_harbor_houses_b03_bin5110014",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5110014",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 3",
+      "development_name": "Mariners Harbor Houses",
+      "address": "56 ROXBURY STREET / 50 ROXBURY STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -864.574,
+        6608.665,
+        11.079
+      ],
+      "epsg32118_en": [
+        286135.426,
+        51808.665
+      ],
+      "wgs84_latlon": [
+        40.6331035,
+        -74.1638836
+      ],
+      "footprint_area_m2": 532.21,
+      "avail_width_m": 45.571,
+      "avail_depth_m": 20.794,
+      "height_m": 9.883,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.889,
+      "orientation_deg": 77.112,
+      "entrance_fivem_xyz": [
+        -877.136,
+        6600.352,
+        11.329
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b04_bin5110012",
+      "commissioned_target_id": "res_mariners_harbor_houses_b04_bin5110012",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5110012",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 4",
+      "development_name": "Mariners Harbor Houses",
+      "address": "46 ROXBURY STREET / 40 ROXBURY STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -823.256,
+        6610.017,
+        11.372
+      ],
+      "epsg32118_en": [
+        286176.744,
+        51810.017
+      ],
+      "wgs84_latlon": [
+        40.6331163,
+        -74.1633953
+      ],
+      "footprint_area_m2": 537.88,
+      "avail_width_m": 45.42,
+      "avail_depth_m": 20.735,
+      "height_m": 9.751,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.838,
+      "orientation_deg": 76.995,
+      "entrance_fivem_xyz": [
+        -828.988,
+        6622.774,
+        11.72
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b05_bin5109114",
+      "commissioned_target_id": "res_mariners_harbor_houses_b05_bin5109114",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109114",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 5",
+      "development_name": "Mariners Harbor Houses",
+      "address": "20 ROXBURY STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -769.16,
+        6588.282,
+        11.418
+      ],
+      "epsg32118_en": [
+        286230.84,
+        51788.282
+      ],
+      "wgs84_latlon": [
+        40.6329215,
+        -74.1627553
+      ],
+      "footprint_area_m2": 424.96,
+      "avail_width_m": 41.853,
+      "avail_depth_m": 12.522,
+      "height_m": 18.852,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.41,
+      "orientation_deg": 50.251,
+      "entrance_fivem_xyz": [
+        -771.475,
+        6575.63,
+        11.342
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b06_bin5110121",
+      "commissioned_target_id": "res_mariners_harbor_houses_b06_bin5110121",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5110121",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 6",
+      "development_name": "Mariners Harbor Houses",
+      "address": "14 ROXBURY STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -713.799,
+        6615.412,
+        11.766
+      ],
+      "epsg32118_en": [
+        286286.201,
+        51815.412
+      ],
+      "wgs84_latlon": [
+        40.6331668,
+        -74.1621016
+      ],
+      "footprint_area_m2": 786.15,
+      "avail_width_m": 43.348,
+      "avail_depth_m": 28.576,
+      "height_m": 19.076,
+      "floor_count": 6.0,
+      "ground_slope_pct": 0.875,
+      "orientation_deg": 50.236,
+      "entrance_fivem_xyz": [
+        -734.911,
+        6612.093,
+        11.777
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b07_bin5109118",
+      "commissioned_target_id": "res_mariners_harbor_houses_b07_bin5109118",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109118",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 7",
+      "development_name": "Mariners Harbor Houses",
+      "address": "178 LOCKMAN AVENUE",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -729.216,
+        6555.111,
+        11.332
+      ],
+      "epsg32118_en": [
+        286270.784,
+        51755.111
+      ],
+      "wgs84_latlon": [
+        40.6326235,
+        -74.1622825
+      ],
+      "footprint_area_m2": 422.29,
+      "avail_width_m": 41.84,
+      "avail_depth_m": 12.479,
+      "height_m": 19.363,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.466,
+      "orientation_deg": 50.672,
+      "entrance_fivem_xyz": [
+        -733.607,
+        6542.624,
+        11.064
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b08_bin5109119",
+      "commissioned_target_id": "res_mariners_harbor_houses_b08_bin5109119",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109119",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 8",
+      "development_name": "Mariners Harbor Houses",
+      "address": "208 LOCKMAN AVENUE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -709.418,
+        6488.651,
+        10.363
+      ],
+      "epsg32118_en": [
+        286290.582,
+        51688.651
+      ],
+      "wgs84_latlon": [
+        40.6320253,
+        -74.162047
+      ],
+      "footprint_area_m2": 424.56,
+      "avail_width_m": 41.625,
+      "avail_depth_m": 12.597,
+      "height_m": 18.87,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.492,
+      "orientation_deg": 87.896,
+      "entrance_fivem_xyz": [
+        -713.396,
+        6509.511,
+        10.693
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b09_bin5109120",
+      "commissioned_target_id": "res_mariners_harbor_houses_b09_bin5109120",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109120",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 9",
+      "development_name": "Mariners Harbor Houses",
+      "address": "139 BRABANT STREET",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -758.213,
+        6496.259,
+        10.904
+      ],
+      "epsg32118_en": [
+        286241.787,
+        51696.259
+      ],
+      "wgs84_latlon": [
+        40.632093,
+        -74.1626239
+      ],
+      "footprint_area_m2": 648.51,
+      "avail_width_m": 41.778,
+      "avail_depth_m": 25.965,
+      "height_m": 18.628,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.888,
+      "orientation_deg": 50.34,
+      "entrance_fivem_xyz": [
+        -745.912,
+        6512.031,
+        11.042
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b10_bin5109121",
+      "commissioned_target_id": "res_mariners_harbor_houses_b10_bin5109121",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109121",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 10",
+      "development_name": "Mariners Harbor Houses",
+      "address": "153 BRABANT STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -819.039,
+        6545.632,
+        10.728
+      ],
+      "epsg32118_en": [
+        286180.961,
+        51745.632
+      ],
+      "wgs84_latlon": [
+        40.6325366,
+        -74.163344
+      ],
+      "footprint_area_m2": 423.39,
+      "avail_width_m": 41.681,
+      "avail_depth_m": 12.531,
+      "height_m": 18.794,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.034,
+      "orientation_deg": 50.527,
+      "entrance_fivem_xyz": [
+        -820.516,
+        6553.624,
+        10.818
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b11_bin5109122",
+      "commissioned_target_id": "res_mariners_harbor_houses_b11_bin5109122",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109122",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 11",
+      "development_name": "Mariners Harbor Houses",
+      "address": "173 BRABANT STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -878.822,
+        6529.351,
+        10.346
+      ],
+      "epsg32118_en": [
+        286121.178,
+        51729.351
+      ],
+      "wgs84_latlon": [
+        40.632389,
+        -74.1640503
+      ],
+      "footprint_area_m2": 422.02,
+      "avail_width_m": 41.718,
+      "avail_depth_m": 12.504,
+      "height_m": 19.011,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.799,
+      "orientation_deg": 50.503,
+      "entrance_fivem_xyz": [
+        -862.552,
+        6543.113,
+        10.407
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b12_bin5109123",
+      "commissioned_target_id": "res_mariners_harbor_houses_b12_bin5109123",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109123",
+      "bbl": "5012450001",
+      "building_name": "Mariners Harbor Houses \u2014 Building 12",
+      "development_name": "Mariners Harbor Houses",
+      "address": "331 GRANDVIEW AVENUE / 179 BRABANT STREET",
+      "tile_id": "tile_008_016",
+      "fivem_xyz": [
+        -928.175,
+        6541.814,
+        9.694
+      ],
+      "epsg32118_en": [
+        286071.825,
+        51741.814
+      ],
+      "wgs84_latlon": [
+        40.6325004,
+        -74.1646339
+      ],
+      "footprint_area_m2": 536.97,
+      "avail_width_m": 45.493,
+      "avail_depth_m": 20.787,
+      "height_m": 9.817,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.189,
+      "orientation_deg": 77.207,
+      "entrance_fivem_xyz": [
+        -940.965,
+        6525.943,
+        9.634
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b13_bin5109989",
+      "commissioned_target_id": "res_mariners_harbor_houses_b13_bin5109989",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109989",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 13",
+      "development_name": "Mariners Harbor Houses",
+      "address": "361 GRANDVIEW AVENUE",
+      "tile_id": "tile_007_015",
+      "fivem_xyz": [
+        -952.255,
+        6464.863,
+        8.378
+      ],
+      "epsg32118_en": [
+        286047.745,
+        51664.863
+      ],
+      "wgs84_latlon": [
+        40.631807,
+        -74.1649168
+      ],
+      "footprint_area_m2": 426.08,
+      "avail_width_m": 41.725,
+      "avail_depth_m": 12.63,
+      "height_m": 16.839,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.792,
+      "orientation_deg": 87.623,
+      "entrance_fivem_xyz": [
+        -948.479,
+        6443.979,
+        8.21
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b14_bin5109128",
+      "commissioned_target_id": "res_mariners_harbor_houses_b14_bin5109128",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109128",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 14",
+      "development_name": "Mariners Harbor Houses",
+      "address": "168 BRABANT STREET",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -900.664,
+        6457.032,
+        9.125
+      ],
+      "epsg32118_en": [
+        286099.336,
+        51657.032
+      ],
+      "wgs84_latlon": [
+        40.6317374,
+        -74.1643069
+      ],
+      "footprint_area_m2": 425.65,
+      "avail_width_m": 41.842,
+      "avail_depth_m": 12.556,
+      "height_m": 17.375,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.712,
+      "orientation_deg": 50.492,
+      "entrance_fivem_xyz": [
+        -910.282,
+        6438.082,
+        8.956
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b15_bin5109127",
+      "commissioned_target_id": "res_mariners_harbor_houses_b15_bin5109127",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109127",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 15",
+      "development_name": "Mariners Harbor Houses",
+      "address": "150 BRABANT STREET",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -867.392,
+        6429.061,
+        9.234
+      ],
+      "epsg32118_en": [
+        286132.608,
+        51629.061
+      ],
+      "wgs84_latlon": [
+        40.6314861,
+        -74.163913
+      ],
+      "footprint_area_m2": 423.87,
+      "avail_width_m": 41.665,
+      "avail_depth_m": 12.576,
+      "height_m": 16.766,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.246,
+      "orientation_deg": 50.349,
+      "entrance_fivem_xyz": [
+        -871.481,
+        6434.003,
+        9.468
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b16_bin5109126",
+      "commissioned_target_id": "res_mariners_harbor_houses_b16_bin5109126",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109126",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 16",
+      "development_name": "Mariners Harbor Houses",
+      "address": "142 BRABANT STREET",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -822.921,
+        6414.407,
+        8.704
+      ],
+      "epsg32118_en": [
+        286177.079,
+        51614.407
+      ],
+      "wgs84_latlon": [
+        40.6313548,
+        -74.163387
+      ],
+      "footprint_area_m2": 424.03,
+      "avail_width_m": 41.711,
+      "avail_depth_m": 12.545,
+      "height_m": 16.675,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.806,
+      "orientation_deg": 50.334,
+      "entrance_fivem_xyz": [
+        -839.734,
+        6401.397,
+        8.748
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b17_bin5109125",
+      "commissioned_target_id": "res_mariners_harbor_houses_b17_bin5109125",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109125",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 17",
+      "development_name": "Mariners Harbor Houses",
+      "address": "124 BRABANT STREET",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -763.197,
+        6420.005,
+        9.493
+      ],
+      "epsg32118_en": [
+        286236.803,
+        51620.005
+      ],
+      "wgs84_latlon": [
+        40.6314063,
+        -74.1626812
+      ],
+      "footprint_area_m2": 424.41,
+      "avail_width_m": 41.807,
+      "avail_depth_m": 12.512,
+      "height_m": 16.492,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.484,
+      "orientation_deg": 50.487,
+      "entrance_fivem_xyz": [
+        -767.646,
+        6424.491,
+        9.82
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b18_bin5109124",
+      "commissioned_target_id": "res_mariners_harbor_houses_b18_bin5109124",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109124",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 18",
+      "development_name": "Mariners Harbor Houses",
+      "address": "110 BRABANT STREET / 240 LOCKMAN AVENUE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -711.705,
+        6409.505,
+        9.189
+      ],
+      "epsg32118_en": [
+        286288.295,
+        51609.505
+      ],
+      "wgs84_latlon": [
+        40.6313126,
+        -74.1620723
+      ],
+      "footprint_area_m2": 531.21,
+      "avail_width_m": 45.582,
+      "avail_depth_m": 20.85,
+      "height_m": 12.192,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.3,
+      "orientation_deg": 77.458,
+      "entrance_fivem_xyz": [
+        -699.101,
+        6417.915,
+        9.555
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b19_bin5109129",
+      "commissioned_target_id": "res_mariners_harbor_houses_b19_bin5109129",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109129",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 19",
+      "development_name": "Mariners Harbor Houses",
+      "address": "161 CONTINENTAL PLACE / 264 LOCKMAN AVENUE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -713.976,
+        6328.447,
+        7.416
+      ],
+      "epsg32118_en": [
+        286286.024,
+        51528.447
+      ],
+      "wgs84_latlon": [
+        40.6305826,
+        -74.1620974
+      ],
+      "footprint_area_m2": 536.05,
+      "avail_width_m": 45.543,
+      "avail_depth_m": 20.797,
+      "height_m": 9.612,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.063,
+      "orientation_deg": 77.488,
+      "entrance_fivem_xyz": [
+        -719.48,
+        6351.527,
+        7.978
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.03
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b20_bin5109130",
+      "commissioned_target_id": "res_mariners_harbor_houses_b20_bin5109130",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109130",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 20",
+      "development_name": "Mariners Harbor Houses",
+      "address": "177 CONTINENTAL PLACE / 169 CONTINENTAL PLACE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -753.352,
+        6329.539,
+        6.965
+      ],
+      "epsg32118_en": [
+        286246.648,
+        51529.539
+      ],
+      "wgs84_latlon": [
+        40.6305918,
+        -74.1625628
+      ],
+      "footprint_area_m2": 535.62,
+      "avail_width_m": 45.649,
+      "avail_depth_m": 20.825,
+      "height_m": 9.606,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.247,
+      "orientation_deg": 77.471,
+      "entrance_fivem_xyz": [
+        -758.849,
+        6352.689,
+        7.467
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_dt1_23_build2",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.25
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b21_bin5109131",
+      "commissioned_target_id": "res_mariners_harbor_houses_b21_bin5109131",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109131",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 21",
+      "development_name": "Mariners Harbor Houses",
+      "address": "189 CONTINENTAL PLACE / 183 CONTINENTAL PLACE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -792.562,
+        6339.347,
+        6.712
+      ],
+      "epsg32118_en": [
+        286207.438,
+        51539.347
+      ],
+      "wgs84_latlon": [
+        40.6306794,
+        -74.1630265
+      ],
+      "footprint_area_m2": 567.88,
+      "avail_width_m": 49.739,
+      "avail_depth_m": 20.987,
+      "height_m": 9.728,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.053,
+      "orientation_deg": 78.136,
+      "entrance_fivem_xyz": [
+        -798.549,
+        6346.51,
+        7.072
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.03
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_mariners_harbor_houses_b22_bin5109132",
+      "commissioned_target_id": "res_mariners_harbor_houses_b22_bin5109132",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-mariners",
+      "expected_resource": "atlas_mariners",
+      "nyc_bin": "5109132",
+      "bbl": "5012480200",
+      "building_name": "Mariners Harbor Houses \u2014 Building 22",
+      "development_name": "Mariners Harbor Houses",
+      "address": "201 CONTINENTAL PLACE / 195 CONTINENTAL PLACE",
+      "tile_id": "tile_008_015",
+      "fivem_xyz": [
+        -831.973,
+        6340.455,
+        7.025
+      ],
+      "epsg32118_en": [
+        286168.027,
+        51540.455
+      ],
+      "wgs84_latlon": [
+        40.6306887,
+        -74.1634923
+      ],
+      "footprint_area_m2": 562.21,
+      "avail_width_m": 49.703,
+      "avail_depth_m": 21.097,
+      "height_m": 9.868,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.799,
+      "orientation_deg": 78.083,
+      "entrance_fivem_xyz": [
+        -844.53,
+        6332.163,
+        7.084
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.03
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b01_bin5001763",
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b01_bin5001763",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5001763",
+      "bbl": "5000710025",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 1",
+      "development_name": "Cassidy Lafayette Houses",
+      "address": "145 CASSIDY PLACE",
+      "tile_id": "tile_013_017",
+      "fivem_xyz": [
+        4775.782,
+        7634.504,
+        17.899
+      ],
+      "epsg32118_en": [
+        291775.782,
+        52834.504
+      ],
+      "wgs84_latlon": [
+        40.642417,
+        -74.0972264
+      ],
+      "footprint_area_m2": 1105.81,
+      "avail_width_m": 73.661,
+      "avail_depth_m": 17.738,
+      "height_m": 17.904,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.827,
+      "orientation_deg": -84.37,
+      "entrance_fivem_xyz": [
+        4764.472,
+        7665.614,
+        17.07
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b02_bin5001762",
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b02_bin5001762",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5001762",
+      "bbl": "5000710011",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 2",
+      "development_name": "Cassidy Lafayette Houses",
+      "address": "135 CASSIDY PLACE",
+      "tile_id": "tile_013_017",
+      "fivem_xyz": [
+        4844.761,
+        7622.79,
+        18.17
+      ],
+      "epsg32118_en": [
+        291844.761,
+        52822.79
+      ],
+      "wgs84_latlon": [
+        40.6423122,
+        -74.0964108
+      ],
+      "footprint_area_m2": 2489.09,
+      "avail_width_m": 62.721,
+      "avail_depth_m": 56.08,
+      "height_m": 17.371,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.059,
+      "orientation_deg": 7.225,
+      "entrance_fivem_xyz": [
+        4814.015,
+        7617.878,
+        18.119
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+        "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+      ]
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b03_bin5001762",
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b03_bin5001762",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5001762",
+      "bbl": "5000710011",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 3",
+      "development_name": "Cassidy Lafayette Houses",
+      "address": "115 CASSIDY PLACE",
+      "tile_id": "tile_013_017",
+      "fivem_xyz": [
+        4844.761,
+        7622.79,
+        18.17
+      ],
+      "epsg32118_en": [
+        291844.761,
+        52822.79
+      ],
+      "wgs84_latlon": [
+        40.6423122,
+        -74.0964108
+      ],
+      "footprint_area_m2": 2489.09,
+      "avail_width_m": 62.721,
+      "avail_depth_m": 56.08,
+      "height_m": 17.371,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.059,
+      "orientation_deg": 7.225,
+      "entrance_fivem_xyz": [
+        4814.015,
+        7617.878,
+        18.119
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
+        "LOT_5000710011_HAS_ANCILLARY_BIN_5166134_CHECK_REQUIRED"
+      ]
+    },
+    {
+      "building_uid": "comm_res_cassidy_lafayette_houses_b04_bin5001761",
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5001761",
+      "bbl": "5000710001",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 4",
+      "development_name": "Cassidy Lafayette Houses",
+      "address": "105 CASSIDY PLACE",
+      "tile_id": "tile_013_017",
+      "fivem_xyz": [
+        4909.124,
+        7650.766,
+        17.976
+      ],
+      "epsg32118_en": [
+        291909.124,
+        52850.766
+      ],
+      "wgs84_latlon": [
+        40.6425648,
+        -74.0956502
+      ],
+      "footprint_area_m2": 1207.89,
+      "avail_width_m": 76.062,
+      "avail_depth_m": 18.116,
+      "height_m": 17.715,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.687,
+      "orientation_deg": -81.566,
+      "entrance_fivem_xyz": [
+        4896.174,
+        7682.097,
+        17.68
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 2,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b01_bin5113004",
+      "commissioned_target_id": "res_richmond_terrace_houses_b01_bin5113004",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5113004",
+      "bbl": "5000510030",
+      "building_name": "Richmond Terrace Houses \u2014 Building 1",
+      "development_name": "Richmond Terrace Houses",
+      "address": "456 RICHMOND TERRACE",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5579.933,
+        8156.688,
+        9.305
+      ],
+      "epsg32118_en": [
+        292579.933,
+        53356.688
+      ],
+      "wgs84_latlon": [
+        40.647127,
+        -74.0877259
+      ],
+      "footprint_area_m2": 839.41,
+      "avail_width_m": 67.114,
+      "avail_depth_m": 16.042,
+      "height_m": 23.979,
+      "floor_count": 8.0,
+      "ground_slope_pct": 3.902,
+      "orientation_deg": 50.226,
+      "entrance_fivem_xyz": [
+        5596.573,
+        8185.902,
+        10.063
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b02_bin5108497",
+      "commissioned_target_id": "res_richmond_terrace_houses_b02_bin5108497",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5108497",
+      "bbl": "5000510030",
+      "building_name": "Richmond Terrace Houses \u2014 Building 2",
+      "development_name": "Richmond Terrace Houses",
+      "address": "476 RICHMOND TERRACE",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5530.39,
+        8116.006,
+        7.557
+      ],
+      "epsg32118_en": [
+        292530.39,
+        53316.006
+      ],
+      "wgs84_latlon": [
+        40.6467602,
+        -74.0883112
+      ],
+      "footprint_area_m2": 822.63,
+      "avail_width_m": 64.467,
+      "avail_depth_m": 16.316,
+      "height_m": 22.945,
+      "floor_count": 8.0,
+      "ground_slope_pct": 3.457,
+      "orientation_deg": 50.226,
+      "entrance_fivem_xyz": [
+        5546.038,
+        8143.923,
+        7.94
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b03_bin5108498",
+      "commissioned_target_id": "res_richmond_terrace_houses_b03_bin5108498",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5108498",
+      "bbl": "5000510030",
+      "building_name": "Richmond Terrace Houses \u2014 Building 3",
+      "development_name": "Richmond Terrace Houses",
+      "address": "61 JERSEY STREET",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5555.185,
+        8057.222,
+        9.641
+      ],
+      "epsg32118_en": [
+        292555.185,
+        53257.222
+      ],
+      "wgs84_latlon": [
+        40.6462311,
+        -74.0880173
+      ],
+      "footprint_area_m2": 839.21,
+      "avail_width_m": 64.215,
+      "avail_depth_m": 16.455,
+      "height_m": 22.043,
+      "floor_count": 8.0,
+      "ground_slope_pct": 5.223,
+      "orientation_deg": -54.15,
+      "entrance_fivem_xyz": [
+        5541.485,
+        8086.597,
+        8.126
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_5.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b04_bin5108499",
+      "commissioned_target_id": "res_richmond_terrace_houses_b04_bin5108499",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5108499",
+      "bbl": "5000510030",
+      "building_name": "Richmond Terrace Houses \u2014 Building 4",
+      "development_name": "Richmond Terrace Houses",
+      "address": "81 JERSEY STREET",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5577.227,
+        8008.234,
+        10.42
+      ],
+      "epsg32118_en": [
+        292577.227,
+        53208.234
+      ],
+      "wgs84_latlon": [
+        40.6457902,
+        -74.0877562
+      ],
+      "footprint_area_m2": 1329.75,
+      "avail_width_m": 75.076,
+      "avail_depth_m": 31.576,
+      "height_m": 22.872,
+      "floor_count": 8.0,
+      "ground_slope_pct": 6.188,
+      "orientation_deg": -59.061,
+      "entrance_fivem_xyz": [
+        5588.424,
+        8021.226,
+        10.575
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_6.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b05_bin5113003",
+      "commissioned_target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5113003",
+      "bbl": "5000510001",
+      "building_name": "Richmond Terrace Houses \u2014 Building 5",
+      "development_name": "Richmond Terrace Houses",
+      "address": "131 JERSEY STREET",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5662.849,
+        7878.656,
+        18.659
+      ],
+      "epsg32118_en": [
+        292662.849,
+        53078.656
+      ],
+      "wgs84_latlon": [
+        40.6446241,
+        -74.0867424
+      ],
+      "footprint_area_m2": 861.23,
+      "avail_width_m": 67.522,
+      "avail_depth_m": 16.356,
+      "height_m": 25.347,
+      "floor_count": 8.0,
+      "ground_slope_pct": 8.283,
+      "orientation_deg": -48.204,
+      "entrance_fivem_xyz": [
+        5636.186,
+        7899.446,
+        19.596
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_8.3PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_richmond_terrace_houses_b06_bin5108496",
+      "commissioned_target_id": "res_richmond_terrace_houses_b06_bin5108496",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-richmond",
+      "expected_resource": "atlas_richmond",
+      "nyc_bin": "5108496",
+      "bbl": "5000510001",
+      "building_name": "Richmond Terrace Houses \u2014 Building 6",
+      "development_name": "Richmond Terrace Houses",
+      "address": "151 JERSEY STREET",
+      "tile_id": "tile_014_017",
+      "fivem_xyz": [
+        5696.851,
+        7822.324,
+        21.676
+      ],
+      "epsg32118_en": [
+        292696.851,
+        53022.324
+      ],
+      "wgs84_latlon": [
+        40.6441171,
+        -74.0863397
+      ],
+      "footprint_area_m2": 863.95,
+      "avail_width_m": 67.239,
+      "avail_depth_m": 16.383,
+      "height_m": 25.923,
+      "floor_count": 8.0,
+      "ground_slope_pct": 7.771,
+      "orientation_deg": -48.234,
+      "entrance_fivem_xyz": [
+        5689.53,
+        7818.091,
+        23.94
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b01_bin5116737",
+      "commissioned_target_id": "res_berry_houses_b01_bin5116737",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5116737",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 1",
+      "development_name": "Berry Houses",
+      "address": "1754 RICHMOND ROAD / 1742 RICHMOND ROAD",
+      "tile_id": "tile_013_011",
+      "fivem_xyz": [
+        4276.696,
+        1513.605,
+        12.463
+      ],
+      "epsg32118_en": [
+        291276.696,
+        46713.605
+      ],
+      "wgs84_latlon": [
+        40.587292,
+        -74.1030414
+      ],
+      "footprint_area_m2": 1117.95,
+      "avail_width_m": 79.398,
+      "avail_depth_m": 30.694,
+      "height_m": 19.605,
+      "floor_count": 6.0,
+      "ground_slope_pct": 7.696,
+      "orientation_deg": 17.987,
+      "entrance_fivem_xyz": [
+        4311.33,
+        1528.9,
+        12.892
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_ss1_13_build01",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_7.7PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b02_bin5109572",
+      "commissioned_target_id": "res_berry_houses_b02_bin5109572",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109572",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 2",
+      "development_name": "Berry Houses",
+      "address": "1726 RICHMOND ROAD / 1718 RICHMOND ROAD",
+      "tile_id": "tile_013_011",
+      "fivem_xyz": [
+        4345.325,
+        1587.727,
+        12.78
+      ],
+      "epsg32118_en": [
+        291345.325,
+        46787.727
+      ],
+      "wgs84_latlon": [
+        40.5879602,
+        -74.1022318
+      ],
+      "footprint_area_m2": 756.49,
+      "avail_width_m": 65.221,
+      "avail_depth_m": 22.33,
+      "height_m": 19.175,
+      "floor_count": 6.0,
+      "ground_slope_pct": 6.884,
+      "orientation_deg": -83.583,
+      "entrance_fivem_xyz": [
+        4355.323,
+        1601.496,
+        11.448
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_6.9PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b03_bin5109567",
+      "commissioned_target_id": "res_berry_houses_b03_bin5109567",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109567",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 3",
+      "development_name": "Berry Houses",
+      "address": "30 DONGAN HILLS AVENUE / 34 DONGAN HILLS AVENUE",
+      "tile_id": "tile_013_011",
+      "fivem_xyz": [
+        4399.284,
+        1595.83,
+        10.742
+      ],
+      "epsg32118_en": [
+        291399.284,
+        46795.83
+      ],
+      "wgs84_latlon": [
+        40.5880337,
+        -74.1015945
+      ],
+      "footprint_area_m2": 767.79,
+      "avail_width_m": 65.619,
+      "avail_depth_m": 22.463,
+      "height_m": 17.21,
+      "floor_count": 6.0,
+      "ground_slope_pct": 5.005,
+      "orientation_deg": -78.297,
+      "entrance_fivem_xyz": [
+        4411.755,
+        1588.905,
+        10.92
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_5.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b04_bin5109568",
+      "commissioned_target_id": "res_berry_houses_b04_bin5109568",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109568",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 4",
+      "development_name": "Berry Houses",
+      "address": "40 DONGAN HILLS AVENUE / 50 DONGAN HILLS AVENUE",
+      "tile_id": "tile_013_011",
+      "fivem_xyz": [
+        4461.897,
+        1550.423,
+        8.428
+      ],
+      "epsg32118_en": [
+        291461.897,
+        46750.423
+      ],
+      "wgs84_latlon": [
+        40.5876255,
+        -74.1008543
+      ],
+      "footprint_area_m2": 1009.94,
+      "avail_width_m": 66.059,
+      "avail_depth_m": 30.217,
+      "height_m": 16.407,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.936,
+      "orientation_deg": 10.109,
+      "entrance_fivem_xyz": [
+        4483.93,
+        1567.69,
+        8.801
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b05_bin5109569",
+      "commissioned_target_id": "res_berry_houses_b05_bin5109569",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109569",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 5",
+      "development_name": "Berry Houses",
+      "address": "209 JEFFERSON STREET / 219 JEFFERSON STREET",
+      "tile_id": "tile_013_010",
+      "fivem_xyz": [
+        4428.732,
+        1473.286,
+        5.456
+      ],
+      "epsg32118_en": [
+        291428.732,
+        46673.286
+      ],
+      "wgs84_latlon": [
+        40.5869305,
+        -74.101245
+      ],
+      "footprint_area_m2": 822.2,
+      "avail_width_m": 66.306,
+      "avail_depth_m": 23.288,
+      "height_m": 17.273,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.776,
+      "orientation_deg": -85.758,
+      "entrance_fivem_xyz": [
+        4437.915,
+        1482.097,
+        7.882
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b06_bin5109570",
+      "commissioned_target_id": "res_berry_houses_b06_bin5109570",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109570",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 6",
+      "development_name": "Berry Houses",
+      "address": "235 JEFFERSON STREET / 239 JEFFERSON STREET",
+      "tile_id": "tile_013_010",
+      "fivem_xyz": [
+        4400.02,
+        1393.453,
+        6.527
+      ],
+      "epsg32118_en": [
+        291400.02,
+        46593.453
+      ],
+      "wgs84_latlon": [
+        40.5862113,
+        -74.101583
+      ],
+      "footprint_area_m2": 830.16,
+      "avail_width_m": 66.676,
+      "avail_depth_m": 23.253,
+      "height_m": 16.368,
+      "floor_count": 6.0,
+      "ground_slope_pct": 1.048,
+      "orientation_deg": -85.852,
+      "entrance_fivem_xyz": [
+        4405.057,
+        1406.248,
+        6.863
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b07_bin5109574",
+      "commissioned_target_id": "res_berry_houses_b07_bin5109574",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109574",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 7",
+      "development_name": "Berry Houses",
+      "address": "51 SEAVER AVENUE / 45 SEAVER AVENUE",
+      "tile_id": "tile_013_010",
+      "fivem_xyz": [
+        4345.545,
+        1417.48,
+        6.689
+      ],
+      "epsg32118_en": [
+        291345.545,
+        46617.48
+      ],
+      "wgs84_latlon": [
+        40.5864271,
+        -74.1022268
+      ],
+      "footprint_area_m2": 824.13,
+      "avail_width_m": 66.536,
+      "avail_depth_m": 23.291,
+      "height_m": 16.219,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.3,
+      "orientation_deg": -85.754,
+      "entrance_fivem_xyz": [
+        4346.224,
+        1384.53,
+        6.728
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_berry_houses_b08_bin5109573",
+      "commissioned_target_id": "res_berry_houses_b08_bin5109573",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109573",
+      "bbl": "5035320500",
+      "building_name": "Berry Houses \u2014 Building 8",
+      "development_name": "Berry Houses",
+      "address": "29 SEAVER AVENUE / 21 SEAVER AVENUE",
+      "tile_id": "tile_013_010",
+      "fivem_xyz": [
+        4290.272,
+        1469.423,
+        9.387
+      ],
+      "epsg32118_en": [
+        291290.272,
+        46669.423
+      ],
+      "wgs84_latlon": [
+        40.5868942,
+        -74.1028804
+      ],
+      "footprint_area_m2": 819.4,
+      "avail_width_m": 66.148,
+      "avail_depth_m": 24.493,
+      "height_m": 17.77,
+      "floor_count": 6.0,
+      "ground_slope_pct": 5.486,
+      "orientation_deg": 2.522,
+      "entrance_fivem_xyz": [
+        4277.012,
+        1464.574,
+        11.779
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_5.5PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_new_lane_area_b01_bin5042254",
+      "commissioned_target_id": "res_new_lane_area_b01_bin5042254",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5042254",
+      "bbl": "5028320068",
+      "building_name": "New Lane Area \u2014 Building 1",
+      "development_name": "New Lane Area",
+      "address": "70 NEW LANE",
+      "tile_id": "tile_016_013",
+      "fivem_xyz": [
+        7765.144,
+        4357.698,
+        13.825
+      ],
+      "epsg32118_en": [
+        294765.144,
+        49557.698
+      ],
+      "wgs84_latlon": [
+        40.6129332,
+        -74.0618589
+      ],
+      "footprint_area_m2": 2663.02,
+      "avail_width_m": 115.972,
+      "avail_depth_m": 47.095,
+      "height_m": 30.191,
+      "floor_count": 10.0,
+      "ground_slope_pct": 3.309,
+      "orientation_deg": 32.527,
+      "entrance_fivem_xyz": [
+        7811.522,
+        4397.349,
+        11.635
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_kt1_11_apt_02",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b01_bin5116731",
+      "commissioned_target_id": "res_south_beach_houses_b01_bin5116731",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5116731",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 1",
+      "development_name": "South Beach Houses",
+      "address": "160 LAMPORT BOULEVARD / 150 LAMPORT BOULEVARD",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6413.271,
+        2338.509,
+        8.635
+      ],
+      "epsg32118_en": [
+        293413.271,
+        47538.509
+      ],
+      "wgs84_latlon": [
+        40.5947403,
+        -74.0778124
+      ],
+      "footprint_area_m2": 859.39,
+      "avail_width_m": 61.861,
+      "avail_depth_m": 32.791,
+      "height_m": 17.136,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.907,
+      "orientation_deg": 70.358,
+      "entrance_fivem_xyz": [
+        6429.003,
+        2329.601,
+        8.583
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b02_bin5109511",
+      "commissioned_target_id": "res_south_beach_houses_b02_bin5109511",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109511",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 2",
+      "development_name": "South Beach Houses",
+      "address": "130 LAMPORT BOULEVARD / 122 LAMPORT BOULEVARD",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6379.038,
+        2399.702,
+        10.008
+      ],
+      "epsg32118_en": [
+        293379.038,
+        47599.702
+      ],
+      "wgs84_latlon": [
+        40.5952911,
+        -74.0782175
+      ],
+      "footprint_area_m2": 1099.11,
+      "avail_width_m": 64.097,
+      "avail_depth_m": 29.798,
+      "height_m": 17.203,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.148,
+      "orientation_deg": -19.309,
+      "entrance_fivem_xyz": [
+        6352.023,
+        2418.209,
+        9.513
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.05
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b03_bin5109510",
+      "commissioned_target_id": "res_south_beach_houses_b03_bin5109510",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109510",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 3",
+      "development_name": "South Beach Houses",
+      "address": "108 LAMPORT BOULEVARD / 100 LAMPORT BOULEVARD",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6347.937,
+        2471.188,
+        10.155
+      ],
+      "epsg32118_en": [
+        293347.937,
+        47671.188
+      ],
+      "wgs84_latlon": [
+        40.5959346,
+        -74.0785857
+      ],
+      "footprint_area_m2": 783.83,
+      "avail_width_m": 64.625,
+      "avail_depth_m": 26.804,
+      "height_m": 17.361,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.715,
+      "orientation_deg": 71.165,
+      "entrance_fivem_xyz": [
+        6341.561,
+        2439.114,
+        10.019
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b04_bin5109508",
+      "commissioned_target_id": "res_south_beach_houses_b04_bin5109508",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109508",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 4",
+      "development_name": "South Beach Houses",
+      "address": "100 KRAMER STREET / 106 KRAMER STREET",
+      "tile_id": "tile_015_012",
+      "fivem_xyz": [
+        6320.727,
+        2527.339,
+        13.234
+      ],
+      "epsg32118_en": [
+        293320.727,
+        47727.339
+      ],
+      "wgs84_latlon": [
+        40.59644,
+        -74.0789077
+      ],
+      "footprint_area_m2": 769.6,
+      "avail_width_m": 64.388,
+      "avail_depth_m": 26.708,
+      "height_m": 17.374,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.133,
+      "orientation_deg": 70.021,
+      "entrance_fivem_xyz": [
+        6328.07,
+        2508.535,
+        11.471
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b05_bin5109509",
+      "commissioned_target_id": "res_south_beach_houses_b05_bin5109509",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109509",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 5",
+      "development_name": "South Beach Houses",
+      "address": "126 KRAMER STREET / 132 KRAMER STREET",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6245.611,
+        2491.275,
+        12.969
+      ],
+      "epsg32118_en": [
+        293245.611,
+        47691.275
+      ],
+      "wgs84_latlon": [
+        40.5961146,
+        -74.0797947
+      ],
+      "footprint_area_m2": 778.16,
+      "avail_width_m": 64.364,
+      "avail_depth_m": 26.543,
+      "height_m": 17.054,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.458,
+      "orientation_deg": -19.583,
+      "entrance_fivem_xyz": [
+        6217.002,
+        2506.639,
+        11.785
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_ss1_13_build01",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b06_bin5109513",
+      "commissioned_target_id": "res_south_beach_houses_b06_bin5109513",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109513",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 6",
+      "development_name": "South Beach Houses",
+      "address": "121 NORWAY AVENUE / 129 NORWAY AVENUE",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6272.567,
+        2435.027,
+        10.993
+      ],
+      "epsg32118_en": [
+        293272.567,
+        47635.027
+      ],
+      "wgs84_latlon": [
+        40.5956083,
+        -74.0794757
+      ],
+      "footprint_area_m2": 776.38,
+      "avail_width_m": 64.3,
+      "avail_depth_m": 26.842,
+      "height_m": 16.35,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.714,
+      "orientation_deg": -19.252,
+      "entrance_fivem_xyz": [
+        6300.91,
+        2419.754,
+        9.709
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b07_bin5109514",
+      "commissioned_target_id": "res_south_beach_houses_b07_bin5109514",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109514",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 7",
+      "development_name": "South Beach Houses",
+      "address": "141 NORWAY AVENUE / 147 NORWAY AVENUE",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6309.409,
+        2367.413,
+        8.814
+      ],
+      "epsg32118_en": [
+        293309.409,
+        47567.413
+      ],
+      "wgs84_latlon": [
+        40.5949997,
+        -74.0790397
+      ],
+      "footprint_area_m2": 988.19,
+      "avail_width_m": 61.677,
+      "avail_depth_m": 26.284,
+      "height_m": 17.614,
+      "floor_count": 6.0,
+      "ground_slope_pct": 4.045,
+      "orientation_deg": 70.711,
+      "entrance_fivem_xyz": [
+        6312.352,
+        2399.214,
+        9.22
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_south_beach_houses_b08_bin5109512",
+      "commissioned_target_id": "res_south_beach_houses_b08_bin5109512",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-southbeach",
+      "expected_resource": "atlas_southbeach",
+      "nyc_bin": "5109512",
+      "bbl": "5032430100",
+      "building_name": "South Beach Houses \u2014 Building 8",
+      "development_name": "South Beach Houses",
+      "address": "555 MCCLEAN AVENUE",
+      "tile_id": "tile_015_011",
+      "fivem_xyz": [
+        6345.726,
+        2308.772,
+        6.879
+      ],
+      "epsg32118_en": [
+        293345.726,
+        47508.772
+      ],
+      "wgs84_latlon": [
+        40.5944719,
+        -74.0786101
+      ],
+      "footprint_area_m2": 348.76,
+      "avail_width_m": 26.066,
+      "avail_depth_m": 25.52,
+      "height_m": 16.072,
+      "floor_count": 6.0,
+      "ground_slope_pct": 8.24,
+      "orientation_deg": -58.614,
+      "entrance_fivem_xyz": [
+        6332.77,
+        2315.068,
+        6.846
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_east_shore",
+        "dist_m": 0.03
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_8.2PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b01_bin5157567",
+      "commissioned_target_id": "res_stapleton_houses_b01_bin5157567",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5157567",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 1",
+      "development_name": "Stapleton Houses",
+      "address": "181 GORDON STREET / 197 GORDON STREET",
+      "tile_id": "tile_014_014",
+      "fivem_xyz": [
+        6046.604,
+        5487.28,
+        9.854
+      ],
+      "epsg32118_en": [
+        293046.604,
+        50687.28
+      ],
+      "wgs84_latlon": [
+        40.6230926,
+        -74.082179
+      ],
+      "footprint_area_m2": 1559.28,
+      "avail_width_m": 108.307,
+      "avail_depth_m": 19.533,
+      "height_m": 24.384,
+      "floor_count": 8.0,
+      "ground_slope_pct": 0.692,
+      "orientation_deg": -67.577,
+      "entrance_fivem_xyz": [
+        6030.132,
+        5506.864,
+        10.217
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_kt1_11_apt_02",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b02_bin5108859",
+      "commissioned_target_id": "res_stapleton_houses_b02_bin5108859",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5108859",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 2",
+      "development_name": "Stapleton Houses",
+      "address": "212 BROAD STREET / 218 BROAD STREET",
+      "tile_id": "tile_015_015",
+      "fivem_xyz": [
+        6125.842,
+        5520.179,
+        8.873
+      ],
+      "epsg32118_en": [
+        293125.842,
+        50720.179
+      ],
+      "wgs84_latlon": [
+        40.6233895,
+        -74.0812428
+      ],
+      "footprint_area_m2": 1283.12,
+      "avail_width_m": 108.334,
+      "avail_depth_m": 11.96,
+      "height_m": 23.963,
+      "floor_count": 8.0,
+      "ground_slope_pct": 1.261,
+      "orientation_deg": -67.618,
+      "entrance_fivem_xyz": [
+        6101.008,
+        5568.57,
+        8.384
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.05
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b03_bin5108861",
+      "commissioned_target_id": "res_stapleton_houses_b03_bin5108861",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5108861",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 3",
+      "development_name": "Stapleton Houses",
+      "address": "27 WARREN STREET / 29 WARREN STREET",
+      "tile_id": "tile_014_014",
+      "fivem_xyz": [
+        6076.172,
+        5409.506,
+        10.572
+      ],
+      "epsg32118_en": [
+        293076.172,
+        50609.506
+      ],
+      "wgs84_latlon": [
+        40.6223925,
+        -74.0818287
+      ],
+      "footprint_area_m2": 1284.07,
+      "avail_width_m": 108.149,
+      "avail_depth_m": 11.979,
+      "height_m": 24.027,
+      "floor_count": 8.0,
+      "ground_slope_pct": 1.447,
+      "orientation_deg": 22.445,
+      "entrance_fivem_xyz": [
+        6027.929,
+        5384.559,
+        11.702
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [
+        {
+          "resource_name": "atlas_pilot_stapleton",
+          "enabled": false,
+          "disabled_test_resource": true,
+          "rage_all_passed": true,
+          "stream_kb": 830.04
+        }
+      ],
+      "integration_status": "PILOT_DISABLED",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b04_bin5108862",
+      "commissioned_target_id": "res_stapleton_houses_b04_bin5108862",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5108862",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 4",
+      "development_name": "Stapleton Houses",
+      "address": "45 WARREN STREET / 67 WARREN STREET",
+      "tile_id": "tile_014_014",
+      "fivem_xyz": [
+        6084.21,
+        5324.957,
+        12.714
+      ],
+      "epsg32118_en": [
+        293084.21,
+        50524.957
+      ],
+      "wgs84_latlon": [
+        40.6216312,
+        -74.0817327
+      ],
+      "footprint_area_m2": 1272.86,
+      "avail_width_m": 107.268,
+      "avail_depth_m": 11.99,
+      "height_m": 24.079,
+      "floor_count": 8.0,
+      "ground_slope_pct": 2.469,
+      "orientation_deg": -67.556,
+      "entrance_fivem_xyz": [
+        6069.244,
+        5376.745,
+        11.561
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_ss1_13_build01",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b05_bin5108863",
+      "commissioned_target_id": "res_stapleton_houses_b05_bin5108863",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5108863",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 5",
+      "development_name": "Stapleton Houses",
+      "address": "77 HILL STREET / 75 HILL STREET",
+      "tile_id": "tile_015_014",
+      "fivem_xyz": [
+        6175.725,
+        5399.02,
+        10.788
+      ],
+      "epsg32118_en": [
+        293175.725,
+        50599.02
+      ],
+      "wgs84_latlon": [
+        40.6222989,
+        -74.080652
+      ],
+      "footprint_area_m2": 1270.79,
+      "avail_width_m": 107.369,
+      "avail_depth_m": 11.971,
+      "height_m": 25.064,
+      "floor_count": 8.0,
+      "ground_slope_pct": 0.908,
+      "orientation_deg": -67.527,
+      "entrance_fivem_xyz": [
+        6201.75,
+        5351.608,
+        11.446
+      ],
+      "v32_proxy": {
+        "has_proxy": false,
+        "archetype": null,
+        "resource": null,
+        "dist_m": null
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_stapleton_houses_b06_bin5113114",
+      "commissioned_target_id": "res_stapleton_houses_b06_bin5113114",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-stapleton",
+      "expected_resource": "atlas_stapleton",
+      "nyc_bin": "5113114",
+      "bbl": "5005450100",
+      "building_name": "Stapleton Houses \u2014 Building 6",
+      "development_name": "Stapleton Houses",
+      "address": "67 HILL STREET / 51 HILL STREET",
+      "tile_id": "tile_015_014",
+      "fivem_xyz": [
+        6187.62,
+        5314.476,
+        12.257
+      ],
+      "epsg32118_en": [
+        293187.62,
+        50514.476
+      ],
+      "wgs84_latlon": [
+        40.6215376,
+        -74.0805105
+      ],
+      "footprint_area_m2": 1321.18,
+      "avail_width_m": 107.569,
+      "avail_depth_m": 12.409,
+      "height_m": 24.058,
+      "floor_count": 8.0,
+      "ground_slope_pct": 1.102,
+      "orientation_deg": 22.343,
+      "entrance_fivem_xyz": [
+        6234.948,
+        5327.158,
+        13.27
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.05
+      },
+      "archive_references": {
+        "photo_count": 4,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_borough_hall_10_richmond_bin5000063",
+      "commissioned_target_id": "civic_stgeorge_borough_hall_10_richmond",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5000063",
+      "bbl": "5000070001",
+      "building_name": "Staten Island Borough Hall (10 Richmond Terrace)",
+      "development_name": "atlas-stgeorge",
+      "address": "10 RICHMOND TERRACE",
+      "tile_id": "tile_015_017",
+      "fivem_xyz": [
+        6567.332,
+        7632.654,
+        19.033
+      ],
+      "epsg32118_en": [
+        293567.332,
+        52832.654
+      ],
+      "wgs84_latlon": [
+        40.6424163,
+        -74.0760467
+      ],
+      "footprint_area_m2": 1511.8,
+      "avail_width_m": 59.753,
+      "avail_depth_m": 31.658,
+      "height_m": 26.826,
+      "floor_count": 5.0,
+      "ground_slope_pct": 7.791,
+      "orientation_deg": -59.079,
+      "entrance_fivem_xyz": [
+        6542.885,
+        7651.796,
+        17.962
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_bh1_35_library_main",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_costantino_130_stuyvesant_bin5000085",
+      "commissioned_target_id": "civic_stgeorge_costantino_130_stuyvesant",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5000085",
+      "bbl": "5000080070",
+      "building_name": "Mark A. Costantino Judicial Center (130 Stuyvesant Place)",
+      "development_name": "atlas-stgeorge",
+      "address": "130 STUYVESANT PLACE",
+      "tile_id": "tile_015_017",
+      "fivem_xyz": [
+        6474.173,
+        7684.553,
+        24.569
+      ],
+      "epsg32118_en": [
+        293474.173,
+        52884.553
+      ],
+      "wgs84_latlon": [
+        40.642883,
+        -74.0771486
+      ],
+      "footprint_area_m2": 1673.81,
+      "avail_width_m": 75.031,
+      "avail_depth_m": 28.777,
+      "height_m": 32.918,
+      "floor_count": 9.0,
+      "ground_slope_pct": 11.271,
+      "orientation_deg": -59.595,
+      "entrance_fivem_xyz": [
+        6475.0,
+        7710.136,
+        19.943
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_bh1_07_bank",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_11.3PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_courthouse_26_central_w1_bin5151736",
+      "commissioned_target_id": "civic_stgeorge_courthouse_26_central",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5151736",
+      "bbl": "5000060021",
+      "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 1)",
+      "development_name": "atlas-stgeorge",
+      "address": "22 CENTRAL AVENUE",
+      "tile_id": "tile_015_016",
+      "fivem_xyz": [
+        6485.138,
+        7364.176,
+        23.294
+      ],
+      "epsg32118_en": [
+        293485.138,
+        52564.176
+      ],
+      "wgs84_latlon": [
+        40.639998,
+        -74.0770156
+      ],
+      "footprint_area_m2": 4359.32,
+      "avail_width_m": 77.918,
+      "avail_depth_m": 55.947,
+      "height_m": 17.955,
+      "floor_count": 6.0,
+      "ground_slope_pct": 7.132,
+      "orientation_deg": -80.116,
+      "entrance_fivem_xyz": [
+        6511.795,
+        7374.148,
+        23.874
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_kt1_11_apt_02",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+        "STEEP_SLOPE_7.1PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_courthouse_26_central_w2_bin5151735",
+      "commissioned_target_id": "civic_stgeorge_courthouse_26_central",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5151735",
+      "bbl": "5000060021",
+      "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 2)",
+      "development_name": "atlas-stgeorge",
+      "address": "22 CENTRAL AVENUE",
+      "tile_id": "tile_015_016",
+      "fivem_xyz": [
+        6463.732,
+        7450.387,
+        28.116
+      ],
+      "epsg32118_en": [
+        293463.732,
+        52650.387
+      ],
+      "wgs84_latlon": [
+        40.6407742,
+        -74.0772696
+      ],
+      "footprint_area_m2": 4411.51,
+      "avail_width_m": 85.479,
+      "avail_depth_m": 58.649,
+      "height_m": 37.186,
+      "floor_count": 6.0,
+      "ground_slope_pct": 7.626,
+      "orientation_deg": -79.838,
+      "entrance_fivem_xyz": [
+        6437.54,
+        7447.116,
+        29.589
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_bh1_07_bank",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 1,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
+        "STEEP_SLOPE_7.6PCT_REQUIRES_STEPPED_PLINTH",
+        "LOW_PHOTO_COVERAGE_NEED_EXTERIOR_VIEWS"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_family_100_richmond_bin5000090",
+      "commissioned_target_id": "civic_stgeorge_family_100_richmond",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5000090",
+      "bbl": "5000090022",
+      "building_name": "Staten Island Family Court (100 Richmond Terrace)",
+      "development_name": "atlas-stgeorge",
+      "address": "100 RICHMOND TERRACE",
+      "tile_id": "tile_015_017",
+      "fivem_xyz": [
+        6419.014,
+        7925.331,
+        14.163
+      ],
+      "epsg32118_en": [
+        293419.014,
+        53125.331
+      ],
+      "wgs84_latlon": [
+        40.6450508,
+        -74.0778032
+      ],
+      "footprint_area_m2": 554.17,
+      "avail_width_m": 27.797,
+      "avail_depth_m": 25.248,
+      "height_m": 12.143,
+      "floor_count": 2.0,
+      "ground_slope_pct": 7.961,
+      "orientation_deg": 30.039,
+      "entrance_fivem_xyz": [
+        6425.531,
+        7941.835,
+        13.021
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_ch1_02_house_001",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 3,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_8.0PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_civic_stgeorge_supreme_18_richmond_bin5000064",
+      "commissioned_target_id": "civic_stgeorge_supreme_18_richmond",
+      "target_class": "civic_or_school",
+      "assigned_worktree": "atlas-stgeorge",
+      "expected_resource": "atlas_stgeorge",
+      "nyc_bin": "5000064",
+      "bbl": "5000070012",
+      "building_name": "Richmond County Supreme Courthouse (Historic, 18 Richmond Terrace)",
+      "development_name": "atlas-stgeorge",
+      "address": "18 RICHMOND TERRACE",
+      "tile_id": "tile_015_017",
+      "fivem_xyz": [
+        6522.651,
+        7698.954,
+        16.336
+      ],
+      "epsg32118_en": [
+        293522.651,
+        52898.954
+      ],
+      "wgs84_latlon": [
+        40.643013,
+        -74.0765756
+      ],
+      "footprint_area_m2": 1908.91,
+      "avail_width_m": 61.529,
+      "avail_depth_m": 56.469,
+      "height_m": 21.501,
+      "floor_count": 3.0,
+      "ground_slope_pct": 11.429,
+      "orientation_deg": -59.864,
+      "entrance_fivem_xyz": [
+        6492.815,
+        7708.238,
+        19.379
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_07_wtrbuild01",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.0
+      },
+      "archive_references": {
+        "photo_count": 5,
+        "pdf_count": 0
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": [
+        "STEEP_SLOPE_11.4PCT_REQUIRES_STEPPED_PLINTH"
+      ]
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b01_bin5110030",
+      "commissioned_target_id": "res_todt_hill_houses_b01_bin5110030",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5110030",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 1",
+      "development_name": "Todt Hill Houses",
+      "address": "773 MANOR ROAD / 761 MANOR ROAD",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2839.339,
+        3820.954,
+        77.926
+      ],
+      "epsg32118_en": [
+        289839.339,
+        49020.954
+      ],
+      "wgs84_latlon": [
+        40.6080537,
+        -74.1200571
+      ],
+      "footprint_area_m2": 940.39,
+      "avail_width_m": 69.435,
+      "avail_depth_m": 29.281,
+      "height_m": 16.587,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.708,
+      "orientation_deg": -48.163,
+      "entrance_fivem_xyz": [
+        2840.259,
+        3798.971,
+        77.921
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b02_bin5108963",
+      "commissioned_target_id": "res_todt_hill_houses_b02_bin5108963",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108963",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 2",
+      "development_name": "Todt Hill Houses",
+      "address": "801 MANOR ROAD / 791 MANOR ROAD",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2827.95,
+        3735.937,
+        76.945
+      ],
+      "epsg32118_en": [
+        289827.95,
+        48935.937
+      ],
+      "wgs84_latlon": [
+        40.6072879,
+        -74.1201903
+      ],
+      "footprint_area_m2": 951.12,
+      "avail_width_m": 69.573,
+      "avail_depth_m": 29.39,
+      "height_m": 18.215,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.468,
+      "orientation_deg": -37.457,
+      "entrance_fivem_xyz": [
+        2823.24,
+        3757.053,
+        77.746
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b03_bin5108964",
+      "commissioned_target_id": "res_todt_hill_houses_b03_bin5108964",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108964",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 3",
+      "development_name": "Todt Hill Houses",
+      "address": "275 WESTWOOD AVENUE / 289 WESTWOOD AVENUE",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2815.34,
+        3677.124,
+        77.05
+      ],
+      "epsg32118_en": [
+        289815.34,
+        48877.124
+      ],
+      "wgs84_latlon": [
+        40.6067581,
+        -74.1203383
+      ],
+      "footprint_area_m2": 944.4,
+      "avail_width_m": 69.392,
+      "avail_depth_m": 29.36,
+      "height_m": 17.968,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.532,
+      "orientation_deg": -21.661,
+      "entrance_fivem_xyz": [
+        2829.327,
+        3686.657,
+        76.364
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b04_bin5108965",
+      "commissioned_target_id": "res_todt_hill_houses_b04_bin5108965",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108965",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 4",
+      "development_name": "Todt Hill Houses",
+      "address": "247 WESTWOOD AVENUE / 263 WESTWOOD AVENUE",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2913.807,
+        3695.05,
+        77.366
+      ],
+      "epsg32118_en": [
+        289913.807,
+        48895.05
+      ],
+      "wgs84_latlon": [
+        40.6069208,
+        -74.1191752
+      ],
+      "footprint_area_m2": 929.62,
+      "avail_width_m": 69.299,
+      "avail_depth_m": 29.476,
+      "height_m": 17.596,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.811,
+      "orientation_deg": -41.807,
+      "entrance_fivem_xyz": [
+        2935.434,
+        3694.527,
+        78.901
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b05_bin5108962",
+      "commissioned_target_id": "res_todt_hill_houses_b05_bin5108962",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108962",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 5",
+      "development_name": "Todt Hill Houses",
+      "address": "231 WESTWOOD AVENUE / 235 WESTWOOD AVENUE",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2954.517,
+        3733.237,
+        78.719
+      ],
+      "epsg32118_en": [
+        289954.517,
+        48933.237
+      ],
+      "wgs84_latlon": [
+        40.6072652,
+        -74.1186948
+      ],
+      "footprint_area_m2": 928.39,
+      "avail_width_m": 69.629,
+      "avail_depth_m": 28.702,
+      "height_m": 17.596,
+      "floor_count": 6.0,
+      "ground_slope_pct": 2.619,
+      "orientation_deg": -53.781,
+      "entrance_fivem_xyz": [
+        2953.579,
+        3711.408,
+        78.899
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b06_bin5108961",
+      "commissioned_target_id": "res_todt_hill_houses_b06_bin5108961",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108961",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 6",
+      "development_name": "Todt Hill Houses",
+      "address": "34 LA GUARDIA AVENUE / 204 SCHMIDTS LANE",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2923.237,
+        3822.258,
+        77.449
+      ],
+      "epsg32118_en": [
+        289923.237,
+        49022.258
+      ],
+      "wgs84_latlon": [
+        40.6080664,
+        -74.1190658
+      ],
+      "footprint_area_m2": 951.17,
+      "avail_width_m": 69.542,
+      "avail_depth_m": 29.294,
+      "height_m": 16.862,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.823,
+      "orientation_deg": -58.34,
+      "entrance_fivem_xyz": [
+        2935.937,
+        3789.199,
+        77.967
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.04
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    },
+    {
+      "building_uid": "comm_res_todt_hill_houses_b07_bin5108960",
+      "commissioned_target_id": "res_todt_hill_houses_b07_bin5108960",
+      "target_class": "residential_nycha",
+      "assigned_worktree": "atlas-todthill",
+      "expected_resource": "atlas_todthill",
+      "nyc_bin": "5108960",
+      "bbl": "5007060001",
+      "building_name": "Todt Hill Houses \u2014 Building 7",
+      "development_name": "Todt Hill Houses",
+      "address": "20 LA GUARDIA AVENUE / 176 SCHMIDTS LANE",
+      "tile_id": "tile_011_013",
+      "fivem_xyz": [
+        2953.953,
+        3887.246,
+        75.479
+      ],
+      "epsg32118_en": [
+        289953.953,
+        49087.246
+      ],
+      "wgs84_latlon": [
+        40.608652,
+        -74.1187039
+      ],
+      "footprint_area_m2": 1104.9,
+      "avail_width_m": 69.368,
+      "avail_depth_m": 29.19,
+      "height_m": 18.343,
+      "floor_count": 6.0,
+      "ground_slope_pct": 3.338,
+      "orientation_deg": -74.606,
+      "entrance_fivem_xyz": [
+        2951.804,
+        3922.595,
+        75.441
+      ],
+      "v32_proxy": {
+        "has_proxy": true,
+        "archetype": "si_v3_ref_hw1_06_build04cm",
+        "resource": "si_clean_north_shore",
+        "dist_m": 0.05
+      },
+      "archive_references": {
+        "photo_count": 6,
+        "pdf_count": 1
+      },
+      "built_resources": [],
+      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "runtime_status": "PENDING_CLIENT_SESSION",
+      "reconciliation_flags": []
+    }
+  ]
+}
