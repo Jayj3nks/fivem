@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000063",
+  "building_name": "Staten Island Borough Hall (Richmond County Borough Hall)",
+  "address": "10 RICHMOND TERRACE",
+  "wgs84_latlon": [
+    40.6424163,
+    -74.0760467
+  ],
+  "generated_utc": "2026-12-13T17:35:29Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.642416,-74.076047&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.642416,-74.076047",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000063_10_richmond_borough_hall\\current\\aerial_ortho\\BIN_5000063_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000063_10_richmond_borough_hall\\current\\aerial_ortho\\BIN_5000063_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "c894d656fee034b2f34b482a31deb46b4f030b21dacfd489f6d073a192f3273d",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\01.jpg",
+      "sha256": "8c5fd6d302a3937009360ee8543170596128588dae42e787df70a9496838bac3",
+      "bytes": 336030,
+      "source_url": "https://static.wixstatic.com/media/c61465_eb970ee3672c4b04a9ebadbc72bf1a53~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/c61465_eb970ee3672c4b04a9ebadbc72bf1a53~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\02.jpg",
+      "sha256": "1b9f0a3ca4f4acc6bd21a462648039bd90a15ef3d6038bf1730f42969449d6b9",
+      "bytes": 200576,
+      "source_url": "https://siborblog.com/wp-content/uploads/2014/03/BoroughHall_StatenIsland_Sibor.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\03.jpg",
+      "sha256": "67770e8c1d119eeef0ee49871ab0ea1f087720e5cee3572cdc760f6b96ad947a",
+      "bytes": 362426,
+      "source_url": "https://static.wixstatic.com/media/c61465_ff0c06cf4116471aa7db6fd85a92254c~mv2.jpg/v1/fill/w_980%2Ch_735%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c61465_ff0c06cf4116471aa7db6fd85a92254c~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\04.jpg",
+      "sha256": "b0896d1fd409832286dcfa0b68e709960b1bdbb4d2823c62cc6fb4276b4b3c03",
+      "bytes": 724074,
+      "source_url": "https://static.wixstatic.com/media/c61465_d28633633c154555b9fbb17a076346c5~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/c61465_d28633633c154555b9fbb17a076346c5~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "05.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\05.jpg",
+      "sha256": "d2f5d9f7c40ad4fa242199a9c674ed8e8426082a61804b38ebd6f8cbfa87c0c2",
+      "bytes": 424152,
+      "source_url": "https://www.statenislandusa.com/uploads/8/9/8/7/89877849/252020-orig_orig.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "06.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\06.jpg",
+      "sha256": "08e75fa558c999362ed0f009aa1a21b21608b2374d528baba87682329c28468a",
+      "bytes": 507782,
+      "source_url": "https://www.statenislandusa.com/uploads/8/9/8/7/89877849/2743032-orig-2_orig.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (Archive + 4 additional licensed view(s))",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "COVERED (NYS ITS 2024 Ortho z19 + multi-angle Commons/Municipal obliques)",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (6 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "COVERED (High-res facade & cornice reference photos)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right"
+  ],
+  "additional_licensed_views": [
+    {
+      "target_id": "SG-05",
+      "title": "File:Staten Island Boro Hall Hyatt Street jeh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Staten_Island_Boro_Hall_Hyatt_Street_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "Public Domain",
+      "date": "2008-09-01",
+      "angle": "Hyatt St / Stuyvesant Pl rear & clock tower brick shaft + limestone clock drum",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-05",
+      "title": "File:SI Boro Hall winter morn jeh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SI_Boro_Hall_winter_morn_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0",
+      "date": "2021-01-02",
+      "angle": "East Richmond Terrace frontage, steps, colonnade & mansard dormers",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-05",
+      "title": "File:St. George from Staten Island Ferry (7231533884).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._George_from_Staten_Island_Ferry_(7231533884).jpg",
+      "author": "InSapphoWeTrust (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "date": "2012-05-07",
+      "angle": "Ferry approach skyline showing Borough Hall + 18 Richmond Terr rising behind ferry terminal",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-05",
+      "title": "File:Cornelis Melyn trades with the Indians (detail).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornelis_Melyn_trades_with_the_Indians_(detail).jpg",
+      "author": "Panicale / WPA Mural Series",
+      "license": "CC BY-SA 4.0",
+      "date": "2008-03-05",
+      "angle": "Interior vaulted main hall WPA historic Staten Island mural character",
+      "confidence": "HIGH"
+    }
+  ],
+  "v32_placeholder_replacement": {
+    "ymap": "si_v3_t015_017_bldgs.ymap",
+    "entity_index": 4,
+    "archetype": "si_v3_ref_bh1_35_library_main",
+    "guid": "1077796122"
+  },
+  "measurement_summary_verified": {
+    "anchor_fivem_xyz": [
+      6567.332,
+      7632.654,
+      19.033
+    ],
+    "orientation_deg_ccw": -59.079,
+    "height_m": 26.826,
+    "dem_centroid_z_m": 19.033,
+    "perimeter_dem_range_m": [
+      16.255,
+      20.91
+    ],
+    "v32_ybn_centroid_z_m": 31.781,
+    "v32_ybn_entrance_z_m": 18.171,
+    "lod2_roof_peaks_m": [
+      43.727,
+      46.277,
+      54.155
+    ],
+    "ybn_ground_anomaly": true,
+    "ybn_anomaly_note": "V3.2 terrain YBN centroid samples courtyard/lower roof (31.781m vs DEM 19.033m); perimeter Stuyvesant/Richmond plaza steps align with DEM."
+  },
+  "floor_tracking": [
+    {
+      "floor": 1,
+      "label": "Vaulted Grand Hall (WPA Mural & Borough Seal), Service Counter & Community Room",
+      "status": "playable"
+    },
+    {
+      "floor": 2,
+      "label": "Piano Nobile Colonnade Gallery & Upper Board Landing",
+      "status": "partial"
+    },
+    {
+      "floor": 3,
+      "label": "Slate Mansard Attic & Independent Clock Tower Belfry (54.16m)",
+      "status": "shell"
+    }
+  ]
+}

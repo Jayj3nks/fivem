@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000090",
+  "building_name": "Staten Island Family Court (former Magistrates' / Children's Court)",
+  "address": "100 RICHMOND TERRACE",
+  "wgs84_latlon": [
+    40.6450508,
+    -74.0778032
+  ],
+  "generated_utc": "2026-12-13T17:35:28Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.645051,-74.077803&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.645051,-74.077803",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000090_100_richmond_family_court\\current\\aerial_ortho\\BIN_5000090_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000090_100_richmond_family_court\\current\\aerial_ortho\\BIN_5000090_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "78c06950c9ffc4dc5341d5f6e0dd45ac80b0a6034d425d576007b759d0fc8f02",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\11 Family court 100 Richmond Terrace\\01.jpg",
+      "sha256": "e236cf2ce267b1334b6dbbb5dbe32b32f1028d8910f5f6555db987862e39bf7c",
+      "bytes": 329650,
+      "source_url": "https://s-media.nyc.gov/agencies/lpc/lp/2057.pdf",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\11 Family court 100 Richmond Terrace\\02.jpg",
+      "sha256": "dc03b35d777940c6a2b9f9e7b4653d93b1ed5ec78d06d6d104aade0665f6bbc9",
+      "bytes": 381660,
+      "source_url": "https://s-media.nyc.gov/agencies/lpc/lp/2057.pdf",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\11 Family court 100 Richmond Terrace\\03.jpg",
+      "sha256": "f556a1c918abdeb3fe62e1493b0ee1374ff2942a9f1b39994bacfeb1de6386ad",
+      "bytes": 388927,
+      "source_url": "https://s-media.nyc.gov/agencies/lpc/lp/2057.pdf",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    },
+    {
+      "filename": "Landmarks report.pdf",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\11 Family court 100 Richmond Terrace\\Landmarks report.pdf",
+      "sha256": "f5a048194e4f56d03ccc2ebfe3a030ec681f9cb7b4cdc18601897745e189db47",
+      "bytes": 5357810,
+      "source_url": "NYCHA official development PDF / local archive",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (Archive + 2 additional licensed view(s))",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "COVERED (NYS ITS 2024 Ortho z19 + multi-angle Commons/Municipal obliques)",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (4 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "COVERED (High-res facade & cornice reference photos)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right"
+  ],
+  "additional_licensed_views": [
+    {
+      "target_id": "SG-02",
+      "title": "NYC LPC Designation Report LP-2057 (Magistrates' Court / Family Court)",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2057.pdf",
+      "author": "NYC Landmarks Preservation Commission / Photos: Carl Forster",
+      "license": "NYC.gov Municipal Designation Report",
+      "date": "2001-01-30",
+      "angle": "Archival front portico, ionic columns, approach stairs, entrance details (post-1996 ADA alteration)",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-02",
+      "title": "File:Staten Island Family Court House 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Staten_Island_Family_Court_House_2024.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0",
+      "date": "2024-03-31",
+      "angle": "Current Richmond Terrace oblique showing 1-story side/annex wing, flagstaff, stairs & temporary sidewalk shed",
+      "confidence": "HIGH"
+    }
+  ],
+  "v32_placeholder_replacement": {
+    "ymap": "si_v3_t015_017_bldgs.ymap",
+    "entity_index": 41,
+    "archetype": "si_v3_ref_ch1_02_house_001",
+    "guid": "536108141"
+  },
+  "measurement_summary_verified": {
+    "anchor_fivem_xyz": [
+      6419.014,
+      7925.331,
+      14.163
+    ],
+    "orientation_deg_ccw": 30.039,
+    "height_m": 12.143,
+    "dem_centroid_z_m": 14.163,
+    "perimeter_dem_range_m": [
+      12.245,
+      14.458
+    ],
+    "v32_ybn_centroid_z_m": 25.073,
+    "v32_ybn_entrance_z_m": 12.71,
+    "lod2_roof_peaks_m": [
+      17.069,
+      26.469
+    ],
+    "ybn_ground_anomaly": true,
+    "ybn_anomaly_note": "V3.2 terrain YBN centroid samples baked rooftop height (25.073m vs DEM 14.163m); exterior steps at Richmond Terr (12.710m) match DEM."
+  },
+  "floor_tracking": [
+    {
+      "floor": 1,
+      "label": "Richmond Terr Annex, Main Lobby & Hearing Room 1",
+      "status": "playable"
+    },
+    {
+      "floor": 2,
+      "label": "Upper Family Court Chambers & Terra-Cotta Attic",
+      "status": "shell"
+    }
+  ]
+}

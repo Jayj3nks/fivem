@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000063",
+  "building_name": "Staten Island Borough Hall (10 Richmond Terrace)",
+  "address": "10 RICHMOND TERRACE",
+  "wgs84_latlon": [
+    40.6424163,
+    -74.0760467
+  ],
+  "generated_utc": "2026-12-13T17:22:29Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.642416,-74.076047&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.642416,-74.076047",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000063_borough_hall_10_richmond\\current\\aerial_ortho\\BIN_5000063_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000063_borough_hall_10_richmond\\current\\aerial_ortho\\BIN_5000063_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "0477c7dcca227dea0187e2d3729fc2d8535d3f0ffaf34a119f87488e04d2785f",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=293492.33,52757.65,293642.33,52907.65&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\01.jpg",
+      "sha256": "8c5fd6d302a3937009360ee8543170596128588dae42e787df70a9496838bac3",
+      "bytes": 336030,
+      "source_url": "https://static.wixstatic.com/media/c61465_eb970ee3672c4b04a9ebadbc72bf1a53~mv2.jpg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/c61465_eb970ee3672c4b04a9ebadbc72bf1a53~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\02.jpg",
+      "sha256": "1b9f0a3ca4f4acc6bd21a462648039bd90a15ef3d6038bf1730f42969449d6b9",
+      "bytes": 200576,
+      "source_url": "https://siborblog.com/wp-content/uploads/2014/03/BoroughHall_StatenIsland_Sibor.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\03.jpg",
+      "sha256": "67770e8c1d119eeef0ee49871ab0ea1f087720e5cee3572cdc760f6b96ad947a",
+      "bytes": 362426,
+      "source_url": "https://static.wixstatic.com/media/c61465_ff0c06cf4116471aa7db6fd85a92254c~mv2.jpg/v1/fill/w_980%2Ch_735%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c61465_ff0c06cf4116471aa7db6fd85a92254c~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\04.jpg",
+      "sha256": "b0896d1fd409832286dcfa0b68e709960b1bdbb4d2823c62cc6fb4276b4b3c03",
+      "bytes": 724074,
+      "source_url": "https://static.wixstatic.com/media/c61465_d28633633c154555b9fbb17a076346c5~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/c61465_d28633633c154555b9fbb17a076346c5~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "05.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\05.jpg",
+      "sha256": "d2f5d9f7c40ad4fa242199a9c674ed8e8426082a61804b38ebd6f8cbfa87c0c2",
+      "bytes": 424152,
+      "source_url": "https://www.statenislandusa.com/uploads/8/9/8/7/89877849/252020-orig_orig.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "06.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\14 Borough Hall\\06.jpg",
+      "sha256": "08e75fa558c999362ed0f009aa1a21b21608b2374d528baba87682329c28468a",
+      "bytes": 507782,
+      "source_url": "https://www.statenislandusa.com/uploads/8/9/8/7/89877849/2743032-orig-2_orig.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (6 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "MISSING",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}

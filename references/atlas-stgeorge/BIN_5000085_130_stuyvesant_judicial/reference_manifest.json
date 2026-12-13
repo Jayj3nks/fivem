@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000085",
+  "building_name": "Mark A. Costantino Judicial Center / NYC Agencies Building",
+  "address": "130 STUYVESANT PLACE",
+  "wgs84_latlon": [
+    40.642883,
+    -74.0771486
+  ],
+  "generated_utc": "2026-12-13T17:35:29Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.642883,-74.077149&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.642883,-74.077149",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000085_130_stuyvesant_judicial\\current\\aerial_ortho\\BIN_5000085_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000085_130_stuyvesant_judicial\\current\\aerial_ortho\\BIN_5000085_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "a8eeb426f5c62074eb4d0b1d2d858cde77d41d0b30bee722709e816651fee06f",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\13 Costantino Judicial Center 130 Stuyvesant Place\\01.jpg",
+      "sha256": "682745d509747cb070990a8f1571473e2808aef8c759e29247bd6384ee943f58",
+      "bytes": 119977,
+      "source_url": "https://home4.nyc.gov/assets/dcas/images/business/staten-island-buildings/130_Stuyvesant_Place.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (Archive + 2 additional licensed view(s))",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "COVERED (NYS ITS 2024 Ortho z19 + multi-angle Commons/Municipal obliques)",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (1 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "COVERED (High-res facade & cornice reference photos)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right"
+  ],
+  "additional_licensed_views": [
+    {
+      "target_id": "SG-04",
+      "title": "NYC DDC Costantino Judicial Center Exterior & Mechanical Upgrade Photo",
+      "url": "https://www.nyc.gov/assets/ddc/images/content/projects/Completed/Staten%20Island%20Costantino%20Judicial%20Center%20Exterior.png",
+      "author": "NYC Department of Design and Construction (DDC)",
+      "license": "NYC.gov Official Public Project Image",
+      "date": "2025",
+      "angle": "South/West oblique showing buff brick walls, 8-story ribbon windows, north glass curtain wall, bulkhead & stainless flue",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-04",
+      "title": "NYC DCAS 130 Stuyvesant Place Entrance View",
+      "url": "https://home4.nyc.gov/assets/dcas/images/business/staten-island-buildings/130_Stuyvesant_Place.jpg",
+      "author": "NYC DCAS",
+      "license": "NYC.gov Official Facility Image",
+      "date": "undated_post2010",
+      "angle": "Stuyvesant Place NE glazed curtain wall & 4-door recessed entry steps",
+      "confidence": "HIGH"
+    }
+  ],
+  "v32_placeholder_replacement": {
+    "ymap": "si_v3_t015_017_bldgs.ymap",
+    "entity_index": 3,
+    "archetype": "si_v3_ref_bh1_07_bank",
+    "guid": "372103357"
+  },
+  "measurement_summary_verified": {
+    "anchor_fivem_xyz": [
+      6474.173,
+      7684.553,
+      24.569
+    ],
+    "orientation_deg_ccw": -59.595,
+    "height_m": 32.918,
+    "dem_centroid_z_m": 24.569,
+    "perimeter_dem_range_m": [
+      19.851,
+      28.308
+    ],
+    "v32_ybn_centroid_z_m": 24.569,
+    "v32_ybn_entrance_z_m": 20.163,
+    "lod2_roof_peaks_m": [
+      29.457,
+      32.18,
+      53.98,
+      59.522,
+      64.711
+    ],
+    "ybn_ground_anomaly": false,
+    "ybn_anomaly_note": ""
+  },
+  "floor_tracking": [
+    {
+      "floor": 1,
+      "label": "Stuyvesant Place Glass Lobby, Public Service Counters & Hearing Room",
+      "status": "playable"
+    },
+    {
+      "floor": 2,
+      "label": "Floors 2-9 Agency/DA/Clerk Offices & Rooftop Bulkhead/Flue",
+      "status": "shell"
+    }
+  ]
+}

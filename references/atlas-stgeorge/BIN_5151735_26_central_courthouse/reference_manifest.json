@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5151735",
+  "building_name": "Richmond County Supreme Courthouse (Contemporary 2015 Courthouse)",
+  "address": "26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE)",
+  "wgs84_latlon": [
+    40.6407742,
+    -74.0772696
+  ],
+  "generated_utc": "2026-12-13T17:35:28Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.640774,-74.077270&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.640774,-74.077270",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151735_26_central_courthouse\\current\\aerial_ortho\\BIN_5151735_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151735_26_central_courthouse\\current\\aerial_ortho\\BIN_5151735_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "d47ffe6db6028e1092f10532d8d629c061c0c83b878182eb3ba64ddfcea7e9fb",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\12 Richmond County Courthouse 26 Central Avenue\\01.jpg",
+      "sha256": "73d8e1d1ee95c378fa194c60c9fb055346dbfac298a7a0f1e97b6706ae3c3aec",
+      "bytes": 1378504,
+      "source_url": "https://images.ctfassets.net/1aemqu6a6t65/4cvJ9B2TpnD3K34UvtQH4Y/cff542156f6951cf4b380f75201493b6/staten-island-supreme-courthouse-staten-island-nyc-courtesy",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (Archive + 2 additional licensed view(s))",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "COVERED (NYS ITS 2024 Ortho z19 + multi-angle Commons/Municipal obliques)",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (1 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "COVERED (High-res facade & cornice reference photos)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right"
+  ],
+  "additional_licensed_views": [
+    {
+      "target_id": "SG-03A",
+      "title": "File:Staten Island Courthouse glass wing 2023.jpg (Richmond County Supreme Courthouse)",
+      "url": "https://commons.wikimedia.org/wiki/Category:Richmond_County_Courthouse_(26_Central_Avenue)",
+      "author": "Wikimedia Commons Contributor (2023)",
+      "license": "CC BY-SA 4.0",
+      "date": "2023",
+      "angle": "Contemporary bronze/glass podium & upper curtain wall facade",
+      "confidence": "HIGH"
+    },
+    {
+      "target_id": "SG-03A",
+      "title": "Ennead Architects New Staten Island Courthouse Project Photograph",
+      "url": "https://www.ennead.com/work/new-staten-island-courthouse",
+      "author": "Ennead Architects / NYC DDC Portfolio",
+      "license": "Architectural documentation lead (visual reference only; geometry built from LoD2 + ortho)",
+      "date": "2015",
+      "angle": "NE corner from Memorial Green / Stuyvesant Pl showing curved copper podium, canopy, 4 courtroom towers & flagpole",
+      "confidence": "HIGH"
+    }
+  ],
+  "v32_placeholder_replacement": {
+    "ymap": "si_v3_t015_016_bldgs.ymap",
+    "entity_index": 0,
+    "archetype": "si_v3_ref_bh1_07_bank",
+    "guid": "3591216095"
+  },
+  "measurement_summary_verified": {
+    "anchor_fivem_xyz": [
+      6463.732,
+      7450.387,
+      28.116
+    ],
+    "orientation_deg_ccw": -79.838,
+    "height_m": 37.186,
+    "dem_centroid_z_m": 28.116,
+    "perimeter_dem_range_m": [
+      25.631,
+      32.15
+    ],
+    "v32_ybn_centroid_z_m": 28.121,
+    "v32_ybn_entrance_z_m": 29.378,
+    "lod2_roof_peaks_m": [
+      28.706,
+      31.208,
+      31.361,
+      31.701,
+      36.222,
+      36.474,
+      53.026,
+      53.244,
+      53.274,
+      56.801,
+      57.241,
+      57.688,
+      57.964,
+      60.462,
+      63.761,
+      64.541
+    ],
+    "ybn_ground_anomaly": false,
+    "ybn_anomaly_note": ""
+  },
+  "floor_tracking": [
+    {
+      "floor": 1,
+      "label": "Memorial Green Plaza Entry, Grand Atrium & Jury/Screening Hall",
+      "status": "playable"
+    },
+    {
+      "floor": 2,
+      "label": "Curved Bronze Mezzanine & Lower Atrium Gallery",
+      "status": "partial"
+    },
+    {
+      "floor": 3,
+      "label": "Floors 3-6 Judicial Chambers & Stepped Copper Courtroom Towers",
+      "status": "shell"
+    }
+  ]
+}

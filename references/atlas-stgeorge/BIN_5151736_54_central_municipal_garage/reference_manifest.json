@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5151736",
+  "building_name": "St. George Municipal & Courthouse Parking Garage (54 Central Ave)",
+  "address": "54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT)",
+  "wgs84_latlon": [
+    40.639998,
+    -74.0770156
+  ],
+  "generated_utc": "2026-12-13T17:35:28Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.639998,-74.077016&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.639998,-74.077016",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151736_54_central_municipal_garage\\current\\aerial_ortho\\BIN_5151736_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151736_54_central_municipal_garage\\current\\aerial_ortho\\BIN_5151736_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "2cfb2051986f4069aab47c146c4800e9846f52b69b7be58685c0b1c0e445b18a",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\12 Richmond County Courthouse 26 Central Avenue\\01.jpg",
+      "sha256": "73d8e1d1ee95c378fa194c60c9fb055346dbfac298a7a0f1e97b6706ae3c3aec",
+      "bytes": 1378504,
+      "source_url": "https://images.ctfassets.net/1aemqu6a6t65/4cvJ9B2TpnD3K34UvtQH4Y/cff542156f6951cf4b380f75201493b6/staten-island-supreme-courthouse-staten-island-nyc-courtesy",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (Archive + 1 additional licensed view(s))",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (1 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "COVERED (High-res facade & cornice reference photos)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial"
+  ],
+  "additional_licensed_views": [
+    {
+      "target_id": "SG-03B",
+      "title": "NYS ITS 2024 6-inch Aerial Orthoimagery (54 Central Ave Garage)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export",
+      "author": "New York State ITS Geospatial Services",
+      "license": "Public Domain (CC0 / NYS Public Open Data)",
+      "date": "2024",
+      "angle": "Top-down roof deck showing parking stall striping, perimeter precast parapet & stair towers",
+      "confidence": "HIGH"
+    }
+  ],
+  "v32_placeholder_replacement": {
+    "ymap": "si_v3_t015_016_bldgs.ymap",
+    "entity_index": 1,
+    "archetype": "si_v3_ref_kt1_11_apt_02",
+    "guid": "3906907075"
+  },
+  "measurement_summary_verified": {
+    "anchor_fivem_xyz": [
+      6485.138,
+      7364.176,
+      23.294
+    ],
+    "orientation_deg_ccw": -80.116,
+    "height_m": 17.955,
+    "dem_centroid_z_m": 23.294,
+    "perimeter_dem_range_m": [
+      20.243,
+      25.8
+    ],
+    "v32_ybn_centroid_z_m": 40.372,
+    "v32_ybn_entrance_z_m": 23.85,
+    "lod2_roof_peaks_m": [
+      35.51,
+      38.708,
+      39.589,
+      41.12,
+      43.369
+    ],
+    "ybn_ground_anomaly": true,
+    "ybn_anomaly_note": "V3.2 terrain YBN centroid samples top deck (40.372m vs DEM 23.294m); Central Ave / Hyatt St grade entrance YBN (23.850m) matches DEM."
+  },
+  "floor_tracking": [
+    {
+      "floor": 1,
+      "label": "Central Ave Drive-In Ground Bay & Public Pedestrian Vestibule",
+      "status": "playable"
+    },
+    {
+      "floor": 2,
+      "label": "Decks 2-6 Open Precast Parking Levels + Stair Towers",
+      "status": "shell_exterior_decks"
+    }
+  ]
+}
