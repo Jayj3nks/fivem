@@ -7,9 +7,9 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | SG-01 | `5000064` | 18 RICHMOND TERRACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG sidewalk overlap) + 7/7 walk | asset_record_5000064_18_richmond_courthouse.md | facade_comp_5000064_18_richmond_courthouse.png | 340579c | Done (checkpoint-1) |
 | 2 | SG-02 | `5000090` | 100 RICHMOND TERRACE | `OFFLINE_CHECKED` | 17/17 + 5/5 walk | asset_record_5000090_100_richmond_family_court.md | facade_comp_5000090_100_richmond_family_court.png | 60defe3 | Done (checkpoint-2) |
-| 3 | SG-03A | `5151735` | 26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 4/4 walk | asset_record_5151735_26_central_courthouse.md | facade_comp_5151735_26_central_courthouse.png | checkpoint-3 | Build 130 Stuyvesant Place (5000085) |
-| 4 | SG-03B | `5151736` | 54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 2/2 walk | asset_record_5151736_54_central_municipal_garage.md | facade_comp_5151736_54_central_municipal_garage.png | checkpoint-3 | Build 130 Stuyvesant Place (5000085) |
-| 5 | SG-04 | `5000085` | 130 STUYVESANT PLACE | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
+| 3 | SG-03A | `5151735` | 26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 4/4 walk | asset_record_5151735_26_central_courthouse.md | facade_comp_5151735_26_central_courthouse.png | 2882df1 | Done (checkpoint-3) |
+| 4 | SG-03B | `5151736` | 54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 2/2 walk | asset_record_5151736_54_central_municipal_garage.md | facade_comp_5151736_54_central_municipal_garage.png | 2882df1 | Done (checkpoint-3) |
+| 5 | SG-04 | `5000085` | 130 STUYVESANT PLACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG sidewalk) + 4/4 walk | asset_record_5000085_130_stuyvesant_judicial.md | facade_comp_5000085_130_stuyvesant_judicial.png | checkpoint-4 | Build 10 Richmond Terrace Borough Hall (5000063) |
 | 6 | SG-05 | `5000063` | 10 RICHMOND TERRACE | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
 
 ## Action Log
@@ -21,3 +21,5 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 - `2026-12-13T17:47:19Z`: Completed Building #2 BIN 5000090 (100 Richmond Terrace Family Court): 17/17 validator checks + 5/5 walkability raycasts.
 - `2026-12-13T17:49:06Z`: Completed Building #3A BIN 5151735 (26 Central Ave Courthouse): 16/17 checks + 4/4 walkability raycasts.
 - `2026-12-13T17:49:11Z`: Completed Building #3B BIN 5151736 (54 Central Ave Garage): 16/17 checks + 2/2 walkability raycasts.
+- `2026-12-13T17:50:42Z`: Completed Building #4 BIN 5000085 (130 Stuyvesant Place): 15/17 checks + 4/4 walkability raycasts.
+- `2026-12-13T17:51:31Z`: Completed Building #4 BIN 5000085 (130 Stuyvesant Place): 15/17 checks + 4/4 walkability raycasts.
