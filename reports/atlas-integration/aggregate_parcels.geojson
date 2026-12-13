@@ -16,7 +16,7 @@
         "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 1)",
         "assigned_worktree": "atlas-curtis",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -40,7 +40,7 @@
         "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 2)",
         "assigned_worktree": "atlas-curtis",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -64,7 +64,7 @@
         "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 3)",
         "assigned_worktree": "atlas-curtis",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -88,7 +88,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 1",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_007_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -109,7 +109,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 2",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -130,7 +130,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 3",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -151,7 +151,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 4",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -172,7 +172,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 5",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -193,7 +193,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 6",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -214,7 +214,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 7",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -235,7 +235,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 8",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -256,7 +256,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 9",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -277,7 +277,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 10",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -298,7 +298,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 11",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -319,7 +319,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 12",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -340,7 +340,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 13",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_007_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -361,7 +361,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 14",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -382,7 +382,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 15",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -403,7 +403,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 16",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -424,7 +424,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 17",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -445,7 +445,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 18",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -466,7 +466,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 19",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -487,7 +487,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 20",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -508,7 +508,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 21",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -529,7 +529,7 @@
         "building_name": "Mariners Harbor Houses \u2014 Building 22",
         "assigned_worktree": "atlas-mariners",
         "tile_id": "tile_008_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -550,7 +550,7 @@
         "building_name": "Cassidy Lafayette Houses \u2014 Building 1",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_013_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -571,7 +571,7 @@
         "building_name": "Cassidy Lafayette Houses \u2014 Building 2",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_013_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -595,7 +595,7 @@
         "building_name": "Cassidy Lafayette Houses \u2014 Building 3",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_013_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -619,7 +619,7 @@
         "building_name": "Cassidy Lafayette Houses \u2014 Building 4",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_013_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -640,7 +640,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 1",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -661,7 +661,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 2",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -682,7 +682,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 3",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -705,7 +705,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 4",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -728,7 +728,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 5",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -751,7 +751,7 @@
         "building_name": "Richmond Terrace Houses \u2014 Building 6",
         "assigned_worktree": "atlas-richmond",
         "tile_id": "tile_014_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": [
@@ -774,7 +774,7 @@
         "building_name": "Berry Houses \u2014 Building 1",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -797,7 +797,7 @@
         "building_name": "Berry Houses \u2014 Building 2",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -820,7 +820,7 @@
         "building_name": "Berry Houses \u2014 Building 3",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -843,7 +843,7 @@
         "building_name": "Berry Houses \u2014 Building 4",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -864,7 +864,7 @@
         "building_name": "Berry Houses \u2014 Building 5",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_010",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -885,7 +885,7 @@
         "building_name": "Berry Houses \u2014 Building 6",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_010",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -906,7 +906,7 @@
         "building_name": "Berry Houses \u2014 Building 7",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_010",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -927,7 +927,7 @@
         "building_name": "Berry Houses \u2014 Building 8",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_013_010",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -950,7 +950,7 @@
         "building_name": "New Lane Area \u2014 Building 1",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_016_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -971,7 +971,7 @@
         "building_name": "South Beach Houses \u2014 Building 1",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -992,7 +992,7 @@
         "building_name": "South Beach Houses \u2014 Building 2",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1013,7 +1013,7 @@
         "building_name": "South Beach Houses \u2014 Building 3",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1034,7 +1034,7 @@
         "building_name": "South Beach Houses \u2014 Building 4",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_012",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1055,7 +1055,7 @@
         "building_name": "South Beach Houses \u2014 Building 5",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1076,7 +1076,7 @@
         "building_name": "South Beach Houses \u2014 Building 6",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1097,7 +1097,7 @@
         "building_name": "South Beach Houses \u2014 Building 7",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1118,7 +1118,7 @@
         "building_name": "South Beach Houses \u2014 Building 8",
         "assigned_worktree": "atlas-southbeach",
         "tile_id": "tile_015_011",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1141,7 +1141,7 @@
         "building_name": "Stapleton Houses \u2014 Building 1",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_014_014",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1162,7 +1162,7 @@
         "building_name": "Stapleton Houses \u2014 Building 2",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_015_015",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1183,7 +1183,7 @@
         "building_name": "Stapleton Houses \u2014 Building 3",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_014_014",
-        "integration_status": "PILOT_DISABLED",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -1204,7 +1204,7 @@
         "building_name": "Stapleton Houses \u2014 Building 4",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_014_014",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1225,7 +1225,7 @@
         "building_name": "Stapleton Houses \u2014 Building 5",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_015_014",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": false,
         "reconciliation_flags": []
@@ -1246,7 +1246,7 @@
         "building_name": "Stapleton Houses \u2014 Building 6",
         "assigned_worktree": "atlas-stapleton",
         "tile_id": "tile_015_014",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1267,7 +1267,7 @@
         "building_name": "Staten Island Borough Hall (10 Richmond Terrace)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1290,7 +1290,7 @@
         "building_name": "Mark A. Costantino Judicial Center (130 Stuyvesant Place)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1314,7 +1314,7 @@
         "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 1)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1339,7 +1339,7 @@
         "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 2)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_016",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1364,7 +1364,7 @@
         "building_name": "Staten Island Family Court (100 Richmond Terrace)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1387,7 +1387,7 @@
         "building_name": "Richmond County Supreme Courthouse (Historic, 18 Richmond Terrace)",
         "assigned_worktree": "atlas-stgeorge",
         "tile_id": "tile_015_017",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": [
@@ -1410,7 +1410,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 1",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1431,7 +1431,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 2",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1452,7 +1452,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 3",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1473,7 +1473,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 4",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1494,7 +1494,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 5",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1515,7 +1515,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 6",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []
@@ -1536,7 +1536,7 @@
         "building_name": "Todt Hill Houses \u2014 Building 7",
         "assigned_worktree": "atlas-todthill",
         "tile_id": "tile_011_013",
-        "integration_status": "PENDING_WORKTREE_DELIVERY",
+        "integration_status": "ACCEPTED_ENABLED",
         "runtime_status": "PENDING_CLIENT_SESSION",
         "has_v32_proxy": true,
         "reconciliation_flags": []

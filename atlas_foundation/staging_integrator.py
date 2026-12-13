@@ -485,7 +485,8 @@ def audit_aggregate_staging(
     resources_root: Path | None = None,
     include_disabled_pilot_audit: bool = False,
     v32_baseline_ymap_count: int = 11634,
-    v32_baseline_non_ytd_count: int = 15250,
+    v32_baseline_non_ytd_count: int = 27209,
+    write_report: bool | None = None,
 ) -> dict[str, Any]:
     """Detect duplicate archetype hashes, identifiers, overlaps, invalid deps, orphaned collisions, oversized bounds & terrain conflicts."""
     froot = fragments_root or FRAGMENTS_DIR
@@ -801,7 +802,7 @@ def audit_aggregate_staging(
         },
         "warnings": warnings,
     }
-    if not is_custom_scope:
+    if (write_report is True) or (write_report is None and not is_custom_scope):
         INTEGRATION_REPORTS_DIR.mkdir(parents=True, exist_ok=True)
         (INTEGRATION_REPORTS_DIR / "aggregate_audit_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
@@ -1095,6 +1096,16 @@ def build_staging_server_profile(
 
 def scan_all_worktree_branches() -> dict[str, Any]:
     """Inspect all 9 worktree branches in canonical dependency order and record integration ledger & rollback plan."""
+    merge_by_second_parent: dict[str, str] = {}
+    merges_res = _run_git(["log", "--merges", "--first-parent", "--format=%H %P", "HEAD"])
+    if merges_res.returncode == 0:
+        for ln in merges_res.stdout.splitlines():
+            parts = ln.strip().split()
+            if len(parts) >= 3:
+                merge_sha = parts[0]
+                for parent_sha in parts[2:]:
+                    merge_by_second_parent.setdefault(parent_sha, merge_sha)
+
     results: list[dict[str, Any]] = []
     accepted_anchors: set[str] = {FOUNDATION_BASE_SHA}
     for wid in ACCEPTANCE_ORDER:
@@ -1103,6 +1114,7 @@ def scan_all_worktree_branches() -> dict[str, Any]:
                 "worktree_id": wid,
                 "branch": "atlas-foundation",
                 "candidate_sha": FOUNDATION_BASE_SHA,
+                "merge_commit_sha": FOUNDATION_BASE_SHA,
                 "status": "ACCEPTED_BASE_FOUNDATION",
                 "accepted": True,
                 "dependency_order": 0,
@@ -1111,6 +1123,12 @@ def scan_all_worktree_branches() -> dict[str, Any]:
             continue
         res = inspect_candidate_commit(wid, accepted_anchors=accepted_anchors, emit_issue_on_fail=True)
         res["dependency_order"] = ACCEPTANCE_ORDER.index(wid)
+        csha = res.get("candidate_sha", "")
+        if csha in merge_by_second_parent:
+            msha = merge_by_second_parent[csha]
+            res["merge_commit_sha"] = msha
+            res["merged_into_integration"] = True
+            res["rollback_command"] = f"git revert -m 1 --no-edit {msha[:10]}  # or set enabled=false in fragments/{wid}/fragment.json"
         if res.get("accepted"):
             accepted_anchors.add(res["candidate_sha"])
             accepted_anchors.add(wid)
@@ -1151,11 +1169,12 @@ def scan_all_worktree_branches() -> dict[str, Any]:
         "   Only `atlas-integration` files change; `staten-island-fivem`, `Desktop/fivem` (`main`), and all sibling worktrees remain isolated.",
         "",
         "## 2. Candidate Acceptance & Dependency Order Matrix",
-        "| Order | Worktree | Candidate SHA | Status | Rollback Command |",
-        "|---:|---|---|---|---|",
+        "| Order | Worktree | Candidate SHA | Merge Commit SHA | Status | Rollback Command |",
+        "|---:|---|---|---|---|---|",
     ]
     for r in results:
         sha_s = str(r.get("candidate_sha", "—"))[:10]
-        rb_lines.append(f"| {r['dependency_order']} | `{r['worktree_id']}` | `{sha_s}` | `{r['status']}` | `{r.get('rollback_command', 'N/A')}` |")
+        msha_s = str(r.get("merge_commit_sha", "—"))[:10]
+        rb_lines.append(f"| {r['dependency_order']} | `{r['worktree_id']}` | `{sha_s}` | `{msha_s}` | `{r['status']}` | `{r.get('rollback_command', 'N/A')}` |")
     (INTEGRATION_REPORTS_DIR / "ROLLBACK_PLAN.md").write_text("\n".join(rb_lines) + "\n", encoding="utf-8")
     return payload

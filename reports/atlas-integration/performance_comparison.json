@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T17:48:37Z",
-  "head_sha": "98de0f6204daa7cc3f7749e454ebb197f71ab47f",
+  "generated_utc": "2026-12-13T19:23:36Z",
+  "head_sha": "3ce95de7653d95a4ddb1e53427807cf1d82bdb3d",
   "foundation_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
   "snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
   "hardware_reference": {
@@ -138,13 +138,14 @@
       "live_client_walkthrough": "PENDING_CLIENT_SESSION"
     },
     "current_combined_staging_delta": {
-      "accepted_district_batches": 0,
-      "atlas_added_ymaps": 0,
-      "projected_mapdatastore_used": 11634,
-      "mapdatastore_headroom_remaining": 366,
-      "atlas_non_ytd_files": 0,
-      "projected_pgrawstreamer_non_ytd": 27209,
-      "atlas_stream_payload_mb": 0.0,
+      "accepted_district_batches": 8,
+      "enabled_atlas_resources": 10,
+      "atlas_added_ymaps": 36,
+      "projected_mapdatastore_used": 11670,
+      "mapdatastore_headroom_remaining": 330,
+      "atlas_non_ytd_files": 441,
+      "projected_pgrawstreamer_non_ytd": 27650,
+      "atlas_stream_payload_mb": 21.874,
       "script_harness_idle_design": "0.00 ms (no Wait(0) tick thread unless /atlas_bench active; strictly gated by atlas_staging_enabled)"
     }
   },

@@ -1,7 +1,7 @@
 # Project Atlas (`atlas-integration`) — Known Limitations, Reproduction & Handoff
 
-- **Generated UTC:** `2026-12-13T17:48:37Z`
-- **Tested `atlas-integration` SHA:** `98de0f6204daa7cc3f7749e454ebb197f71ab47f`
+- **Generated UTC:** `2026-12-13T19:23:36Z`
+- **Tested `atlas-integration` SHA:** `3ce95de7653d95a4ddb1e53427807cf1d82bdb3d`
 - **Foundation Base SHA:** `d8a28250f5b88a40953dd2c7f7f1841cee819b65` (`atlas-foundation-v1.0`, `ATLAS-SNAPSHOT-2026-12-13-V1`)
 
 ## 1. Delivered Outputs & Evidence Files
@@ -24,7 +24,7 @@
   - `performance_comparison.json`, `PERFORMANCE_COMPARISON.md`, `TASK_LEDGER.md`, `KNOWN_LIMITATIONS_AND_HANDOFF.md`
 
 ## 2. Honest Coverage Gaps & Known Limitations
-1. **Sibling Worktree Integration Status (Accepted=0, Rejected/Issues=2 (atlas-stgeorge@60defe3420, atlas-environment@2ddfd726fe), Pending@base=6 (atlas-curtis, atlas-stapleton, atlas-richmond, atlas-mariners, atlas-southbeach, atlas-todthill)):** Wave 1 candidates currently ahead of `atlas-foundation-v1.0` are inspected in isolation (`scripts/atlas_integrate.py scan`); any candidate lacking `fragment.json` or required `required_anchor_revisions` has local owner issue notices emitted under `reports/atlas-integration/issues/` and is NOT merged into staging until fixed.
+1. **Sibling Worktree Integration Status (Accepted=8, Rejected/Issues=0 (none), Pending@base=0 (none)):** Wave 1 + Wave 2 candidates ahead of `atlas-foundation-v1.0` are inspected in isolation (`scripts/atlas_integrate.py scan`); `10` enabled resources (`+36` YMAPs, `21.87 MB`) pass aggregate audit (`total_errors=0`).
 2. **Live FiveM Client Walkthrough & Telemetry (`BLOCKED` / `PENDING_CLIENT_SESSION`):** Under the single-PC concurrent-client rule, `FiveM.exe` was not started concurrently. Live FPS, 1% lows, p50/p95/p99 frame times, `strlist` VRAM/RAM, rapid-approach/teleport streaming stalls, MLO portal cycles, multi-bucket concurrent player checks, and `profiler` flamegraphs remain `PENDING_CLIENT_SESSION` until executed in a solo client session.
 3. **Commissioned Record Data Quirks Audited Across 71 Rows:**
    - Cassidy-Lafayette Houses Bldg 2 (`135 Cassidy Pl`) and Bldg 3 (`115 Cassidy Pl`) share `BIN 5001762` (duplicated row in `commissioned_targets.gpkg` -> 71 rows across 70 unique physical BINs); PLUTO `BBL 5000710011` also contains ancillary 16 ft `BIN 5166134` that `atlas-richmond` must verify.

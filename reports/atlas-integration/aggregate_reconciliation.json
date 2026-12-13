@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T17:48:29Z",
+  "generated_utc": "2026-12-13T19:22:15Z",
   "counts_summary": {
     "commissioned_target_records_total": 68,
     "residential_csv_records": 62,
@@ -10,11 +10,10 @@
     "civic_and_school_wing_footprints": 9,
     "total_unique_physical_bins": 70,
     "total_gpkg_footprint_rows": 71,
-    "mlo_instances_enabled_in_staging": 0,
+    "mlo_instances_enabled_in_staging": 68,
     "mlo_instances_disabled_pilot": 1,
     "status_breakdown_by_footprint": {
-      "PENDING_WORKTREE_DELIVERY": 70,
-      "PILOT_DISABLED": 1
+      "ACCEPTED_ENABLED": 71
     }
   },
   "nycha_databook_reconciliation": [
@@ -93,10 +92,586 @@
   ],
   "mlo_instances": [
     {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b01_mlo",
+      "guid": 512720694,
+      "position_fivem": [
+        4276.696,
+        1513.605,
+        12.463
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b02_mlo",
+      "guid": 512720794,
+      "position_fivem": [
+        4345.325,
+        1587.727,
+        15.206
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b03_mlo",
+      "guid": 512720894,
+      "position_fivem": [
+        4399.284,
+        1595.83,
+        11.669
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b04_mlo",
+      "guid": 512720994,
+      "position_fivem": [
+        4461.897,
+        1550.423,
+        8.536
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b05_mlo",
+      "guid": 512721094,
+      "position_fivem": [
+        4428.732,
+        1473.286,
+        5.515
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b06_mlo",
+      "guid": 512721194,
+      "position_fivem": [
+        4400.02,
+        1393.453,
+        6.527
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b07_mlo",
+      "guid": 512721294,
+      "position_fivem": [
+        4345.545,
+        1417.48,
+        7.32
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_berry_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_br_houses_milo_.ymap",
+      "archetype_name": "atsb_br_b08_mlo",
+      "guid": 512721394,
+      "position_fivem": [
+        4290.272,
+        1469.423,
+        11.765
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_br_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_curtis",
+      "enabled_in_staging": true,
+      "ymap": "atcu_curtis_milo_.ymap",
+      "archetype_name": "atcu_curtis_mlo",
+      "guid": 517535879,
+      "position_fivem": [
+        6068.772,
+        7974.405,
+        40.35
+      ],
+      "mlo_details": {
+        "ytyp": "atcu_curtis.ytyp",
+        "rooms_count": 21,
+        "portals_count": 25,
+        "entities_count": 45
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 998720289,
+      "position_fivem": [
+        -947.249,
+        6605.897,
+        10.267
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 875019761,
+      "position_fivem": [
+        -905.933,
+        6607.254,
+        10.893
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 558339137,
+      "position_fivem": [
+        -864.574,
+        6608.665,
+        11.079
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 862376017,
+      "position_fivem": [
+        -823.256,
+        6610.017,
+        11.372
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6a_apt_mlo",
+      "guid": 637987297,
+      "position_fivem": [
+        -769.16,
+        6588.282,
+        11.418
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_b06_daycare_mlo",
+      "guid": 698818353,
+      "position_fivem": [
+        -713.799,
+        6615.412,
+        11.766
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 6
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6a_apt_mlo",
+      "guid": 751253121,
+      "position_fivem": [
+        -729.216,
+        6555.111,
+        11.332
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_b08_mgmt_mlo",
+      "guid": 779593040,
+      "position_fivem": [
+        -709.418,
+        6488.651,
+        10.363
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 7
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_b09_boiler_mlo",
+      "guid": 735546592,
+      "position_fivem": [
+        -758.213,
+        6496.259,
+        10.904
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 7,
+        "portals_count": 7,
+        "entities_count": 6
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_b10_comm_mlo",
+      "guid": 877835225,
+      "position_fivem": [
+        -819.039,
+        6545.632,
+        10.728
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 8
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6a_apt_mlo",
+      "guid": 552770153,
+      "position_fivem": [
+        -878.822,
+        6529.351,
+        10.346
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 512910521,
+      "position_fivem": [
+        -928.175,
+        6541.814,
+        9.694
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6b_apt_mlo",
+      "guid": 1001540873,
+      "position_fivem": [
+        -952.255,
+        6464.863,
+        8.378
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6b_apt_mlo",
+      "guid": 701634841,
+      "position_fivem": [
+        -900.664,
+        6457.032,
+        9.125
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6b_apt_mlo",
+      "guid": 745685161,
+      "position_fivem": [
+        -867.392,
+        6429.061,
+        9.234
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6b_apt_mlo",
+      "guid": 856802937,
+      "position_fivem": [
+        -822.921,
+        6414.407,
+        8.704
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t6b_apt_mlo",
+      "guid": 640806857,
+      "position_fivem": [
+        -763.197,
+        6420.005,
+        9.493
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 604142616,
+      "position_fivem": [
+        -711.705,
+        6409.505,
+        9.189
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 828528040,
+      "position_fivem": [
+        -713.976,
+        6328.447,
+        7.416
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3a_mlo",
+      "guid": 987645303,
+      "position_fivem": [
+        -753.352,
+        6329.539,
+        6.965
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3b_mlo",
+      "guid": 528379079,
+      "position_fivem": [
+        -792.562,
+        6339.347,
+        6.712
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_mariners",
+      "enabled_in_staging": true,
+      "ymap": "atmh_mariners_milo_.ymap",
+      "archetype_name": "atmh_t3b_mlo",
+      "guid": 538874391,
+      "position_fivem": [
+        -831.973,
+        6340.455,
+        7.025
+      ],
+      "mlo_details": {
+        "ytyp": "atmh_mariners.ytyp",
+        "rooms_count": 8,
+        "portals_count": 8,
+        "entities_count": 10
+      }
+    },
+    {
+      "resource_name": "atlas_new_lane",
+      "enabled_in_staging": true,
+      "ymap": "atsb_nl_area_milo_.ymap",
+      "archetype_name": "atsb_nl_b01_mlo",
+      "guid": 474071047,
+      "position_fivem": [
+        7765.144,
+        4357.698,
+        13.825
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_nl_area.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
       "resource_name": "atlas_pilot_stapleton",
       "enabled_in_staging": false,
       "ymap": "atf_pilot_bin5108861_milo_.ymap",
-      "archetype_name": "combinedhashstring(\"atf_pilot_bin5108861_mlo\")",
+      "archetype_name": "atf_pilot_bin5108861_mlo",
       "guid": 213450973,
       "position_fivem": [
         6076.172,
@@ -108,6 +683,654 @@
         "rooms_count": 7,
         "portals_count": 6,
         "entities_count": 6
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_cassidy_lafayette_milo_.ymap",
+      "archetype_name": "atrm_cl_b01_bin5001763_mlo",
+      "guid": 888425485,
+      "position_fivem": [
+        4775.782,
+        7634.504,
+        18.0
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_cassidy_lafayette.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_cassidy_lafayette_milo_.ymap",
+      "archetype_name": "atrm_cl_b02_b03_bin5001762_mlo",
+      "guid": 111720132,
+      "position_fivem": [
+        4844.761,
+        7622.79,
+        18.15
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_cassidy_lafayette.ytyp",
+        "rooms_count": 10,
+        "portals_count": 11,
+        "entities_count": 4
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_cassidy_lafayette_milo_.ymap",
+      "archetype_name": "atrm_cl_b04_bin5001761_mlo",
+      "guid": 288848522,
+      "position_fivem": [
+        4909.124,
+        7650.766,
+        18.0
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_cassidy_lafayette.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b01_bin5113004_mlo",
+      "guid": 104502005,
+      "position_fivem": [
+        5579.933,
+        8156.688,
+        9.4
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b02_bin5108497_mlo",
+      "guid": 667695637,
+      "position_fivem": [
+        5530.39,
+        8116.006,
+        7.55
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b03_bin5108498_mlo",
+      "guid": 423400323,
+      "position_fivem": [
+        5555.185,
+        8057.222,
+        9.15
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b04_bin5108499_mlo",
+      "guid": 810334829,
+      "position_fivem": [
+        5577.227,
+        8008.234,
+        10.85
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 4
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b05_bin5113003_mlo",
+      "guid": 192509314,
+      "position_fivem": [
+        5662.849,
+        7878.656,
+        20.3
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_richmond",
+      "enabled_in_staging": true,
+      "ymap": "atrm_richmond_terrace_milo_.ymap",
+      "archetype_name": "atrm_rt_b06_bin5108496_mlo",
+      "guid": 356380543,
+      "position_fivem": [
+        5696.851,
+        7822.324,
+        23.6
+      ],
+      "mlo_details": {
+        "ytyp": "atrm_richmond_terrace.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 3
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b01_mlo",
+      "guid": 242411171,
+      "position_fivem": [
+        6413.271,
+        2338.509,
+        8.996
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b02_mlo",
+      "guid": 242411271,
+      "position_fivem": [
+        6379.038,
+        2399.702,
+        10.387
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b03_mlo",
+      "guid": 242411371,
+      "position_fivem": [
+        6347.937,
+        2471.188,
+        10.835
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b04_mlo",
+      "guid": 242411471,
+      "position_fivem": [
+        6320.727,
+        2527.339,
+        13.234
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b05_mlo",
+      "guid": 242411571,
+      "position_fivem": [
+        6245.611,
+        2491.275,
+        12.969
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b06_mlo",
+      "guid": 242411671,
+      "position_fivem": [
+        6272.567,
+        2435.027,
+        10.993
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b07_mlo",
+      "guid": 242411771,
+      "position_fivem": [
+        6309.409,
+        2367.413,
+        9.161
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_southbeach_houses",
+      "enabled_in_staging": true,
+      "ymap": "atsb_sb_houses_milo_.ymap",
+      "archetype_name": "atsb_sb_b08_mlo",
+      "guid": 242411871,
+      "position_fivem": [
+        6345.726,
+        2308.772,
+        6.879
+      ],
+      "mlo_details": {
+        "ytyp": "atsb_sb_houses.ytyp",
+        "rooms_count": 7,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b01_mlo",
+      "guid": 36000002,
+      "position_fivem": [
+        6046.604,
+        5487.28,
+        9.854
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 39
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b02_mlo",
+      "guid": 36000003,
+      "position_fivem": [
+        6125.842,
+        5520.179,
+        8.873
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 40
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b03_mlo",
+      "guid": 36000004,
+      "position_fivem": [
+        6076.172,
+        5409.506,
+        10.572
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 39
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b04_mlo",
+      "guid": 36000005,
+      "position_fivem": [
+        6084.21,
+        5324.957,
+        12.714
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 39
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b05_mlo",
+      "guid": 36000006,
+      "position_fivem": [
+        6175.725,
+        5399.02,
+        10.788
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 39
+      }
+    },
+    {
+      "resource_name": "atlas_stapleton",
+      "enabled_in_staging": true,
+      "ymap": "atst_stapleton_milo_.ymap",
+      "archetype_name": "atst_b06_mlo",
+      "guid": 36000007,
+      "position_fivem": [
+        6187.62,
+        5314.476,
+        12.257
+      ],
+      "mlo_details": {
+        "ytyp": "atst_stapleton.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 39
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_100_richmond_milo_.ymap",
+      "archetype_name": "atsg_100_richmond_mlo",
+      "guid": 594051210,
+      "position_fivem": [
+        6419.014,
+        7925.331,
+        14.163
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_100_richmond.ytyp",
+        "rooms_count": 5,
+        "portals_count": 5,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_10_borough_hall_milo_.ymap",
+      "archetype_name": "atsg_10_borough_hall_mlo",
+      "guid": 197118806,
+      "position_fivem": [
+        6567.332,
+        7632.654,
+        19.033
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_10_borough_hall.ytyp",
+        "rooms_count": 5,
+        "portals_count": 5,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_130_stuyvesant_milo_.ymap",
+      "archetype_name": "atsg_130_stuyvesant_mlo",
+      "guid": 540035183,
+      "position_fivem": [
+        6474.173,
+        7684.553,
+        24.569
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_130_stuyvesant.ytyp",
+        "rooms_count": 5,
+        "portals_count": 5,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_18_richmond_milo_.ymap",
+      "archetype_name": "atsg_18_richmond_mlo",
+      "guid": 304366839,
+      "position_fivem": [
+        6522.651,
+        7698.954,
+        16.336
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_18_richmond.ytyp",
+        "rooms_count": 5,
+        "portals_count": 6,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_26_central_milo_.ymap",
+      "archetype_name": "atsg_26_central_mlo",
+      "guid": 295360918,
+      "position_fivem": [
+        6463.732,
+        7450.387,
+        28.116
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_26_central.ytyp",
+        "rooms_count": 5,
+        "portals_count": 5,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_stgeorge",
+      "enabled_in_staging": true,
+      "ymap": "atsg_54_central_garage_milo_.ymap",
+      "archetype_name": "atsg_54_central_garage_mlo",
+      "guid": 449238929,
+      "position_fivem": [
+        6485.138,
+        7364.176,
+        23.294
+      ],
+      "mlo_details": {
+        "ytyp": "atsg_54_central_garage.ytyp",
+        "rooms_count": 3,
+        "portals_count": 3,
+        "entities_count": 1
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b06_bin5108961_mlo",
+      "guid": 100060010,
+      "position_fivem": [
+        2923.237,
+        3822.258,
+        77.9
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 24
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b03_bin5108964_mlo",
+      "guid": 100030010,
+      "position_fivem": [
+        2815.34,
+        3677.124,
+        78.3
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 26
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b02_bin5108963_mlo",
+      "guid": 100020010,
+      "position_fivem": [
+        2827.95,
+        3735.937,
+        77.85
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 24
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b07_bin5108960_mlo",
+      "guid": 100070010,
+      "position_fivem": [
+        2953.953,
+        3887.246,
+        76.85
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 10,
+        "entities_count": 28
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b04_bin5108965_mlo",
+      "guid": 100040010,
+      "position_fivem": [
+        2913.807,
+        3695.05,
+        78.9
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 28
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b01_bin5110030_mlo",
+      "guid": 100010010,
+      "position_fivem": [
+        2839.339,
+        3820.954,
+        77.95
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 24
+      }
+    },
+    {
+      "resource_name": "atlas_todthill",
+      "enabled_in_staging": true,
+      "ymap": "atth_todthill_milo_.ymap",
+      "archetype_name": "atth_b05_bin5108962_mlo",
+      "guid": 100050010,
+      "position_fivem": [
+        2954.517,
+        3733.237,
+        78.8
+      ],
+      "mlo_details": {
+        "ytyp": "atth_todthill.ytyp",
+        "rooms_count": 9,
+        "portals_count": 9,
+        "entities_count": 24
       }
     }
   ],
@@ -276,7 +1499,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -290,7 +1513,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -304,7 +1527,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -318,7 +1541,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -332,7 +1555,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -346,7 +1569,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -360,7 +1583,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -374,7 +1597,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -388,7 +1611,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -402,7 +1625,7 @@
       "shared_bin_in_csv": true,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -416,7 +1639,7 @@
       "shared_bin_in_csv": true,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -430,7 +1653,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -444,7 +1667,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -458,7 +1681,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -472,7 +1695,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -486,7 +1709,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -500,7 +1723,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -514,7 +1737,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -528,7 +1751,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -542,7 +1765,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -556,7 +1779,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -570,7 +1793,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -584,7 +1807,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -598,7 +1821,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -612,7 +1835,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -626,7 +1849,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -640,7 +1863,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -654,7 +1877,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -668,7 +1891,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -682,7 +1905,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -696,7 +1919,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -710,7 +1933,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -724,7 +1947,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -738,7 +1961,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-mariners",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -752,7 +1975,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -766,7 +1989,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -780,7 +2003,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -794,7 +2017,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -808,7 +2031,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -822,7 +2045,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -836,7 +2059,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-richmond",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -850,7 +2073,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -864,7 +2087,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -878,7 +2101,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -892,7 +2115,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -906,7 +2129,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -920,7 +2143,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -934,7 +2157,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -948,7 +2171,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-southbeach",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -962,7 +2185,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -976,7 +2199,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -990,7 +2213,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PILOT_DISABLED",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1004,7 +2227,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1018,7 +2241,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1032,7 +2255,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stapleton",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1046,7 +2269,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1060,7 +2283,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1074,7 +2297,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1088,7 +2311,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1102,7 +2325,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1116,7 +2339,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1130,7 +2353,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-todthill",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1144,7 +2367,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stgeorge",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1158,7 +2381,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stgeorge",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1172,7 +2395,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 2,
       "worktree": "atlas-stgeorge",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1186,7 +2409,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stgeorge",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1200,7 +2423,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 1,
       "worktree": "atlas-stgeorge",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     },
     {
@@ -1214,7 +2437,7 @@
       "shared_bin_in_csv": false,
       "wing_footprint_count": 3,
       "worktree": "atlas-curtis",
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION"
     }
   ],
@@ -1266,8 +2489,16 @@
         "photo_count": 6,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_curtis",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1332.22
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
@@ -1321,8 +2552,16 @@
         "photo_count": 6,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_curtis",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1332.22
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
@@ -1376,8 +2615,16 @@
         "photo_count": 6,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_curtis",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1332.22
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "MULTI_WING_SITE (3 footprints on target 'school_curtis_high_school')",
@@ -1431,8 +2678,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1483,8 +2738,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1535,8 +2798,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1587,8 +2858,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1639,8 +2918,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1691,8 +2978,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1743,8 +3038,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1795,8 +3098,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1847,8 +3158,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1899,8 +3218,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -1951,8 +3278,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2003,8 +3338,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2055,8 +3398,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2107,8 +3458,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2159,8 +3518,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2211,8 +3578,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2263,8 +3638,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2315,8 +3698,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2367,8 +3758,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2419,8 +3818,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2471,8 +3878,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2523,8 +3938,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_mariners",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1097.8
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2575,8 +3998,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2627,8 +4058,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
@@ -2682,8 +4121,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "SHARED_BIN_DUPLICATED_IN_GPKG (BIN 5001762 appears 2x; deduplicate placement mesh)",
@@ -2737,8 +4184,16 @@
         "photo_count": 2,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2789,8 +4244,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2841,8 +4304,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -2893,8 +4364,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_5.2PCT_REQUIRES_STEPPED_PLINTH"
@@ -2947,8 +4426,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_6.2PCT_REQUIRES_STEPPED_PLINTH"
@@ -3001,8 +4488,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_8.3PCT_REQUIRES_STEPPED_PLINTH"
@@ -3055,8 +4550,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_richmond",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1882.11
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
@@ -3109,8 +4612,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_7.7PCT_REQUIRES_STEPPED_PLINTH"
@@ -3163,8 +4674,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_6.9PCT_REQUIRES_STEPPED_PLINTH"
@@ -3217,8 +4736,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_5.0PCT_REQUIRES_STEPPED_PLINTH"
@@ -3271,8 +4798,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3323,8 +4858,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3375,8 +4918,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3427,8 +4978,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3479,8 +5038,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_berry_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2115.58
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_5.5PCT_REQUIRES_STEPPED_PLINTH"
@@ -3533,8 +5100,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_new_lane",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 987.14
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3585,8 +5160,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3637,8 +5220,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3689,8 +5280,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3741,8 +5340,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3793,8 +5400,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3845,8 +5460,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3897,8 +5520,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -3949,8 +5580,16 @@
         "photo_count": 1,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_southbeach_houses",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 2221.06
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_8.2PCT_REQUIRES_STEPPED_PLINTH"
@@ -4003,8 +5642,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4055,8 +5702,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4114,9 +5769,16 @@
           "disabled_test_resource": true,
           "rage_all_passed": true,
           "stream_kb": 830.04
+        },
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
         }
       ],
-      "integration_status": "PILOT_DISABLED",
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4167,8 +5829,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4219,8 +5889,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4271,8 +5949,16 @@
         "photo_count": 4,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stapleton",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1313.79
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4323,8 +6009,16 @@
         "photo_count": 6,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_7.8PCT_REQUIRES_STEPPED_PLINTH"
@@ -4377,8 +6071,16 @@
         "photo_count": 1,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_11.3PCT_REQUIRES_STEPPED_PLINTH",
@@ -4432,8 +6134,16 @@
         "photo_count": 1,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
@@ -4488,8 +6198,16 @@
         "photo_count": 1,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "MULTI_WING_SITE (2 footprints on target 'civic_stgeorge_courthouse_26_central')",
@@ -4544,8 +6262,16 @@
         "photo_count": 3,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_8.0PCT_REQUIRES_STEPPED_PLINTH"
@@ -4598,8 +6324,16 @@
         "photo_count": 5,
         "pdf_count": 0
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_stgeorge",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 965.63
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": [
         "STEEP_SLOPE_11.4PCT_REQUIRES_STEPPED_PLINTH"
@@ -4652,8 +6386,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4704,8 +6446,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4756,8 +6506,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4808,8 +6566,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4860,8 +6626,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4912,8 +6686,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     },
@@ -4964,8 +6746,16 @@
         "photo_count": 6,
         "pdf_count": 1
       },
-      "built_resources": [],
-      "integration_status": "PENDING_WORKTREE_DELIVERY",
+      "built_resources": [
+        {
+          "resource_name": "atlas_todthill",
+          "enabled": true,
+          "disabled_test_resource": false,
+          "rage_all_passed": true,
+          "stream_kb": 1568.77
+        }
+      ],
+      "integration_status": "ACCEPTED_ENABLED",
       "runtime_status": "PENDING_CLIENT_SESSION",
       "reconciliation_flags": []
     }

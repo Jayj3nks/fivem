@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T19:04:43Z",
+  "generated_utc": "2026-12-13T19:22:43Z",
   "foundation_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
   "foundation_tag": "atlas-foundation-v1.0",
-  "integration_branch_head": "188d0aa59522458fbdddaa47507d774d4053cfd4",
+  "integration_branch_head": "3ce95de7653d95a4ddb1e53427807cf1d82bdb3d",
   "acceptance_order": [
     "atlas-foundation",
     "atlas-stgeorge",
@@ -20,6 +20,7 @@
       "worktree_id": "atlas-foundation",
       "branch": "atlas-foundation",
       "candidate_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
+      "merge_commit_sha": "d8a28250f5b88a40953dd2c7f7f1841cee819b65",
       "status": "ACCEPTED_BASE_FOUNDATION",
       "accepted": true,
       "dependency_order": 0,
@@ -104,8 +105,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-stgeorge/fragment.json",
-      "dependency_order": 1
+      "rollback_command": "git revert -m 1 --no-edit 524c12a242  # or set enabled=false in fragments/atlas-stgeorge/fragment.json",
+      "dependency_order": 1,
+      "merge_commit_sha": "524c12a24284539039f8a9c8e1111c4cffe198a8",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-curtis",
@@ -185,8 +188,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-curtis/fragment.json",
-      "dependency_order": 2
+      "rollback_command": "git revert -m 1 --no-edit b274fc915a  # or set enabled=false in fragments/atlas-curtis/fragment.json",
+      "dependency_order": 2,
+      "merge_commit_sha": "b274fc915a15dbec91808c650e30034cb9a98a7b",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-stapleton",
@@ -267,8 +272,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-stapleton/fragment.json",
-      "dependency_order": 3
+      "rollback_command": "git revert -m 1 --no-edit d735f549de  # or set enabled=false in fragments/atlas-stapleton/fragment.json",
+      "dependency_order": 3,
+      "merge_commit_sha": "d735f549de143ba6ec866ba920e69b420696ef81",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-environment",
@@ -342,8 +349,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-environment/fragment.json",
-      "dependency_order": 4
+      "rollback_command": "git revert -m 1 --no-edit a778807797  # or set enabled=false in fragments/atlas-environment/fragment.json",
+      "dependency_order": 4,
+      "merge_commit_sha": "a7788077978ac1246611262e8b0f8efebc64f2d8",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-richmond",
@@ -429,8 +438,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-richmond/fragment.json",
-      "dependency_order": 5
+      "rollback_command": "git revert -m 1 --no-edit 2aae72bab1  # or set enabled=false in fragments/atlas-richmond/fragment.json",
+      "dependency_order": 5,
+      "merge_commit_sha": "2aae72bab10ed36fa4a0c70a9caff8d78e876a53",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-mariners",
@@ -527,8 +538,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-mariners/fragment.json",
-      "dependency_order": 6
+      "rollback_command": "git revert -m 1 --no-edit c71f392300  # or set enabled=false in fragments/atlas-mariners/fragment.json",
+      "dependency_order": 6,
+      "merge_commit_sha": "c71f3923004a22d5ac15ff5932b53f3847b2526a",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-southbeach",
@@ -632,8 +645,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-southbeach/fragment.json",
-      "dependency_order": 7
+      "rollback_command": "git revert -m 1 --no-edit 89d0e6e5be  # or set enabled=false in fragments/atlas-southbeach/fragment.json",
+      "dependency_order": 7,
+      "merge_commit_sha": "89d0e6e5be6e01ed3001cec808ebb4691b6838c2",
+      "merged_into_integration": true
     },
     {
       "worktree_id": "atlas-todthill",
@@ -715,8 +730,10 @@
       "accepted": true,
       "status": "ACCEPTED_OFFLINE",
       "issue_files": {},
-      "rollback_command": "git revert --no-edit <integration_commit_sha>  # or set enabled=false in fragments/atlas-todthill/fragment.json",
-      "dependency_order": 8
+      "rollback_command": "git revert -m 1 --no-edit 3ce95de765  # or set enabled=false in fragments/atlas-todthill/fragment.json",
+      "dependency_order": 8,
+      "merge_commit_sha": "3ce95de7653d95a4ddb1e53427807cf1d82bdb3d",
+      "merged_into_integration": true
     }
   ]
 }

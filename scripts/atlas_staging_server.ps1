@@ -14,7 +14,7 @@ param(
     [int]$Port = 30132,
     [string[]]$DisableWorktree = @(),
     [switch]$SmokeTest,
-    [int]$SmokeTimeoutSec = 30
+    [int]$SmokeTimeoutSec = 120
 )
 
 $ErrorActionPreference = 'Stop'

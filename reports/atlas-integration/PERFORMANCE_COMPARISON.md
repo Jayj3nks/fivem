@@ -1,16 +1,16 @@
 # Project Atlas (`atlas-integration`) — Performance Baseline, Deltas & Benchmark Protocol
 
-- **Generated UTC:** `2026-12-13T17:48:37Z`
-- **Tested `atlas-integration` HEAD:** `98de0f6204daa7cc3f7749e454ebb197f71ab47f` (Foundation Base `atlas-foundation-v1.0` / `d8a28250f5`)
+- **Generated UTC:** `2026-12-13T19:23:36Z`
+- **Tested `atlas-integration` HEAD:** `3ce95de7653d95a4ddb1e53427807cf1d82bdb3d` (Foundation Base `atlas-foundation-v1.0` / `d8a28250f5`)
 - **Hardware & Target:** AMD EPYC 7543P (`8` vCPU), `28 GB` RAM, NVIDIA RTX A4500 (`19.2 GB` VRAM), FiveM `b3258` OneSync Infinity
 
 ## 1. Empirical Baseline vs Current Combined Staging Delta
-| Metric | V3.1 Playtest #4 (Historical) | V3.2 190-Tile Baseline (Measured) | Phase 0 Pilot Isolated (`BIN 5108861`) | Current Combined Staging (`+0` Batches) | Threshold |
+| Metric | V3.1 Playtest #4 (Historical) | V3.2 190-Tile Baseline (Measured) | Phase 0 Pilot Isolated (`BIN 5108861`) | Current Combined Staging (`+10` Resources / `+8` Worktrees) | Threshold |
 |---|---:|---:|---:|---:|---|
-| **Stream Payload** | `3,833.67 MB` | **`2508.54 MB`** | `0.811 MB` (`830.04 KB` w/ TXD) | **`+0.00 MB`** | `<= +180 MB` target / `+400 MB` cap |
+| **Stream Payload** | `3,833.67 MB` | **`2508.54 MB`** | `0.811 MB` (`830.04 KB` w/ TXD) | **`+21.87 MB`** | `<= +180 MB` target / `+400 MB` cap |
 | **Max Single Stream File** | `10.842 MB` | **`9.421 MB`** | `0.779 MB` | **`9.421 MB`** | `<= 16.0 MB` hard (`<= 8.0 MB` target) |
-| **`MapDataStore` YMAPs** | `11,637 / 12,000` | **`11634 / 12,000`** (`366` free) | `+2` (isolated only) | **`11634 / 12,000`** (`366` free) | `<= 11,850` budget / `12,000` crash |
-| **`pgRawStreamer` Non-YTD** | `29,058 / 65,535` | **`27209 / 65,535`** | `+10` | **`27209 / 65,535`** | `< 65,535` hard |
+| **`MapDataStore` YMAPs** | `11,637 / 12,000` | **`11634 / 12,000`** (`366` free) | `+2` (isolated only) | **`11670 / 12,000`** (`330` free) | `<= 11,850` budget / `12,000` crash |
+| **`pgRawStreamer` Non-YTD** | `29,058 / 65,535` | **`27209 / 65,535`** | `+10` | **`27650 / 65,535`** | `< 65,535` hard |
 | **Avg FPS / 1% Low / p99** | `120-261 FPS` / N/A | `206.75 avg (128.49 1%low, p99 7.78ms, 160626) / 127.77 avg (90.15 1%low, p99 11.09ms, 142622)` | `PENDING_CLIENT_SESSION` | `PENDING_CLIENT_SESSION` | `>= 60` (`>= 90` target) / `>= 45` / `<= 16.6 ms` |
 | **Collision / VRAM / Stalls** | `1.6 / 19.2 GB` VRAM | `col=162/162 (160626), col=517/517 (142622)` (`VRAM PENDING`) | `PENDING_CLIENT_SESSION` | `PENDING_CLIENT_SESSION` | Zero stalls `> 50 ms`, zero missing collisions |
 | **Custom Script (`resmon`)** | Vanilla baseline | `0.00 ms` idle target | No scripts | Static gated `0.00 ms` idle (`atlas_staging_enabled`) | `0.00 ms` idle (`<= 0.05 ms` hard) |

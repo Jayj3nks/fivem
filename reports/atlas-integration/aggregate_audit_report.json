@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T17:49:58Z",
-  "audited_resources_count": 0,
+  "generated_utc": "2026-12-13T19:22:47Z",
+  "audited_resources_count": 10,
   "include_disabled_pilot_audit": false,
   "valid": true,
   "total_errors": 0,
-  "total_warnings": 0,
+  "total_warnings": 7,
   "pool_projections": {
     "v32_baseline_ymaps": 11634,
-    "atlas_added_ymaps": 0,
-    "projected_mapdatastore_used": 11634,
+    "atlas_added_ymaps": 36,
+    "projected_mapdatastore_used": 11670,
     "mapdatastore_budget_cap": 11850,
     "mapdatastore_hard_cap": 12000,
-    "mapdatastore_headroom_remaining": 366,
-    "atlas_non_ytd_files": 0,
-    "projected_pgrawstreamer_non_ytd": 15250,
-    "atlas_stream_payload_mb": 0.0
+    "mapdatastore_headroom_remaining": 330,
+    "atlas_non_ytd_files": 441,
+    "projected_pgrawstreamer_non_ytd": 27650,
+    "atlas_stream_payload_mb": 21.874
   },
   "checks": {
     "fragment_conflicts": [],
@@ -28,5 +28,13 @@
     "oversized_bounds_or_files": [],
     "conflicting_terrain_patches": []
   },
-  "warnings": []
+  "warnings": [
+    "atlas_environment/atenv_wires_t014_015.ydr: 55944 vertices > 55000 soft budget",
+    "atlas_environment/atenv_wires_t015_015.ydr: 55512 vertices > 55000 soft budget",
+    "atlas_environment/atenv_streetlights_lod.ymap: distant LOD/SLOD streaming extents (2539m x 3566m)",
+    "atlas_stapleton/atst_var_slab107_ext_col.ybn: prototype-local .ybn superseded by world-baked per-instance collisions",
+    "atlas_stapleton/atst_var_slab107w_ext_col.ybn: prototype-local .ybn superseded by world-baked per-instance collisions",
+    "atlas_stapleton/atst_var_slab108_ext_col.ybn: prototype-local .ybn superseded by world-baked per-instance collisions",
+    "atlas_stapleton/atst_var_wing108_ext_col.ybn: prototype-local .ybn superseded by world-baked per-instance collisions"
+  ]
 }

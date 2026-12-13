@@ -26,12 +26,21 @@ from atlas_foundation.staging_integrator import (
     _allowed_paths_for_worktree,
     _check_fxmanifest,
     _emit_owner_issue,
+    _unwrap_chs,
     audit_aggregate_staging,
     build_staging_server_profile,
     generate_non_destructive_v32_mask,
     inspect_candidate_commit,
     joaat_hash,
 )
+
+
+def test_unwrap_chs_handles_named_hash_and_null() -> None:
+    assert _unwrap_chs(gta5.CombinedHashString("atenv_upole_std")) == "atenv_upole_std"
+    assert _unwrap_chs(gta5.CombinedHashString(0)) == ""
+    assert _unwrap_chs(gta5.CombinedHashString(0x8A75A441)) == "hash_8A75A441"
+    assert _unwrap_chs('CombinedHashString("atsg_shared_arch")') == "atsg_shared_arch"
+    assert _unwrap_chs(None) == ""
 
 
 def test_joaat_hash_deterministic_and_case_insensitive() -> None:
@@ -63,9 +72,15 @@ def test_reconciliation_68_targets_70_bins_71_rows(tmp_path: Path) -> None:
     assert cs["commissioned_target_records_total"] == 68
     assert cs["total_unique_physical_bins"] == 70
     assert cs["total_gpkg_footprint_rows"] == 71
-    assert cs["mlo_instances_enabled_in_staging"] == 0
+    assert cs["mlo_instances_enabled_in_staging"] == 68
     assert cs["mlo_instances_disabled_pilot"] == 1
+    assert cs["status_breakdown_by_footprint"] == {"ACCEPTED_ENABLED": 71}
     assert sum(1 for r in rec["footprint_records_71"] if r["v32_proxy"]["has_proxy"]) == 41
+
+    # Verify all 22/22 atlas-mariners BINs are covered via fragment resources[*].bins + replaced_bins
+    mariners_rows = [r for r in rec["footprint_records_71"] if r["assigned_worktree"] == "atlas-mariners"]
+    assert len(mariners_rows) == 22
+    assert all(r["integration_status"] == "ACCEPTED_ENABLED" for r in mariners_rows)
 
     # Verify Cassidy-Lafayette BIN 5001762 sharing & ancillary BIN 5166134 flags
     cassidy_5001762 = [r for r in rec["footprint_records_71"] if r["nyc_bin"] == "5001762"]
@@ -80,10 +95,16 @@ def test_fxmanifest_check_allows_script_harness_and_enforces_map_rules() -> None
 
 
 def test_audit_aggregate_clean_and_synthetic_defect_detection(tmp_path: Path) -> None:
-    # 1. Clean current integration baseline must pass with 0 errors
-    clean_rep = audit_aggregate_staging(fragments_root=FRAGMENTS_DIR, resources_root=ATLAS_RESOURCES_DIR)
+    # 1. Clean current combined Wave 1 + Wave 2 integration (10 enabled resources) must pass with 0 errors
+    clean_rep = audit_aggregate_staging(
+        fragments_root=FRAGMENTS_DIR,
+        resources_root=ATLAS_RESOURCES_DIR,
+        write_report=False,
+    )
+    assert clean_rep["audited_resources_count"] == 10
     assert clean_rep["valid"] is True
     assert clean_rep["total_errors"] == 0
+    assert any("atenv_streetlights_lod.ymap" in w for w in clean_rep["warnings"])
 
     # 2. Pilot copied twice across two synthetic fragments triggers exact duplicate/orphan/overlap/pool checks
     frags_root = tmp_path / "fragments"
@@ -145,6 +166,14 @@ def test_candidate_inspection_anchor_and_ownership_rejection(tmp_path: Path, mon
     assert "resources/[atlas]/atlas_stgeorge/fxmanifest.lua".startswith(allowed) is True
     assert "scripts/atlas_stgeorge/bldg_18_richmond.py".startswith(allowed) is True
     assert "tests/test_atlas_environment.py".startswith(_allowed_paths_for_worktree("atlas-environment", "resources/[atlas]/atlas_environment")) is True
+
+    # Multi-resource & worktree-specific allowances (southbeach 3 sites, stapleton HANDOFF_ATST.md, todthill scripts/todthill/)
+    sb_allowed = _allowed_paths_for_worktree("atlas-southbeach", "resources/[atlas]/atlas_southbeach")
+    assert "resources/[atlas]/atlas_southbeach_houses/fxmanifest.lua".startswith(sb_allowed) is True
+    assert "resources/[atlas]/atlas_berry_houses/fxmanifest.lua".startswith(sb_allowed) is True
+    assert "resources/[atlas]/atlas_new_lane/fxmanifest.lua".startswith(sb_allowed) is True
+    assert "HANDOFF_ATST.md".startswith(_allowed_paths_for_worktree("atlas-stapleton", "resources/[atlas]/atlas_stapleton")) is True
+    assert "scripts/todthill/compiler.py".startswith(_allowed_paths_for_worktree("atlas-todthill", "resources/[atlas]/atlas_todthill")) is True
 
     # Simulate an unanchored atlas-environment candidate with an out-of-scope file edit
     cand_sha = "deadbeef1234567890abcdef1234567890abcdef"
@@ -235,6 +264,13 @@ def test_reversible_staging_profiles_and_honest_perf_reports(tmp_path: Path) -> 
     assert "ensure atlas_integration" in comb_txt
     assert "127.0.0.1:30133" in comb_txt
     assert "ensure atlas_pilot_stapleton" in pilot_txt
+
+    # When production atlas_stapleton is enabled, disposable pilot MUST remain blocked
+    stg_prod_dir = tmp_path / "staging_prod"
+    prod_state = build_staging_server_profile(disabled_worktrees=[], port=30134, out_dir=stg_prod_dir)
+    prod_pilot_txt = Path(prod_state["profiles"]["pilot_isolated"]).read_text(encoding="utf-8")
+    assert "BLOCKED: atlas_pilot_stapleton" in prod_pilot_txt
+    assert "\nensure atlas_pilot_stapleton" not in prod_pilot_txt
 
     perf = generate_performance_comparison(out_dir=tmp_path / "rep")
     assert perf["client_benchmark_ingestion"]["client_session_status"] == "PENDING_CLIENT_SESSION"
