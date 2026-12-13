@@ -63,12 +63,24 @@ def generate_performance_comparison(out_dir: Path | None = None) -> dict[str, An
     odir.mkdir(parents=True, exist_ok=True)
 
     baseline = _load_or_build(odir / "baseline_inventory.json", capture_baseline_inventory, odir)
+    audit_p = odir / "aggregate_audit_report.json"
+    if not audit_p.is_file() and odir != INTEGRATION_REPORTS_DIR:
+        audit_p = INTEGRATION_REPORTS_DIR / "aggregate_audit_report.json"
     audit = (
-        json.loads((odir / "aggregate_audit_report.json").read_text(encoding="utf-8"))
-        if (odir / "aggregate_audit_report.json").is_file()
+        json.loads(audit_p.read_text(encoding="utf-8"))
+        if audit_p.is_file()
         else audit_aggregate_staging()
     )
 
+    from atlas_foundation.integrate import integrate_fragments
+    integ = integrate_fragments()
+    enabled_batches = len(integ.get("enabled_resources", []))
+    integ_log_p = odir / "integration_log.json"
+    integ_log = json.loads(integ_log_p.read_text(encoding="utf-8")) if integ_log_p.is_file() else {"worktree_candidates": []}
+    accepted_worktrees = sum(
+        1 for c in integ_log.get("worktree_candidates", [])
+        if c.get("worktree_id") != "atlas-foundation" and c.get("accepted")
+    )
     v32_totals = baseline["v32_map_baseline_profile_25"]["totals"]
     pilot = baseline.get("phase0_pilot_baseline", {})
     pilot_stream_mb = (pilot.get("stream_summary") or {}).get("total_stream_mb", 0.811)
@@ -157,7 +169,8 @@ def generate_performance_comparison(out_dir: Path | None = None) -> dict[str, An
                 "live_client_walkthrough": "PENDING_CLIENT_SESSION",
             },
             "current_combined_staging_delta": {
-                "accepted_district_batches": 0,
+                "accepted_district_batches": accepted_worktrees,
+                "enabled_atlas_resources": enabled_batches,
                 "atlas_added_ymaps": pools["atlas_added_ymaps"],
                 "projected_mapdatastore_used": pools["projected_mapdatastore_used"],
                 "mapdatastore_headroom_remaining": pools["mapdatastore_headroom_remaining"],
@@ -197,7 +210,7 @@ def generate_performance_comparison(out_dir: Path | None = None) -> dict[str, An
         "- **Hardware & Target:** AMD EPYC 7543P (`8` vCPU), `28 GB` RAM, NVIDIA RTX A4500 (`19.2 GB` VRAM), FiveM `b3258` OneSync Infinity",
         "",
         "## 1. Empirical Baseline vs Current Combined Staging Delta",
-        "| Metric | V3.1 Playtest #4 (Historical) | V3.2 190-Tile Baseline (Measured) | Phase 0 Pilot Isolated (`BIN 5108861`) | Current Combined Staging (`+0` Batches) | Threshold |",
+        f"| Metric | V3.1 Playtest #4 (Historical) | V3.2 190-Tile Baseline (Measured) | Phase 0 Pilot Isolated (`BIN 5108861`) | Current Combined Staging (`+{enabled_batches}` Resources / `+{accepted_worktrees}` Worktrees) | Threshold |",
         "|---|---:|---:|---:|---:|---|",
         f"| **Stream Payload** | `3,833.67 MB` | **`{v32_totals['total_stream_mb']:.2f} MB`** | `{pilot_stream_mb:.3f} MB` (`830.04 KB` w/ TXD) | **`+{pools['atlas_stream_payload_mb']:.2f} MB`** | `<= +180 MB` target / `+400 MB` cap |",
         f"| **Max Single Stream File** | `10.842 MB` | **`{v32_totals['max_single_file_mb']:.3f} MB`** | `0.779 MB` | **`{v32_totals['max_single_file_mb']:.3f} MB`** | `<= 16.0 MB` hard (`<= 8.0 MB` target) |",
@@ -252,15 +265,20 @@ def generate_task_ledger_and_handoff(out_dir: Path | None = None) -> dict[str, A
 
     baseline = _load_or_build(odir / "baseline_inventory.json", capture_baseline_inventory, odir)
     reconcil = _load_or_build(odir / "aggregate_reconciliation.json", build_aggregate_reconciliation, odir)
+    audit_p = odir / "aggregate_audit_report.json"
+    if not audit_p.is_file() and odir != INTEGRATION_REPORTS_DIR:
+        audit_p = INTEGRATION_REPORTS_DIR / "aggregate_audit_report.json"
     audit = (
-        json.loads((odir / "aggregate_audit_report.json").read_text(encoding="utf-8"))
-        if (odir / "aggregate_audit_report.json").is_file()
+        json.loads(audit_p.read_text(encoding="utf-8"))
+        if audit_p.is_file()
         else audit_aggregate_staging()
     )
     perf = _load_or_build(odir / "performance_comparison.json", generate_performance_comparison, odir)
     head_sha = _head_sha()
 
-    smoke_combined_p = odir / "fxserver_smoke_combined.json"
+    smoke_combined_p = odir / "fxserver_smoke_combined_wave1_wave2.json"
+    if not smoke_combined_p.is_file():
+        smoke_combined_p = odir / "fxserver_smoke_combined.json"
     smoke_pilot_p = odir / "fxserver_smoke_pilot_isolated.json"
     integ_log_p = odir / "integration_log.json"
     smoke_combined = json.loads(smoke_combined_p.read_text(encoding="utf-8-sig")) if smoke_combined_p.is_file() else None
@@ -309,7 +327,7 @@ def generate_task_ledger_and_handoff(out_dir: Path | None = None) -> dict[str, A
             "`Residential buildings.csv`, `evjd-dqpz.json`, `commissioned_targets.gpkg`, `staten_island_buildings.gpkg` (114,054 bldgs)",
             "`atlas_foundation/reconciliation.py` -> `aggregate_reconciliation.json`, `ACCEPTANCE_MATRIX.md`, `aggregate_parcel_map.png`, `north_shore_parcel_map.png`, `aggregate_parcels.geojson`",
             "`python scripts/atlas_integrate.py reconcile; python scripts/atlas_integrate.py map`",
-            f"68 records reconciled across {csum['total_unique_physical_bins']} unique BINs & {csum['total_gpkg_footprint_rows']} GeoPackage polygons; {baseline['commissioned_targets_v32_proxy_coverage']['rows_with_v32_proxy_present']} V3.2 proxies matched; 0 active + 1 disabled pilot MLO",
+            f"68 records reconciled across {csum['total_unique_physical_bins']} unique BINs & {csum['total_gpkg_footprint_rows']} GeoPackage polygons; {baseline['commissioned_targets_v32_proxy_coverage']['rows_with_v32_proxy_present']} V3.2 proxies matched; {csum['mlo_instances_enabled_in_staging']} active + {csum['mlo_instances_disabled_pilot']} disabled pilot MLO",
             "Cassidy-Lafayette Bldg 2 & 3 share BIN 5001762 (duplicated row); PLUTO lot has ancillary BIN 5166134; 26 Central & 130 Stuyvesant low ground photos",
             "Refresh matrix as district commits arrive",
             head_sha,
@@ -345,7 +363,7 @@ def generate_task_ledger_and_handoff(out_dir: Path | None = None) -> dict[str, A
             "`PERFORMANCE_BUDGET.md`, `PILOT_TEST_RESULTS.md`, `atlas_integration` Lua harness",
             "`atlas_foundation/benchmark_reports.py` -> `PERFORMANCE_COMPARISON.md`, `performance_comparison.json`",
             "`/atlas_bench cold`, `/atlas_bench warm`, `/atlas_interior_test 5`, `atlas_profile_capture 500`",
-            f"Offline deltas measured (+0 YMAPs, +{audit['pool_projections']['atlas_stream_payload_mb']:.2f} MB); live FiveM client telemetry = PENDING_CLIENT_SESSION",
+            f"Offline deltas measured (+{audit['pool_projections']['atlas_added_ymaps']} YMAPs, +{audit['pool_projections']['atlas_stream_payload_mb']:.2f} MB across {audit['audited_resources_count']} resources); live FiveM client telemetry = PENDING_CLIENT_SESSION",
             "Single-PC rule forbids launching `FiveM.exe` concurrently with other worktree sessions",
             "Execute live 7-stop `/atlas_bench` cold + warm + MLO walkthrough in solo FiveM session",
             head_sha,
@@ -395,7 +413,7 @@ def generate_task_ledger_and_handoff(out_dir: Path | None = None) -> dict[str, A
         "  - `performance_comparison.json`, `PERFORMANCE_COMPARISON.md`, `TASK_LEDGER.md`, `KNOWN_LIMITATIONS_AND_HANDOFF.md`",
         "",
         "## 2. Honest Coverage Gaps & Known Limitations",
-        f"1. **Sibling Worktree Integration Status ({cand_summary_str}):** Wave 1 candidates currently ahead of `atlas-foundation-v1.0` are inspected in isolation (`scripts/atlas_integrate.py scan`); any candidate lacking `fragment.json` or required `required_anchor_revisions` has local owner issue notices emitted under `reports/atlas-integration/issues/` and is NOT merged into staging until fixed.",
+        f"1. **Sibling Worktree Integration Status ({cand_summary_str}):** Wave 1 + Wave 2 candidates ahead of `atlas-foundation-v1.0` are inspected in isolation (`scripts/atlas_integrate.py scan`); `{audit['audited_resources_count']}` enabled resources (`+{audit['pool_projections']['atlas_added_ymaps']}` YMAPs, `{audit['pool_projections']['atlas_stream_payload_mb']:.2f} MB`) pass aggregate audit (`total_errors={audit['total_errors']}`).",
         "2. **Live FiveM Client Walkthrough & Telemetry (`BLOCKED` / `PENDING_CLIENT_SESSION`):** Under the single-PC concurrent-client rule, `FiveM.exe` was not started concurrently. Live FPS, 1% lows, p50/p95/p99 frame times, `strlist` VRAM/RAM, rapid-approach/teleport streaming stalls, MLO portal cycles, multi-bucket concurrent player checks, and `profiler` flamegraphs remain `PENDING_CLIENT_SESSION` until executed in a solo client session.",
         "3. **Commissioned Record Data Quirks Audited Across 71 Rows:**",
         "   - Cassidy-Lafayette Houses Bldg 2 (`135 Cassidy Pl`) and Bldg 3 (`115 Cassidy Pl`) share `BIN 5001762` (duplicated row in `commissioned_targets.gpkg` -> 71 rows across 70 unique physical BINs); PLUTO `BBL 5000710011` also contains ancillary 16 ft `BIN 5166134` that `atlas-richmond` must verify.",

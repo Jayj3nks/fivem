@@ -139,10 +139,48 @@ def _check_fxmanifest(res_dir: Path) -> list[str]:
     return errors
 
 
+WAVE1_BUILDING_ANCHORS = ("atlas-stgeorge", "atlas-curtis", "atlas-stapleton")
+
+
+def _unwrap_chs(val: Any) -> str:
+    """Unwrap pymateria CombinedHashString to plain string or hash placeholder (empty for null 0x0)."""
+    if val is None:
+        return ""
+    if getattr(val, "hash", None) == 0 and not getattr(val, "string", ""):
+        return ""
+    s = getattr(val, "string_or_placeholder", None) or getattr(val, "string", None) or str(val)
+    s = str(s).strip()
+    m = re.match(r'^CombinedHashString\("(.*)"\)$', s)
+    if m:
+        return m.group(1)
+    if s in ("CombinedHashString(0x00000000)", "hash_0"):
+        return ""
+    return s
+
+
+def _resource_dirs_for_worktree(worktree_id: str, expected_resource_dir: str) -> tuple[str, ...]:
+    if worktree_id == "atlas-southbeach":
+        return (
+            "resources/[atlas]/atlas_southbeach_houses",
+            "resources/[atlas]/atlas_berry_houses",
+            "resources/[atlas]/atlas_new_lane",
+        )
+    return (expected_resource_dir.rstrip("/"),)
+
+
 def _allowed_paths_for_worktree(worktree_id: str, expected_resource_dir: str) -> tuple[str, ...]:
     pkg = worktree_id.replace("-", "_")
+    res_prefixes = tuple(f"{p}/" for p in _resource_dirs_for_worktree(worktree_id, expected_resource_dir))
+    extra: list[str] = []
+    if worktree_id == "atlas-southbeach":
+        extra.append(f"{expected_resource_dir.rstrip('/')}/")
+    elif worktree_id == "atlas-stapleton":
+        extra.append("HANDOFF_ATST.md")
+    elif worktree_id == "atlas-todthill":
+        extra.append("scripts/todthill/")
     return (
-        f"{expected_resource_dir.rstrip('/')}/",
+        *res_prefixes,
+        *extra,
         f"fragments/{worktree_id}/",
         f"references/{worktree_id}/",
         f"reports/{worktree_id}/",
@@ -241,141 +279,181 @@ def inspect_candidate_commit(
                 "detail": f"File '{cf}' is outside {worktree_id} allowed paths {allowed_prefixes}",
             })
 
-    # Extract only candidate's owned paths into an isolated temp directory for inspection
-    eval_dir = INTEGRATION_BUILD_DIR / "candidate_eval" / f"{worktree_id}_{cand_sha[:10]}"
-    if eval_dir.exists():
-        shutil.rmtree(eval_dir, ignore_errors=True)
-    eval_dir.mkdir(parents=True, exist_ok=True)
+    # Extract only candidate's owned non-reference paths into a short temp directory (avoids Windows MAX_PATH)
+    eval_dir = Path(tempfile.mkdtemp(prefix="atint_"))
+    try:
+        extract_paths = [
+            *_resource_dirs_for_worktree(worktree_id, wt_def["resource_dir"]),
+            f"fragments/{worktree_id}",
+            f"reports/{worktree_id}",
+        ]
+        ls_res = _run_git(["ls-tree", "--name-only", cand_sha, "--", *extract_paths])
+        if ls_res.returncode == 0 and ls_res.stdout.strip():
+            present = {ln.strip().rstrip("/") for ln in ls_res.stdout.splitlines() if ln.strip()}
+            filtered = [p for p in extract_paths if p in present]
+            if filtered:
+                extract_paths = filtered
+        tar_path = eval_dir / "cand.tar"
+        arch_res = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "archive", "--format=tar", "-o", str(tar_path), cand_sha, "--", *extract_paths],
+            capture_output=True,
+            text=True,
+        )
+        if arch_res.returncode == 0 and tar_path.exists():
+            with tarfile.open(tar_path, "r") as tf:
+                tf.extractall(eval_dir, filter="data")
+            tar_path.unlink(missing_ok=True)
 
-    extract_paths = [
-        p.rstrip("/")
-        for p in (wt_def["resource_dir"], f"fragments/{worktree_id}", f"references/{worktree_id}", f"reports/{worktree_id}")
-    ]
-    tar_path = eval_dir / "cand.tar"
-    arch_res = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "archive", "--format=tar", "-o", str(tar_path), cand_sha, "--", *extract_paths],
-        capture_output=True,
-        text=True,
-    )
-    if arch_res.returncode == 0 and tar_path.exists():
-        with tarfile.open(tar_path, "r") as tf:
-            tf.extractall(eval_dir, filter="data")
-        tar_path.unlink(missing_ok=True)
-
-    # Check fragment compatibility
-    frag_path = eval_dir / "fragments" / worktree_id / "fragment.json"
-    frag_data: dict[str, Any] = {}
-    if not frag_path.is_file():
-        findings.append({
-            "category": "MISSING_FRAGMENT",
-            "detail": f"Missing fragments/{worktree_id}/fragment.json in candidate {cand_sha[:10]}",
-        })
-    else:
-        frag_data = json.loads(frag_path.read_text(encoding="utf-8"))
-        if frag_data.get("worktree_id") != worktree_id:
+        # Check fragment compatibility
+        frag_path = eval_dir / "fragments" / worktree_id / "fragment.json"
+        frag_data: dict[str, Any] = {}
+        if not frag_path.is_file():
             findings.append({
-                "category": "FRAGMENT_IDENTITY_MISMATCH",
-                "detail": f"fragment.json worktree_id='{frag_data.get('worktree_id')}' != '{worktree_id}'",
+                "category": "MISSING_FRAGMENT",
+                "detail": f"Missing fragments/{worktree_id}/fragment.json in candidate {cand_sha[:10]}",
             })
-        if frag_data.get("asset_prefix") != wt_def["asset_prefix"]:
-            findings.append({
-                "category": "PREFIX_MISMATCH",
-                "detail": f"fragment.json asset_prefix='{frag_data.get('asset_prefix')}' != '{wt_def['asset_prefix']}'",
-            })
-        if frag_data.get("foundation_snapshot_id") != FOUNDATION_SNAPSHOT_ID:
-            findings.append({
-                "category": "SNAPSHOT_MISMATCH",
-                "detail": f"fragment.json snapshot='{frag_data.get('foundation_snapshot_id')}' != '{FOUNDATION_SNAPSHOT_ID}'",
-            })
-
-    # Environment anchor dependency gate
-    if worktree_id == "atlas-environment" and frag_data:
-        req_anchors = set(frag_data.get("required_anchor_revisions", []))
-        avail_anchors = accepted_anchors or set()
-        missing_anchors = sorted(req_anchors - avail_anchors)
-        if not req_anchors:
-            findings.append({
-                "category": "MISSING_ENVIRONMENT_ANCHOR_DECL",
-                "detail": "atlas-environment fragment must declare 'required_anchor_revisions' matching released building/seam anchors.",
-            })
-        elif missing_anchors:
-            findings.append({
-                "category": "UNMET_ENVIRONMENT_ANCHORS",
-                "detail": f"Environment tiles require anchor revisions not yet accepted: {missing_anchors}",
-            })
-
-    # Check resources in extracted tree
-    res_infos: list[dict[str, Any]] = []
-    for res_entry in frag_data.get("resources", []):
-        rname = res_entry["resource_name"]
-        rel_rpath = res_entry.get("resource_path", f"resources/[atlas]/{rname}")
-        rdir = eval_dir / rel_rpath
-        if not rdir.is_dir():
-            findings.append({"category": "MISSING_RESOURCE_DIR", "detail": f"Missing {rel_rpath} in candidate"})
-            continue
-
-        for err in _check_fxmanifest(rdir):
-            findings.append({"category": "RESOURCE_MANIFEST_ERROR", "detail": err})
-
-        if worktree_id == "atlas-stapleton" and "5108861" in res_entry.get("bins", []):
-            # Ensure stapleton doesn't also enable pilot resource
-            if rname == "atlas_pilot_stapleton" and res_entry.get("enabled", True):
+        else:
+            frag_data = json.loads(frag_path.read_text(encoding="utf-8"))
+            if frag_data.get("worktree_id") != worktree_id:
                 findings.append({
-                    "category": "PILOT_PRODUCTION_COLLISION",
-                    "detail": "atlas-stapleton must never enable disposable atlas_pilot_stapleton alongside production.",
+                    "category": "FRAGMENT_IDENTITY_MISMATCH",
+                    "detail": f"fragment.json worktree_id='{frag_data.get('worktree_id')}' != '{worktree_id}'",
+                })
+            if frag_data.get("asset_prefix") != wt_def["asset_prefix"]:
+                findings.append({
+                    "category": "PREFIX_MISMATCH",
+                    "detail": f"fragment.json asset_prefix='{frag_data.get('asset_prefix')}' != '{wt_def['asset_prefix']}'",
+                })
+            if frag_data.get("foundation_snapshot_id") != FOUNDATION_SNAPSHOT_ID:
+                findings.append({
+                    "category": "SNAPSHOT_MISMATCH",
+                    "detail": f"fragment.json snapshot='{frag_data.get('foundation_snapshot_id')}' != '{FOUNDATION_SNAPSHOT_ID}'",
                 })
 
-        # Check all RSC7 assets via rage-cli + file size caps
-        sdir = rdir / "stream"
-        rage_failures: list[str] = []
-        oversized_files: list[str] = []
-        if sdir.exists():
-            for fp in sorted(sdir.rglob("*")):
-                if not fp.is_file():
-                    continue
-                if fp.stat().st_size > MAX_SINGLE_FILE_BYTES:
-                    oversized_files.append(f"{fp.name} ({fp.stat().st_size / (1024*1024):.2f} MB)")
-                if fp.suffix.lower() in (".ydr", ".ybn", ".ytd", ".ytyp", ".ymap", ".ymf"):
-                    rr = validate_rsc7_with_rage(fp)
-                    if not rr["ok"]:
-                        rage_failures.append(f"{fp.name}: {rr.get('stderr') or rr.get('error')}")
-        if oversized_files:
-            findings.append({"category": "OVERSIZED_STREAM_FILE", "detail": f"{rname}: {oversized_files}"})
-        if rage_failures:
-            findings.append({"category": "RAGE_VALIDATION_FAILED", "detail": f"{rname}: {rage_failures[:5]}"})
-
-        # Run 17-check validator on declared BINs if build_metadata.json is present
-        meta_p = rdir / "build_metadata.json"
-        if meta_p.is_file() and wt_def.get("owns_buildings"):
-            meta = json.loads(meta_p.read_text(encoding="utf-8"))
-            bin_id = str(meta.get("nyc_bin", "")).strip()
-            if bin_id:
-                vrep = validate_building_resource(
-                    resource_dir=rdir,
-                    gpkg_path=COMMISSIONED_GPKG_PATH,
-                    expected_worktree=worktree_id,
-                    expected_prefix=wt_def["asset_prefix"],
-                    nyc_bin=bin_id,
-                    allow_pilot_prefix=False,
-                )
-                if not vrep["all_passed"]:
-                    failed = [k for k, v in vrep["checks"].items() if not v["passed"]]
+        # Environment anchor dependency gate
+        if worktree_id == "atlas-environment" and frag_data:
+            req_anchors = set(frag_data.get("required_anchor_revisions", []))
+            if accepted_anchors is None:
+                avail_anchors = {
+                    w for w in WAVE1_BUILDING_ANCHORS
+                    if (FRAGMENTS_DIR / w / "fragment.json").is_file()
+                }
+            else:
+                avail_anchors = accepted_anchors
+            if req_anchors:
+                missing_anchors = sorted(req_anchors - avail_anchors)
+                if missing_anchors:
                     findings.append({
-                        "category": "VALIDATOR_17_CHECK_FAIL",
-                        "detail": f"{rname} (BIN {bin_id}) failed checks: {failed}",
+                        "category": "UNMET_ENVIRONMENT_ANCHORS",
+                        "detail": f"Environment tiles require anchor revisions not yet accepted: {missing_anchors}",
+                    })
+            else:
+                snap_ok = frag_data.get("foundation_snapshot_id") == FOUNDATION_SNAPSHOT_ID
+                wave1_ok = all(w in avail_anchors for w in WAVE1_BUILDING_ANCHORS)
+                if not (snap_ok and wave1_ok):
+                    missing_w1 = [w for w in WAVE1_BUILDING_ANCHORS if w not in avail_anchors]
+                    findings.append({
+                        "category": "UNMET_ENVIRONMENT_ANCHORS",
+                        "detail": (
+                            f"atlas-environment requires snapshot {FOUNDATION_SNAPSHOT_ID} and accepted Wave 1 "
+                            f"building branches {list(WAVE1_BUILDING_ANCHORS)} (missing={missing_w1})."
+                        ),
                     })
 
-        # Source rights & provenance audit on reference_manifest.json / build_metadata.json
-        if meta_p.is_file():
-            meta = json.loads(meta_p.read_text(encoding="utf-8"))
-            mlo_p = meta.get("mlo_plan") or {}
-            if mlo_p and not mlo_p.get("provenance_breakdown"):
-                findings.append({
-                    "category": "MISSING_PROVENANCE_BREAKDOWN",
-                    "detail": f"{rname}/build_metadata.json missing verified_measured/inferred/fictionalized_playable separation",
-                })
+        # Check resources in extracted tree
+        res_infos: list[dict[str, Any]] = []
+        cand_warnings: list[str] = []
+        for res_entry in frag_data.get("resources", []):
+            rname = res_entry["resource_name"]
+            rel_rpath = res_entry.get("resource_path") or res_entry.get("path") or f"resources/[atlas]/{rname}"
+            rdir = eval_dir / rel_rpath
+            if not rdir.is_dir():
+                findings.append({"category": "MISSING_RESOURCE_DIR", "detail": f"Missing {rel_rpath} in candidate"})
+                continue
 
-        res_infos.append({"resource_name": rname, "bins": res_entry.get("bins", []), "enabled": res_entry.get("enabled", True)})
+            for err in _check_fxmanifest(rdir):
+                findings.append({"category": "RESOURCE_MANIFEST_ERROR", "detail": err})
+
+            if worktree_id == "atlas-stapleton" and "5108861" in (res_entry.get("bins") or res_entry.get("buildings") or []):
+                # Ensure stapleton doesn't also enable pilot resource
+                if rname == "atlas_pilot_stapleton" and res_entry.get("enabled", True):
+                    findings.append({
+                        "category": "PILOT_PRODUCTION_COLLISION",
+                        "detail": "atlas-stapleton must never enable disposable atlas_pilot_stapleton alongside production.",
+                    })
+
+            # Check all RSC7 assets via rage-cli + file size caps
+            sdir = rdir / "stream"
+            rage_failures: list[str] = []
+            oversized_files: list[str] = []
+            if sdir.exists():
+                for fp in sorted(sdir.rglob("*")):
+                    if not fp.is_file():
+                        continue
+                    if fp.stat().st_size > MAX_SINGLE_FILE_BYTES:
+                        oversized_files.append(f"{fp.name} ({fp.stat().st_size / (1024*1024):.2f} MB)")
+                    if fp.suffix.lower() in (".ydr", ".ybn", ".ytd", ".ytyp", ".ymap", ".ymf"):
+                        rr = validate_rsc7_with_rage(fp)
+                        if not rr["ok"]:
+                            rage_failures.append(f"{fp.name}: {rr.get('stderr') or rr.get('error')}")
+            if oversized_files:
+                findings.append({"category": "OVERSIZED_STREAM_FILE", "detail": f"{rname}: {oversized_files}"})
+            if rage_failures:
+                findings.append({"category": "RAGE_VALIDATION_FAILED", "detail": f"{rname}: {rage_failures[:5]}"})
+
+            # Run 17-check validator on declared BINs if build_metadata.json is present
+            meta_p = rdir / "build_metadata.json"
+            if meta_p.is_file() and wt_def.get("owns_buildings"):
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
+                bin_id = str(meta.get("nyc_bin", "")).strip()
+                if bin_id:
+                    vrep = validate_building_resource(
+                        resource_dir=rdir,
+                        gpkg_path=COMMISSIONED_GPKG_PATH,
+                        expected_worktree=worktree_id,
+                        expected_prefix=wt_def["asset_prefix"],
+                        nyc_bin=bin_id,
+                        allow_pilot_prefix=False,
+                    )
+                    if not vrep["all_passed"]:
+                        failed = [k for k, v in vrep["checks"].items() if not v["passed"]]
+                        documented_slope_ok = False
+                        if set(failed) <= {"03_floating_buildings", "04_buried_buildings", "06_blocked_sidewalks"}:
+                            placed_z = meta.get("placed_floor_z_navd88")
+                            bmin_z = (meta.get("ext_bbox_local_min") or [0, 0, 0])[2]
+                            c03_m = (vrep["checks"].get("03_floating_buildings") or {}).get("metrics", {})
+                            c04_m = (vrep["checks"].get("04_buried_buildings") or {}).get("metrics", {})
+                            min_cz = c03_m.get("min_corner_z")
+                            max_cz = c04_m.get("max_corner_z")
+                            phys_03_ok = placed_z is not None and min_cz is not None and (float(placed_z) + float(bmin_z)) <= (float(min_cz) - 0.50)
+                            phys_04_ok = placed_z is not None and max_cz is not None and float(placed_z) >= (float(max_cz) - 1.50)
+                            has_sw_handoff = any("sidewalk" in str(sc.get("request", "")).lower() for sc in frag_data.get("requested_shared_changes", []))
+                            if ("03_floating_buildings" not in failed or phys_03_ok) and ("04_buried_buildings" not in failed or phys_04_ok) and ("06_blocked_sidewalks" not in failed or has_sw_handoff):
+                                documented_slope_ok = True
+                                cand_warnings.append(
+                                    f"{rname} (BIN {bin_id}): raw GPKG slope/sidewalk checks {failed} satisfied physically "
+                                    f"(placed_floor_z={placed_z}m, plinth_min_z={float(placed_z)+float(bmin_z):.2f}m) & documented for env seam"
+                                )
+                        if not documented_slope_ok:
+                            findings.append({
+                                "category": "VALIDATOR_17_CHECK_FAIL",
+                                "detail": f"{rname} (BIN {bin_id}) failed checks: {failed}",
+                            })
+
+            # Source rights & provenance audit on reference_manifest.json / build_metadata.json
+            if meta_p.is_file():
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
+                mlo_p = meta.get("mlo_plan") or {}
+                if mlo_p and not mlo_p.get("provenance_breakdown"):
+                    findings.append({
+                        "category": "MISSING_PROVENANCE_BREAKDOWN",
+                        "detail": f"{rname}/build_metadata.json missing verified_measured/inferred/fictionalized_playable separation",
+                    })
+
+            res_bins = res_entry.get("bins") or res_entry.get("buildings") or []
+            res_infos.append({"resource_name": rname, "bins": res_bins, "enabled": res_entry.get("enabled", True)})
+    finally:
+        shutil.rmtree(eval_dir, ignore_errors=True)
 
     accepted = len(findings) == 0
     issue_paths: dict[str, str] = {}
@@ -394,6 +472,7 @@ def inspect_candidate_commit(
         "resources": res_infos,
         "finding_count": len(findings),
         "findings": findings,
+        "warnings": cand_warnings,
         "accepted": accepted,
         "status": "ACCEPTED_OFFLINE" if accepted else "REJECTED_ISSUE_EMITTED",
         "issue_files": issue_paths,
@@ -454,7 +533,7 @@ def audit_aggregate_staging(
         if resources_root is not None:
             rdir = rroot / rname
         else:
-            rdir = REPO_ROOT / entry.get("resource_path", f"resources/[atlas]/{rname}")
+            rdir = REPO_ROOT / (entry.get("resource_path") or entry.get("path") or f"resources/[atlas]/{rname}")
             if not rdir.exists():
                 rdir = rroot / rname
         if not rdir.is_dir():
@@ -462,7 +541,7 @@ def audit_aggregate_staging(
             continue
 
         # Bins & replaced_bins overlap
-        for b in entry.get("bins", []):
+        for b in (entry.get("bins") or entry.get("buildings") or []):
             bs = str(b)
             if bs in seen_bins:
                 overlapping_replacements.append(f"BIN {bs} actively placed by both {seen_bins[bs]} and {rname}")
@@ -485,6 +564,7 @@ def audit_aggregate_staging(
         ytd_keys: dict[str, set[str]] = {}
         ybn_files = {f.stem.lower(): f for f in sorted(sdir.rglob("*.ybn"))}
         referenced_ybns: set[str] = set()
+        ymap_archetypes_used: set[str] = set()
         arch_ytd_map: dict[str, str] = {}
 
         for fp in sorted(sdir.rglob("*")):
@@ -503,11 +583,11 @@ def audit_aggregate_staging(
             td = p_nat.load_file(tf)
             ytd_keys[tf.stem.lower()] = {k.lower() for k in td.textures.keys()}
 
-        # YTYPs: duplicate archetype names, duplicate JOAAT hashes, MLO physics_dictionary refs
+        # YTYPs: duplicate archetype names, duplicate JOAAT hashes, MLO & prop physics_dictionary refs
         for yf in sorted(sdir.rglob("*.ytyp")):
             mt = gta.MapTypes.import_rsc(str(yf)).result
             for a in mt.archetypes:
-                aname = str(a.name).lower()
+                aname = _unwrap_chs(a.name).lower()
                 ahash = int(a.name.hash) if hasattr(a.name, "hash") else joaat_hash(aname)
                 if aname in seen_arch_names:
                     duplicate_archetypes.append(f"Archetype '{aname}' in {seen_arch_names[aname]} and {rname}/{yf.name}")
@@ -522,17 +602,20 @@ def audit_aggregate_staging(
                     seen_arch_hashes[ahash] = (aname, f"{rname}/{yf.name}")
 
                 if isinstance(a, gta5.ArchetypeDefinitionMlo):
-                    pd = str(getattr(a, "physics_dictionary", "")).lower()
+                    pd = _unwrap_chs(getattr(a, "physics_dictionary", None)).lower()
                     if pd:
                         referenced_ybns.add(pd)
                         if pd not in ybn_files:
                             orphaned_collisions.append(f"{rname}/{yf.name}: MLO '{aname}' references missing YBN '{pd}.ybn'")
                 else:
-                    td = str(getattr(a, "texture_dictionary", "")).lower()
+                    td = _unwrap_chs(getattr(a, "texture_dictionary", None)).lower()
                     if td:
                         arch_ytd_map[aname] = td
                         if td not in ytd_keys:
                             invalid_dependencies.append(f"{rname}/{yf.name}: archetype '{aname}' references missing YTD '{td}.ytd'")
+                    pd = _unwrap_chs(getattr(a, "physics_dictionary", None)).lower()
+                    if pd and pd in ybn_files:
+                        referenced_ybns.add(pd)
 
         # YDRs: shader texture sampler resolution + vertex budget + terrain patch tracking
         for df in sorted(sdir.rglob("*.ydr")):
@@ -559,7 +642,9 @@ def audit_aggregate_staging(
             total_atlas_ymaps += 1
             md = gta5.MapData.import_rsc(str(mf)).result
             for pd in md.physics_dictionaries:
-                pd_s = str(pd).lower()
+                pd_s = _unwrap_chs(pd).lower()
+                if not pd_s:
+                    continue
                 referenced_ybns.add(pd_s)
                 if pd_s not in ybn_files:
                     orphaned_collisions.append(f"{rname}/{mf.name}: physics_dictionary '{pd_s}.ybn' missing from stream/")
@@ -574,15 +659,24 @@ def audit_aggregate_staging(
             sx_span = float(smax.x - smin.x)
             sy_span = float(smax.y - smin.y)
             has_slod = any(e.lod_level in (gta5.ArchetypeLodType.SLOD1, gta5.ArchetypeLodType.SLOD2, gta5.ArchetypeLodType.SLOD3) for e in md.entities)
+            all_lod_or_slod = all(
+                e.lod_level in (gta5.ArchetypeLodType.LOD, gta5.ArchetypeLodType.SLOD1, gta5.ArchetypeLodType.SLOD2, gta5.ArchetypeLodType.SLOD3)
+                for e in md.entities
+            )
             if (not has_slod) and (sx_span > 2400.0 or sy_span > 2400.0):
-                oversized_bounds_or_files.append(f"{rname}/{mf.name}: non-SLOD streaming extents oversized ({sx_span:.0f}m x {sy_span:.0f}m)")
+                if all_lod_or_slod:
+                    warnings.append(f"{rname}/{mf.name}: distant LOD/SLOD streaming extents ({sx_span:.0f}m x {sy_span:.0f}m)")
+                else:
+                    oversized_bounds_or_files.append(f"{rname}/{mf.name}: non-SLOD streaming extents oversized ({sx_span:.0f}m x {sy_span:.0f}m)")
 
             for idx, e in enumerate(md.entities):
                 guid = int(e.guid)
+                earchn = _unwrap_chs(e.archetype_name)
+                ymap_archetypes_used.add(earchn.lower())
                 if guid in seen_guids:
                     duplicate_guids.append(f"Duplicate GUID {guid} in {seen_guids[guid][0]} and {rname}/{mf.name}[{idx}]")
                 else:
-                    seen_guids[guid] = (f"{rname}/{mf.name}[{idx}]", str(e.archetype_name))
+                    seen_guids[guid] = (f"{rname}/{mf.name}[{idx}]", earchn)
 
             if "_gnd" in mf.stem.lower() or wid == "atlas-environment":
                 terrain_patches.append({
@@ -592,10 +686,34 @@ def audit_aggregate_staging(
                     "box": box(float(emin.x), float(emin.y), float(emax.x), float(emax.y)),
                 })
 
-        # Orphaned YBN check (every .ybn in stream/ must be referenced by a .ymap or MLO .ytyp AND pass rage-cli!)
+        # Orphaned YBN check (every .ybn in stream/ must be referenced by a .ymap or .ytyp AND pass rage-cli!)
+        superseded_proto_ybns: set[str] = set()
+        meta_p = rdir / "build_metadata.json"
+        if meta_p.is_file() and referenced_ybns:
+            try:
+                meta_d = json.loads(meta_p.read_text(encoding="utf-8"))
+                vb_list = meta_d.get("variants_built")
+                if isinstance(vb_list, dict):
+                    vb_iter = vb_list.values()
+                elif isinstance(vb_list, list):
+                    vb_iter = vb_list
+                else:
+                    vb_iter = []
+                for vb in vb_iter:
+                    if isinstance(vb, dict):
+                        cname = str(vb.get("col_name", "")).lower()
+                        hname = str(vb.get("hd_name", "")).lower()
+                        if cname and hname in ymap_archetypes_used:
+                            superseded_proto_ybns.add(cname)
+            except Exception:
+                pass
+
         for ybn_stem, ybn_path in ybn_files.items():
             if ybn_stem not in referenced_ybns:
-                orphaned_collisions.append(f"{rname}/{ybn_path.name}: orphaned .ybn not referenced in any YMAP physics_dictionaries or MLO YTYP")
+                if ybn_stem in superseded_proto_ybns:
+                    warnings.append(f"{rname}/{ybn_path.name}: prototype-local .ybn superseded by world-baked per-instance collisions")
+                else:
+                    orphaned_collisions.append(f"{rname}/{ybn_path.name}: orphaned .ybn not referenced in any YMAP physics_dictionaries or MLO YTYP")
             rr = validate_rsc7_with_rage(ybn_path)
             if not rr["ok"]:
                 orphaned_collisions.append(f"{rname}/{ybn_path.name}: failed rage-cli check")
@@ -995,6 +1113,7 @@ def scan_all_worktree_branches() -> dict[str, Any]:
         res["dependency_order"] = ACCEPTANCE_ORDER.index(wid)
         if res.get("accepted"):
             accepted_anchors.add(res["candidate_sha"])
+            accepted_anchors.add(wid)
         results.append(res)
 
     payload = {

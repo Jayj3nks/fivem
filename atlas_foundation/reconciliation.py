@@ -597,7 +597,7 @@ def _inspect_mlo_resource_instances() -> list[dict[str, Any]]:
             mt = gta5.gen8.MapTypes.import_rsc(str(yf)).result
             for a in mt.archetypes:
                 if isinstance(a, gta5.ArchetypeDefinitionMlo):
-                    mlo_defs[str(a.name).lower()] = {
+                    mlo_defs[_chs_name(a.name).lower()] = {
                         "ytyp": yf.name,
                         "rooms_count": len(a.rooms),
                         "portals_count": len(a.portals),
@@ -607,7 +607,7 @@ def _inspect_mlo_resource_instances() -> list[dict[str, Any]]:
             md = gta5.MapData.import_rsc(str(mf)).result
             for ent in md.entities:
                 if isinstance(ent, gta5.ArchetypeEntityMloInstance):
-                    aname = str(ent.archetype_name).lower()
+                    aname = _chs_name(ent.archetype_name).lower()
                     instances.append({
                         "resource_name": rdir.name,
                         "enabled_in_staging": enabled,
@@ -635,22 +635,109 @@ def build_aggregate_reconciliation(out_dir: Path | None = None) -> dict[str, Any
     v32_by_tile = _scan_v32_bldgs_entities()
     frag_by_res = _load_fragments_by_resource()
 
-    # Load all built resources' build_metadata.json keyed by BIN
+    # Load all built resources keyed by BIN from BOTH build_metadata.json AND fragments/*/fragment.json
+    # (covering fragment `replaced_bins` + enabled `resources[*].bins` / `buildings`)
     built_by_bin: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    seen_bin_res: set[tuple[str, str]] = set()
+
+    def _meta_rage_ok(meta: dict[str, Any], rdir: Path) -> bool:
+        if "rage_all_passed" in meta:
+            return bool(meta["rage_all_passed"])
+        if "rage_rsc7_ok" in meta:
+            return bool(meta["rage_rsc7_ok"])
+        if "rage_errors" in meta:
+            return len(meta["rage_errors"]) == 0
+        if isinstance(meta.get("validation"), dict) and "rage_all_passed" in meta["validation"]:
+            return bool(meta["validation"]["rage_all_passed"])
+        return (rdir / "fxmanifest.lua").is_file() and (rdir / "stream").is_dir()
+
+    def _add_built(b_id: str, entry: dict[str, Any]) -> None:
+        key = (b_id, entry["resource_name"])
+        if b_id and key not in seen_bin_res:
+            seen_bin_res.add(key)
+            built_by_bin[b_id].append(entry)
+
     if ATLAS_RESOURCES_DIR.exists():
         for meta_p in sorted(ATLAS_RESOURCES_DIR.glob("*/build_metadata.json")):
             res_name = meta_p.parent.name
             meta = json.loads(meta_p.read_text(encoding="utf-8"))
-            b = str(meta.get("nyc_bin", "")).strip()
-            if b:
-                frag = frag_by_res.get(res_name, {})
-                built_by_bin[b].append({
+            frag = frag_by_res.get(res_name, {})
+            is_enabled = bool(frag.get("enabled", False))
+            disabled_test = bool(meta.get("disabled_test_resource", False))
+            rage_ok = _meta_rage_ok(meta, meta_p.parent)
+            stream_kb = (meta.get("stream_footprint") or {}).get("total_kb")
+            if stream_kb is None and meta_p.parent.is_dir():
+                stream_kb = round(_summarize_stream_dir(meta_p.parent)["total_stream_mb"] * 1024.0, 2)
+            cand_bins: list[str] = []
+            if str(meta.get("nyc_bin", "")).strip():
+                cand_bins.append(str(meta["nyc_bin"]).strip())
+            for cb in meta.get("campus_bins", []):
+                if str(cb).strip():
+                    cand_bins.append(str(cb).strip())
+            for b in cand_bins:
+                _add_built(b, {
                     "resource_name": res_name,
-                    "enabled": bool(frag.get("enabled", False)),
-                    "disabled_test_resource": bool(meta.get("disabled_test_resource", False)),
-                    "rage_all_passed": bool(meta.get("rage_all_passed", False)),
-                    "stream_kb": (meta.get("stream_footprint") or {}).get("total_kb"),
+                    "enabled": is_enabled,
+                    "disabled_test_resource": disabled_test,
+                    "rage_all_passed": rage_ok,
+                    "stream_kb": stream_kb,
                 })
+
+    if FRAGMENTS_DIR.exists():
+        for ff in sorted(FRAGMENTS_DIR.glob("*/fragment.json")):
+            frag = json.loads(ff.read_text(encoding="utf-8"))
+            enabled_res_entries: list[tuple[str, bool, float]] = []
+            for res in frag.get("resources", []):
+                res_name = res["resource_name"]
+                is_enabled = bool(res.get("enabled", False))
+                rel_rpath = res.get("resource_path") or res.get("path") or f"resources/[atlas]/{res_name}"
+                rdir = REPO_ROOT / rel_rpath
+                if not rdir.is_dir():
+                    rdir = ATLAS_RESOURCES_DIR / res_name
+                if not rdir.is_dir():
+                    continue
+                meta_p = rdir / "build_metadata.json"
+                meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else {}
+                disabled_test = bool(meta.get("disabled_test_resource", False))
+                rage_ok = _meta_rage_ok(meta, rdir)
+                stream_kb = (meta.get("stream_footprint") or {}).get("total_kb")
+                if stream_kb is None:
+                    stream_kb = round(_summarize_stream_dir(rdir)["total_stream_mb"] * 1024.0, 2)
+                res_bins: list[str] = []
+                for k in ("bins", "buildings", "ancillary_buildings"):
+                    for b in res.get(k, []):
+                        bs = str(b).strip()
+                        if bs:
+                            res_bins.append(bs)
+                for b in res_bins:
+                    _add_built(b, {
+                        "resource_name": res_name,
+                        "enabled": is_enabled,
+                        "disabled_test_resource": disabled_test,
+                        "rage_all_passed": rage_ok,
+                        "stream_kb": stream_kb,
+                    })
+                if is_enabled:
+                    enabled_res_entries.append((res_name, rage_ok, float(stream_kb)))
+
+            if enabled_res_entries:
+                primary_res, primary_rage, primary_kb = enabled_res_entries[0]
+                for rb in frag.get("replaced_bins", []):
+                    rbs = str(rb).strip()
+                    if not rbs:
+                        continue
+                    already_enabled_here = any(
+                        e["resource_name"] in {rn for rn, _, _ in enabled_res_entries}
+                        for e in built_by_bin.get(rbs, [])
+                    )
+                    if not already_enabled_here:
+                        _add_built(rbs, {
+                            "resource_name": primary_res,
+                            "enabled": True,
+                            "disabled_test_resource": False,
+                            "rage_all_passed": primary_rage,
+                            "stream_kb": primary_kb,
+                        })
 
     # Inspect GeoPackage rows
     conn = sqlite3.connect(str(COMMISSIONED_GPKG_PATH))
@@ -926,6 +1013,7 @@ def render_aggregate_parcel_map(out_dir: Path | None = None) -> dict[str, Any]:
 
     status_colors = {
         "ACCEPTED_ENABLED": (50, 225, 125),
+        "ACCEPTED_OFFLINE": (50, 225, 125),
         "PILOT_DISABLED": (255, 196, 46),
         "BUILT_PENDING_ACCEPTANCE": (72, 180, 255),
         "PENDING_WORKTREE_DELIVERY": (245, 92, 108),
