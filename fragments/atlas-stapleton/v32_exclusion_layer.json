@@ -1,0 +1,111 @@
+{
+  "worktree_id": "atlas-stapleton",
+  "pilot_superseded": "atlas_pilot_stapleton",
+  "v32_placeholders_to_disable": [
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 8,
+      "guid": 3235653927,
+      "v32_archetype": "si_v3_ref_kt1_11_apt_02",
+      "v32_xyz": [
+        6046.602,
+        5487.278,
+        21.837
+      ],
+      "matched_bin": "5157567",
+      "match_distance_m": 0.003,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 11,
+      "guid": 1749659323,
+      "v32_archetype": "si_v3_ref_ss1_13_build01",
+      "v32_xyz": [
+        6084.21,
+        5324.957,
+        24.815
+      ],
+      "matched_bin": "5108862",
+      "match_distance_m": 0.0,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 24,
+      "guid": 1174253505,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6030.756,
+        5479.397,
+        21.378
+      ],
+      "matched_bin": "5108860",
+      "match_distance_m": 0.027,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 1389,
+      "guid": 3531795702,
+      "v32_archetype": "si_v3_ref_cs1_05_garage_02",
+      "v32_xyz": [
+        6062.44,
+        5502.279,
+        10.942
+      ],
+      "matched_bin": "5154312",
+      "match_distance_m": 0.001,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_015_bldgs.ymap",
+      "entity_index": 1,
+      "guid": 2002473040,
+      "v32_archetype": "si_v3_ref_kt1_11_apt_02",
+      "v32_xyz": [
+        6077.303,
+        5528.16,
+        20.421
+      ],
+      "matched_bin": "5154565",
+      "match_distance_m": 0.004,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t015_014_bldgs.ymap",
+      "entity_index": 26,
+      "guid": 3458465568,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6187.639,
+        5314.435,
+        23.323
+      ],
+      "matched_bin": "5113114",
+      "match_distance_m": 0.045,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t015_015_bldgs.ymap",
+      "entity_index": 13,
+      "guid": 2230490178,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6125.888,
+        5520.2,
+        19.927
+      ],
+      "matched_bin": "5108859",
+      "match_distance_m": 0.051,
+      "action": "disable_on_integration_acceptance"
+    }
+  ]
+}

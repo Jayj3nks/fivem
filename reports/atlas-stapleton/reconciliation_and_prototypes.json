@@ -1,0 +1,615 @@
+{
+  "development": "Stapleton Houses",
+  "bbl": "5005450100",
+  "pilot_exclusion": {
+    "excluded_resource": "atlas_pilot_stapleton",
+    "excluded_bin": "5108861",
+    "status": "disabled_and_superseded_by_atlas_stapleton"
+  },
+  "six_row_reconciliation": [
+    {
+      "building_number": 1,
+      "nyc_bin": "5157567",
+      "bbl": "5005450100",
+      "addresses_csv": "181 GORDON STREET / 197 GORDON STREET",
+      "stairhalls_pdf": [
+        "001 (181 Gordon St)",
+        "002 (197 Gordon St)"
+      ],
+      "facilities_pdf": [
+        "Senior Center (189 Gordon St, BIN 5108860)",
+        "Day Care Center (195 Gordon St, BIN 5108860)"
+      ],
+      "tile_id": "tile_014_014",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 108.307,
+      "measured_depth_m": 19.533,
+      "footprint_area_m2": 1559.28,
+      "rectangularity": 0.737,
+      "orientation_deg_ccw": -67.577,
+      "ground_z_dem_m": 9.854,
+      "min_corner_z_m": 9.524,
+      "max_corner_z_m": 10.273,
+      "slope_pct": 0.692,
+      "required_foundation_drop_m": 1.5,
+      "oti_height_m": 24.384,
+      "reconciled_height_m": 24.384,
+      "bulkheads_local": [
+        {
+          "cx": -23.341,
+          "cy": -3.422,
+          "w": 6.947,
+          "d": 5.293,
+          "h": 4.573
+        },
+        {
+          "cx": 25.922,
+          "cy": -3.426,
+          "w": 6.946,
+          "d": 5.293,
+          "h": 4.789
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_wing108",
+      "mlo_archetype": "atst_b01_mlo",
+      "mlo_variant": "var_res_1br_2br_wing",
+      "pilot_adoption": false,
+      "reconciliation_notes": "Main 8-story slab 24.38m + reconciled East 1-story Senior/Daycare wing at 3.60m (LoD2) and adjacent West wing BIN 5108860 at 3.68m.",
+      "fivem_anchor_xyz": [
+        6046.604,
+        5487.28,
+        9.854
+      ]
+    },
+    {
+      "building_number": 2,
+      "nyc_bin": "5108859",
+      "bbl": "5005450100",
+      "addresses_csv": "212 BROAD STREET / 218 BROAD STREET",
+      "stairhalls_pdf": [
+        "003 (210/212 Broad St)",
+        "004 (214/218 Broad St)"
+      ],
+      "facilities_pdf": [
+        "Development Management Office (210 Broad St)",
+        "Maintenance / Storeroom (214 Broad St)"
+      ],
+      "tile_id": "tile_015_015",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 108.334,
+      "measured_depth_m": 11.96,
+      "footprint_area_m2": 1283.12,
+      "rectangularity": 0.9903,
+      "orientation_deg_ccw": -67.618,
+      "ground_z_dem_m": 8.873,
+      "min_corner_z_m": 7.885,
+      "max_corner_z_m": 9.251,
+      "slope_pct": 1.261,
+      "required_foundation_drop_m": 2.038,
+      "oti_height_m": 23.963,
+      "reconciled_height_m": 23.963,
+      "bulkheads_local": [
+        {
+          "cx": -22.949,
+          "cy": -1.787,
+          "w": 7.321,
+          "d": 5.405,
+          "h": 5.182
+        },
+        {
+          "cx": 26.261,
+          "cy": -1.701,
+          "w": 7.096,
+          "d": 5.3,
+          "h": 5.243
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_slab108",
+      "mlo_archetype": "atst_b02_mlo",
+      "mlo_variant": "var_mgmt_lobby_apt2",
+      "pilot_adoption": false,
+      "reconciliation_notes": "OTI height_roof, PLUTO 8 floors, and LoD2 agree within 0.15m.",
+      "fivem_anchor_xyz": [
+        6125.842,
+        5520.179,
+        8.873
+      ]
+    },
+    {
+      "building_number": 3,
+      "nyc_bin": "5108861",
+      "bbl": "5005450100",
+      "addresses_csv": "27 WARREN STREET / 29 WARREN STREET",
+      "stairhalls_pdf": [
+        "005 (27 Warren St)",
+        "006 (29/31 Warren St)"
+      ],
+      "facilities_pdf": [
+        "31 Warren St ground facility/utility"
+      ],
+      "tile_id": "tile_014_014",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 108.149,
+      "measured_depth_m": 11.979,
+      "footprint_area_m2": 1284.07,
+      "rectangularity": 0.9912,
+      "orientation_deg_ccw": 22.445,
+      "ground_z_dem_m": 10.572,
+      "min_corner_z_m": 10.212,
+      "max_corner_z_m": 11.777,
+      "slope_pct": 1.447,
+      "required_foundation_drop_m": 1.5,
+      "oti_height_m": 24.027,
+      "reconciled_height_m": 24.027,
+      "bulkheads_local": [
+        {
+          "cx": -24.449,
+          "cy": -2.59,
+          "w": 7.257,
+          "d": 5.473,
+          "h": 5.0
+        },
+        {
+          "cx": 24.959,
+          "cy": -2.368,
+          "w": 7.257,
+          "d": 5.473,
+          "h": 5.041
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_slab108",
+      "mlo_archetype": "atst_b03_mlo",
+      "mlo_variant": "var_res_1br_2br_std",
+      "pilot_adoption": true,
+      "reconciliation_notes": "OTI height_roof, PLUTO 8 floors, and LoD2 agree within 0.15m.",
+      "fivem_anchor_xyz": [
+        6076.172,
+        5409.506,
+        10.572
+      ]
+    },
+    {
+      "building_number": 4,
+      "nyc_bin": "5108862",
+      "bbl": "5005450100",
+      "addresses_csv": "45 WARREN STREET / 67 WARREN STREET",
+      "stairhalls_pdf": [
+        "007 (45 Warren St)",
+        "008 (67 Warren St)"
+      ],
+      "facilities_pdf": [
+        "Boiler plant (45 Warren St)"
+      ],
+      "tile_id": "tile_014_014",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 107.268,
+      "measured_depth_m": 11.99,
+      "footprint_area_m2": 1272.86,
+      "rectangularity": 0.9896,
+      "orientation_deg_ccw": -67.556,
+      "ground_z_dem_m": 12.714,
+      "min_corner_z_m": 11.561,
+      "max_corner_z_m": 14.209,
+      "slope_pct": 2.469,
+      "required_foundation_drop_m": 2.203,
+      "oti_height_m": 24.079,
+      "reconciled_height_m": 24.079,
+      "bulkheads_local": [
+        {
+          "cx": -22.578,
+          "cy": -1.667,
+          "w": 7.317,
+          "d": 5.212,
+          "h": 5.141
+        },
+        {
+          "cx": 22.581,
+          "cy": -1.76,
+          "w": 7.316,
+          "d": 5.211,
+          "h": 5.177
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_slab107",
+      "mlo_archetype": "atst_b04_mlo",
+      "mlo_variant": "var_res_studio_2br",
+      "pilot_adoption": false,
+      "reconciliation_notes": "OTI height_roof, PLUTO 8 floors, and LoD2 agree within 0.15m.",
+      "fivem_anchor_xyz": [
+        6084.21,
+        5324.957,
+        12.714
+      ]
+    },
+    {
+      "building_number": 5,
+      "nyc_bin": "5108863",
+      "bbl": "5005450100",
+      "addresses_csv": "77 HILL STREET / 75 HILL STREET",
+      "stairhalls_pdf": [
+        "009 (77 Hill St)",
+        "010 (75 Hill St)"
+      ],
+      "facilities_pdf": [],
+      "tile_id": "tile_015_014",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 107.369,
+      "measured_depth_m": 11.971,
+      "footprint_area_m2": 1270.79,
+      "rectangularity": 0.9887,
+      "orientation_deg_ccw": -67.527,
+      "ground_z_dem_m": 10.788,
+      "min_corner_z_m": 10.472,
+      "max_corner_z_m": 11.446,
+      "slope_pct": 0.908,
+      "required_foundation_drop_m": 1.5,
+      "oti_height_m": 25.064,
+      "reconciled_height_m": 24.06,
+      "bulkheads_local": [
+        {
+          "cx": -22.487,
+          "cy": -1.647,
+          "w": 7.104,
+          "d": 5.311,
+          "h": 5.34
+        },
+        {
+          "cx": 22.758,
+          "cy": -1.635,
+          "w": 7.104,
+          "d": 5.312,
+          "h": 4.939
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_slab107",
+      "mlo_archetype": "atst_b05_mlo",
+      "mlo_variant": "var_res_1br_2br_std",
+      "pilot_adoption": false,
+      "reconciliation_notes": "OTI height_roof=25.06m vs LoD2=24.03m (slope survey offset); reconciled to 24.06m matching 8-story sibling slabs.",
+      "fivem_anchor_xyz": [
+        6175.725,
+        5399.02,
+        10.788
+      ]
+    },
+    {
+      "building_number": 6,
+      "nyc_bin": "5113114",
+      "bbl": "5005450100",
+      "addresses_csv": "67 HILL STREET / 51 HILL STREET",
+      "stairhalls_pdf": [
+        "011 (67 Hill St)",
+        "012 (51 Hill St)"
+      ],
+      "facilities_pdf": [],
+      "tile_id": "tile_015_014",
+      "year_built": 1962,
+      "floor_count": 8,
+      "measured_width_m": 107.569,
+      "measured_depth_m": 12.409,
+      "footprint_area_m2": 1321.18,
+      "rectangularity": 0.9898,
+      "orientation_deg_ccw": 22.343,
+      "ground_z_dem_m": 12.257,
+      "min_corner_z_m": 12.084,
+      "max_corner_z_m": 13.27,
+      "slope_pct": 1.102,
+      "required_foundation_drop_m": 1.5,
+      "oti_height_m": 24.058,
+      "reconciled_height_m": 24.058,
+      "bulkheads_local": [
+        {
+          "cx": -23.547,
+          "cy": -2.62,
+          "w": 7.041,
+          "d": 5.375,
+          "h": 5.323
+        },
+        {
+          "cx": 21.639,
+          "cy": -2.404,
+          "w": 7.041,
+          "d": 5.375,
+          "h": 5.399
+        }
+      ],
+      "gallery_side": "local -Y (confirmed by NYC OTI 1.4m end-corner setbacks, 2024 orthos, and reference photos 01-04)",
+      "corridor_type": "exterior_open_air_gallery_f2_f8_plus_dual_stairhall_cores",
+      "facade_rhythm": "3.65m dark-brick Floor 1 base + 2 red-mullioned glazed stairhall cores + 7 tiers (F2-F8) open-air wire-mesh galleries (-Y) / 28 modular double-hung bays (+Y)",
+      "prototype_variant": "atst_var_slab107w",
+      "mlo_archetype": "atst_b06_mlo",
+      "mlo_variant": "var_res_studio_2br",
+      "pilot_adoption": false,
+      "reconciliation_notes": "OTI height_roof, PLUTO 8 floors, and LoD2 agree within 0.15m.",
+      "fivem_anchor_xyz": [
+        6187.62,
+        5314.476,
+        12.257
+      ]
+    }
+  ],
+  "ancillary_parcel_buildings": [
+    {
+      "nyc_bin": "5108860",
+      "bbl": "5005450100",
+      "role": "Bldg 1 Senior Center / Day Care West Wing (189/195 Gordon St; LoD2=3.68m, GPKG inherited 24.38m fixed!)",
+      "measured_width_m": 37.132,
+      "measured_depth_m": 17.721,
+      "footprint_area_m2": 561.03,
+      "reconciled_height_m": 3.68,
+      "orientation_deg_ccw": -67.577,
+      "fivem_anchor_xyz": [
+        6030.731,
+        5479.386,
+        9.788
+      ]
+    },
+    {
+      "nyc_bin": "5154312",
+      "bbl": "5005450100",
+      "role": "On-site Utility Shed",
+      "measured_width_m": 5.993,
+      "measured_depth_m": 4.664,
+      "footprint_area_m2": 27.95,
+      "reconciled_height_m": 3.039,
+      "orientation_deg_ccw": 21.649,
+      "fivem_anchor_xyz": [
+        6062.441,
+        5502.279,
+        9.743
+      ]
+    },
+    {
+      "nyc_bin": "5154565",
+      "bbl": "5005450100",
+      "role": "Bldg 7 Community Center (230 Broad St)",
+      "measured_width_m": 74.669,
+      "measured_depth_m": 39.6,
+      "footprint_area_m2": 1897.36,
+      "reconciled_height_m": 12.192,
+      "orientation_deg_ccw": -67.451,
+      "fivem_anchor_xyz": [
+        6077.3,
+        5528.158,
+        8.655
+      ]
+    }
+  ],
+  "prototype_to_instance_table": [
+    {
+      "prototype_id": "atst_var_wing108",
+      "exterior_archetypes": [
+        "atst_var_wing108_ext_hd",
+        "atst_var_wing108_ext_lod1",
+        "atst_var_wing108_ext_lod2"
+      ],
+      "dimensions_m": "108.31 x 11.88 (8F slab) + 37.13 x 7.66 (1F East wing) x 24.38 H",
+      "foundation_drop_m": 1.5,
+      "instances": [
+        "Building 1 (BIN 5157567, yaw -67.577 deg)"
+      ],
+      "reason_separate": "Unique L/T footprint (IoU=0.68 vs B2-B6) due to attached 1-story Senior/Day Care wing."
+    },
+    {
+      "prototype_id": "atst_var_slab108",
+      "exterior_archetypes": [
+        "atst_var_slab108_ext_hd",
+        "atst_var_slab108_ext_lod1",
+        "atst_var_slab108_ext_lod2"
+      ],
+      "dimensions_m": "108.24 x 11.97 x 24.03 H (8F), offset stair cores (-23.7, +25.6)",
+      "foundation_drop_m": 2.15,
+      "instances": [
+        "Building 2 (BIN 5108859, yaw -67.618 deg) [210 Broad Mgmt MLO]",
+        "Building 3 (BIN 5108861, yaw +22.445 deg) [Pilot Adopted MLO]"
+      ],
+      "reason_shared_and_isolated": "Local footprint IoU = 0.996 (max Hausdorff 0.13m); exterior shell instanced 2x, MLO archetypes separated (`atst_b02_mlo` vs `atst_b03_mlo`) to prevent door/lighting/room leakage."
+    },
+    {
+      "prototype_id": "atst_var_slab107",
+      "exterior_archetypes": [
+        "atst_var_slab107_ext_hd",
+        "atst_var_slab107_ext_lod1",
+        "atst_var_slab107_ext_lod2"
+      ],
+      "dimensions_m": "107.32 x 11.98 x 24.07 H (8F), symmetric stair cores (-22.5, +22.7)",
+      "foundation_drop_m": 2.25,
+      "instances": [
+        "Building 4 (BIN 5108862, yaw -67.556 deg, 2.47% slope)",
+        "Building 5 (BIN 5108863, yaw -67.527 deg)"
+      ],
+      "reason_shared_and_isolated": "1.0m shorter than B2/B3 with symmetric 45.2m core spacing; B4 & B5 local IoU = 0.996 (0.18m Hausdorff); -2.25m plinth covers B4 2.47% downhill grade."
+    },
+    {
+      "prototype_id": "atst_var_slab107w",
+      "exterior_archetypes": [
+        "atst_var_slab107w_ext_hd",
+        "atst_var_slab107w_ext_lod1",
+        "atst_var_slab107w_ext_lod2"
+      ],
+      "dimensions_m": "107.57 x 12.41 x 24.06 H (8F), wider 12.41m depth",
+      "foundation_drop_m": 1.6,
+      "instances": [
+        "Building 6 (BIN 5113114, yaw +22.343 deg)"
+      ],
+      "reason_separate": "+0.43m deeper surveyed footprint (IoU=0.956-0.963 vs B2-B5); preserved as dedicated variant without stretching."
+    }
+  ],
+  "pairwise_local_iou_matrix": {
+    "5157567": {
+      "5157567": 1.0,
+      "5108859": 0.6824,
+      "5108861": 0.6832,
+      "5108862": 0.6788,
+      "5108863": 0.6784,
+      "5113114": 0.6922
+    },
+    "5108859": {
+      "5157567": 0.6824,
+      "5108859": 1.0,
+      "5108861": 0.9962,
+      "5108862": 0.9857,
+      "5108863": 0.9883,
+      "5113114": 0.9559
+    },
+    "5108861": {
+      "5157567": 0.6832,
+      "5108859": 0.9962,
+      "5108861": 1.0,
+      "5108862": 0.9886,
+      "5108863": 0.9883,
+      "5113114": 0.9593
+    },
+    "5108862": {
+      "5157567": 0.6788,
+      "5108859": 0.9857,
+      "5108861": 0.9886,
+      "5108862": 1.0,
+      "5108863": 0.9963,
+      "5113114": 0.9634
+    },
+    "5108863": {
+      "5157567": 0.6784,
+      "5108859": 0.9883,
+      "5108861": 0.9883,
+      "5108862": 0.9963,
+      "5108863": 1.0,
+      "5113114": 0.9618
+    },
+    "5113114": {
+      "5157567": 0.6922,
+      "5108859": 0.9559,
+      "5108861": 0.9593,
+      "5108862": 0.9634,
+      "5108863": 0.9618,
+      "5113114": 1.0
+    }
+  },
+  "v32_reversible_exclusion_records": [
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 8,
+      "guid": 3235653927,
+      "v32_archetype": "si_v3_ref_kt1_11_apt_02",
+      "v32_xyz": [
+        6046.602,
+        5487.278,
+        21.837
+      ],
+      "matched_bin": "5157567",
+      "match_distance_m": 0.003,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 11,
+      "guid": 1749659323,
+      "v32_archetype": "si_v3_ref_ss1_13_build01",
+      "v32_xyz": [
+        6084.21,
+        5324.957,
+        24.815
+      ],
+      "matched_bin": "5108862",
+      "match_distance_m": 0.0,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 24,
+      "guid": 1174253505,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6030.756,
+        5479.397,
+        21.378
+      ],
+      "matched_bin": "5108860",
+      "match_distance_m": 0.027,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_014_bldgs.ymap",
+      "entity_index": 1389,
+      "guid": 3531795702,
+      "v32_archetype": "si_v3_ref_cs1_05_garage_02",
+      "v32_xyz": [
+        6062.44,
+        5502.279,
+        10.942
+      ],
+      "matched_bin": "5154312",
+      "match_distance_m": 0.001,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t014_015_bldgs.ymap",
+      "entity_index": 1,
+      "guid": 2002473040,
+      "v32_archetype": "si_v3_ref_kt1_11_apt_02",
+      "v32_xyz": [
+        6077.303,
+        5528.16,
+        20.421
+      ],
+      "matched_bin": "5154565",
+      "match_distance_m": 0.004,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t015_014_bldgs.ymap",
+      "entity_index": 26,
+      "guid": 3458465568,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6187.639,
+        5314.435,
+        23.323
+      ],
+      "matched_bin": "5113114",
+      "match_distance_m": 0.045,
+      "action": "disable_on_integration_acceptance"
+    },
+    {
+      "v32_resource": "si_clean_north_shore",
+      "v32_ymap": "si_v3_t015_015_bldgs.ymap",
+      "entity_index": 13,
+      "guid": 2230490178,
+      "v32_archetype": "si_v3_ref_hw1_06_build04cm",
+      "v32_xyz": [
+        6125.888,
+        5520.2,
+        19.927
+      ],
+      "matched_bin": "5108859",
+      "match_distance_m": 0.051,
+      "action": "disable_on_integration_acceptance"
+    }
+  ]
+}

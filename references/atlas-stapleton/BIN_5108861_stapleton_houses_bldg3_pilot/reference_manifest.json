@@ -8,7 +8,7 @@
     40.6223925,
     -74.0818287
   ],
-  "generated_utc": "2026-12-13T17:09:46Z",
+  "generated_utc": "2026-12-13T17:19:53Z",
   "policy": {
     "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.622392,-74.081829&zoom=19&basemap=satellite",
     "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.622392,-74.081829",
@@ -21,8 +21,8 @@
     "crs": "EPSG:32118",
     "half_extent_m": 75.0,
     "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
-    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19_clean.png",
-    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19.png",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19.png",
     "sha256_overlay": "04fc96bb1f02bcd078eec925ff8235b7327b914806c46fda237817cc773c3f8b",
     "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
   },
