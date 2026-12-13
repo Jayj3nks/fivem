@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TextureDictionary>
+  <Item>
+    <Name>atrm_brick_nrm</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_brick_nrm.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_brick_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_brick_spec.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_rt_brick_buff_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_rt_brick_buff_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_rt_brick_brown_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_rt_brick_brown_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_rt_brick_base_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_rt_brick_base_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_cl_brick_brown_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_cl_brick_brown_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_brick_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_brick_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_concrete_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_concrete_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_concrete_nrm</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_concrete_nrm.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_concrete_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_concrete_spec.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_plaster_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_plaster_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_plaster_nrm</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_plaster_nrm.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_cl_screen_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_cl_screen_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_win_paired_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_win_paired_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_win_single_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_win_single_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_win_base_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_win_base_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_door_vestibule_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_door_vestibule_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_roof_rt_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_roof_rt_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_roof_cl_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_roof_cl_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_coping_metal_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_coping_metal_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_fire_escape_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_fire_escape_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_tile_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_tile_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_wood_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_wood_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_elev_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_elev_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_furn_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_furn_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_int_ceiling_diff</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_int_ceiling_diff.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_flat_nrm</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_flat_nrm.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_flat_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_flat_spec.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_metal_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_metal_spec.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_glass_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_glass_spec.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atrm_tile_spec</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atrm_tile_spec.dds</FileName>
+  </Item>
+</TextureDictionary>

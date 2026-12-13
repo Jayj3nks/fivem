@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-richmond",
+  "nyc_bin": "5001761",
+  "commissioned_target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+  "building_name": "Cassidy Lafayette Houses \u2014 Building 4",
+  "address": "105 CASSIDY PLACE",
+  "wgs84_latlon": [
+    40.6425648,
+    -74.0956502
+  ],
+  "generated_utc": "2026-12-13T18:31:46Z",
+  "policy": {
+    "google_maps_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.642565,-74.095650&zoom=19&basemap=satellite",
+    "google_street_view_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.642565,-74.095650",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection; zero ripping, scraping, or feeding restricted imagery to modeling tools."
+  },
+  "nys_ortho_aerial_2024": {
+    "status": "ok_cached_local",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 65.0,
+    "author": "NYS Office of Information Technology Services (ITS Geospatial Services)",
+    "license": "Public Domain (NYS ITS Orthoimagery Program)",
+    "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=291844.13,52785.77,291974.13,52915.77&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image",
+    "clean_image": "references\\atlas-richmond\\BIN_5001761_cl_b04_bin5001761\\current\\aerial_ortho\\BIN_5001761_nys_ortho_2024_clean.png",
+    "overlay_image": "references\\atlas-richmond\\BIN_5001761_cl_b04_bin5001761\\current\\aerial_ortho\\BIN_5001761_nys_ortho_2024.png",
+    "sha256_overlay": "c6334d4a2305c3337598bc7435acb84e60c77f3538cfa75432842837d3041bd3"
+  },
+  "researched_public_sources": [
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "source_name": "NYC OTI Building Footprints (5zhs-2jue / jh45-qr5r)",
+      "url": "https://data.cityofnewyork.us/d/jh45-qr5r?bin=5001761",
+      "author": "NYC Office of Technology and Innovation (OTI)",
+      "date": "2026-12-06",
+      "license": "NYC Open Data Public Domain",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "source_name": "NYC DCP PLUTO (64uk-42ks)",
+      "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=5000710001",
+      "author": "NYC Department of City Planning",
+      "date": "2026-11-23",
+      "license": "NYC Open Data Public Access",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "source_name": "NYC OTI 3-D Building Model LoD2 (DA16)",
+      "url": "https://maps.nyc.gov/download/3dmodel/",
+      "author": "NYC OTI",
+      "date": "2014 aerial photogrammetric survey",
+      "license": "NYC Open Data Public Domain",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "source_name": "NYCHA Development Data Book (evjd-dqpz)",
+      "url": "https://data.cityofnewyork.us/resource/evjd-dqpz.json",
+      "author": "New York City Housing Authority (NYCHA)",
+      "date": "2025-08-18",
+      "license": "NYC Open Data Public Access",
+      "confidence": "high_verified"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "source_name": "NYCHA Cassidy-Lafayette Site Map PDF & Turnkey Elderly Record",
+      "url": "https://www.nyc.gov/site/nycha/about/developments/staten-island.page",
+      "author": "NYCHA (Federal Turnkey Elderly Program, 1971)",
+      "date": "2021-08 (map) / 1971-09-30 (completion)",
+      "license": "NYC.gov Public Information",
+      "confidence": "high_verified"
+    }
+  ],
+  "archive_references_readonly_links": [
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "filename": "01.jpg",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\03 Cassidy Lafayette Houses\\01.jpg",
+      "sha256": "a2e95675f35500be5f3846939cf6c8c15166fc501e28bddc9513fcd0fbb26ca1",
+      "bytes": 146057,
+      "url": "https://www.usdoh.org/gallery/2655_ny_145_cassidy-lafayette_gkm.jpg",
+      "author": "Third-party photographer / web archive lead (see Photo sources.csv)",
+      "date": "undated_web_lead",
+      "license": "External web lead \u2014 visual reference ONLY; never redistribute raw bytes",
+      "direct_building_match": false,
+      "confidence": "development_context_only"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "filename": "02.jpg",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\03 Cassidy Lafayette Houses\\02.jpg",
+      "sha256": "28cbab5cb569393dfbe606b4cdaefb08c1c17d566ba8569af928d4b7d4513f5a",
+      "bytes": 202622,
+      "url": "https://www.usdoh.org/gallery/2655_ny_145_cassidy-lafayette_hmo.jpg",
+      "author": "Third-party photographer / web archive lead (see Photo sources.csv)",
+      "date": "undated_web_lead",
+      "license": "External web lead \u2014 visual reference ONLY; never redistribute raw bytes",
+      "direct_building_match": false,
+      "confidence": "development_context_only"
+    },
+    {
+      "target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "filename": "cassidy-lafayette.pdf",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\03 Cassidy Lafayette Houses\\cassidy-lafayette.pdf",
+      "sha256": "8d546ca9b83022a508f8d7d15552cc1fcba84abae36fecc0fe829a419734a54a",
+      "bytes": 548388,
+      "url": "https://www.nyc.gov/site/nycha/about/developments/staten-island.page",
+      "author": "NYCHA Performance Tracking & Analytics Dept (Aug 2021)",
+      "date": "2021-08",
+      "license": "NYC.gov Public Agency Reference Map (informational/reference use)",
+      "direct_building_match": true,
+      "confidence": "high"
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYS ITS 2024 6-inch Public Domain Aerial Ortho + NYC 3D LoD2 DA16)",
+    "oblique_aerial": "MISSING",
+    "street_context": "PARTIAL_DEVELOPMENT_LEADS (development photos available; building-specific street angle MISSING \u2014 consult Google Street View URL)",
+    "architectural_details": "MISSING",
+    "materials": "INFERRED_FROM_DEVELOPMENT_MATCH (verified same-development brick & fenestration system)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYS ITS 2024 Aerial Ortho + NYC OTI Footprints)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}

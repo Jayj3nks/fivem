@@ -1,0 +1,714 @@
+{
+  "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\resources\\[atlas]\\atlas_richmond",
+  "total_checks": 17,
+  "passed_checks": 17,
+  "all_17_passed": true,
+  "checks": {
+    "01_duplicate_placements": {
+      "passed": true,
+      "detail": "9 unique BINs & 39 unique GUIDs across 4 YMAPs"
+    },
+    "02_overlapping_buildings": {
+      "passed": true,
+      "detail": "0 overlap(s)"
+    },
+    "03_floating_buildings": {
+      "passed": true,
+      "detail": "All 9 downhill plinths <= min_corner_z - 1.0 m"
+    },
+    "04_buried_buildings": {
+      "passed": true,
+      "detail": "All roofs cleanly above max corner DEM (+3.0m+)"
+    },
+    "05_roadbed_intersections": {
+      "passed": true,
+      "detail": "Roadbed overlaps: []"
+    },
+    "06_blocked_sidewalks": {
+      "passed": true,
+      "detail": "Sidewalk overlaps: []"
+    },
+    "07_misaligned_entrances": {
+      "passed": true,
+      "detail": "All exterior doorways raycast clear in _ext_col and _mlo_col"
+    },
+    "08_missing_collision": {
+      "passed": true,
+      "detail": "RSC7=True (68 files), col_reg=True, int_floors=True, roof_col=True"
+    },
+    "09_incorrect_rotations": {
+      "passed": true,
+      "detail": "All entity quaternions <0.05 deg"
+    },
+    "10_incorrect_scale": {
+      "passed": true,
+      "detail": "All entities 1.000:1.000 metric"
+    },
+    "11_missing_textures": {
+      "passed": true,
+      "detail": "1 shared YTD (31 tex), 0 missing across 39 YDRs"
+    },
+    "12_duplicate_or_unprefixed_assets": {
+      "passed": true,
+      "detail": "48 unique archetypes, 100% `atrm_` prefixed"
+    },
+    "13_broken_lod_relationships": {
+      "passed": true,
+      "detail": "All SLOD1->LOD->HD chains valid"
+    },
+    "14_missing_resource_dependencies": {
+      "passed": true,
+      "detail": "fxmanifest.lua registers both independent YTYPs & _manifest.ymf exists"
+    },
+    "15_invalid_room_or_portal_refs": {
+      "passed": true,
+      "detail": "All 9 MLO archetypes have hardened entity 0 on all rooms and valid portals"
+    },
+    "16_invalid_streaming_extents": {
+      "passed": true,
+      "detail": "All 4 YMAPs streaming extents strictly enclose entity extents"
+    },
+    "17_worktree_boundary_crossing": {
+      "passed": true,
+      "detail": "All 9 BINs + 2 ancillary structures strictly inside `atlas-richmond` partition"
+    }
+  },
+  "per_building_qa": [
+    {
+      "nyc_bin": "5113004",
+      "stem": "atrm_rt_b01_bin5113004",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5108497",
+      "stem": "atrm_rt_b02_bin5108497",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5108498",
+      "stem": "atrm_rt_b03_bin5108498",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 3,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5108499",
+      "stem": "atrm_rt_b04_bin5108499",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        },
+        {
+          "label": "71 Jersey Community Center Courtyard Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_community_hall",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_community_office",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5113003",
+      "stem": "atrm_rt_b05_bin5113003",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        },
+        {
+          "label": "121 Jersey St Lower Walkout Courtyard Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": -3.9,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 3,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_mgmt_lobby_121",
+          "floor_z": -3.9,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_maint_office_111",
+          "floor_z": -3.9,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5108496",
+      "stem": "atrm_rt_b06_bin5108496",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Main Street Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 3,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5001763",
+      "stem": "atrm_cl_b01_bin5001763",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Courtyard Senior Lobby Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_senior_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 2,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5001762",
+      "stem": "atrm_cl_b02_b03_bin5001762",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "125 Cassidy Pl Senior Center Main Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        },
+        {
+          "label": "135 Cassidy Pl West Wing Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        },
+        {
+          "label": "115 Cassidy Pl East Wing Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_senior_center_125",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_west_lobby_135",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_west_stairs_135",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_west_corridor_135",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_west_apt_135",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_east_lobby_115",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_east_stairs_115",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_east_corridor_115",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_east_apt_115",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 1,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    },
+    {
+      "nyc_bin": "5001761",
+      "stem": "atrm_cl_b04_bin5001761",
+      "downhill_foundation_ok": true,
+      "all_doors_walkable": true,
+      "door_checks": [
+        {
+          "label": "Courtyard Senior Lobby Entry",
+          "ext_blocking_hits": 0,
+          "int_blocking_hits": 0,
+          "clear": true
+        }
+      ],
+      "all_room_floors_solid": true,
+      "room_floor_checks": [
+        {
+          "room": "rm_senior_lobby_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_corridor_f1",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_stairwell_core",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1a_living",
+          "floor_z": 0.0,
+          "hit_count": 1,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1a_bed",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        },
+        {
+          "room": "rm_senior_apt_1b_studio",
+          "floor_z": 0.0,
+          "hit_count": 2,
+          "solid_floor": true
+        }
+      ],
+      "exterior_roof_collision_hits": 2,
+      "missing_textures": [],
+      "yaw_roundtrip_error_deg": 0.0,
+      "scale_exact": true,
+      "lod_hierarchy_valid": true,
+      "streaming_extents_enclose_entities": true,
+      "fxmanifest_valid": true,
+      "mlo_clearance_valid": true,
+      "overall_pass": true
+    }
+  ],
+  "budget": {
+    "shared_ytd_count": 1,
+    "ymap_count": 4,
+    "ytyp_count": 2,
+    "ydr_count": 39,
+    "ybn_count": 21,
+    "stream_total_mb": 1.838,
+    "max_file_mb": 1.245,
+    "under_16mb_ceiling": true,
+    "under_20_ymap_ceiling": true
+  },
+  "rsc_validated_count": 68
+}

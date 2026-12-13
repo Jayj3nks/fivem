@@ -1,0 +1,718 @@
+{
+  "generated_utc": "2026-12-13T18:31:47Z",
+  "worktree": "atlas-richmond",
+  "foundation_snapshot": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "partition_integrity_valid": true,
+  "csv_records_total": 10,
+  "richmond_terrace_records": 6,
+  "cassidy_lafayette_records": 4,
+  "unique_physical_commissioned_bins": 9,
+  "shared_bin_reconciliation": {
+    "bin": "5001762",
+    "bbl": "5000710011",
+    "csv_rows": [
+      "Building 2 (135 CASSIDY PLACE)",
+      "Building 3 (115 CASSIDY PLACE)"
+    ],
+    "resolution": "Unified single H-shaped multi-wing building including 1-story Senior Center bridge (125 CASSIDY PLACE, NYCHA Bldg 5); 0 duplicate placements."
+  },
+  "ancillary_site_structures": {
+    "5166134": {
+      "development": "Cassidy Lafayette Houses",
+      "dev_slug": "cassidy_lafayette",
+      "slug": "cl_pavilion_bin5166134",
+      "name": "Cassidy-Lafayette Courtyard Octagonal Pavilion",
+      "bbl": "5000710011",
+      "tile_id": "tile_013_017",
+      "roof_type": "octagonal_hip",
+      "notes": "1-story octagonal courtyard pavilion north of 125 Cassidy Pl Senior Center (LoD2 area=140.48m2, z=22.57m); included in Cassidy-Lafayette site layer."
+    },
+    "5146062": {
+      "development": "Richmond Terrace Houses",
+      "dev_slug": "richmond_terrace",
+      "slug": "rt_b07_garage_bin5146062",
+      "name": "Richmond Terrace Building 7 Garage (131GAR Jersey St)",
+      "bbl": "5000510001",
+      "tile_id": "tile_014_017",
+      "roof_type": "flat_garage",
+      "notes": "1-story maintenance garage behind Bldg 5 (`131GAR Jersey St`, LoD2 area=127.16m2, z=22.46m); included in Richmond Terrace site layer."
+    }
+  },
+  "records": [
+    {
+      "csv_record_index": 9,
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b01_bin5001763",
+      "development": "Cassidy Lafayette Houses",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 1",
+      "csv_address": "145 CASSIDY PLACE",
+      "nyc_bin": "5001763",
+      "bbl": "5000710025",
+      "reconciled_physical_asset": "atrm_cl_b01_bin5001763",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_013_017",
+        "epsg32118_centroid_en": [
+          291775.782,
+          52834.504
+        ],
+        "fivem_anchor_xyz": [
+          4775.782,
+          7634.504,
+          18.0
+        ],
+        "orientation_deg_ccw": -84.37,
+        "footprint_area_m2": 1105.81,
+        "perimeter_m": 216.29,
+        "vertex_count": 69,
+        "year_built": 1971,
+        "floor_count": 6,
+        "lod2_roof_z_m": 35.89,
+        "building_height_above_datum_m": 17.89,
+        "dem_centroid_z_m": 17.899,
+        "dem_min_corner_z_m": 17.059,
+        "dem_max_corner_z_m": 18.406,
+        "dem_corner_delta_m": 1.346,
+        "ground_slope_pct": 1.827,
+        "verified_entrance_dem_z_m": 18.098,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.067
+      },
+      "inferred": {
+        "style_family": "cl_serrated",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 2.191,
+        "foundation_bottom_z_m": 15.809,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "CL uniform russet-brown brick w/ raised party-wall fins & screened balconies"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "cl_slab",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 2,
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b02_bin5001762",
+      "development": "Cassidy Lafayette Houses",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 2",
+      "csv_address": "135 CASSIDY PLACE",
+      "nyc_bin": "5001762",
+      "bbl": "5000710011",
+      "reconciled_physical_asset": "atrm_cl_b02_b03_bin5001762",
+      "reconciliation_status": "RECONCILED_SHARED_H_COMPLEX_WEST_AND_BRIDGE",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_013_017",
+        "epsg32118_centroid_en": [
+          291844.761,
+          52822.79
+        ],
+        "fivem_anchor_xyz": [
+          4844.761,
+          7622.79,
+          18.15
+        ],
+        "orientation_deg_ccw": 7.225,
+        "footprint_area_m2": 2489.09,
+        "perimeter_m": 340.74,
+        "vertex_count": 82,
+        "year_built": 1971,
+        "floor_count": 6,
+        "lod2_roof_z_m": 35.8,
+        "building_height_above_datum_m": 17.65,
+        "dem_centroid_z_m": 18.17,
+        "dem_min_corner_z_m": 17.792,
+        "dem_max_corner_z_m": 18.456,
+        "dem_corner_delta_m": 0.664,
+        "ground_slope_pct": 1.059,
+        "verified_entrance_dem_z_m": 18.225,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "cl_h_complex",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 1.608,
+        "foundation_bottom_z_m": 16.542,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "CL uniform russet-brown brick w/ raised party-wall fins & screened balconies"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "cl_h_complex",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 3,
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b03_bin5001762",
+      "development": "Cassidy Lafayette Houses",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 3",
+      "csv_address": "115 CASSIDY PLACE",
+      "nyc_bin": "5001762",
+      "bbl": "5000710011",
+      "reconciled_physical_asset": "atrm_cl_b02_b03_bin5001762",
+      "reconciliation_status": "RECONCILED_SHARED_H_COMPLEX_EAST_WING",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_013_017",
+        "epsg32118_centroid_en": [
+          291844.761,
+          52822.79
+        ],
+        "fivem_anchor_xyz": [
+          4844.761,
+          7622.79,
+          18.15
+        ],
+        "orientation_deg_ccw": 7.225,
+        "footprint_area_m2": 2489.09,
+        "perimeter_m": 340.74,
+        "vertex_count": 82,
+        "year_built": 1971,
+        "floor_count": 6,
+        "lod2_roof_z_m": 35.8,
+        "building_height_above_datum_m": 17.65,
+        "dem_centroid_z_m": 18.17,
+        "dem_min_corner_z_m": 17.792,
+        "dem_max_corner_z_m": 18.456,
+        "dem_corner_delta_m": 0.664,
+        "ground_slope_pct": 1.059,
+        "verified_entrance_dem_z_m": 18.225,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "cl_h_complex",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 1.608,
+        "foundation_bottom_z_m": 16.542,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "CL uniform russet-brown brick w/ raised party-wall fins & screened balconies"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "cl_h_complex",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 12,
+      "commissioned_target_id": "res_cassidy_lafayette_houses_b04_bin5001761",
+      "development": "Cassidy Lafayette Houses",
+      "building_name": "Cassidy Lafayette Houses \u2014 Building 4",
+      "csv_address": "105 CASSIDY PLACE",
+      "nyc_bin": "5001761",
+      "bbl": "5000710001",
+      "reconciled_physical_asset": "atrm_cl_b04_bin5001761",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_013_017",
+        "epsg32118_centroid_en": [
+          291909.124,
+          52850.766
+        ],
+        "fivem_anchor_xyz": [
+          4909.124,
+          7650.766,
+          18.0
+        ],
+        "orientation_deg_ccw": -81.566,
+        "footprint_area_m2": 1207.89,
+        "perimeter_m": 210.66,
+        "vertex_count": 70,
+        "year_built": 1971,
+        "floor_count": 6,
+        "lod2_roof_z_m": 35.7,
+        "building_height_above_datum_m": 17.7,
+        "dem_centroid_z_m": 17.976,
+        "dem_min_corner_z_m": 17.179,
+        "dem_max_corner_z_m": 18.462,
+        "dem_corner_delta_m": 1.283,
+        "ground_slope_pct": 1.687,
+        "verified_entrance_dem_z_m": 18.034,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "cl_serrated",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 2.071,
+        "foundation_bottom_z_m": 15.929,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "CL uniform russet-brown brick w/ raised party-wall fins & screened balconies"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "cl_slab",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 36,
+      "commissioned_target_id": "res_richmond_terrace_houses_b01_bin5113004",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 1",
+      "csv_address": "456 RICHMOND TERRACE",
+      "nyc_bin": "5113004",
+      "bbl": "5000510030",
+      "reconciled_physical_asset": "atrm_rt_b01_bin5113004",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292579.933,
+          53356.688
+        ],
+        "fivem_anchor_xyz": [
+          5579.933,
+          8156.688,
+          9.4
+        ],
+        "orientation_deg_ccw": 50.226,
+        "footprint_area_m2": 839.41,
+        "perimeter_m": 166.31,
+        "vertex_count": 21,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 33.43,
+        "building_height_above_datum_m": 24.03,
+        "dem_centroid_z_m": 9.305,
+        "dem_min_corner_z_m": 8.629,
+        "dem_max_corner_z_m": 11.248,
+        "dem_corner_delta_m": 2.619,
+        "ground_slope_pct": 3.902,
+        "verified_entrance_dem_z_m": 9.23,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 2.021,
+        "foundation_bottom_z_m": 7.379,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_standard",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 37,
+      "commissioned_target_id": "res_richmond_terrace_houses_b02_bin5108497",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 2",
+      "csv_address": "476 RICHMOND TERRACE",
+      "nyc_bin": "5108497",
+      "bbl": "5000510030",
+      "reconciled_physical_asset": "atrm_rt_b02_bin5108497",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292530.39,
+          53316.006
+        ],
+        "fivem_anchor_xyz": [
+          5530.39,
+          8116.006,
+          7.55
+        ],
+        "orientation_deg_ccw": 50.226,
+        "footprint_area_m2": 822.63,
+        "perimeter_m": 161.57,
+        "vertex_count": 19,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 30.87,
+        "building_height_above_datum_m": 23.32,
+        "dem_centroid_z_m": 7.557,
+        "dem_min_corner_z_m": 6.453,
+        "dem_max_corner_z_m": 8.682,
+        "dem_corner_delta_m": 2.228,
+        "ground_slope_pct": 3.457,
+        "verified_entrance_dem_z_m": 7.124,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 2.347,
+        "foundation_bottom_z_m": 5.203,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_standard",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 38,
+      "commissioned_target_id": "res_richmond_terrace_houses_b03_bin5108498",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 3",
+      "csv_address": "61 JERSEY STREET",
+      "nyc_bin": "5108498",
+      "bbl": "5000510030",
+      "reconciled_physical_asset": "atrm_rt_b03_bin5108498",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292555.185,
+          53257.222
+        ],
+        "fivem_anchor_xyz": [
+          5555.185,
+          8057.222,
+          9.15
+        ],
+        "orientation_deg_ccw": -54.15,
+        "footprint_area_m2": 839.21,
+        "perimeter_m": 161.34,
+        "vertex_count": 24,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 31.8,
+        "building_height_above_datum_m": 22.65,
+        "dem_centroid_z_m": 9.641,
+        "dem_min_corner_z_m": 7.354,
+        "dem_max_corner_z_m": 10.708,
+        "dem_corner_delta_m": 3.354,
+        "ground_slope_pct": 5.223,
+        "verified_entrance_dem_z_m": 10.332,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 3.046,
+        "foundation_bottom_z_m": 6.104,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_standard",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 39,
+      "commissioned_target_id": "res_richmond_terrace_houses_b04_bin5108499",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 4",
+      "csv_address": "81 JERSEY STREET",
+      "nyc_bin": "5108499",
+      "bbl": "5000510030",
+      "reconciled_physical_asset": "atrm_rt_b04_bin5108499",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292577.227,
+          53208.234
+        ],
+        "fivem_anchor_xyz": [
+          5577.227,
+          8008.234,
+          10.85
+        ],
+        "orientation_deg_ccw": -59.061,
+        "footprint_area_m2": 1329.75,
+        "perimeter_m": 207.4,
+        "vertex_count": 41,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 34.76,
+        "building_height_above_datum_m": 23.91,
+        "dem_centroid_z_m": 10.42,
+        "dem_min_corner_z_m": 10.174,
+        "dem_max_corner_z_m": 14.82,
+        "dem_corner_delta_m": 4.646,
+        "ground_slope_pct": 6.188,
+        "verified_entrance_dem_z_m": 10.769,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower_community",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 1.926,
+        "foundation_bottom_z_m": 8.924,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_community",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 40,
+      "commissioned_target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 5",
+      "csv_address": "131 JERSEY STREET",
+      "nyc_bin": "5113003",
+      "bbl": "5000510001",
+      "reconciled_physical_asset": "atrm_rt_b05_bin5113003",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292662.849,
+          53078.656
+        ],
+        "fivem_anchor_xyz": [
+          5662.849,
+          7878.656,
+          20.3
+        ],
+        "orientation_deg_ccw": -48.204,
+        "footprint_area_m2": 861.23,
+        "perimeter_m": 167.76,
+        "vertex_count": 33,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 43.33,
+        "building_height_above_datum_m": 23.03,
+        "dem_centroid_z_m": 18.659,
+        "dem_min_corner_z_m": 16.363,
+        "dem_max_corner_z_m": 21.956,
+        "dem_corner_delta_m": 5.593,
+        "ground_slope_pct": 8.283,
+        "verified_entrance_dem_z_m": 22.161,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower_terrace",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 5.187,
+        "foundation_bottom_z_m": 15.113,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_terrace_office",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units)",
+          "Lower Walkout Terrace (Management/Maint)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    },
+    {
+      "csv_record_index": 41,
+      "commissioned_target_id": "res_richmond_terrace_houses_b06_bin5108496",
+      "development": "Richmond Terrace Houses",
+      "building_name": "Richmond Terrace Houses \u2014 Building 6",
+      "csv_address": "151 JERSEY STREET",
+      "nyc_bin": "5108496",
+      "bbl": "5000510001",
+      "reconciled_physical_asset": "atrm_rt_b06_bin5108496",
+      "reconciliation_status": "UNIQUE_SINGLE_BIN",
+      "workflow_status": "OFFLINE_CHECKED",
+      "ownership_boundary_crossings": [],
+      "verified_measured": {
+        "tile_id": "tile_014_017",
+        "epsg32118_centroid_en": [
+          292696.851,
+          53022.324
+        ],
+        "fivem_anchor_xyz": [
+          5696.851,
+          7822.324,
+          23.6
+        ],
+        "orientation_deg_ccw": -48.234,
+        "footprint_area_m2": 863.95,
+        "perimeter_m": 167.23,
+        "vertex_count": 31,
+        "year_built": 1963,
+        "floor_count": 8,
+        "lod2_roof_z_m": 47.87,
+        "building_height_above_datum_m": 24.27,
+        "dem_centroid_z_m": 21.676,
+        "dem_min_corner_z_m": 18.834,
+        "dem_max_corner_z_m": 24.059,
+        "dem_corner_delta_m": 5.225,
+        "ground_slope_pct": 7.771,
+        "verified_entrance_dem_z_m": 24.102,
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      "inferred": {
+        "style_family": "rt_tower",
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "foundation_drop_below_datum_m": 6.016,
+        "foundation_bottom_z_m": 17.584,
+        "downhill_clearance_below_min_corner_m": 1.25,
+        "brick_color_scheme": "RT two-tone (dark red-brown base, pale buff broad facades, warm medium brown end walls & corner returns)"
+      },
+      "fictionalized_playable": {
+        "mlo_type": "rt_standard",
+        "playable_floors": [
+          "Floor 1 (lobby/corridor/stairwell/units/community)"
+        ],
+        "shell_floors": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5",
+          "Floor 6",
+          "Floor 7",
+          "Floor 8"
+        ],
+        "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
+      },
+      "runtime_status": "PENDING"
+    }
+  ],
+  "offline_validation_passed": true,
+  "runtime_status": "PENDING"
+}

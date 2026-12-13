@@ -1,0 +1,830 @@
+{
+  "door_count": 55,
+  "doors": [
+    {
+      "name": "atrm_rt_b01_bin5113004_p_ext_to_lobby",
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5586.32,
+        "y": 8172.411,
+        "z": 9.4
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b01_bin5113004_p_corridor_to_stairs",
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5585.626,
+        "y": 8164.778,
+        "z": 9.4
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b01_bin5113004_p_corridor_to_apt1a",
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5571.975,
+        "y": 8145.096,
+        "z": 9.4
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b01_bin5113004_p_apt1a_living_to_bed",
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5578.655,
+        "y": 8150.049,
+        "z": 9.4
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b01_bin5113004_p_corridor_to_apt1b",
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5588.609,
+        "y": 8165.079,
+        "z": 9.4
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b02_bin5108497_p_ext_to_lobby",
+      "nyc_bin": "5108497",
+      "address": "476 RICHMOND TERRACE",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5536.796,
+        "y": 8131.752,
+        "z": 7.55
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b02_bin5108497_p_corridor_to_stairs",
+      "nyc_bin": "5108497",
+      "address": "476 RICHMOND TERRACE",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5536.083,
+        "y": 8124.096,
+        "z": 7.55
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b02_bin5108497_p_corridor_to_apt1a",
+      "nyc_bin": "5108497",
+      "address": "476 RICHMOND TERRACE",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5522.432,
+        "y": 8104.414,
+        "z": 7.55
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b02_bin5108497_p_apt1a_living_to_bed",
+      "nyc_bin": "5108497",
+      "address": "476 RICHMOND TERRACE",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5529.112,
+        "y": 8109.367,
+        "z": 7.55
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b02_bin5108497_p_corridor_to_apt1b",
+      "nyc_bin": "5108497",
+      "address": "476 RICHMOND TERRACE",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5539.066,
+        "y": 8124.397,
+        "z": 7.55
+      },
+      "heading": 50.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b03_bin5108498_p_ext_to_lobby",
+      "nyc_bin": "5108498",
+      "address": "61 JERSEY STREET",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5554.97,
+        "y": 8048.726,
+        "z": 9.15
+      },
+      "heading": -54.15,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b03_bin5108498_p_corridor_to_stairs",
+      "nyc_bin": "5108498",
+      "address": "61 JERSEY STREET",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5554.9,
+        "y": 8056.251,
+        "z": 9.15
+      },
+      "heading": -54.15,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b03_bin5108498_p_corridor_to_apt1a",
+      "nyc_bin": "5108498",
+      "address": "61 JERSEY STREET",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5548.039,
+        "y": 8069.331,
+        "z": 9.15
+      },
+      "heading": -54.15,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b03_bin5108498_p_apt1a_living_to_bed",
+      "nyc_bin": "5108498",
+      "address": "61 JERSEY STREET",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5554.364,
+        "y": 8063.933,
+        "z": 9.15
+      },
+      "heading": -54.15,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b03_bin5108498_p_corridor_to_apt1b",
+      "nyc_bin": "5108498",
+      "address": "61 JERSEY STREET",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5563.267,
+        "y": 8048.257,
+        "z": 9.15
+      },
+      "heading": -54.15,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_ext_to_lobby",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5566.04,
+        "y": 8010.851,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_corridor_to_stairs",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5566.786,
+        "y": 8018.456,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_corridor_to_apt1a",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5568.657,
+        "y": 8019.419,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_apt1a_living_to_bed",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5574.496,
+        "y": 8013.499,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_corridor_to_apt1b",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5582.024,
+        "y": 7997.119,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_tower_to_community",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 6,
+      "room_from": 4,
+      "room_to": 7,
+      "coords": {
+        "x": 5573.57,
+        "y": 8018.867,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_community_hall_to_office",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 7,
+      "room_from": 7,
+      "room_to": 8,
+      "coords": {
+        "x": 5580.873,
+        "y": 8016.739,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b04_bin5108499_p_ext_courtyard_to_community",
+      "nyc_bin": "5108499",
+      "address": "81 JERSEY STREET",
+      "portal_index": 8,
+      "room_from": 0,
+      "room_to": 7,
+      "coords": {
+        "x": 5583.579,
+        "y": 8023.7,
+        "z": 10.85
+      },
+      "heading": -59.06,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_ext_to_lobby",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5656.839,
+        "y": 7877.652,
+        "z": 20.3
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_corridor_to_stairs",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5656.454,
+        "y": 7884.609,
+        "z": 20.3
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_corridor_to_apt1a",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5654.487,
+        "y": 7889.96,
+        "z": 20.3
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_apt1a_living_to_bed",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5661.338,
+        "y": 7885.246,
+        "z": 20.3
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_corridor_to_apt1b",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5671.816,
+        "y": 7870.576,
+        "z": 20.3
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_stairs_to_lower_mgmt",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 6,
+      "room_from": 3,
+      "room_to": 7,
+      "coords": {
+        "x": 5655.454,
+        "y": 7885.727,
+        "z": 16.4
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_mgmt_to_maint",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 7,
+      "room_from": 7,
+      "room_to": 8,
+      "coords": {
+        "x": 5663.333,
+        "y": 7881.664,
+        "z": 16.4
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b05_bin5113003_p_ext_courtyard_to_mgmt_121",
+      "nyc_bin": "5113003",
+      "address": "131 JERSEY STREET",
+      "portal_index": 8,
+      "room_from": 0,
+      "room_to": 7,
+      "coords": {
+        "x": 5661.58,
+        "y": 7888.252,
+        "z": 16.4
+      },
+      "heading": -48.2,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b06_bin5108496_p_ext_to_lobby",
+      "nyc_bin": "5108496",
+      "address": "151 JERSEY STREET",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 5694.915,
+        "y": 7816.76,
+        "z": 23.6
+      },
+      "heading": -48.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b06_bin5108496_p_corridor_to_stairs",
+      "nyc_bin": "5108496",
+      "address": "151 JERSEY STREET",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 5694.07,
+        "y": 7824.238,
+        "z": 23.6
+      },
+      "heading": -48.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b06_bin5108496_p_corridor_to_apt1a",
+      "nyc_bin": "5108496",
+      "address": "151 JERSEY STREET",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 5688.495,
+        "y": 7833.632,
+        "z": 23.6
+      },
+      "heading": -48.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b06_bin5108496_p_apt1a_living_to_bed",
+      "nyc_bin": "5108496",
+      "address": "151 JERSEY STREET",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 5695.343,
+        "y": 7828.914,
+        "z": 23.6
+      },
+      "heading": -48.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_rt_b06_bin5108496_p_corridor_to_apt1b",
+      "nyc_bin": "5108496",
+      "address": "151 JERSEY STREET",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 5705.814,
+        "y": 7814.239,
+        "z": 23.6
+      },
+      "heading": -48.23,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b01_bin5001763_p_ext_to_senior_lobby",
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 4781.211,
+        "y": 7639.059,
+        "z": 18.0
+      },
+      "heading": -84.37,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b01_bin5001763_p_corridor_to_stairs",
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 4776.503,
+        "y": 7631.782,
+        "z": 18.0
+      },
+      "heading": -84.37,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b01_bin5001763_p_corridor_to_apt1a",
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 4772.519,
+        "y": 7649.255,
+        "z": 18.0
+      },
+      "heading": -84.37,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b01_bin5001763_p_apt1a_living_to_bed",
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 4771.355,
+        "y": 7640.016,
+        "z": 18.0
+      },
+      "heading": -84.37,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b01_bin5001763_p_corridor_to_apt1b",
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 4775.364,
+        "y": 7620.395,
+        "z": 18.0
+      },
+      "heading": -84.37,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_ext_to_senior_center_125",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 4847.088,
+        "y": 7604.437,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_ext_to_west_lobby_135",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 1,
+      "room_from": 0,
+      "room_to": 2,
+      "coords": {
+        "x": 4815.551,
+        "y": 7622.615,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_ext_to_east_lobby_115",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 2,
+      "room_from": 0,
+      "room_to": 6,
+      "coords": {
+        "x": 4873.216,
+        "y": 7628.917,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_senior_to_west_lobby",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 3,
+      "room_from": 1,
+      "room_to": 2,
+      "coords": {
+        "x": 4828.359,
+        "y": 7622.727,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_senior_to_east_lobby",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 4,
+      "room_from": 1,
+      "room_to": 6,
+      "coords": {
+        "x": 4860.66,
+        "y": 7626.822,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_west_lobby_to_stairs",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 4825.147,
+        "y": 7626.432,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_west_corr_to_apt",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 7,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 4818.662,
+        "y": 7635.609,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_east_lobby_to_stairs",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 8,
+      "room_from": 6,
+      "room_to": 7,
+      "coords": {
+        "x": 4862.845,
+        "y": 7631.211,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b02_b03_bin5001762_p_east_corr_to_apt",
+      "nyc_bin": "5001762",
+      "address": "135 & 115 CASSIDY PLACE (H-Complex w/ 125 Senior Center)",
+      "portal_index": 10,
+      "room_from": 8,
+      "room_to": 9,
+      "coords": {
+        "x": 4866.836,
+        "y": 7641.717,
+        "z": 18.15
+      },
+      "heading": 7.22,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b04_bin5001761_p_ext_to_senior_lobby",
+      "nyc_bin": "5001761",
+      "address": "105 CASSIDY PLACE",
+      "portal_index": 0,
+      "room_from": 0,
+      "room_to": 1,
+      "coords": {
+        "x": 4903.323,
+        "y": 7650.007,
+        "z": 18.0
+      },
+      "heading": -81.57,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b04_bin5001761_p_corridor_to_stairs",
+      "nyc_bin": "5001761",
+      "address": "105 CASSIDY PLACE",
+      "portal_index": 2,
+      "room_from": 2,
+      "room_to": 3,
+      "coords": {
+        "x": 4909.659,
+        "y": 7644.092,
+        "z": 18.0
+      },
+      "heading": -81.57,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b04_bin5001761_p_corridor_to_apt1a",
+      "nyc_bin": "5001761",
+      "address": "105 CASSIDY PLACE",
+      "portal_index": 3,
+      "room_from": 2,
+      "room_to": 4,
+      "coords": {
+        "x": 4908.704,
+        "y": 7665.868,
+        "z": 18.0
+      },
+      "heading": -81.57,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b04_bin5001761_p_apt1a_living_to_bed",
+      "nyc_bin": "5001761",
+      "address": "105 CASSIDY PLACE",
+      "portal_index": 4,
+      "room_from": 4,
+      "room_to": 5,
+      "coords": {
+        "x": 4912.079,
+        "y": 7657.189,
+        "z": 18.0
+      },
+      "heading": -81.57,
+      "model": "prop_door_nycha_ref"
+    },
+    {
+      "name": "atrm_cl_b04_bin5001761_p_corridor_to_apt1b",
+      "nyc_bin": "5001761",
+      "address": "105 CASSIDY PLACE",
+      "portal_index": 5,
+      "room_from": 2,
+      "room_to": 6,
+      "coords": {
+        "x": 4912.958,
+        "y": 7637.181,
+        "z": 18.0
+      },
+      "heading": -81.57,
+      "model": "prop_door_nycha_ref"
+    }
+  ]
+}
