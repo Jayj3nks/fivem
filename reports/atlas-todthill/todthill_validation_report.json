@@ -1,0 +1,155 @@
+{
+  "worktree": "atlas-todthill",
+  "branch": "atlas-todthill",
+  "buildings": [
+    {
+      "building_num": 6,
+      "nyc_bin": "5108961",
+      "slug": "b06_bin5108961",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b06_bin5108961",
+        "nyc_bin": "5108961",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "failed_checks": 1,
+        "all_passed": false,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=73.52m (below min downhill corner 75.32m by 1.80m)",
+            "metrics": {
+              "foundation_bottom_z": 73.523,
+              "min_corner_z": 75.324
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=77.45m vs max corner 77.98m; roof Z=94.31m",
+            "metrics": {
+              "ground_floor_z": 77.449,
+              "max_corner_z": 77.983,
+              "roof_top_z": 94.311
+            }
+          },
+          "05_road_intersections": {
+            "passed": false,
+            "detail": "Max roadbed intersection = 3.791 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 3.791
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b06_bin5108961\\b06_bin5108961_rage_mlo_plot.png",
+            "stderr": "atth_b06_bin5108961_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 5 labels hidden to avoid overlap"
+          }
+        }
+      }
+    }
+  ],
+  "consolidated": null
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-todthill",
+  "nyc_bin": "5108964",
+  "building_name": "Todt Hill Houses \u2014 Building 3",
+  "address": "275 WESTWOOD AVENUE / 289 WESTWOOD AVENUE",
+  "wgs84_latlon": [
+    40.6067581,
+    -74.1203383
+  ],
+  "generated_utc": "2026-12-13T18:13:59Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.606758,-74.120338&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.606758,-74.120338",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\references\\atlas-todthill\\BIN_5108964_todt_hill_houses_b03\\current\\aerial_ortho\\BIN_5108964_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\references\\atlas-todthill\\BIN_5108964_todt_hill_houses_b03\\current\\aerial_ortho\\BIN_5108964_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "95e2b145deb999f3a3214b2ec03969681a1ed65a2cebb0fb30adbede72928a20",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=289740.34,48802.12,289890.34,48952.12&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\01.jpg",
+      "sha256": "01c5b32537c5b091c031bae164910a5dfa63d8c1a923817fa918de08076e023d",
+      "bytes": 203912,
+      "source_url": "https://www.usdoh.org/gallery/3579_ny_815_todt-hill-houses_avk.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5108964"
+      ],
+      "matches_this_building": true,
+      "verified_caption": "Building 3 (289 Westwood Ave / 815 Manor Rd corner): shows 6 brick stories, grey concrete exposed basement plinth with barred basement windows, concrete entry ramp/walkway to recessed doorway, 4-bay end gable (std/narrow/narrow/std), 3-bay wing face, black fence.",
+      "date_verified": "2010s USDOH archive photo (verified lead URL)",
+      "verified_viewpoints": [
+        "elevation_left",
+        "elevation_front",
+        "street_context",
+        "materials"
+      ]
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\02.jpg",
+      "sha256": "5f98ed75dd6efb9a597fe2ab05b67f591b18e214e602e26bc4556212fe88cfb6",
+      "bytes": 219983,
+      "source_url": "https://www.nyc.gov/assets/nycha/images/content/hero/NYCHA_hero_one.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)",
+      "verified_depicts_bins": [
+        "5108964"
+      ],
+      "matches_this_building": true,
+      "verified_caption": "Building 3 NW courtyard (Todt Hill Houses NYCHA Management Office 815 Manor Rd): shows recessed blue canopy door, vertical paired stairhall windows, ADA concrete ramp + black handrails, exposed grey concrete basement plinth with barred windows, rooftop brick bulkhead.",
+      "date_verified": "NYC.gov official NYCHA hero asset",
+      "verified_viewpoints": [
+        "elevation_front",
+        "architectural_details",
+        "street_context",
+        "materials"
+      ]
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\03.jpg",
+      "sha256": "3ef709e7df1a662f27fb34af896dec21bb4a33b4ad59d138ad11f2027b5262b6",
+      "bytes": 471148,
+      "source_url": "https://urbanomnibus.net/wp-content/uploads/sites/2/2014/05/TodtHill-12_resize.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5110030",
+        "5108961"
+      ],
+      "matches_this_building": false,
+      "verified_caption": "Toad Hall Playground looking south toward Buildings 1 & 6: shows 6-story brick massing, twin rooftop stair/elevator bulkheads + chimney, mature canopy trees, curved concrete benches, iron picket perimeter fence.",
+      "date_verified": "May 2014 (Urban Omnibus photographic essay)",
+      "verified_viewpoints": [
+        "elevation_rear",
+        "street_context",
+        "neighboring_buildings"
+      ]
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\04.jpg",
+      "sha256": "17e1de12c19239081c9d2a39eb830114838330c1a186672c60ba7b811b46a248",
+      "bytes": 450258,
+      "source_url": "https://urbanomnibus.net/wp-content/uploads/sites/2/2014/05/TodtHill-13_resize.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5108961",
+        "5110030"
+      ],
+      "matches_this_building": false,
+      "verified_caption": "Elevated oblique view of typical Todt Hill building: shows concrete sidewalk, curved asphalt path, exposed grey concrete basement plinth with basement windows on downhill lawn, recessed blue doorway in re-entrant corner with vertical stairhall windows above.",
+      "date_verified": "May 2014 (Urban Omnibus photographic essay)",
+      "verified_viewpoints": [
+        "oblique_aerial",
+        "elevation_front",
+        "elevation_left",
+        "architectural_details",
+        "materials"
+      ]
+    },
+    {
+      "filename": "05.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\05.jpg",
+      "sha256": "4b089a37b5002484adbdf3ce589f5ae61da200e5e666053de3d4f025e0efb05e",
+      "bytes": 474952,
+      "source_url": "https://urbanomnibus.net/wp-content/uploads/sites/2/2014/05/TodtHill-05_resize.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5108961",
+        "5108960"
+      ],
+      "matches_this_building": false,
+      "verified_caption": "Building 6 SE wing (34 La Guardia Avenue wall plaque) with Building 7 background: shows exposed grey concrete basement base with louvered vents, concrete entry ramp/railing on left, 6 stories of red-brown brick, white double-hung sashes.",
+      "date_verified": "May 2014 (Urban Omnibus photographic essay)",
+      "verified_viewpoints": [
+        "elevation_right",
+        "elevation_rear",
+        "architectural_details",
+        "materials"
+      ]
+    },
+    {
+      "filename": "06.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\06.jpg",
+      "sha256": "f64b0b9324cc9180e4d6f8d9bf613220cf3bb49a0b0ca794ff15f9831d924d23",
+      "bytes": 546603,
+      "source_url": "https://urbanomnibus.net/wp-content/uploads/sites/2/2014/05/TodtHill-14_resize.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5110030",
+        "5108963"
+      ],
+      "matches_this_building": false,
+      "verified_caption": "Curved campus path & grassy embankment between Building 1 (761 Manor Rd plaque, right) and Building 2 (left background): shows wooded hillside grading transition, rooftop bulkhead, light poles.",
+      "date_verified": "May 2014 (Urban Omnibus photographic essay)",
+      "verified_viewpoints": [
+        "street_context",
+        "neighboring_buildings",
+        "elevation_left"
+      ]
+    },
+    {
+      "filename": "todt-hill.pdf",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References\\09 Todt Hill Houses\\todt-hill.pdf",
+      "sha256": "06991ae137563629edf357ae74e61311e06af9f4db1828ac8b2b785238fd9706",
+      "bytes": 557133,
+      "source_url": "NYCHA official development PDF / local archive",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes.",
+      "verified_depicts_bins": [
+        "5110030",
+        "5108963",
+        "5108964",
+        "5108965",
+        "5108962",
+        "5108961",
+        "5108960"
+      ],
+      "matches_this_building": true,
+      "verified_caption": "Official NYCHA Todt Hill Houses Site Map & Building/Stairhall/Facility Directory (August 2021, TDS 042, AMP NY005000520): maps all 7 buildings, 14 stairhalls, residential/non-residential addresses, Management Office, Community Center, Senior Center, and NYC Parks playground.",
+      "date_verified": "August 2021 (NYCHA Performance Tracking & Analytics Dept.)",
+      "verified_viewpoints": [
+        "site_plan",
+        "addresses",
+        "facilities"
+      ]
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "VERIFIED_IN_ARCHIVE_PHOTOS (Building 3 directly depicted)",
+    "elevation_rear": "TYPICAL_MODULAR_ARCHIVE_ONLY (sibling Todt Hill double-cross photos confirm identical brick/plinth/window family; direct B3 angle missing)",
+    "elevation_left": "VERIFIED_IN_ARCHIVE_PHOTOS (Building 3 directly depicted)",
+    "elevation_right": "TYPICAL_MODULAR_ARCHIVE_ONLY (sibling Todt Hill double-cross photos confirm identical brick/plinth/window family; direct B3 angle missing)",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "TYPICAL_MODULAR_ARCHIVE_ONLY (sibling Todt Hill double-cross photos confirm identical brick/plinth/window family; direct B3 angle missing)",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (7 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "VERIFIED_IN_ARCHIVE_PHOTOS (Building 3 directly depicted)",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)",
+    "site_plan_and_facilities": "COVERED (NYCHA todt-hill.pdf Aug 2021 + NYC OTI 5zhs-2jue + NYC 3D LoD2 DA16)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_right",
+    "oblique_aerial"
+  ],
+  "nycha_building_record": {
+    "tds": "042",
+    "amp": "NY005000520",
+    "building_num": 3,
+    "stairhall_west": {
+      "stairhall_id": "006",
+      "address": "289 WESTWOOD AVENUE",
+      "facility": "Development Management Office (815 Manor Rd) & Janitorial Storeroom"
+    },
+    "stairhall_east": {
+      "stairhall_id": "005",
+      "address": "275 WESTWOOD AVENUE",
+      "facility": "Development Maintenance Office (819 Manor Rd) & Main Storeroom"
+    },
+    "completion_date": "1950-06-01"
+  }
+}

@@ -1,0 +1,6393 @@
+[
+  {
+    "building_num": 6,
+    "nyc_bin": "5108961",
+    "bbl": "5007060001",
+    "slug": "b06_bin5108961",
+    "building_name": "Todt Hill Houses \u2014 Building 6",
+    "addresses_res": "34 LA GUARDIA AVENUE / 204 SCHMIDTS LANE",
+    "stairhall_west": {
+      "stairhall_id": "012",
+      "address": "204 SCHMIDTS LANE",
+      "facility": "Staten Island Heating Staff / Elevator Service Division (200 Schmidts Ln)"
+    },
+    "stairhall_east": {
+      "stairhall_id": "011",
+      "address": "34 LA GUARDIA AVENUE",
+      "facility": "Staten Island Skilled Trades Shops (30 La Guardia Ave)"
+    },
+    "common_space_role": "skilled_trades_and_resident_lounge",
+    "common_space_label": "Trades Service Office & Resident Lounge (30 La Guardia / 200 Schmidts)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6080664,
+      -74.1190658
+    ],
+    "epsg32118_centroid_m": [
+      289923.237,
+      49022.258
+    ],
+    "orientation_deg_ccw": -58.34,
+    "fivem_anchor_f1_xyz": [
+      2923.237,
+      3822.258,
+      77.9
+    ],
+    "footprint_area_m2": 951.17,
+    "perimeter_m": 247.9,
+    "avail_width_m": 69.542,
+    "avail_depth_m": 29.294,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 77.449,
+      "min_corner_dem_z_m": 75.324,
+      "min_corner_local_xy": [
+        -34.737,
+        3.655
+      ],
+      "max_corner_dem_z_m": 77.983,
+      "max_corner_local_xy": [
+        9.396,
+        -13.9
+      ],
+      "grade_difference_m": 2.659,
+      "ground_slope_pct": 3.823,
+      "lod2_main_roof_z_m": 94.586,
+      "lod2_max_roof_z_m": 99.562,
+      "level1_floor_datum_z_m": 77.9,
+      "superstructure_height_m": 16.686,
+      "foundation_drop_below_f1_m": 3.926,
+      "foundation_bottom_z_m": 73.974,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 2.576,
+      "uphill_clearance_vs_f1_m": 0.083
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": -1,
+      "y_face_west_door": -4.78,
+      "y_face_east_door": -4.73,
+      "y_face_opposite_spine": 2.83,
+      "bulkheads_local": [
+        {
+          "x_min": 13.525,
+          "x_max": 17.859,
+          "y_min": -4.618,
+          "y_max": -1.032,
+          "z_top_rel": 19.005,
+          "z_top_abs": 96.905,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": 13.507,
+          "x_max": 15.951,
+          "y_min": -1.93,
+          "y_max": 2.214,
+          "z_top_rel": 21.321,
+          "z_top_abs": 99.221,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.559,
+          "x_max": -12.173,
+          "y_min": -4.519,
+          "y_max": -1.35,
+          "z_top_rel": 19.046,
+          "z_top_abs": 96.946,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -14.642,
+          "x_max": -12.185,
+          "y_min": -1.546,
+          "y_max": 1.952,
+          "z_top_rel": 21.662,
+          "z_top_abs": 99.562,
+          "kind": "elevator_tower"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "012",
+        "address": "204 SCHMIDTS LANE",
+        "facility": "Staten Island Heating Staff / Elevator Service Division (200 Schmidts Ln)",
+        "local_door_xy": [
+          -6.8,
+          -4.78
+        ],
+        "threshold_z_m": 77.9,
+        "nearest_planimetric_sidewalk_m": 54.86,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              -4.78
+            ],
+            "fivem_xyz": [
+              2915.599,
+              3825.537,
+              77.859
+            ],
+            "dem_z_m": 77.859,
+            "delta_vs_f1_m": -0.041
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              -6.78
+            ],
+            "fivem_xyz": [
+              2913.897,
+              3824.487,
+              77.986
+            ],
+            "dem_z_m": 77.986,
+            "delta_vs_f1_m": 0.086
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              -8.78
+            ],
+            "fivem_xyz": [
+              2912.194,
+              3823.438,
+              77.978
+            ],
+            "dem_z_m": 77.978,
+            "delta_vs_f1_m": 0.078
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              -10.78
+            ],
+            "fivem_xyz": [
+              2910.492,
+              3822.388,
+              77.942
+            ],
+            "dem_z_m": 77.942,
+            "delta_vs_f1_m": 0.042
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              -13.78
+            ],
+            "fivem_xyz": [
+              2907.939,
+              3820.813,
+              77.918
+            ],
+            "dem_z_m": 77.918,
+            "delta_vs_f1_m": 0.018
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              -16.78
+            ],
+            "fivem_xyz": [
+              2905.385,
+              3819.239,
+              77.9
+            ],
+            "dem_z_m": 77.9,
+            "delta_vs_f1_m": 0.0
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              -20.78
+            ],
+            "fivem_xyz": [
+              2901.98,
+              3817.139,
+              77.762
+            ],
+            "dem_z_m": 77.762,
+            "delta_vs_f1_m": -0.138
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "011",
+        "address": "34 LA GUARDIA AVENUE",
+        "facility": "Staten Island Skilled Trades Shops (30 La Guardia Ave)",
+        "local_door_xy": [
+          6.8,
+          -4.73
+        ],
+        "threshold_z_m": 77.9,
+        "nearest_planimetric_sidewalk_m": 43.97,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              -4.73
+            ],
+            "fivem_xyz": [
+              2922.78,
+              3813.987,
+              77.905
+            ],
+            "dem_z_m": 77.905,
+            "delta_vs_f1_m": 0.005
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              -6.73
+            ],
+            "fivem_xyz": [
+              2921.078,
+              3812.938,
+              78.028
+            ],
+            "dem_z_m": 78.028,
+            "delta_vs_f1_m": 0.128
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              -8.73
+            ],
+            "fivem_xyz": [
+              2919.375,
+              3811.888,
+              78.033
+            ],
+            "dem_z_m": 78.033,
+            "delta_vs_f1_m": 0.133
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              -10.73
+            ],
+            "fivem_xyz": [
+              2917.673,
+              3810.838,
+              78.025
+            ],
+            "dem_z_m": 78.025,
+            "delta_vs_f1_m": 0.125
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              -13.73
+            ],
+            "fivem_xyz": [
+              2915.119,
+              3809.263,
+              78.013
+            ],
+            "dem_z_m": 78.013,
+            "delta_vs_f1_m": 0.113
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              -16.73
+            ],
+            "fivem_xyz": [
+              2912.566,
+              3807.689,
+              78.012
+            ],
+            "dem_z_m": 78.012,
+            "delta_vs_f1_m": 0.112
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              -20.73
+            ],
+            "fivem_xyz": [
+              2909.161,
+              3805.589,
+              77.829
+            ],
+            "dem_z_m": 77.829,
+            "delta_vs_f1_m": -0.071
+          }
+        ]
+      }
+    ],
+    "corner_count": 42,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289913.515,
+          49043.185
+        ],
+        "local_xy": [
+          -22.916,
+          2.709
+        ],
+        "dem_z_m": 75.964,
+        "rel_to_f1_m": -1.936,
+        "plinth_exposure_m": 1.936
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289915.698,
+          49039.68
+        ],
+        "local_xy": [
+          -18.786,
+          2.727
+        ],
+        "dem_z_m": 76.072,
+        "rel_to_f1_m": -1.828,
+        "plinth_exposure_m": 1.828
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289917.808,
+          49040.994
+        ],
+        "local_xy": [
+          -18.797,
+          5.213
+        ],
+        "dem_z_m": 76.054,
+        "rel_to_f1_m": -1.846,
+        "plinth_exposure_m": 1.846
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289926.415,
+          49046.354
+        ],
+        "local_xy": [
+          -18.842,
+          15.353
+        ],
+        "dem_z_m": 75.824,
+        "rel_to_f1_m": -2.076,
+        "plinth_exposure_m": 2.076
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289928.346,
+          49043.253
+        ],
+        "local_xy": [
+          -15.189,
+          15.369
+        ],
+        "dem_z_m": 76.059,
+        "rel_to_f1_m": -1.841,
+        "plinth_exposure_m": 1.841
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289931.432,
+          49038.298
+        ],
+        "local_xy": [
+          -9.352,
+          15.394
+        ],
+        "dem_z_m": 76.823,
+        "rel_to_f1_m": -1.077,
+        "plinth_exposure_m": 1.077
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289928.192,
+          49036.28
+        ],
+        "local_xy": [
+          -9.335,
+          11.577
+        ],
+        "dem_z_m": 76.943,
+        "rel_to_f1_m": -0.957,
+        "plinth_exposure_m": 0.957
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289920.714,
+          49031.624
+        ],
+        "local_xy": [
+          -9.296,
+          2.769
+        ],
+        "dem_z_m": 77.211,
+        "rel_to_f1_m": -0.689,
+        "plinth_exposure_m": 0.689
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289922.032,
+          49029.507
+        ],
+        "local_xy": [
+          -6.802,
+          2.779
+        ],
+        "dem_z_m": 77.268,
+        "rel_to_f1_m": -0.632,
+        "plinth_exposure_m": 0.632
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289930.556,
+          49015.819
+        ],
+        "local_xy": [
+          9.323,
+          2.85
+        ],
+        "dem_z_m": 77.297,
+        "rel_to_f1_m": -0.603,
+        "plinth_exposure_m": 0.603
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289939.85,
+          49021.606
+        ],
+        "local_xy": [
+          9.275,
+          13.799
+        ],
+        "dem_z_m": 77.468,
+        "rel_to_f1_m": -0.432,
+        "plinth_exposure_m": 0.432
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289944.966,
+          49013.39
+        ],
+        "local_xy": [
+          18.953,
+          13.841
+        ],
+        "dem_z_m": 77.586,
+        "rel_to_f1_m": -0.314,
+        "plinth_exposure_m": 0.314
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289935.244,
+          49007.336
+        ],
+        "local_xy": [
+          19.003,
+          2.388
+        ],
+        "dem_z_m": 75.963,
+        "rel_to_f1_m": -1.937,
+        "plinth_exposure_m": 1.937
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289937.417,
+          49003.846
+        ],
+        "local_xy": [
+          23.115,
+          2.406
+        ],
+        "dem_z_m": 76.218,
+        "rel_to_f1_m": -1.682,
+        "plinth_exposure_m": 1.682
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289938.537,
+          49004.542
+        ],
+        "local_xy": [
+          23.11,
+          3.724
+        ],
+        "dem_z_m": 76.347,
+        "rel_to_f1_m": -1.553,
+        "plinth_exposure_m": 1.553
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289944.695,
+          48994.653
+        ],
+        "local_xy": [
+          34.76,
+          3.775
+        ],
+        "dem_z_m": 77.694,
+        "rel_to_f1_m": -0.206,
+        "plinth_exposure_m": 0.206
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289935.937,
+          48989.199
+        ],
+        "local_xy": [
+          34.805,
+          -6.542
+        ],
+        "dem_z_m": 77.967,
+        "rel_to_f1_m": 0.067,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289929.779,
+          48999.089
+        ],
+        "local_xy": [
+          23.155,
+          -6.593
+        ],
+        "dem_z_m": 77.952,
+        "rel_to_f1_m": 0.052,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289930.883,
+          48999.777
+        ],
+        "local_xy": [
+          23.149,
+          -5.291
+        ],
+        "dem_z_m": 77.719,
+        "rel_to_f1_m": -0.181,
+        "plinth_exposure_m": 0.181
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289927.573,
+          49005.093
+        ],
+        "local_xy": [
+          16.886,
+          -5.319
+        ],
+        "dem_z_m": 77.913,
+        "rel_to_f1_m": 0.013,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289920.316,
+          49000.575
+        ],
+        "local_xy": [
+          16.923,
+          -13.867
+        ],
+        "dem_z_m": 77.952,
+        "rel_to_f1_m": 0.052,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289916.337,
+          49006.964
+        ],
+        "local_xy": [
+          9.396,
+          -13.9
+        ],
+        "dem_z_m": 77.983,
+        "rel_to_f1_m": 0.083,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289924.143,
+          49011.825
+        ],
+        "local_xy": [
+          9.356,
+          -4.705
+        ],
+        "dem_z_m": 77.876,
+        "rel_to_f1_m": -0.024,
+        "plinth_exposure_m": 0.024
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289914.329,
+          49027.586
+        ],
+        "local_xy": [
+          -9.211,
+          -4.786
+        ],
+        "dem_z_m": 77.846,
+        "rel_to_f1_m": -0.054,
+        "plinth_exposure_m": 0.054
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289906.62,
+          49022.786
+        ],
+        "local_xy": [
+          -9.171,
+          -13.867
+        ],
+        "dem_z_m": 77.915,
+        "rel_to_f1_m": 0.015,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289902.619,
+          49029.21
+        ],
+        "local_xy": [
+          -16.739,
+          -13.9
+        ],
+        "dem_z_m": 77.846,
+        "rel_to_f1_m": -0.054,
+        "plinth_exposure_m": 0.054
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289906.62,
+          49031.702
+        ],
+        "local_xy": [
+          -16.76,
+          -9.187
+        ],
+        "dem_z_m": 77.887,
+        "rel_to_f1_m": -0.013,
+        "plinth_exposure_m": 0.013
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289908.163,
+          49032.662
+        ],
+        "local_xy": [
+          -16.768,
+          -7.37
+        ],
+        "dem_z_m": 77.828,
+        "rel_to_f1_m": -0.072,
+        "plinth_exposure_m": 0.072
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289910.299,
+          49033.993
+        ],
+        "local_xy": [
+          -16.779,
+          -4.853
+        ],
+        "dem_z_m": 77.509,
+        "rel_to_f1_m": -0.391,
+        "plinth_exposure_m": 0.391
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289910.328,
+          49034.011
+        ],
+        "local_xy": [
+          -16.779,
+          -4.819
+        ],
+        "dem_z_m": 77.503,
+        "rel_to_f1_m": -0.397,
+        "plinth_exposure_m": 0.397
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289908.856,
+          49036.375
+        ],
+        "local_xy": [
+          -19.564,
+          -4.831
+        ],
+        "dem_z_m": 77.41,
+        "rel_to_f1_m": -0.49,
+        "plinth_exposure_m": 0.49
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289908.655,
+          49036.698
+        ],
+        "local_xy": [
+          -19.945,
+          -4.833
+        ],
+        "dem_z_m": 77.395,
+        "rel_to_f1_m": -0.505,
+        "plinth_exposure_m": 0.505
+      },
+      {
+        "idx": 32,
+        "epsg32118": [
+          289907.004,
+          49039.349
+        ],
+        "local_xy": [
+          -23.067,
+          -4.846
+        ],
+        "dem_z_m": 77.318,
+        "rel_to_f1_m": -0.582,
+        "plinth_exposure_m": 0.582
+      },
+      {
+        "idx": 33,
+        "epsg32118": [
+          289905.79,
+          49038.592
+        ],
+        "local_xy": [
+          -23.061,
+          -6.277
+        ],
+        "dem_z_m": 77.587,
+        "rel_to_f1_m": -0.313,
+        "plinth_exposure_m": 0.313
+      },
+      {
+        "idx": 34,
+        "epsg32118": [
+          289904.836,
+          49040.125
+        ],
+        "local_xy": [
+          -24.866,
+          -6.285
+        ],
+        "dem_z_m": 77.397,
+        "rel_to_f1_m": -0.503,
+        "plinth_exposure_m": 0.503
+      },
+      {
+        "idx": 35,
+        "epsg32118": [
+          289902.628,
+          49043.67
+        ],
+        "local_xy": [
+          -29.042,
+          -6.303
+        ],
+        "dem_z_m": 76.972,
+        "rel_to_f1_m": -0.928,
+        "plinth_exposure_m": 0.928
+      },
+      {
+        "idx": 36,
+        "epsg32118": [
+          289899.641,
+          49048.467
+        ],
+        "local_xy": [
+          -34.693,
+          -6.328
+        ],
+        "dem_z_m": 76.298,
+        "rel_to_f1_m": -1.602,
+        "plinth_exposure_m": 1.602
+      },
+      {
+        "idx": 37,
+        "epsg32118": [
+          289903.098,
+          49050.619
+        ],
+        "local_xy": [
+          -34.711,
+          -2.256
+        ],
+        "dem_z_m": 75.842,
+        "rel_to_f1_m": -2.058,
+        "plinth_exposure_m": 2.058
+      },
+      {
+        "idx": 38,
+        "epsg32118": [
+          289908.116,
+          49053.744
+        ],
+        "local_xy": [
+          -34.737,
+          3.655
+        ],
+        "dem_z_m": 75.324,
+        "rel_to_f1_m": -2.576,
+        "plinth_exposure_m": 2.576
+      },
+      {
+        "idx": 39,
+        "epsg32118": [
+          289909.315,
+          49051.818
+        ],
+        "local_xy": [
+          -32.468,
+          3.665
+        ],
+        "dem_z_m": 75.434,
+        "rel_to_f1_m": -2.466,
+        "plinth_exposure_m": 2.466
+      },
+      {
+        "idx": 40,
+        "epsg32118": [
+          289914.264,
+          49043.87
+        ],
+        "local_xy": [
+          -23.105,
+          3.706
+        ],
+        "dem_z_m": 75.926,
+        "rel_to_f1_m": -1.974,
+        "plinth_exposure_m": 1.974
+      },
+      {
+        "idx": 41,
+        "epsg32118": [
+          289913.417,
+          49043.342
+        ],
+        "local_xy": [
+          -23.101,
+          2.708
+        ],
+        "dem_z_m": 75.958,
+        "rel_to_f1_m": -1.942,
+        "plinth_exposure_m": 1.942
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 3,
+    "nyc_bin": "5108964",
+    "bbl": "5007060001",
+    "slug": "b03_bin5108964",
+    "building_name": "Todt Hill Houses \u2014 Building 3",
+    "addresses_res": "275 WESTWOOD AVENUE / 289 WESTWOOD AVENUE",
+    "stairhall_west": {
+      "stairhall_id": "006",
+      "address": "289 WESTWOOD AVENUE",
+      "facility": "Development Management Office (815 Manor Rd) & Janitorial Storeroom"
+    },
+    "stairhall_east": {
+      "stairhall_id": "005",
+      "address": "275 WESTWOOD AVENUE",
+      "facility": "Development Maintenance Office (819 Manor Rd) & Main Storeroom"
+    },
+    "common_space_role": "management_office",
+    "common_space_label": "NYCHA Todt Hill Development Management Office (815 Manor Rd)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6067581,
+      -74.1203383
+    ],
+    "epsg32118_centroid_m": [
+      289815.34,
+      48877.124
+    ],
+    "orientation_deg_ccw": -21.661,
+    "fivem_anchor_f1_xyz": [
+      2815.34,
+      3677.124,
+      78.3
+    ],
+    "footprint_area_m2": 944.4,
+    "perimeter_m": 249.38,
+    "avail_width_m": 69.392,
+    "avail_depth_m": 29.36,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 77.05,
+      "min_corner_dem_z_m": 76.109,
+      "min_corner_local_xy": [
+        -9.271,
+        15.34
+      ],
+      "max_corner_dem_z_m": 78.56,
+      "max_corner_local_xy": [
+        16.803,
+        -14.02
+      ],
+      "grade_difference_m": 2.451,
+      "ground_slope_pct": 3.532,
+      "lod2_main_roof_z_m": 95.083,
+      "lod2_max_roof_z_m": 100.367,
+      "level1_floor_datum_z_m": 78.3,
+      "superstructure_height_m": 16.783,
+      "foundation_drop_below_f1_m": 3.541,
+      "foundation_bottom_z_m": 74.759,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 2.191,
+      "uphill_clearance_vs_f1_m": 0.26
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": 1,
+      "y_face_west_door": 2.68,
+      "y_face_east_door": 2.68,
+      "y_face_opposite_spine": -4.83,
+      "bulkheads_local": [
+        {
+          "x_min": 13.186,
+          "x_max": 17.299,
+          "y_min": -4.674,
+          "y_max": -1.231,
+          "z_top_rel": 19.492,
+          "z_top_abs": 97.792,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": 12.849,
+          "x_max": 15.444,
+          "y_min": -1.231,
+          "y_max": 2.326,
+          "z_top_rel": 21.655,
+          "z_top_abs": 99.955,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.934,
+          "x_max": -12.962,
+          "y_min": -4.529,
+          "y_max": -1.347,
+          "z_top_rel": 19.647,
+          "z_top_abs": 97.947,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -15.495,
+          "x_max": -12.962,
+          "y_min": -1.347,
+          "y_max": 2.306,
+          "z_top_rel": 22.067,
+          "z_top_abs": 100.367,
+          "kind": "elevator_tower"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "006",
+        "address": "289 WESTWOOD AVENUE",
+        "facility": "Development Management Office (815 Manor Rd) & Janitorial Storeroom",
+        "local_door_xy": [
+          -6.8,
+          2.68
+        ],
+        "threshold_z_m": 78.3,
+        "nearest_planimetric_sidewalk_m": 19.74,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              2.68
+            ],
+            "fivem_xyz": [
+              2810.009,
+              3682.125,
+              76.483
+            ],
+            "dem_z_m": 76.483,
+            "delta_vs_f1_m": -1.817
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              4.68
+            ],
+            "fivem_xyz": [
+              2810.748,
+              3683.983,
+              76.394
+            ],
+            "dem_z_m": 76.394,
+            "delta_vs_f1_m": -1.906
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              6.68
+            ],
+            "fivem_xyz": [
+              2811.486,
+              3685.842,
+              76.273
+            ],
+            "dem_z_m": 76.273,
+            "delta_vs_f1_m": -2.027
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              8.68
+            ],
+            "fivem_xyz": [
+              2812.224,
+              3687.701,
+              76.21
+            ],
+            "dem_z_m": 76.21,
+            "delta_vs_f1_m": -2.09
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              11.68
+            ],
+            "fivem_xyz": [
+              2813.331,
+              3690.489,
+              76.154
+            ],
+            "dem_z_m": 76.154,
+            "delta_vs_f1_m": -2.146
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              14.68
+            ],
+            "fivem_xyz": [
+              2814.439,
+              3693.277,
+              76.111
+            ],
+            "dem_z_m": 76.111,
+            "delta_vs_f1_m": -2.189
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              18.68
+            ],
+            "fivem_xyz": [
+              2815.915,
+              3696.995,
+              76.076
+            ],
+            "dem_z_m": 76.076,
+            "delta_vs_f1_m": -2.224
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "005",
+        "address": "275 WESTWOOD AVENUE",
+        "facility": "Development Maintenance Office (819 Manor Rd) & Main Storeroom",
+        "local_door_xy": [
+          6.8,
+          2.68
+        ],
+        "threshold_z_m": 78.3,
+        "nearest_planimetric_sidewalk_m": 11.8,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              2.68
+            ],
+            "fivem_xyz": [
+              2822.649,
+              3677.105,
+              76.477
+            ],
+            "dem_z_m": 76.477,
+            "delta_vs_f1_m": -1.823
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              4.68
+            ],
+            "fivem_xyz": [
+              2823.387,
+              3678.964,
+              76.412
+            ],
+            "dem_z_m": 76.412,
+            "delta_vs_f1_m": -1.888
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              6.68
+            ],
+            "fivem_xyz": [
+              2824.125,
+              3680.822,
+              76.314
+            ],
+            "dem_z_m": 76.314,
+            "delta_vs_f1_m": -1.986
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              8.68
+            ],
+            "fivem_xyz": [
+              2824.864,
+              3682.681,
+              76.26
+            ],
+            "dem_z_m": 76.26,
+            "delta_vs_f1_m": -2.04
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              11.68
+            ],
+            "fivem_xyz": [
+              2825.971,
+              3685.469,
+              76.209
+            ],
+            "dem_z_m": 76.209,
+            "delta_vs_f1_m": -2.091
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              14.68
+            ],
+            "fivem_xyz": [
+              2827.078,
+              3688.257,
+              76.184
+            ],
+            "dem_z_m": 76.184,
+            "delta_vs_f1_m": -2.116
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              18.68
+            ],
+            "fivem_xyz": [
+              2828.555,
+              3691.975,
+              76.465
+            ],
+            "dem_z_m": 76.465,
+            "delta_vs_f1_m": -1.835
+          }
+        ]
+      }
+    ],
+    "corner_count": 50,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289812.386,
+          48894.802
+        ],
+        "local_xy": [
+          -9.271,
+          15.34
+        ],
+        "dem_z_m": 76.109,
+        "rel_to_f1_m": -2.191,
+        "plinth_exposure_m": 2.191
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289811.336,
+          48892.16
+        ],
+        "local_xy": [
+          -9.271,
+          12.496
+        ],
+        "dem_z_m": 76.131,
+        "rel_to_f1_m": -2.169,
+        "plinth_exposure_m": 2.169
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289807.71,
+          48883.03
+        ],
+        "local_xy": [
+          -9.271,
+          2.673
+        ],
+        "dem_z_m": 76.488,
+        "rel_to_f1_m": -1.812,
+        "plinth_exposure_m": 1.812
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289807.969,
+          48882.927
+        ],
+        "local_xy": [
+          -8.993,
+          2.672
+        ],
+        "dem_z_m": 76.48,
+        "rel_to_f1_m": -1.82,
+        "plinth_exposure_m": 1.82
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289824.511,
+          48876.357
+        ],
+        "local_xy": [
+          8.806,
+          2.673
+        ],
+        "dem_z_m": 76.627,
+        "rel_to_f1_m": -1.673,
+        "plinth_exposure_m": 1.673
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289825.063,
+          48876.138
+        ],
+        "local_xy": [
+          9.4,
+          2.673
+        ],
+        "dem_z_m": 76.707,
+        "rel_to_f1_m": -1.593,
+        "plinth_exposure_m": 1.593
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289826.046,
+          48878.615
+        ],
+        "local_xy": [
+          9.4,
+          5.338
+        ],
+        "dem_z_m": 76.397,
+        "rel_to_f1_m": -1.903,
+        "plinth_exposure_m": 1.903
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289829.252,
+          48886.687
+        ],
+        "local_xy": [
+          9.4,
+          14.023
+        ],
+        "dem_z_m": 76.35,
+        "rel_to_f1_m": -1.95,
+        "plinth_exposure_m": 1.95
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289836.364,
+          48883.863
+        ],
+        "local_xy": [
+          17.052,
+          14.023
+        ],
+        "dem_z_m": 77.066,
+        "rel_to_f1_m": -1.234,
+        "plinth_exposure_m": 1.234
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289838.136,
+          48883.159
+        ],
+        "local_xy": [
+          18.958,
+          14.023
+        ],
+        "dem_z_m": 77.28,
+        "rel_to_f1_m": -1.02,
+        "plinth_exposure_m": 1.02
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289833.946,
+          48872.61
+        ],
+        "local_xy": [
+          18.958,
+          2.673
+        ],
+        "dem_z_m": 77.949,
+        "rel_to_f1_m": -0.351,
+        "plinth_exposure_m": 0.351
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289835.816,
+          48871.867
+        ],
+        "local_xy": [
+          20.971,
+          2.673
+        ],
+        "dem_z_m": 77.982,
+        "rel_to_f1_m": -0.318,
+        "plinth_exposure_m": 0.318
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289838.089,
+          48870.965
+        ],
+        "local_xy": [
+          23.416,
+          2.673
+        ],
+        "dem_z_m": 77.96,
+        "rel_to_f1_m": -0.34,
+        "plinth_exposure_m": 0.34
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289838.444,
+          48871.858
+        ],
+        "local_xy": [
+          23.416,
+          3.634
+        ],
+        "dem_z_m": 77.968,
+        "rel_to_f1_m": -0.332,
+        "plinth_exposure_m": 0.332
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289849.093,
+          48867.629
+        ],
+        "local_xy": [
+          34.874,
+          3.634
+        ],
+        "dem_z_m": 77.979,
+        "rel_to_f1_m": -0.321,
+        "plinth_exposure_m": 0.321
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289846.992,
+          48862.339
+        ],
+        "local_xy": [
+          34.874,
+          -2.057
+        ],
+        "dem_z_m": 78.277,
+        "rel_to_f1_m": -0.023,
+        "plinth_exposure_m": 0.023
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289845.333,
+          48858.163
+        ],
+        "local_xy": [
+          34.874,
+          -6.551
+        ],
+        "dem_z_m": 78.473,
+        "rel_to_f1_m": 0.173,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289836.972,
+          48861.484
+        ],
+        "local_xy": [
+          25.878,
+          -6.551
+        ],
+        "dem_z_m": 78.506,
+        "rel_to_f1_m": 0.206,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289834.684,
+          48862.392
+        ],
+        "local_xy": [
+          23.416,
+          -6.551
+        ],
+        "dem_z_m": 78.505,
+        "rel_to_f1_m": 0.205,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289835.324,
+          48864.002
+        ],
+        "local_xy": [
+          23.416,
+          -4.819
+        ],
+        "dem_z_m": 78.402,
+        "rel_to_f1_m": 0.102,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289829.178,
+          48866.443
+        ],
+        "local_xy": [
+          16.803,
+          -4.819
+        ],
+        "dem_z_m": 78.464,
+        "rel_to_f1_m": 0.164,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289826.751,
+          48860.334
+        ],
+        "local_xy": [
+          16.803,
+          -11.392
+        ],
+        "dem_z_m": 78.525,
+        "rel_to_f1_m": 0.225,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289825.781,
+          48857.892
+        ],
+        "local_xy": [
+          16.803,
+          -14.02
+        ],
+        "dem_z_m": 78.56,
+        "rel_to_f1_m": 0.26,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289818.901,
+          48860.624
+        ],
+        "local_xy": [
+          9.4,
+          -14.02
+        ],
+        "dem_z_m": 78.478,
+        "rel_to_f1_m": 0.178,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289818.952,
+          48860.753
+        ],
+        "local_xy": [
+          9.4,
+          -13.882
+        ],
+        "dem_z_m": 78.479,
+        "rel_to_f1_m": 0.179,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289822.297,
+          48869.175
+        ],
+        "local_xy": [
+          9.4,
+          -4.819
+        ],
+        "dem_z_m": 77.969,
+        "rel_to_f1_m": -0.331,
+        "plinth_exposure_m": 0.331
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289815.841,
+          48871.739
+        ],
+        "local_xy": [
+          2.453,
+          -4.819
+        ],
+        "dem_z_m": 78.299,
+        "rel_to_f1_m": -0.001,
+        "plinth_exposure_m": 0.001
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289804.945,
+          48876.067
+        ],
+        "local_xy": [
+          -9.271,
+          -4.819
+        ],
+        "dem_z_m": 78.198,
+        "rel_to_f1_m": -0.102,
+        "plinth_exposure_m": 0.102
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289804.777,
+          48875.644
+        ],
+        "local_xy": [
+          -9.271,
+          -5.274
+        ],
+        "dem_z_m": 78.293,
+        "rel_to_f1_m": -0.007,
+        "plinth_exposure_m": 0.007
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289802.124,
+          48868.963
+        ],
+        "local_xy": [
+          -9.271,
+          -12.463
+        ],
+        "dem_z_m": 78.477,
+        "rel_to_f1_m": 0.177,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289801.549,
+          48867.516
+        ],
+        "local_xy": [
+          -9.271,
+          -14.02
+        ],
+        "dem_z_m": 78.483,
+        "rel_to_f1_m": 0.183,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289794.851,
+          48870.176
+        ],
+        "local_xy": [
+          -16.477,
+          -14.02
+        ],
+        "dem_z_m": 78.544,
+        "rel_to_f1_m": 0.244,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 32,
+        "epsg32118": [
+          289795.954,
+          48872.953
+        ],
+        "local_xy": [
+          -16.477,
+          -11.032
+        ],
+        "dem_z_m": 78.542,
+        "rel_to_f1_m": 0.242,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 33,
+        "epsg32118": [
+          289798.11,
+          48878.382
+        ],
+        "local_xy": [
+          -16.477,
+          -5.19
+        ],
+        "dem_z_m": 78.15,
+        "rel_to_f1_m": -0.15,
+        "plinth_exposure_m": 0.15
+      },
+      {
+        "idx": 34,
+        "epsg32118": [
+          289798.247,
+          48878.727
+        ],
+        "local_xy": [
+          -16.477,
+          -4.819
+        ],
+        "dem_z_m": 78.072,
+        "rel_to_f1_m": -0.228,
+        "plinth_exposure_m": 0.228
+      },
+      {
+        "idx": 35,
+        "epsg32118": [
+          289795.286,
+          48879.903
+        ],
+        "local_xy": [
+          -19.664,
+          -4.819
+        ],
+        "dem_z_m": 78.238,
+        "rel_to_f1_m": -0.062,
+        "plinth_exposure_m": 0.062
+      },
+      {
+        "idx": 36,
+        "epsg32118": [
+          289792.262,
+          48881.104
+        ],
+        "local_xy": [
+          -22.918,
+          -4.819
+        ],
+        "dem_z_m": 78.216,
+        "rel_to_f1_m": -0.084,
+        "plinth_exposure_m": 0.084
+      },
+      {
+        "idx": 37,
+        "epsg32118": [
+          289791.653,
+          48879.571
+        ],
+        "local_xy": [
+          -22.918,
+          -6.469
+        ],
+        "dem_z_m": 78.536,
+        "rel_to_f1_m": 0.236,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 38,
+        "epsg32118": [
+          289791.623,
+          48879.494
+        ],
+        "local_xy": [
+          -22.918,
+          -6.551
+        ],
+        "dem_z_m": 78.548,
+        "rel_to_f1_m": 0.248,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 39,
+        "epsg32118": [
+          289791.313,
+          48879.617
+        ],
+        "local_xy": [
+          -23.251,
+          -6.551
+        ],
+        "dem_z_m": 78.541,
+        "rel_to_f1_m": 0.241,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 40,
+        "epsg32118": [
+          289780.842,
+          48883.776
+        ],
+        "local_xy": [
+          -34.518,
+          -6.552
+        ],
+        "dem_z_m": 76.821,
+        "rel_to_f1_m": -1.479,
+        "plinth_exposure_m": 1.479
+      },
+      {
+        "idx": 41,
+        "epsg32118": [
+          289783.035,
+          48889.298
+        ],
+        "local_xy": [
+          -34.518,
+          -0.61
+        ],
+        "dem_z_m": 76.462,
+        "rel_to_f1_m": -1.838,
+        "plinth_exposure_m": 1.838
+      },
+      {
+        "idx": 42,
+        "epsg32118": [
+          289784.601,
+          48893.242
+        ],
+        "local_xy": [
+          -34.518,
+          3.634
+        ],
+        "dem_z_m": 76.32,
+        "rel_to_f1_m": -1.98,
+        "plinth_exposure_m": 1.98
+      },
+      {
+        "idx": 43,
+        "epsg32118": [
+          289795.382,
+          48888.961
+        ],
+        "local_xy": [
+          -22.918,
+          3.634
+        ],
+        "dem_z_m": 76.45,
+        "rel_to_f1_m": -1.85,
+        "plinth_exposure_m": 1.85
+      },
+      {
+        "idx": 44,
+        "epsg32118": [
+          289795.158,
+          48888.398
+        ],
+        "local_xy": [
+          -22.918,
+          3.028
+        ],
+        "dem_z_m": 76.46,
+        "rel_to_f1_m": -1.84,
+        "plinth_exposure_m": 1.84
+      },
+      {
+        "idx": 45,
+        "epsg32118": [
+          289795.027,
+          48888.067
+        ],
+        "local_xy": [
+          -22.918,
+          2.672
+        ],
+        "dem_z_m": 76.467,
+        "rel_to_f1_m": -1.833,
+        "plinth_exposure_m": 1.833
+      },
+      {
+        "idx": 46,
+        "epsg32118": [
+          289798.943,
+          48886.512
+        ],
+        "local_xy": [
+          -18.705,
+          2.672
+        ],
+        "dem_z_m": 76.564,
+        "rel_to_f1_m": -1.736,
+        "plinth_exposure_m": 1.736
+      },
+      {
+        "idx": 47,
+        "epsg32118": [
+          289799.058,
+          48886.802
+        ],
+        "local_xy": [
+          -18.705,
+          2.985
+        ],
+        "dem_z_m": 76.535,
+        "rel_to_f1_m": -1.765,
+        "plinth_exposure_m": 1.765
+      },
+      {
+        "idx": 48,
+        "epsg32118": [
+          289803.019,
+          48896.777
+        ],
+        "local_xy": [
+          -18.705,
+          13.718
+        ],
+        "dem_z_m": 76.229,
+        "rel_to_f1_m": -2.071,
+        "plinth_exposure_m": 2.071
+      },
+      {
+        "idx": 49,
+        "epsg32118": [
+          289803.618,
+          48898.285
+        ],
+        "local_xy": [
+          -18.705,
+          15.34
+        ],
+        "dem_z_m": 76.161,
+        "rel_to_f1_m": -2.139,
+        "plinth_exposure_m": 2.139
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 2,
+    "nyc_bin": "5108963",
+    "bbl": "5007060001",
+    "slug": "b02_bin5108963",
+    "building_name": "Todt Hill Houses \u2014 Building 2",
+    "addresses_res": "801 MANOR ROAD / 791 MANOR ROAD",
+    "stairhall_west": {
+      "stairhall_id": "004",
+      "address": "791 MANOR ROAD",
+      "facility": "Carpenters / Paint / Grounds Shops & Storerooms"
+    },
+    "stairhall_east": {
+      "stairhall_id": "003",
+      "address": "801 MANOR ROAD",
+      "facility": "Plasterers / Electricians Shop & Storeroom"
+    },
+    "common_space_role": "maintenance_and_mailroom",
+    "common_space_label": "Building 2 Mailroom & Maintenance Workroom (791/801 Manor Rd)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6072879,
+      -74.1201903
+    ],
+    "epsg32118_centroid_m": [
+      289827.95,
+      48935.937
+    ],
+    "orientation_deg_ccw": -37.457,
+    "fivem_anchor_f1_xyz": [
+      2827.95,
+      3735.937,
+      77.85
+    ],
+    "footprint_area_m2": 951.12,
+    "perimeter_m": 247.83,
+    "avail_width_m": 69.573,
+    "avail_depth_m": 29.39,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 76.945,
+      "min_corner_dem_z_m": 75.77,
+      "min_corner_local_xy": [
+        -9.619,
+        -14.065
+      ],
+      "max_corner_dem_z_m": 78.183,
+      "max_corner_local_xy": [
+        -16.581,
+        5.05
+      ],
+      "grade_difference_m": 2.413,
+      "ground_slope_pct": 3.468,
+      "lod2_main_roof_z_m": 94.72,
+      "lod2_max_roof_z_m": 99.715,
+      "level1_floor_datum_z_m": 77.85,
+      "superstructure_height_m": 16.87,
+      "foundation_drop_below_f1_m": 3.43,
+      "foundation_bottom_z_m": 74.42,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 2.08,
+      "uphill_clearance_vs_f1_m": 0.333
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": 1,
+      "y_face_west_door": 5.08,
+      "y_face_east_door": 5.08,
+      "y_face_opposite_spine": -2.78,
+      "bulkheads_local": [
+        {
+          "x_min": 12.752,
+          "x_max": 15.507,
+          "y_min": -3.614,
+          "y_max": 0.474,
+          "z_top_rel": 21.865,
+          "z_top_abs": 99.715,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": 12.752,
+          "x_max": 17.353,
+          "y_min": 0.022,
+          "y_max": 3.461,
+          "z_top_rel": 19.081,
+          "z_top_abs": 96.931,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -15.032,
+          "x_max": -12.866,
+          "y_min": -3.53,
+          "y_max": 0.523,
+          "z_top_rel": 21.702,
+          "z_top_abs": 99.552,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.912,
+          "x_max": -13.317,
+          "y_min": 0.065,
+          "y_max": 3.44,
+          "z_top_rel": 19.226,
+          "z_top_abs": 97.076,
+          "kind": "stair_penthouse"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "004",
+        "address": "791 MANOR ROAD",
+        "facility": "Carpenters / Paint / Grounds Shops & Storerooms",
+        "local_door_xy": [
+          -6.8,
+          5.08
+        ],
+        "threshold_z_m": 77.85,
+        "nearest_planimetric_sidewalk_m": 16.17,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              5.08
+            ],
+            "fivem_xyz": [
+              2825.642,
+              3744.105,
+              77.932
+            ],
+            "dem_z_m": 77.932,
+            "delta_vs_f1_m": 0.082
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              7.08
+            ],
+            "fivem_xyz": [
+              2826.858,
+              3745.693,
+              77.931
+            ],
+            "dem_z_m": 77.931,
+            "delta_vs_f1_m": 0.081
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              9.08
+            ],
+            "fivem_xyz": [
+              2828.074,
+              3747.28,
+              77.902
+            ],
+            "dem_z_m": 77.902,
+            "delta_vs_f1_m": 0.052
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              11.08
+            ],
+            "fivem_xyz": [
+              2829.291,
+              3748.868,
+              77.855
+            ],
+            "dem_z_m": 77.855,
+            "delta_vs_f1_m": 0.005
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              14.08
+            ],
+            "fivem_xyz": [
+              2831.115,
+              3751.249,
+              77.801
+            ],
+            "dem_z_m": 77.801,
+            "delta_vs_f1_m": -0.049
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              17.08
+            ],
+            "fivem_xyz": [
+              2832.94,
+              3753.631,
+              77.705
+            ],
+            "dem_z_m": 77.705,
+            "delta_vs_f1_m": -0.145
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              21.08
+            ],
+            "fivem_xyz": [
+              2835.372,
+              3756.806,
+              77.535
+            ],
+            "dem_z_m": 77.535,
+            "delta_vs_f1_m": -0.315
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "003",
+        "address": "801 MANOR ROAD",
+        "facility": "Plasterers / Electricians Shop & Storeroom",
+        "local_door_xy": [
+          6.8,
+          5.08
+        ],
+        "threshold_z_m": 77.85,
+        "nearest_planimetric_sidewalk_m": 15.58,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              5.08
+            ],
+            "fivem_xyz": [
+              2836.437,
+              3735.834,
+              77.835
+            ],
+            "dem_z_m": 77.835,
+            "delta_vs_f1_m": -0.015
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              7.08
+            ],
+            "fivem_xyz": [
+              2837.654,
+              3737.422,
+              77.853
+            ],
+            "dem_z_m": 77.853,
+            "delta_vs_f1_m": 0.003
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              9.08
+            ],
+            "fivem_xyz": [
+              2838.87,
+              3739.009,
+              77.827
+            ],
+            "dem_z_m": 77.827,
+            "delta_vs_f1_m": -0.023
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              11.08
+            ],
+            "fivem_xyz": [
+              2840.086,
+              3740.597,
+              77.81
+            ],
+            "dem_z_m": 77.81,
+            "delta_vs_f1_m": -0.04
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              14.08
+            ],
+            "fivem_xyz": [
+              2841.911,
+              3742.978,
+              77.8
+            ],
+            "dem_z_m": 77.8,
+            "delta_vs_f1_m": -0.05
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              17.08
+            ],
+            "fivem_xyz": [
+              2843.735,
+              3745.36,
+              77.73
+            ],
+            "dem_z_m": 77.73,
+            "delta_vs_f1_m": -0.12
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              21.08
+            ],
+            "fivem_xyz": [
+              2846.168,
+              3748.535,
+              77.597
+            ],
+            "dem_z_m": 77.597,
+            "delta_vs_f1_m": -0.253
+          }
+        ]
+      }
+    ],
+    "corner_count": 42,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289813.876,
+          48953.082
+        ],
+        "local_xy": [
+          -21.599,
+          5.05
+        ],
+        "dem_z_m": 78.045,
+        "rel_to_f1_m": 0.195,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289817.86,
+          48950.03
+        ],
+        "local_xy": [
+          -16.581,
+          5.05
+        ],
+        "dem_z_m": 78.183,
+        "rel_to_f1_m": 0.333,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289819.532,
+          48952.213
+        ],
+        "local_xy": [
+          -16.581,
+          7.8
+        ],
+        "dem_z_m": 78.074,
+        "rel_to_f1_m": 0.224,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289823.24,
+          48957.053
+        ],
+        "local_xy": [
+          -16.581,
+          13.898
+        ],
+        "dem_z_m": 77.746,
+        "rel_to_f1_m": -0.104,
+        "plinth_exposure_m": 0.104
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289829.001,
+          48952.64
+        ],
+        "local_xy": [
+          -9.324,
+          13.898
+        ],
+        "dem_z_m": 77.747,
+        "rel_to_f1_m": -0.103,
+        "plinth_exposure_m": 0.103
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289824.911,
+          48947.302
+        ],
+        "local_xy": [
+          -9.324,
+          7.173
+        ],
+        "dem_z_m": 77.918,
+        "rel_to_f1_m": 0.068,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289823.62,
+          48945.617
+        ],
+        "local_xy": [
+          -9.324,
+          5.05
+        ],
+        "dem_z_m": 77.907,
+        "rel_to_f1_m": 0.057,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289838.453,
+          48934.253
+        ],
+        "local_xy": [
+          9.361,
+          5.05
+        ],
+        "dem_z_m": 77.746,
+        "rel_to_f1_m": -0.104,
+        "plinth_exposure_m": 0.104
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289838.721,
+          48934.604
+        ],
+        "local_xy": [
+          9.361,
+          5.492
+        ],
+        "dem_z_m": 77.772,
+        "rel_to_f1_m": -0.078,
+        "plinth_exposure_m": 0.078
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289843.27,
+          48940.542
+        ],
+        "local_xy": [
+          9.361,
+          12.973
+        ],
+        "dem_z_m": 77.826,
+        "rel_to_f1_m": -0.024,
+        "plinth_exposure_m": 0.024
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289843.892,
+          48941.353
+        ],
+        "local_xy": [
+          9.361,
+          13.995
+        ],
+        "dem_z_m": 77.817,
+        "rel_to_f1_m": -0.033,
+        "plinth_exposure_m": 0.033
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289849.711,
+          48936.896
+        ],
+        "local_xy": [
+          16.691,
+          13.995
+        ],
+        "dem_z_m": 77.874,
+        "rel_to_f1_m": 0.024,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289849.094,
+          48936.09
+        ],
+        "local_xy": [
+          16.691,
+          12.981
+        ],
+        "dem_z_m": 77.901,
+        "rel_to_f1_m": 0.051,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289844.271,
+          48929.795
+        ],
+        "local_xy": [
+          16.691,
+          5.051
+        ],
+        "dem_z_m": 78.1,
+        "rel_to_f1_m": 0.25,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289849.379,
+          48925.882
+        ],
+        "local_xy": [
+          23.126,
+          5.05
+        ],
+        "dem_z_m": 78.061,
+        "rel_to_f1_m": 0.211,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289850.173,
+          48926.918
+        ],
+        "local_xy": [
+          23.126,
+          6.356
+        ],
+        "dem_z_m": 78.081,
+        "rel_to_f1_m": 0.231,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289851.062,
+          48926.237
+        ],
+        "local_xy": [
+          24.246,
+          6.356
+        ],
+        "dem_z_m": 78.031,
+        "rel_to_f1_m": 0.181,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289859.369,
+          48919.873
+        ],
+        "local_xy": [
+          34.71,
+          6.356
+        ],
+        "dem_z_m": 77.813,
+        "rel_to_f1_m": -0.037,
+        "plinth_exposure_m": 0.037
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289856.29,
+          48915.855
+        ],
+        "local_xy": [
+          34.71,
+          1.294
+        ],
+        "dem_z_m": 77.643,
+        "rel_to_f1_m": -0.207,
+        "plinth_exposure_m": 0.207
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289853.292,
+          48911.941
+        ],
+        "local_xy": [
+          34.71,
+          -3.636
+        ],
+        "dem_z_m": 77.528,
+        "rel_to_f1_m": -0.322,
+        "plinth_exposure_m": 0.322
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289844.097,
+          48918.986
+        ],
+        "local_xy": [
+          23.126,
+          -3.636
+        ],
+        "dem_z_m": 77.409,
+        "rel_to_f1_m": -0.441,
+        "plinth_exposure_m": 0.441
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289844.621,
+          48919.67
+        ],
+        "local_xy": [
+          23.126,
+          -2.774
+        ],
+        "dem_z_m": 77.48,
+        "rel_to_f1_m": -0.37,
+        "plinth_exposure_m": 0.37
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289843.023,
+          48920.894
+        ],
+        "local_xy": [
+          21.114,
+          -2.774
+        ],
+        "dem_z_m": 77.397,
+        "rel_to_f1_m": -0.453,
+        "plinth_exposure_m": 0.453
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289841.107,
+          48922.362
+        ],
+        "local_xy": [
+          18.7,
+          -2.774
+        ],
+        "dem_z_m": 77.344,
+        "rel_to_f1_m": -0.506,
+        "plinth_exposure_m": 0.506
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289833.432,
+          48912.343
+        ],
+        "local_xy": [
+          18.7,
+          -15.395
+        ],
+        "dem_z_m": 76.615,
+        "rel_to_f1_m": -1.235,
+        "plinth_exposure_m": 1.235
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289831.674,
+          48913.69
+        ],
+        "local_xy": [
+          16.486,
+          -15.395
+        ],
+        "dem_z_m": 76.482,
+        "rel_to_f1_m": -1.368,
+        "plinth_exposure_m": 1.368
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289826.018,
+          48918.023
+        ],
+        "local_xy": [
+          9.361,
+          -15.395
+        ],
+        "dem_z_m": 76.004,
+        "rel_to_f1_m": -1.846,
+        "plinth_exposure_m": 1.846
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289833.694,
+          48928.041
+        ],
+        "local_xy": [
+          9.361,
+          -2.774
+        ],
+        "dem_z_m": 76.373,
+        "rel_to_f1_m": -1.477,
+        "plinth_exposure_m": 1.477
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289818.627,
+          48939.584
+        ],
+        "local_xy": [
+          -9.619,
+          -2.774
+        ],
+        "dem_z_m": 76.328,
+        "rel_to_f1_m": -1.522,
+        "plinth_exposure_m": 1.522
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289811.761,
+          48930.621
+        ],
+        "local_xy": [
+          -9.619,
+          -14.065
+        ],
+        "dem_z_m": 75.77,
+        "rel_to_f1_m": -2.08,
+        "plinth_exposure_m": 2.08
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289804.529,
+          48936.161
+        ],
+        "local_xy": [
+          -18.728,
+          -14.065
+        ],
+        "dem_z_m": 75.934,
+        "rel_to_f1_m": -1.916,
+        "plinth_exposure_m": 1.916
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289811.396,
+          48945.124
+        ],
+        "local_xy": [
+          -18.728,
+          -2.774
+        ],
+        "dem_z_m": 77.769,
+        "rel_to_f1_m": -0.081,
+        "plinth_exposure_m": 0.081
+      },
+      {
+        "idx": 32,
+        "epsg32118": [
+          289811.033,
+          48945.402
+        ],
+        "local_xy": [
+          -19.185,
+          -2.774
+        ],
+        "dem_z_m": 77.791,
+        "rel_to_f1_m": -0.059,
+        "plinth_exposure_m": 0.059
+      },
+      {
+        "idx": 33,
+        "epsg32118": [
+          289807.928,
+          48947.782
+        ],
+        "local_xy": [
+          -23.098,
+          -2.774
+        ],
+        "dem_z_m": 77.924,
+        "rel_to_f1_m": 0.074,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 34,
+        "epsg32118": [
+          289807.097,
+          48946.698
+        ],
+        "local_xy": [
+          -23.098,
+          -4.14
+        ],
+        "dem_z_m": 77.889,
+        "rel_to_f1_m": 0.039,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 35,
+        "epsg32118": [
+          289797.758,
+          48953.853
+        ],
+        "local_xy": [
+          -34.863,
+          -4.14
+        ],
+        "dem_z_m": 77.73,
+        "rel_to_f1_m": -0.12,
+        "plinth_exposure_m": 0.12
+      },
+      {
+        "idx": 36,
+        "epsg32118": [
+          289798.804,
+          48955.218
+        ],
+        "local_xy": [
+          -34.863,
+          -2.42
+        ],
+        "dem_z_m": 77.926,
+        "rel_to_f1_m": 0.076,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 37,
+        "epsg32118": [
+          289803.654,
+          48961.548
+        ],
+        "local_xy": [
+          -34.863,
+          5.555
+        ],
+        "dem_z_m": 77.913,
+        "rel_to_f1_m": 0.063,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 38,
+        "epsg32118": [
+          289804.126,
+          48962.165
+        ],
+        "local_xy": [
+          -34.863,
+          6.332
+        ],
+        "dem_z_m": 77.874,
+        "rel_to_f1_m": 0.024,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 39,
+        "epsg32118": [
+          289804.85,
+          48961.611
+        ],
+        "local_xy": [
+          -33.951,
+          6.331
+        ],
+        "dem_z_m": 77.839,
+        "rel_to_f1_m": -0.011,
+        "plinth_exposure_m": 0.011
+      },
+      {
+        "idx": 40,
+        "epsg32118": [
+          289813.465,
+          48955.01
+        ],
+        "local_xy": [
+          -23.098,
+          6.331
+        ],
+        "dem_z_m": 77.98,
+        "rel_to_f1_m": 0.13,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 41,
+        "epsg32118": [
+          289812.686,
+          48953.993
+        ],
+        "local_xy": [
+          -23.098,
+          5.05
+        ],
+        "dem_z_m": 77.984,
+        "rel_to_f1_m": 0.134,
+        "plinth_exposure_m": 0.0
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 7,
+    "nyc_bin": "5108960",
+    "bbl": "5007060001",
+    "slug": "b07_bin5108960",
+    "building_name": "Todt Hill Houses \u2014 Building 7",
+    "addresses_res": "20 LA GUARDIA AVENUE / 176 SCHMIDTS LANE",
+    "stairhall_west": {
+      "stairhall_id": "014",
+      "address": "176 SCHMIDTS LANE",
+      "facility": "Todt Hill Senior Center (184 Schmidts Ln) & Carpenter/Plumbing Storage (180 Schmidts Ln)"
+    },
+    "stairhall_east": {
+      "stairhall_id": "013",
+      "address": "20 LA GUARDIA AVENUE",
+      "facility": "Residential Stairhall & Rooftop Lease Equipment Access"
+    },
+    "common_space_role": "senior_center",
+    "common_space_label": "Todt Hill Senior Center (184 Schmidts Lane, 1-Story Annex)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.608652,
+      -74.1187039
+    ],
+    "epsg32118_centroid_m": [
+      289953.953,
+      49087.246
+    ],
+    "orientation_deg_ccw": -74.606,
+    "fivem_anchor_f1_xyz": [
+      2953.953,
+      3887.246,
+      76.85
+    ],
+    "footprint_area_m2": 1104.9,
+    "perimeter_m": 229.12,
+    "avail_width_m": 69.368,
+    "avail_depth_m": 29.19,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 75.479,
+      "min_corner_dem_z_m": 74.732,
+      "min_corner_local_xy": [
+        -9.404,
+        -13.026
+      ],
+      "max_corner_dem_z_m": 77.048,
+      "max_corner_local_xy": [
+        16.681,
+        8.277
+      ],
+      "grade_difference_m": 2.316,
+      "ground_slope_pct": 3.338,
+      "lod2_main_roof_z_m": 93.629,
+      "lod2_max_roof_z_m": 98.522,
+      "level1_floor_datum_z_m": 76.85,
+      "superstructure_height_m": 16.779,
+      "foundation_drop_below_f1_m": 3.468,
+      "foundation_bottom_z_m": 73.382,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 2.118,
+      "uphill_clearance_vs_f1_m": 0.198
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": 1,
+      "y_face_west_door": 5.98,
+      "y_face_east_door": 5.98,
+      "y_face_opposite_spine": -3.5,
+      "bulkheads_local": [
+        {
+          "x_min": 13.603,
+          "x_max": 16.118,
+          "y_min": -2.124,
+          "y_max": 2.113,
+          "z_top_rel": 21.588,
+          "z_top_abs": 98.438,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": 13.603,
+          "x_max": 18.129,
+          "y_min": 1.362,
+          "y_max": 4.955,
+          "z_top_rel": 19.148,
+          "z_top_abs": 95.998,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -14.584,
+          "x_max": -11.946,
+          "y_min": -2.291,
+          "y_max": 2.027,
+          "z_top_rel": 21.672,
+          "z_top_abs": 98.522,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.438,
+          "x_max": -11.946,
+          "y_min": 0.818,
+          "y_max": 4.536,
+          "z_top_rel": 19.049,
+          "z_top_abs": 95.899,
+          "kind": "stair_penthouse"
+        }
+      ],
+      "has_senior_annex": true,
+      "senior_annex_floor_z_m": 74.9,
+      "senior_annex_roof_z_m": 78.61
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "014",
+        "address": "176 SCHMIDTS LANE",
+        "facility": "Todt Hill Senior Center (184 Schmidts Ln) & Carpenter/Plumbing Storage (180 Schmidts Ln)",
+        "local_door_xy": [
+          -6.8,
+          5.98
+        ],
+        "threshold_z_m": 76.85,
+        "nearest_planimetric_sidewalk_m": 16.68,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              5.98
+            ],
+            "fivem_xyz": [
+              2957.913,
+              3895.389,
+              75.261
+            ],
+            "dem_z_m": 75.261,
+            "delta_vs_f1_m": -1.589
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              7.98
+            ],
+            "fivem_xyz": [
+              2959.842,
+              3895.92,
+              76.407
+            ],
+            "dem_z_m": 76.407,
+            "delta_vs_f1_m": -0.443
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              9.98
+            ],
+            "fivem_xyz": [
+              2961.77,
+              3896.451,
+              76.334
+            ],
+            "dem_z_m": 76.334,
+            "delta_vs_f1_m": -0.516
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              11.98
+            ],
+            "fivem_xyz": [
+              2963.698,
+              3896.982,
+              76.405
+            ],
+            "dem_z_m": 76.405,
+            "delta_vs_f1_m": -0.445
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              14.98
+            ],
+            "fivem_xyz": [
+              2966.59,
+              3897.779,
+              76.461
+            ],
+            "dem_z_m": 76.461,
+            "delta_vs_f1_m": -0.389
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              17.98
+            ],
+            "fivem_xyz": [
+              2969.483,
+              3898.575,
+              76.692
+            ],
+            "dem_z_m": 76.692,
+            "delta_vs_f1_m": -0.158
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              21.98
+            ],
+            "fivem_xyz": [
+              2973.339,
+              3899.637,
+              76.644
+            ],
+            "dem_z_m": 76.644,
+            "delta_vs_f1_m": -0.206
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "013",
+        "address": "20 LA GUARDIA AVENUE",
+        "facility": "Residential Stairhall & Rooftop Lease Equipment Access",
+        "local_door_xy": [
+          6.8,
+          5.98
+        ],
+        "threshold_z_m": 76.85,
+        "nearest_planimetric_sidewalk_m": 13.85,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              5.98
+            ],
+            "fivem_xyz": [
+              2961.524,
+              3882.277,
+              76.296
+            ],
+            "dem_z_m": 76.296,
+            "delta_vs_f1_m": -0.554
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              7.98
+            ],
+            "fivem_xyz": [
+              2963.452,
+              3882.808,
+              76.909
+            ],
+            "dem_z_m": 76.909,
+            "delta_vs_f1_m": 0.059
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              9.98
+            ],
+            "fivem_xyz": [
+              2965.38,
+              3883.339,
+              76.932
+            ],
+            "dem_z_m": 76.932,
+            "delta_vs_f1_m": 0.082
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              11.98
+            ],
+            "fivem_xyz": [
+              2967.308,
+              3883.87,
+              76.916
+            ],
+            "dem_z_m": 76.916,
+            "delta_vs_f1_m": 0.066
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              14.98
+            ],
+            "fivem_xyz": [
+              2970.201,
+              3884.666,
+              76.849
+            ],
+            "dem_z_m": 76.849,
+            "delta_vs_f1_m": -0.001
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              17.98
+            ],
+            "fivem_xyz": [
+              2973.093,
+              3885.463,
+              76.846
+            ],
+            "dem_z_m": 76.846,
+            "delta_vs_f1_m": -0.004
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              21.98
+            ],
+            "fivem_xyz": [
+              2976.95,
+              3886.525,
+              76.618
+            ],
+            "dem_z_m": 76.618,
+            "delta_vs_f1_m": -0.232
+          }
+        ]
+      }
+    ],
+    "corner_count": 46,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289953.814,
+          49111.017
+        ],
+        "local_xy": [
+          -22.955,
+          6.176
+        ],
+        "dem_z_m": 76.623,
+        "rel_to_f1_m": -0.227,
+        "plinth_exposure_m": 0.227
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289954.446,
+          49108.721
+        ],
+        "local_xy": [
+          -20.574,
+          6.176
+        ],
+        "dem_z_m": 76.847,
+        "rel_to_f1_m": -0.003,
+        "plinth_exposure_m": 0.003
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289955.451,
+          49105.071
+        ],
+        "local_xy": [
+          -16.788,
+          6.176
+        ],
+        "dem_z_m": 76.902,
+        "rel_to_f1_m": 0.052,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289957.265,
+          49105.57
+        ],
+        "local_xy": [
+          -16.788,
+          8.057
+        ],
+        "dem_z_m": 77.013,
+        "rel_to_f1_m": 0.163,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289963.814,
+          49107.373
+        ],
+        "local_xy": [
+          -16.788,
+          14.85
+        ],
+        "dem_z_m": 76.844,
+        "rel_to_f1_m": -0.006,
+        "plinth_exposure_m": 0.006
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289965.789,
+          49100.202
+        ],
+        "local_xy": [
+          -9.349,
+          14.85
+        ],
+        "dem_z_m": 75.893,
+        "rel_to_f1_m": -0.957,
+        "plinth_exposure_m": 0.957
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289960.46,
+          49098.735
+        ],
+        "local_xy": [
+          -9.349,
+          9.323
+        ],
+        "dem_z_m": 75.362,
+        "rel_to_f1_m": -1.488,
+        "plinth_exposure_m": 1.488
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289957.214,
+          49097.841
+        ],
+        "local_xy": [
+          -9.349,
+          5.957
+        ],
+        "dem_z_m": 75.132,
+        "rel_to_f1_m": -1.718,
+        "plinth_exposure_m": 1.718
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289962.216,
+          49079.673
+        ],
+        "local_xy": [
+          9.495,
+          5.957
+        ],
+        "dem_z_m": 76.283,
+        "rel_to_f1_m": -0.567,
+        "plinth_exposure_m": 0.567
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289966.258,
+          49080.786
+        ],
+        "local_xy": [
+          9.495,
+          10.149
+        ],
+        "dem_z_m": 76.908,
+        "rel_to_f1_m": 0.058,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289971.015,
+          49082.096
+        ],
+        "local_xy": [
+          9.495,
+          15.082
+        ],
+        "dem_z_m": 76.797,
+        "rel_to_f1_m": -0.053,
+        "plinth_exposure_m": 0.053
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289972.922,
+          49075.167
+        ],
+        "local_xy": [
+          16.681,
+          15.082
+        ],
+        "dem_z_m": 76.757,
+        "rel_to_f1_m": -0.093,
+        "plinth_exposure_m": 0.093
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289966.361,
+          49073.361
+        ],
+        "local_xy": [
+          16.681,
+          8.277
+        ],
+        "dem_z_m": 77.048,
+        "rel_to_f1_m": 0.198,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289964.124,
+          49072.745
+        ],
+        "local_xy": [
+          16.681,
+          5.957
+        ],
+        "dem_z_m": 76.825,
+        "rel_to_f1_m": -0.025,
+        "plinth_exposure_m": 0.025
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289964.746,
+          49070.485
+        ],
+        "local_xy": [
+          19.025,
+          5.957
+        ],
+        "dem_z_m": 76.962,
+        "rel_to_f1_m": 0.112,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289965.834,
+          49066.533
+        ],
+        "local_xy": [
+          23.123,
+          5.957
+        ],
+        "dem_z_m": 76.841,
+        "rel_to_f1_m": -0.009,
+        "plinth_exposure_m": 0.009
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289967.425,
+          49066.971
+        ],
+        "local_xy": [
+          23.123,
+          7.606
+        ],
+        "dem_z_m": 76.97,
+        "rel_to_f1_m": 0.12,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289968.009,
+          49064.85
+        ],
+        "local_xy": [
+          25.324,
+          7.606
+        ],
+        "dem_z_m": 76.934,
+        "rel_to_f1_m": 0.084,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289969.136,
+          49060.757
+        ],
+        "local_xy": [
+          29.569,
+          7.606
+        ],
+        "dem_z_m": 76.855,
+        "rel_to_f1_m": 0.005,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289970.502,
+          49055.794
+        ],
+        "local_xy": [
+          34.717,
+          7.606
+        ],
+        "dem_z_m": 76.998,
+        "rel_to_f1_m": 0.148,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289961.03,
+          49053.186
+        ],
+        "local_xy": [
+          34.717,
+          -2.219
+        ],
+        "dem_z_m": 76.822,
+        "rel_to_f1_m": -0.028,
+        "plinth_exposure_m": 0.028
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289958.732,
+          49061.53
+        ],
+        "local_xy": [
+          26.062,
+          -2.219
+        ],
+        "dem_z_m": 75.648,
+        "rel_to_f1_m": -1.202,
+        "plinth_exposure_m": 1.202
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289958.037,
+          49064.055
+        ],
+        "local_xy": [
+          23.443,
+          -2.219
+        ],
+        "dem_z_m": 75.191,
+        "rel_to_f1_m": -1.659,
+        "plinth_exposure_m": 1.659
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289958.649,
+          49064.224
+        ],
+        "local_xy": [
+          23.443,
+          -1.584
+        ],
+        "dem_z_m": 75.283,
+        "rel_to_f1_m": -1.567,
+        "plinth_exposure_m": 1.567
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289957.383,
+          49068.823
+        ],
+        "local_xy": [
+          18.672,
+          -1.584
+        ],
+        "dem_z_m": 75.222,
+        "rel_to_f1_m": -1.628,
+        "plinth_exposure_m": 1.628
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289957.341,
+          49068.812
+        ],
+        "local_xy": [
+          18.672,
+          -1.627
+        ],
+        "dem_z_m": 75.212,
+        "rel_to_f1_m": -1.638,
+        "plinth_exposure_m": 1.638
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289955.641,
+          49068.344
+        ],
+        "local_xy": [
+          18.672,
+          -3.39
+        ],
+        "dem_z_m": 74.996,
+        "rel_to_f1_m": -1.854,
+        "plinth_exposure_m": 1.854
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289945.308,
+          49065.499
+        ],
+        "local_xy": [
+          18.673,
+          -14.107
+        ],
+        "dem_z_m": 74.887,
+        "rel_to_f1_m": -1.963,
+        "plinth_exposure_m": 1.963
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289942.872,
+          49074.347
+        ],
+        "local_xy": [
+          9.495,
+          -14.108
+        ],
+        "dem_z_m": 74.847,
+        "rel_to_f1_m": -2.003,
+        "plinth_exposure_m": 2.003
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289946.224,
+          49075.27
+        ],
+        "local_xy": [
+          9.495,
+          -10.631
+        ],
+        "dem_z_m": 74.885,
+        "rel_to_f1_m": -1.965,
+        "plinth_exposure_m": 1.965
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289941.229,
+          49093.408
+        ],
+        "local_xy": [
+          -9.319,
+          -10.631
+        ],
+        "dem_z_m": 74.764,
+        "rel_to_f1_m": -2.086,
+        "plinth_exposure_m": 2.086
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289940.554,
+          49093.223
+        ],
+        "local_xy": [
+          -9.319,
+          -11.332
+        ],
+        "dem_z_m": 74.751,
+        "rel_to_f1_m": -2.099,
+        "plinth_exposure_m": 2.099
+      },
+      {
+        "idx": 32,
+        "epsg32118": [
+          289938.921,
+          49092.773
+        ],
+        "local_xy": [
+          -9.319,
+          -13.026
+        ],
+        "dem_z_m": 74.734,
+        "rel_to_f1_m": -2.116,
+        "plinth_exposure_m": 2.116
+      },
+      {
+        "idx": 33,
+        "epsg32118": [
+          289938.898,
+          49092.855
+        ],
+        "local_xy": [
+          -9.404,
+          -13.026
+        ],
+        "dem_z_m": 74.732,
+        "rel_to_f1_m": -2.118,
+        "plinth_exposure_m": 2.118
+      },
+      {
+        "idx": 34,
+        "epsg32118": [
+          289936.46,
+          49101.712
+        ],
+        "local_xy": [
+          -18.59,
+          -13.026
+        ],
+        "dem_z_m": 74.732,
+        "rel_to_f1_m": -2.118,
+        "plinth_exposure_m": 2.118
+      },
+      {
+        "idx": 35,
+        "epsg32118": [
+          289941.498,
+          49103.099
+        ],
+        "local_xy": [
+          -18.59,
+          -7.8
+        ],
+        "dem_z_m": 74.854,
+        "rel_to_f1_m": -1.996,
+        "plinth_exposure_m": 1.996
+      },
+      {
+        "idx": 36,
+        "epsg32118": [
+          289945.001,
+          49104.063
+        ],
+        "local_xy": [
+          -18.59,
+          -4.167
+        ],
+        "dem_z_m": 75.068,
+        "rel_to_f1_m": -1.782,
+        "plinth_exposure_m": 1.782
+      },
+      {
+        "idx": 37,
+        "epsg32118": [
+          289947.474,
+          49104.744
+        ],
+        "local_xy": [
+          -18.59,
+          -1.601
+        ],
+        "dem_z_m": 75.548,
+        "rel_to_f1_m": -1.302,
+        "plinth_exposure_m": 1.302
+      },
+      {
+        "idx": 38,
+        "epsg32118": [
+          289946.316,
+          49108.953
+        ],
+        "local_xy": [
+          -22.955,
+          -1.601
+        ],
+        "dem_z_m": 75.46,
+        "rel_to_f1_m": -1.39,
+        "plinth_exposure_m": 1.39
+      },
+      {
+        "idx": 39,
+        "epsg32118": [
+          289945.071,
+          49108.61
+        ],
+        "local_xy": [
+          -22.955,
+          -2.892
+        ],
+        "dem_z_m": 75.218,
+        "rel_to_f1_m": -1.632,
+        "plinth_exposure_m": 1.632
+      },
+      {
+        "idx": 40,
+        "epsg32118": [
+          289943.723,
+          49113.505
+        ],
+        "local_xy": [
+          -28.032,
+          -2.892
+        ],
+        "dem_z_m": 74.874,
+        "rel_to_f1_m": -1.976,
+        "plinth_exposure_m": 1.976
+      },
+      {
+        "idx": 41,
+        "epsg32118": [
+          289941.966,
+          49119.886
+        ],
+        "local_xy": [
+          -34.651,
+          -2.892
+        ],
+        "dem_z_m": 74.823,
+        "rel_to_f1_m": -2.027,
+        "plinth_exposure_m": 2.027
+      },
+      {
+        "idx": 42,
+        "epsg32118": [
+          289951.804,
+          49122.595
+        ],
+        "local_xy": [
+          -34.651,
+          7.311
+        ],
+        "dem_z_m": 75.441,
+        "rel_to_f1_m": -1.409,
+        "plinth_exposure_m": 1.409
+      },
+      {
+        "idx": 43,
+        "epsg32118": [
+          289952.427,
+          49120.332
+        ],
+        "local_xy": [
+          -32.304,
+          7.311
+        ],
+        "dem_z_m": 75.541,
+        "rel_to_f1_m": -1.309,
+        "plinth_exposure_m": 1.309
+      },
+      {
+        "idx": 44,
+        "epsg32118": [
+          289953.224,
+          49117.437
+        ],
+        "local_xy": [
+          -29.302,
+          7.311
+        ],
+        "dem_z_m": 75.815,
+        "rel_to_f1_m": -1.035,
+        "plinth_exposure_m": 1.035
+      },
+      {
+        "idx": 45,
+        "epsg32118": [
+          289954.909,
+          49111.319
+        ],
+        "local_xy": [
+          -22.956,
+          7.312
+        ],
+        "dem_z_m": 76.653,
+        "rel_to_f1_m": -0.197,
+        "plinth_exposure_m": 0.197
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 4,
+    "nyc_bin": "5108965",
+    "bbl": "5007060001",
+    "slug": "b04_bin5108965",
+    "building_name": "Todt Hill Houses \u2014 Building 4",
+    "addresses_res": "247 WESTWOOD AVENUE / 263 WESTWOOD AVENUE",
+    "stairhall_west": {
+      "stairhall_id": "008",
+      "address": "263 WESTWOOD AVENUE",
+      "facility": "Todt Hill Community Center (255 Westwood Ave)"
+    },
+    "stairhall_east": {
+      "stairhall_id": "007",
+      "address": "247 WESTWOOD AVENUE",
+      "facility": "Residential Stairhall"
+    },
+    "common_space_role": "community_center",
+    "common_space_label": "Todt Hill Community Center (255 Westwood Ave)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6069208,
+      -74.1191752
+    ],
+    "epsg32118_centroid_m": [
+      289913.807,
+      48895.05
+    ],
+    "orientation_deg_ccw": -41.807,
+    "fivem_anchor_f1_xyz": [
+      2913.807,
+      3695.05,
+      78.9
+    ],
+    "footprint_area_m2": 929.62,
+    "perimeter_m": 247.26,
+    "avail_width_m": 69.299,
+    "avail_depth_m": 29.476,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 77.366,
+      "min_corner_dem_z_m": 77.086,
+      "min_corner_local_xy": [
+        -23.513,
+        -3.799
+      ],
+      "max_corner_dem_z_m": 79.034,
+      "max_corner_local_xy": [
+        -16.833,
+        5.118
+      ],
+      "grade_difference_m": 1.948,
+      "ground_slope_pct": 2.811,
+      "lod2_main_roof_z_m": 95.625,
+      "lod2_max_roof_z_m": 100.352,
+      "level1_floor_datum_z_m": 78.9,
+      "superstructure_height_m": 16.725,
+      "foundation_drop_below_f1_m": 3.164,
+      "foundation_bottom_z_m": 75.736,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 1.814,
+      "uphill_clearance_vs_f1_m": 0.134
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": 1,
+      "y_face_west_door": 4.63,
+      "y_face_east_door": 4.63,
+      "y_face_opposite_spine": -2.58,
+      "bulkheads_local": [
+        {
+          "x_min": 12.676,
+          "x_max": 14.985,
+          "y_min": -3.403,
+          "y_max": 0.557,
+          "z_top_rel": 21.452,
+          "z_top_abs": 100.352,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": 12.676,
+          "x_max": 16.793,
+          "y_min": 0.235,
+          "y_max": 3.298,
+          "z_top_rel": 18.713,
+          "z_top_abs": 97.613,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -15.416,
+          "x_max": -13.09,
+          "y_min": -3.311,
+          "y_max": 0.551,
+          "z_top_rel": 21.301,
+          "z_top_abs": 100.201,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -17.338,
+          "x_max": -13.09,
+          "y_min": -0.131,
+          "y_max": 3.318,
+          "z_top_rel": 18.8,
+          "z_top_abs": 97.7,
+          "kind": "stair_penthouse"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "008",
+        "address": "263 WESTWOOD AVENUE",
+        "facility": "Todt Hill Community Center (255 Westwood Ave)",
+        "local_door_xy": [
+          -6.8,
+          4.63
+        ],
+        "threshold_z_m": 78.9,
+        "nearest_planimetric_sidewalk_m": 14.89,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              4.63
+            ],
+            "fivem_xyz": [
+              2911.825,
+              3703.034,
+              78.906
+            ],
+            "dem_z_m": 78.906,
+            "delta_vs_f1_m": 0.006
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              6.63
+            ],
+            "fivem_xyz": [
+              2913.158,
+              3704.525,
+              79.024
+            ],
+            "dem_z_m": 79.024,
+            "delta_vs_f1_m": 0.124
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              8.63
+            ],
+            "fivem_xyz": [
+              2914.491,
+              3706.016,
+              79.008
+            ],
+            "dem_z_m": 79.008,
+            "delta_vs_f1_m": 0.108
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              10.63
+            ],
+            "fivem_xyz": [
+              2915.825,
+              3707.507,
+              78.995
+            ],
+            "dem_z_m": 78.995,
+            "delta_vs_f1_m": 0.095
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              13.63
+            ],
+            "fivem_xyz": [
+              2917.824,
+              3709.743,
+              78.953
+            ],
+            "dem_z_m": 78.953,
+            "delta_vs_f1_m": 0.053
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              16.63
+            ],
+            "fivem_xyz": [
+              2919.824,
+              3711.979,
+              78.952
+            ],
+            "dem_z_m": 78.952,
+            "delta_vs_f1_m": 0.052
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              20.63
+            ],
+            "fivem_xyz": [
+              2922.491,
+              3714.961,
+              78.808
+            ],
+            "dem_z_m": 78.808,
+            "delta_vs_f1_m": -0.092
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "007",
+        "address": "247 WESTWOOD AVENUE",
+        "facility": "Residential Stairhall",
+        "local_door_xy": [
+          6.8,
+          4.63
+        ],
+        "threshold_z_m": 78.9,
+        "nearest_planimetric_sidewalk_m": 13.96,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              4.63
+            ],
+            "fivem_xyz": [
+              2921.962,
+              3693.968,
+              78.181
+            ],
+            "dem_z_m": 78.181,
+            "delta_vs_f1_m": -0.719
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              6.63
+            ],
+            "fivem_xyz": [
+              2923.295,
+              3695.459,
+              78.934
+            ],
+            "dem_z_m": 78.934,
+            "delta_vs_f1_m": 0.034
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              8.63
+            ],
+            "fivem_xyz": [
+              2924.629,
+              3696.95,
+              78.954
+            ],
+            "dem_z_m": 78.954,
+            "delta_vs_f1_m": 0.054
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              10.63
+            ],
+            "fivem_xyz": [
+              2925.962,
+              3698.441,
+              78.971
+            ],
+            "dem_z_m": 78.971,
+            "delta_vs_f1_m": 0.071
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              13.63
+            ],
+            "fivem_xyz": [
+              2927.962,
+              3700.677,
+              78.946
+            ],
+            "dem_z_m": 78.946,
+            "delta_vs_f1_m": 0.046
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              16.63
+            ],
+            "fivem_xyz": [
+              2929.962,
+              3702.913,
+              78.847
+            ],
+            "dem_z_m": 78.847,
+            "delta_vs_f1_m": -0.053
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              20.63
+            ],
+            "fivem_xyz": [
+              2932.628,
+              3705.894,
+              78.823
+            ],
+            "dem_z_m": 78.823,
+            "delta_vs_f1_m": -0.077
+          }
+        ]
+      }
+    ],
+    "corner_count": 34,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289899.692,
+          48914.539
+        ],
+        "local_xy": [
+          -23.514,
+          5.118
+        ],
+        "dem_z_m": 78.822,
+        "rel_to_f1_m": -0.078,
+        "plinth_exposure_m": 0.078
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289904.672,
+          48910.086
+        ],
+        "local_xy": [
+          -16.833,
+          5.118
+        ],
+        "dem_z_m": 79.034,
+        "rel_to_f1_m": 0.134,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289906.33,
+          48911.94
+        ],
+        "local_xy": [
+          -16.833,
+          7.606
+        ],
+        "dem_z_m": 78.995,
+        "rel_to_f1_m": 0.095,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289910.464,
+          48916.563
+        ],
+        "local_xy": [
+          -16.833,
+          13.807
+        ],
+        "dem_z_m": 78.821,
+        "rel_to_f1_m": -0.079,
+        "plinth_exposure_m": 0.079
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289915.78,
+          48911.808
+        ],
+        "local_xy": [
+          -9.7,
+          13.807
+        ],
+        "dem_z_m": 77.278,
+        "rel_to_f1_m": -1.622,
+        "plinth_exposure_m": 1.622
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289912.525,
+          48908.168
+        ],
+        "local_xy": [
+          -9.7,
+          8.923
+        ],
+        "dem_z_m": 78.281,
+        "rel_to_f1_m": -0.619,
+        "plinth_exposure_m": 0.619
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289909.652,
+          48904.955
+        ],
+        "local_xy": [
+          -9.7,
+          4.614
+        ],
+        "dem_z_m": 78.851,
+        "rel_to_f1_m": -0.049,
+        "plinth_exposure_m": 0.049
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289922.867,
+          48893.137
+        ],
+        "local_xy": [
+          8.028,
+          4.614
+        ],
+        "dem_z_m": 78.047,
+        "rel_to_f1_m": -0.853,
+        "plinth_exposure_m": 0.853
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289923.68,
+          48892.41
+        ],
+        "local_xy": [
+          9.119,
+          4.614
+        ],
+        "dem_z_m": 78.017,
+        "rel_to_f1_m": -0.883,
+        "plinth_exposure_m": 0.883
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289929.955,
+          48899.427
+        ],
+        "local_xy": [
+          9.119,
+          14.027
+        ],
+        "dem_z_m": 78.944,
+        "rel_to_f1_m": 0.044,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289935.434,
+          48894.527
+        ],
+        "local_xy": [
+          16.469,
+          14.027
+        ],
+        "dem_z_m": 78.901,
+        "rel_to_f1_m": 0.001,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289929.605,
+          48888.01
+        ],
+        "local_xy": [
+          16.469,
+          5.283
+        ],
+        "dem_z_m": 78.8,
+        "rel_to_f1_m": -0.1,
+        "plinth_exposure_m": 0.1
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289934.304,
+          48883.807
+        ],
+        "local_xy": [
+          22.773,
+          5.283
+        ],
+        "dem_z_m": 78.939,
+        "rel_to_f1_m": 0.039,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289935.027,
+          48884.616
+        ],
+        "local_xy": [
+          22.773,
+          6.368
+        ],
+        "dem_z_m": 78.924,
+        "rel_to_f1_m": 0.024,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289943.737,
+          48876.826
+        ],
+        "local_xy": [
+          34.458,
+          6.369
+        ],
+        "dem_z_m": 78.633,
+        "rel_to_f1_m": -0.267,
+        "plinth_exposure_m": 0.267
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289937.182,
+          48869.496
+        ],
+        "local_xy": [
+          34.458,
+          -3.465
+        ],
+        "dem_z_m": 78.409,
+        "rel_to_f1_m": -0.491,
+        "plinth_exposure_m": 0.491
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289928.472,
+          48877.286
+        ],
+        "local_xy": [
+          22.773,
+          -3.465
+        ],
+        "dem_z_m": 78.604,
+        "rel_to_f1_m": -0.296,
+        "plinth_exposure_m": 0.296
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289929.066,
+          48877.95
+        ],
+        "local_xy": [
+          22.773,
+          -2.574
+        ],
+        "dem_z_m": 78.639,
+        "rel_to_f1_m": -0.261,
+        "plinth_exposure_m": 0.261
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289925.884,
+          48880.796
+        ],
+        "local_xy": [
+          18.504,
+          -2.574
+        ],
+        "dem_z_m": 77.125,
+        "rel_to_f1_m": -1.775,
+        "plinth_exposure_m": 1.775
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289917.317,
+          48871.217
+        ],
+        "local_xy": [
+          18.504,
+          -15.425
+        ],
+        "dem_z_m": 77.798,
+        "rel_to_f1_m": -1.102,
+        "plinth_exposure_m": 1.102
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289917.301,
+          48871.199
+        ],
+        "local_xy": [
+          18.504,
+          -15.449
+        ],
+        "dem_z_m": 77.8,
+        "rel_to_f1_m": -1.1,
+        "plinth_exposure_m": 1.1
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289910.306,
+          48877.455
+        ],
+        "local_xy": [
+          9.12,
+          -15.449
+        ],
+        "dem_z_m": 77.643,
+        "rel_to_f1_m": -1.257,
+        "plinth_exposure_m": 1.257
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289918.889,
+          48887.052
+        ],
+        "local_xy": [
+          9.119,
+          -2.574
+        ],
+        "dem_z_m": 77.535,
+        "rel_to_f1_m": -1.365,
+        "plinth_exposure_m": 1.365
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289904.7,
+          48899.741
+        ],
+        "local_xy": [
+          -9.915,
+          -2.574
+        ],
+        "dem_z_m": 77.543,
+        "rel_to_f1_m": -1.357,
+        "plinth_exposure_m": 1.357
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289897.165,
+          48891.315
+        ],
+        "local_xy": [
+          -9.915,
+          -13.878
+        ],
+        "dem_z_m": 77.172,
+        "rel_to_f1_m": -1.728,
+        "plinth_exposure_m": 1.728
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289890.353,
+          48897.407
+        ],
+        "local_xy": [
+          -19.054,
+          -13.878
+        ],
+        "dem_z_m": 77.504,
+        "rel_to_f1_m": -1.396,
+        "plinth_exposure_m": 1.396
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289897.828,
+          48905.765
+        ],
+        "local_xy": [
+          -19.054,
+          -2.665
+        ],
+        "dem_z_m": 77.32,
+        "rel_to_f1_m": -1.58,
+        "plinth_exposure_m": 1.58
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289894.504,
+          48908.738
+        ],
+        "local_xy": [
+          -23.513,
+          -2.665
+        ],
+        "dem_z_m": 77.322,
+        "rel_to_f1_m": -1.578,
+        "plinth_exposure_m": 1.578
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289893.748,
+          48907.893
+        ],
+        "local_xy": [
+          -23.513,
+          -3.799
+        ],
+        "dem_z_m": 77.086,
+        "rel_to_f1_m": -1.814,
+        "plinth_exposure_m": 1.814
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289885.305,
+          48915.444
+        ],
+        "local_xy": [
+          -34.841,
+          -3.799
+        ],
+        "dem_z_m": 78.071,
+        "rel_to_f1_m": -0.829,
+        "plinth_exposure_m": 0.829
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289891.997,
+          48922.927
+        ],
+        "local_xy": [
+          -34.841,
+          6.24
+        ],
+        "dem_z_m": 78.438,
+        "rel_to_f1_m": -0.462,
+        "plinth_exposure_m": 0.462
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289892.08,
+          48923.02
+        ],
+        "local_xy": [
+          -34.841,
+          6.365
+        ],
+        "dem_z_m": 78.44,
+        "rel_to_f1_m": -0.46,
+        "plinth_exposure_m": 0.46
+      },
+      {
+        "idx": 32,
+        "epsg32118": [
+          289898.331,
+          48917.43
+        ],
+        "local_xy": [
+          -26.454,
+          6.365
+        ],
+        "dem_z_m": 78.711,
+        "rel_to_f1_m": -0.189,
+        "plinth_exposure_m": 0.189
+      },
+      {
+        "idx": 33,
+        "epsg32118": [
+          289900.523,
+          48915.469
+        ],
+        "local_xy": [
+          -23.514,
+          6.365
+        ],
+        "dem_z_m": 78.88,
+        "rel_to_f1_m": -0.02,
+        "plinth_exposure_m": 0.02
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 1,
+    "nyc_bin": "5110030",
+    "bbl": "5007060001",
+    "slug": "b01_bin5110030",
+    "building_name": "Todt Hill Houses \u2014 Building 1",
+    "addresses_res": "773 MANOR ROAD / 761 MANOR ROAD",
+    "stairhall_west": {
+      "stairhall_id": "002",
+      "address": "761 MANOR ROAD",
+      "facility": "Residential Stairhall"
+    },
+    "stairhall_east": {
+      "stairhall_id": "001",
+      "address": "773 MANOR ROAD",
+      "facility": "Residential Stairhall"
+    },
+    "common_space_role": "resident_lounge",
+    "common_space_label": "Tenant Association Lounge & Mail Room (761/773 Manor Rd)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6080537,
+      -74.1200571
+    ],
+    "epsg32118_centroid_m": [
+      289839.339,
+      49020.954
+    ],
+    "orientation_deg_ccw": -48.163,
+    "fivem_anchor_f1_xyz": [
+      2839.339,
+      3820.954,
+      77.95
+    ],
+    "footprint_area_m2": 940.39,
+    "perimeter_m": 248.3,
+    "avail_width_m": 69.435,
+    "avail_depth_m": 29.281,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 77.926,
+      "min_corner_dem_z_m": 76.33,
+      "min_corner_local_xy": [
+        19.658,
+        2.745
+      ],
+      "max_corner_dem_z_m": 78.21,
+      "max_corner_local_xy": [
+        23.275,
+        2.76
+      ],
+      "grade_difference_m": 1.88,
+      "ground_slope_pct": 2.708,
+      "lod2_main_roof_z_m": 94.616,
+      "lod2_max_roof_z_m": 99.579,
+      "level1_floor_datum_z_m": 77.95,
+      "superstructure_height_m": 16.666,
+      "foundation_drop_below_f1_m": 2.97,
+      "foundation_bottom_z_m": 74.98,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 1.62,
+      "uphill_clearance_vs_f1_m": 0.26
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": -1,
+      "y_face_west_door": -4.68,
+      "y_face_east_door": -4.63,
+      "y_face_opposite_spine": 2.68,
+      "bulkheads_local": [
+        {
+          "x_min": 13.551,
+          "x_max": 17.626,
+          "y_min": -4.478,
+          "y_max": -1.268,
+          "z_top_rel": 19.453,
+          "z_top_abs": 97.403,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": 13.532,
+          "x_max": 15.937,
+          "y_min": -1.796,
+          "y_max": 2.458,
+          "z_top_rel": 21.629,
+          "z_top_abs": 99.579,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.544,
+          "x_max": -12.253,
+          "y_min": -4.587,
+          "y_max": -1.302,
+          "z_top_rel": 19.184,
+          "z_top_abs": 97.134,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -14.618,
+          "x_max": -12.266,
+          "y_min": -1.603,
+          "y_max": 2.354,
+          "z_top_rel": 21.554,
+          "z_top_abs": 99.504,
+          "kind": "elevator_tower"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "002",
+        "address": "761 MANOR ROAD",
+        "facility": "Residential Stairhall",
+        "local_door_xy": [
+          -6.8,
+          -4.68
+        ],
+        "threshold_z_m": 77.95,
+        "nearest_planimetric_sidewalk_m": 48.68,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              -4.68
+            ],
+            "fivem_xyz": [
+              2831.316,
+              3822.899,
+              77.976
+            ],
+            "dem_z_m": 77.976,
+            "delta_vs_f1_m": 0.026
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              -6.68
+            ],
+            "fivem_xyz": [
+              2829.826,
+              3821.565,
+              77.999
+            ],
+            "dem_z_m": 77.999,
+            "delta_vs_f1_m": 0.049
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              -8.68
+            ],
+            "fivem_xyz": [
+              2828.336,
+              3820.231,
+              78.03
+            ],
+            "dem_z_m": 78.03,
+            "delta_vs_f1_m": 0.08
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              -10.68
+            ],
+            "fivem_xyz": [
+              2826.846,
+              3818.897,
+              78.005
+            ],
+            "dem_z_m": 78.005,
+            "delta_vs_f1_m": 0.055
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              -13.68
+            ],
+            "fivem_xyz": [
+              2824.611,
+              3816.896,
+              77.946
+            ],
+            "dem_z_m": 77.946,
+            "delta_vs_f1_m": -0.004
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              -16.68
+            ],
+            "fivem_xyz": [
+              2822.376,
+              3814.895,
+              77.843
+            ],
+            "dem_z_m": 77.843,
+            "delta_vs_f1_m": -0.107
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              -20.68
+            ],
+            "fivem_xyz": [
+              2819.396,
+              3812.226,
+              77.828
+            ],
+            "dem_z_m": 77.828,
+            "delta_vs_f1_m": -0.122
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "001",
+        "address": "773 MANOR ROAD",
+        "facility": "Residential Stairhall",
+        "local_door_xy": [
+          6.8,
+          -4.63
+        ],
+        "threshold_z_m": 77.95,
+        "nearest_planimetric_sidewalk_m": 43.51,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              -4.63
+            ],
+            "fivem_xyz": [
+              2840.425,
+              3812.799,
+              77.927
+            ],
+            "dem_z_m": 77.927,
+            "delta_vs_f1_m": -0.023
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              -6.63
+            ],
+            "fivem_xyz": [
+              2838.935,
+              3811.465,
+              77.95
+            ],
+            "dem_z_m": 77.95,
+            "delta_vs_f1_m": 0.0
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              -8.63
+            ],
+            "fivem_xyz": [
+              2837.445,
+              3810.131,
+              77.978
+            ],
+            "dem_z_m": 77.978,
+            "delta_vs_f1_m": 0.028
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              -10.63
+            ],
+            "fivem_xyz": [
+              2835.955,
+              3808.797,
+              77.966
+            ],
+            "dem_z_m": 77.966,
+            "delta_vs_f1_m": 0.016
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              -13.63
+            ],
+            "fivem_xyz": [
+              2833.72,
+              3806.796,
+              77.907
+            ],
+            "dem_z_m": 77.907,
+            "delta_vs_f1_m": -0.043
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              -16.63
+            ],
+            "fivem_xyz": [
+              2831.485,
+              3804.795,
+              77.85
+            ],
+            "dem_z_m": 77.85,
+            "delta_vs_f1_m": -0.1
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              -20.63
+            ],
+            "fivem_xyz": [
+              2828.504,
+              3802.127,
+              77.812
+            ],
+            "dem_z_m": 77.812,
+            "delta_vs_f1_m": -0.138
+          }
+        ]
+      }
+    ],
+    "corner_count": 31,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289828.22,
+          49037.233
+        ],
+        "local_xy": [
+          -19.545,
+          2.574
+        ],
+        "dem_z_m": 76.719,
+        "rel_to_f1_m": -1.231,
+        "plinth_exposure_m": 1.231
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289828.869,
+          49036.514
+        ],
+        "local_xy": [
+          -18.576,
+          2.578
+        ],
+        "dem_z_m": 76.343,
+        "rel_to_f1_m": -1.607,
+        "plinth_exposure_m": 1.607
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289838.258,
+          49044.994
+        ],
+        "local_xy": [
+          -18.631,
+          15.23
+        ],
+        "dem_z_m": 77.642,
+        "rel_to_f1_m": -0.308,
+        "plinth_exposure_m": 0.308
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289844.52,
+          49038.06
+        ],
+        "local_xy": [
+          -9.289,
+          15.27
+        ],
+        "dem_z_m": 77.731,
+        "rel_to_f1_m": -0.219,
+        "plinth_exposure_m": 0.219
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289835.131,
+          49029.58
+        ],
+        "local_xy": [
+          -9.234,
+          2.619
+        ],
+        "dem_z_m": 77.767,
+        "rel_to_f1_m": -0.183,
+        "plinth_exposure_m": 0.183
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289847.714,
+          49015.648
+        ],
+        "local_xy": [
+          9.539,
+          2.7
+        ],
+        "dem_z_m": 77.943,
+        "rel_to_f1_m": -0.007,
+        "plinth_exposure_m": 0.007
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289856.174,
+          49023.288
+        ],
+        "local_xy": [
+          9.49,
+          14.1
+        ],
+        "dem_z_m": 77.824,
+        "rel_to_f1_m": -0.126,
+        "plinth_exposure_m": 0.126
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289862.404,
+          49016.39
+        ],
+        "local_xy": [
+          18.785,
+          14.14
+        ],
+        "dem_z_m": 77.633,
+        "rel_to_f1_m": -0.317,
+        "plinth_exposure_m": 0.317
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289853.944,
+          49008.75
+        ],
+        "local_xy": [
+          18.834,
+          2.741
+        ],
+        "dem_z_m": 76.364,
+        "rel_to_f1_m": -1.586,
+        "plinth_exposure_m": 1.586
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289854.496,
+          49008.138
+        ],
+        "local_xy": [
+          19.658,
+          2.745
+        ],
+        "dem_z_m": 76.33,
+        "rel_to_f1_m": -1.62,
+        "plinth_exposure_m": 1.62
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289856.92,
+          49005.454
+        ],
+        "local_xy": [
+          23.275,
+          2.76
+        ],
+        "dem_z_m": 78.21,
+        "rel_to_f1_m": 0.26,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289857.869,
+          49006.311
+        ],
+        "local_xy": [
+          23.27,
+          4.039
+        ],
+        "dem_z_m": 78.198,
+        "rel_to_f1_m": 0.248,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289865.627,
+          48997.721
+        ],
+        "local_xy": [
+          34.844,
+          4.089
+        ],
+        "dem_z_m": 78.072,
+        "rel_to_f1_m": 0.122,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289858.132,
+          48990.953
+        ],
+        "local_xy": [
+          34.888,
+          -6.009
+        ],
+        "dem_z_m": 78.035,
+        "rel_to_f1_m": 0.085,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289850.375,
+          48999.542
+        ],
+        "local_xy": [
+          23.314,
+          -6.06
+        ],
+        "dem_z_m": 78.025,
+        "rel_to_f1_m": 0.075,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289851.156,
+          49000.248
+        ],
+        "local_xy": [
+          23.309,
+          -5.006
+        ],
+        "dem_z_m": 78.05,
+        "rel_to_f1_m": 0.1,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289848.781,
+          49002.878
+        ],
+        "local_xy": [
+          19.765,
+          -5.022
+        ],
+        "dem_z_m": 77.966,
+        "rel_to_f1_m": 0.016,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289846.897,
+          49004.965
+        ],
+        "local_xy": [
+          16.953,
+          -5.034
+        ],
+        "dem_z_m": 77.994,
+        "rel_to_f1_m": 0.044,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289840.259,
+          48998.971
+        ],
+        "local_xy": [
+          16.992,
+          -13.978
+        ],
+        "dem_z_m": 77.921,
+        "rel_to_f1_m": -0.029,
+        "plinth_exposure_m": 0.029
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289835.312,
+          49004.448
+        ],
+        "local_xy": [
+          9.612,
+          -14.01
+        ],
+        "dem_z_m": 77.849,
+        "rel_to_f1_m": -0.101,
+        "plinth_exposure_m": 0.101
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289842.283,
+          49010.743
+        ],
+        "local_xy": [
+          9.571,
+          -4.617
+        ],
+        "dem_z_m": 77.953,
+        "rel_to_f1_m": 0.003,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289829.808,
+          49024.557
+        ],
+        "local_xy": [
+          -9.042,
+          -4.698
+        ],
+        "dem_z_m": 77.998,
+        "rel_to_f1_m": 0.048,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289822.921,
+          49018.337
+        ],
+        "local_xy": [
+          -9.001,
+          -13.977
+        ],
+        "dem_z_m": 77.929,
+        "rel_to_f1_m": -0.021,
+        "plinth_exposure_m": 0.021
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289817.863,
+          49023.938
+        ],
+        "local_xy": [
+          -16.548,
+          -14.01
+        ],
+        "dem_z_m": 77.955,
+        "rel_to_f1_m": 0.005,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289824.48,
+          49029.915
+        ],
+        "local_xy": [
+          -16.587,
+          -5.093
+        ],
+        "dem_z_m": 77.912,
+        "rel_to_f1_m": -0.038,
+        "plinth_exposure_m": 0.038
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289820.209,
+          49034.645
+        ],
+        "local_xy": [
+          -22.96,
+          -5.121
+        ],
+        "dem_z_m": 77.974,
+        "rel_to_f1_m": 0.024,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289819.215,
+          49033.747
+        ],
+        "local_xy": [
+          -22.955,
+          -6.46
+        ],
+        "dem_z_m": 77.993,
+        "rel_to_f1_m": 0.043,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289811.474,
+          49042.318
+        ],
+        "local_xy": [
+          -34.504,
+          -6.51
+        ],
+        "dem_z_m": 78.137,
+        "rel_to_f1_m": 0.187,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289818.943,
+          49049.064
+        ],
+        "local_xy": [
+          -34.547,
+          3.554
+        ],
+        "dem_z_m": 77.952,
+        "rel_to_f1_m": 0.002,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289826.684,
+          49040.493
+        ],
+        "local_xy": [
+          -22.998,
+          3.604
+        ],
+        "dem_z_m": 77.85,
+        "rel_to_f1_m": -0.1,
+        "plinth_exposure_m": 0.1
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289825.908,
+          49039.792
+        ],
+        "local_xy": [
+          -22.994,
+          2.559
+        ],
+        "dem_z_m": 77.841,
+        "rel_to_f1_m": -0.109,
+        "plinth_exposure_m": 0.109
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  },
+  {
+    "building_num": 5,
+    "nyc_bin": "5108962",
+    "bbl": "5007060001",
+    "slug": "b05_bin5108962",
+    "building_name": "Todt Hill Houses \u2014 Building 5",
+    "addresses_res": "231 WESTWOOD AVENUE / 235 WESTWOOD AVENUE",
+    "stairhall_west": {
+      "stairhall_id": "010",
+      "address": "235 WESTWOOD AVENUE",
+      "facility": "Residential Stairhall & Central Boiler Plant"
+    },
+    "stairhall_east": {
+      "stairhall_id": "009",
+      "address": "231 WESTWOOD AVENUE",
+      "facility": "Residential Stairhall"
+    },
+    "common_space_role": "boiler_and_super_office",
+    "common_space_label": "Superintendent Alcove & Resident Commons (231/235 Westwood Ave)",
+    "tile_id": "tile_011_013",
+    "year_built": 1950,
+    "floor_count": 6,
+    "wgs84_latlon": [
+      40.6072652,
+      -74.1186948
+    ],
+    "epsg32118_centroid_m": [
+      289954.517,
+      48933.237
+    ],
+    "orientation_deg_ccw": -53.781,
+    "fivem_anchor_f1_xyz": [
+      2954.517,
+      3733.237,
+      78.8
+    ],
+    "footprint_area_m2": 928.39,
+    "perimeter_m": 245.26,
+    "avail_width_m": 69.629,
+    "avail_depth_m": 28.702,
+    "measured_elevations": {
+      "gpkg_centroid_dem_z_m": 78.719,
+      "min_corner_dem_z_m": 77.119,
+      "min_corner_local_xy": [
+        -18.994,
+        2.515
+      ],
+      "max_corner_dem_z_m": 78.943,
+      "max_corner_local_xy": [
+        16.989,
+        -5.239
+      ],
+      "grade_difference_m": 1.824,
+      "ground_slope_pct": 2.619,
+      "lod2_main_roof_z_m": 95.625,
+      "lod2_max_roof_z_m": 100.106,
+      "level1_floor_datum_z_m": 78.8,
+      "superstructure_height_m": 16.825,
+      "foundation_drop_below_f1_m": 3.031,
+      "foundation_bottom_z_m": 75.769,
+      "downhill_clearance_below_min_corner_m": 1.35,
+      "max_exposed_plinth_m": 1.681,
+      "uphill_clearance_vs_f1_m": 0.143
+    },
+    "courtyard_geometry_local": {
+      "primary_entrance_sign_y": -1,
+      "y_face_west_door": -4.88,
+      "y_face_east_door": -4.78,
+      "y_face_opposite_spine": 2.63,
+      "bulkheads_local": [
+        {
+          "x_min": 13.887,
+          "x_max": 18.185,
+          "y_min": -4.434,
+          "y_max": -1.193,
+          "z_top_rel": 18.818,
+          "z_top_abs": 97.618,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": 13.854,
+          "x_max": 16.355,
+          "y_min": -1.95,
+          "y_max": 2.158,
+          "z_top_rel": 21.069,
+          "z_top_abs": 99.869,
+          "kind": "elevator_tower"
+        },
+        {
+          "x_min": -16.28,
+          "x_max": -11.908,
+          "y_min": -4.381,
+          "y_max": -0.906,
+          "z_top_rel": 18.593,
+          "z_top_abs": 97.393,
+          "kind": "stair_penthouse"
+        },
+        {
+          "x_min": -14.326,
+          "x_max": -11.928,
+          "y_min": -1.941,
+          "y_max": 2.341,
+          "z_top_rel": 21.306,
+          "z_top_abs": 100.106,
+          "kind": "elevator_tower"
+        }
+      ],
+      "has_senior_annex": false,
+      "senior_annex_floor_z_m": null,
+      "senior_annex_roof_z_m": null
+    },
+    "entrances": [
+      {
+        "entrance_id": "west_stairhall",
+        "stairhall_id": "010",
+        "address": "235 WESTWOOD AVENUE",
+        "facility": "Residential Stairhall & Central Boiler Plant",
+        "local_door_xy": [
+          -6.8,
+          -4.88
+        ],
+        "threshold_z_m": 78.8,
+        "nearest_planimetric_sidewalk_m": 15.13,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              -6.8,
+              -4.88
+            ],
+            "fivem_xyz": [
+              2946.562,
+              3735.84,
+              78.758
+            ],
+            "dem_z_m": 78.758,
+            "delta_vs_f1_m": -0.042
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              -6.8,
+              -6.88
+            ],
+            "fivem_xyz": [
+              2944.949,
+              3734.658,
+              78.799
+            ],
+            "dem_z_m": 78.799,
+            "delta_vs_f1_m": -0.001
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              -6.8,
+              -8.88
+            ],
+            "fivem_xyz": [
+              2943.335,
+              3733.476,
+              78.827
+            ],
+            "dem_z_m": 78.827,
+            "delta_vs_f1_m": 0.027
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              -6.8,
+              -10.88
+            ],
+            "fivem_xyz": [
+              2941.721,
+              3732.294,
+              78.834
+            ],
+            "dem_z_m": 78.834,
+            "delta_vs_f1_m": 0.034
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              -6.8,
+              -13.88
+            ],
+            "fivem_xyz": [
+              2939.301,
+              3730.522,
+              78.875
+            ],
+            "dem_z_m": 78.875,
+            "delta_vs_f1_m": 0.075
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              -6.8,
+              -16.88
+            ],
+            "fivem_xyz": [
+              2936.881,
+              3728.749,
+              78.898
+            ],
+            "dem_z_m": 78.898,
+            "delta_vs_f1_m": 0.098
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              -6.8,
+              -20.88
+            ],
+            "fivem_xyz": [
+              2933.654,
+              3726.386,
+              78.748
+            ],
+            "dem_z_m": 78.748,
+            "delta_vs_f1_m": -0.052
+          }
+        ]
+      },
+      {
+        "entrance_id": "east_stairhall",
+        "stairhall_id": "009",
+        "address": "231 WESTWOOD AVENUE",
+        "facility": "Residential Stairhall",
+        "local_door_xy": [
+          6.8,
+          -4.78
+        ],
+        "threshold_z_m": 78.8,
+        "nearest_planimetric_sidewalk_m": 14.67,
+        "outward_samples": [
+          {
+            "dist_out_m": 0.0,
+            "local_xy": [
+              6.8,
+              -4.78
+            ],
+            "fivem_xyz": [
+              2954.679,
+              3724.927,
+              78.785
+            ],
+            "dem_z_m": 78.785,
+            "delta_vs_f1_m": -0.015
+          },
+          {
+            "dist_out_m": 2.0,
+            "local_xy": [
+              6.8,
+              -6.78
+            ],
+            "fivem_xyz": [
+              2953.065,
+              3723.745,
+              78.823
+            ],
+            "dem_z_m": 78.823,
+            "delta_vs_f1_m": 0.023
+          },
+          {
+            "dist_out_m": 4.0,
+            "local_xy": [
+              6.8,
+              -8.78
+            ],
+            "fivem_xyz": [
+              2951.452,
+              3722.563,
+              78.849
+            ],
+            "dem_z_m": 78.849,
+            "delta_vs_f1_m": 0.049
+          },
+          {
+            "dist_out_m": 6.0,
+            "local_xy": [
+              6.8,
+              -10.78
+            ],
+            "fivem_xyz": [
+              2949.838,
+              3721.381,
+              78.849
+            ],
+            "dem_z_m": 78.849,
+            "delta_vs_f1_m": 0.049
+          },
+          {
+            "dist_out_m": 9.0,
+            "local_xy": [
+              6.8,
+              -13.78
+            ],
+            "fivem_xyz": [
+              2947.418,
+              3719.609,
+              78.902
+            ],
+            "dem_z_m": 78.902,
+            "delta_vs_f1_m": 0.102
+          },
+          {
+            "dist_out_m": 12.0,
+            "local_xy": [
+              6.8,
+              -16.78
+            ],
+            "fivem_xyz": [
+              2944.997,
+              3717.836,
+              78.944
+            ],
+            "dem_z_m": 78.944,
+            "delta_vs_f1_m": 0.144
+          },
+          {
+            "dist_out_m": 16.0,
+            "local_xy": [
+              6.8,
+              -20.78
+            ],
+            "fivem_xyz": [
+              2941.77,
+              3715.473,
+              78.77
+            ],
+            "dem_z_m": 78.77,
+            "delta_vs_f1_m": -0.03
+          }
+        ]
+      }
+    ],
+    "corner_count": 32,
+    "corners": [
+      {
+        "idx": 0,
+        "epsg32118": [
+          289942.633,
+          48953.657
+        ],
+        "local_xy": [
+          -23.497,
+          2.478
+        ],
+        "dem_z_m": 77.266,
+        "rel_to_f1_m": -1.534,
+        "plinth_exposure_m": 1.534
+      },
+      {
+        "idx": 1,
+        "epsg32118": [
+          289945.322,
+          48950.047
+        ],
+        "local_xy": [
+          -18.994,
+          2.515
+        ],
+        "dem_z_m": 77.119,
+        "rel_to_f1_m": -1.681,
+        "plinth_exposure_m": 1.681
+      },
+      {
+        "idx": 2,
+        "epsg32118": [
+          289955.264,
+          48957.452
+        ],
+        "local_xy": [
+          -19.095,
+          14.911
+        ],
+        "dem_z_m": 78.149,
+        "rel_to_f1_m": -0.651,
+        "plinth_exposure_m": 0.651
+      },
+      {
+        "idx": 3,
+        "epsg32118": [
+          289961.008,
+          48949.741
+        ],
+        "local_xy": [
+          -9.479,
+          14.989
+        ],
+        "dem_z_m": 78.527,
+        "rel_to_f1_m": -0.273,
+        "plinth_exposure_m": 0.273
+      },
+      {
+        "idx": 4,
+        "epsg32118": [
+          289951.013,
+          48942.295
+        ],
+        "local_xy": [
+          -9.378,
+          2.525
+        ],
+        "dem_z_m": 78.47,
+        "rel_to_f1_m": -0.33,
+        "plinth_exposure_m": 0.33
+      },
+      {
+        "idx": 5,
+        "epsg32118": [
+          289962.1,
+          48927.411
+        ],
+        "local_xy": [
+          9.181,
+          2.676
+        ],
+        "dem_z_m": 78.689,
+        "rel_to_f1_m": -0.111,
+        "plinth_exposure_m": 0.111
+      },
+      {
+        "idx": 6,
+        "epsg32118": [
+          289970.861,
+          48933.937
+        ],
+        "local_xy": [
+          9.092,
+          13.6
+        ],
+        "dem_z_m": 78.56,
+        "rel_to_f1_m": -0.24,
+        "plinth_exposure_m": 0.24
+      },
+      {
+        "idx": 7,
+        "epsg32118": [
+          289976.488,
+          48926.383
+        ],
+        "local_xy": [
+          18.512,
+          13.676
+        ],
+        "dem_z_m": 77.726,
+        "rel_to_f1_m": -1.074,
+        "plinth_exposure_m": 1.074
+      },
+      {
+        "idx": 8,
+        "epsg32118": [
+          289967.661,
+          48919.807
+        ],
+        "local_xy": [
+          18.601,
+          2.669
+        ],
+        "dem_z_m": 77.396,
+        "rel_to_f1_m": -1.404,
+        "plinth_exposure_m": 1.404
+      },
+      {
+        "idx": 9,
+        "epsg32118": [
+          289970.394,
+          48916.138
+        ],
+        "local_xy": [
+          23.176,
+          2.706
+        ],
+        "dem_z_m": 77.682,
+        "rel_to_f1_m": -1.118,
+        "plinth_exposure_m": 1.118
+      },
+      {
+        "idx": 10,
+        "epsg32118": [
+          289970.996,
+          48916.587
+        ],
+        "local_xy": [
+          23.17,
+          3.456
+        ],
+        "dem_z_m": 77.691,
+        "rel_to_f1_m": -1.109,
+        "plinth_exposure_m": 1.109
+      },
+      {
+        "idx": 11,
+        "epsg32118": [
+          289971.087,
+          48916.655
+        ],
+        "local_xy": [
+          23.169,
+          3.57
+        ],
+        "dem_z_m": 77.691,
+        "rel_to_f1_m": -1.109,
+        "plinth_exposure_m": 1.109
+      },
+      {
+        "idx": 12,
+        "epsg32118": [
+          289978.063,
+          48907.291
+        ],
+        "local_xy": [
+          34.845,
+          3.665
+        ],
+        "dem_z_m": 77.809,
+        "rel_to_f1_m": -0.991,
+        "plinth_exposure_m": 0.991
+      },
+      {
+        "idx": 13,
+        "epsg32118": [
+          289970.424,
+          48901.6
+        ],
+        "local_xy": [
+          34.922,
+          -5.86
+        ],
+        "dem_z_m": 78.361,
+        "rel_to_f1_m": -0.439,
+        "plinth_exposure_m": 0.439
+      },
+      {
+        "idx": 14,
+        "epsg32118": [
+          289969.973,
+          48901.265
+        ],
+        "local_xy": [
+          34.927,
+          -6.422
+        ],
+        "dem_z_m": 78.406,
+        "rel_to_f1_m": -0.394,
+        "plinth_exposure_m": 0.394
+      },
+      {
+        "idx": 15,
+        "epsg32118": [
+          289962.998,
+          48910.629
+        ],
+        "local_xy": [
+          23.25,
+          -6.517
+        ],
+        "dem_z_m": 78.819,
+        "rel_to_f1_m": 0.019,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 16,
+        "epsg32118": [
+          289964.063,
+          48911.422
+        ],
+        "local_xy": [
+          23.24,
+          -5.188
+        ],
+        "dem_z_m": 78.65,
+        "rel_to_f1_m": -0.15,
+        "plinth_exposure_m": 0.15
+      },
+      {
+        "idx": 17,
+        "epsg32118": [
+          289960.329,
+          48916.435
+        ],
+        "local_xy": [
+          16.989,
+          -5.239
+        ],
+        "dem_z_m": 78.943,
+        "rel_to_f1_m": 0.143,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 18,
+        "epsg32118": [
+          289953.579,
+          48911.408
+        ],
+        "local_xy": [
+          17.057,
+          -13.655
+        ],
+        "dem_z_m": 78.899,
+        "rel_to_f1_m": 0.099,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 19,
+        "epsg32118": [
+          289949.277,
+          48917.183
+        ],
+        "local_xy": [
+          9.856,
+          -13.713
+        ],
+        "dem_z_m": 78.861,
+        "rel_to_f1_m": 0.061,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 20,
+        "epsg32118": [
+          289956.484,
+          48922.551
+        ],
+        "local_xy": [
+          9.783,
+          -4.727
+        ],
+        "dem_z_m": 78.774,
+        "rel_to_f1_m": -0.026,
+        "plinth_exposure_m": 0.026
+      },
+      {
+        "idx": 21,
+        "epsg32118": [
+          289945.146,
+          48937.771
+        ],
+        "local_xy": [
+          -9.195,
+          -4.881
+        ],
+        "dem_z_m": 78.816,
+        "rel_to_f1_m": 0.016,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 22,
+        "epsg32118": [
+          289938.109,
+          48932.529
+        ],
+        "local_xy": [
+          -9.124,
+          -13.655
+        ],
+        "dem_z_m": 78.822,
+        "rel_to_f1_m": 0.022,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 23,
+        "epsg32118": [
+          289933.821,
+          48938.286
+        ],
+        "local_xy": [
+          -16.302,
+          -13.713
+        ],
+        "dem_z_m": 78.853,
+        "rel_to_f1_m": 0.053,
+        "plinth_exposure_m": 0.0
+      },
+      {
+        "idx": 24,
+        "epsg32118": [
+          289940.858,
+          48943.528
+        ],
+        "local_xy": [
+          -16.373,
+          -4.939
+        ],
+        "dem_z_m": 78.765,
+        "rel_to_f1_m": -0.035,
+        "plinth_exposure_m": 0.035
+      },
+      {
+        "idx": 25,
+        "epsg32118": [
+          289937.259,
+          48948.36
+        ],
+        "local_xy": [
+          -22.398,
+          -4.987
+        ],
+        "dem_z_m": 78.417,
+        "rel_to_f1_m": -0.383,
+        "plinth_exposure_m": 0.383
+      },
+      {
+        "idx": 26,
+        "epsg32118": [
+          289936.399,
+          48947.719
+        ],
+        "local_xy": [
+          -22.389,
+          -6.06
+        ],
+        "dem_z_m": 78.592,
+        "rel_to_f1_m": -0.208,
+        "plinth_exposure_m": 0.208
+      },
+      {
+        "idx": 27,
+        "epsg32118": [
+          289933.259,
+          48951.934
+        ],
+        "local_xy": [
+          -27.645,
+          -6.102
+        ],
+        "dem_z_m": 78.524,
+        "rel_to_f1_m": -0.276,
+        "plinth_exposure_m": 0.276
+      },
+      {
+        "idx": 28,
+        "epsg32118": [
+          289929.09,
+          48957.531
+        ],
+        "local_xy": [
+          -34.623,
+          -6.159
+        ],
+        "dem_z_m": 78.382,
+        "rel_to_f1_m": -0.418,
+        "plinth_exposure_m": 0.418
+      },
+      {
+        "idx": 29,
+        "epsg32118": [
+          289936.958,
+          48963.391
+        ],
+        "local_xy": [
+          -34.703,
+          3.651
+        ],
+        "dem_z_m": 77.965,
+        "rel_to_f1_m": -0.835,
+        "plinth_exposure_m": 0.835
+      },
+      {
+        "idx": 30,
+        "epsg32118": [
+          289942.887,
+          48955.431
+        ],
+        "local_xy": [
+          -24.777,
+          3.731
+        ],
+        "dem_z_m": 77.31,
+        "rel_to_f1_m": -1.49,
+        "plinth_exposure_m": 1.49
+      },
+      {
+        "idx": 31,
+        "epsg32118": [
+          289943.646,
+          48954.412
+        ],
+        "local_xy": [
+          -23.507,
+          3.742
+        ],
+        "dem_z_m": 77.222,
+        "rel_to_f1_m": -1.578,
+        "plinth_exposure_m": 1.578
+      }
+    ],
+    "provenance": {
+      "verified_measured": [
+        "NYC OTI 5zhs-2jue irregular 28-corner double-cross footprint",
+        "NYS ITS 1m LiDAR DEM ground elevations at centroid & all perimeter corners",
+        "NYC OTI 3D Surveyed DA16 main roof & twin stair/elevator bulkhead elevations (2014)",
+        "NYCHA Todt Hill Houses TDS 042 site map & facility table (Aug 2021)",
+        "NYC DCP PLUTO 64uk-42ks year_built=1950, floors=6, BBL=5007060001"
+      ],
+      "inferred": [
+        "Level-1 finished floor datum Z_f1 derived from LoD2 roof minus 6-story brick superstructure (~16.76m) cross-checked against uphill/entrance grades",
+        "Exterior masonry wall thickness 0.42m, interior partition thickness 0.16m, floor slab 0.25m",
+        "Exposed concrete plinth vent locations strictly on wall edges with >=1.15m exposed lower height"
+      ],
+      "fictionalized_playable": [
+        "Interior room partitions, anonymized apartments 1A & 1B, stairwell landing, common space furnishing",
+        "MLO portal connectivity & GTA V prop placements by archetype hash reference"
+      ]
+    }
+  }
+]

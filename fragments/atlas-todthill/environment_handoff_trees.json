@@ -1,0 +1,878 @@
+{
+  "schema_version": "1.0.0",
+  "owner_handoff_to": "atlas-environment",
+  "source_worktree": "atlas-todthill",
+  "description": "GIS-cleared campus lawn broadleaf tree candidates inside Todt Hill Houses (BBL 5007060001), strictly >=7.5m from building facades and >=3.5m from Planimetric sidewalks/roadbeds/parking/playground.",
+  "existing_safe_trees_count": 211,
+  "excluded_colliding_props_count": 31,
+  "proposed_lawn_trees_count": 51,
+  "proposed_lawn_trees": [
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289774.15,
+        49023.39,
+        73.65
+      ],
+      "fivem_xyz": [
+        2774.148,
+        3823.39,
+        73.353
+      ],
+      "yaw_deg": 194.4,
+      "scale": 1.01,
+      "min_clearance_to_building_m": 41.85,
+      "min_clearance_to_walkway_m": 9.13
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289769.73,
+        49085.46,
+        71.0
+      ],
+      "fivem_xyz": [
+        2769.734,
+        3885.462,
+        70.697
+      ],
+      "yaw_deg": 261.4,
+      "scale": 0.86,
+      "min_clearance_to_building_m": 60.03,
+      "min_clearance_to_walkway_m": 9.8
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289781.05,
+        48866.26,
+        78.02
+      ],
+      "fivem_xyz": [
+        2781.055,
+        3666.26,
+        77.721
+      ],
+      "yaw_deg": 234.1,
+      "scale": 1.0,
+      "min_clearance_to_building_m": 14.34,
+      "min_clearance_to_walkway_m": 4.41
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289781.62,
+        48940.79,
+        75.09
+      ],
+      "fivem_xyz": [
+        2781.616,
+        3740.786,
+        74.791
+      ],
+      "yaw_deg": 147.2,
+      "scale": 1.04,
+      "min_clearance_to_building_m": 20.77,
+      "min_clearance_to_walkway_m": 12.35
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289786.17,
+        48996.24,
+        76.17
+      ],
+      "fivem_xyz": [
+        2786.171,
+        3796.235,
+        75.874
+      ],
+      "yaw_deg": 290.6,
+      "scale": 0.86,
+      "min_clearance_to_building_m": 38.51,
+      "min_clearance_to_walkway_m": 18.81
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289781.54,
+        49010.43,
+        75.75
+      ],
+      "fivem_xyz": [
+        2781.539,
+        3810.43,
+        75.452
+      ],
+      "yaw_deg": 11.1,
+      "scale": 0.89,
+      "min_clearance_to_building_m": 38.75,
+      "min_clearance_to_walkway_m": 15.49
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289786.36,
+        49023.8,
+        76.43
+      ],
+      "fivem_xyz": [
+        2786.358,
+        3823.796,
+        76.129
+      ],
+      "yaw_deg": 257.8,
+      "scale": 0.83,
+      "min_clearance_to_building_m": 31.21,
+      "min_clearance_to_walkway_m": 21.33
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289786.84,
+        49056.62,
+        75.37
+      ],
+      "fivem_xyz": [
+        2786.843,
+        3856.617,
+        75.066
+      ],
+      "yaw_deg": 349.0,
+      "scale": 0.83,
+      "min_clearance_to_building_m": 28.48,
+      "min_clearance_to_walkway_m": 24.5
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289783.5,
+        49068.63,
+        74.1
+      ],
+      "fivem_xyz": [
+        2783.499,
+        3868.626,
+        73.803
+      ],
+      "yaw_deg": 249.7,
+      "scale": 0.88,
+      "min_clearance_to_building_m": 38.4,
+      "min_clearance_to_walkway_m": 22.14
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289786.06,
+        49082.0,
+        73.34
+      ],
+      "fivem_xyz": [
+        2786.064,
+        3882.002,
+        73.038
+      ],
+      "yaw_deg": 21.3,
+      "scale": 0.87,
+      "min_clearance_to_building_m": 46.48,
+      "min_clearance_to_walkway_m": 18.86
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289784.62,
+        49093.96,
+        70.59
+      ],
+      "fivem_xyz": [
+        2784.622,
+        3893.963,
+        70.287
+      ],
+      "yaw_deg": 35.4,
+      "scale": 0.92,
+      "min_clearance_to_building_m": 56.51,
+      "min_clearance_to_walkway_m": 6.82
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289797.71,
+        48941.63,
+        75.82
+      ],
+      "fivem_xyz": [
+        2797.712,
+        3741.628,
+        75.525
+      ],
+      "yaw_deg": 25.3,
+      "scale": 1.03,
+      "min_clearance_to_building_m": 8.74,
+      "min_clearance_to_walkway_m": 27.12
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289794.75,
+        49069.86,
+        75.88
+      ],
+      "fivem_xyz": [
+        2794.746,
+        3869.856,
+        75.582
+      ],
+      "yaw_deg": 182.9,
+      "scale": 0.97,
+      "min_clearance_to_building_m": 31.65,
+      "min_clearance_to_walkway_m": 32.13
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289797.72,
+        49080.15,
+        74.61
+      ],
+      "fivem_xyz": [
+        2797.72,
+        3880.151,
+        74.306
+      ],
+      "yaw_deg": 95.1,
+      "scale": 1.03,
+      "min_clearance_to_building_m": 37.64,
+      "min_clearance_to_walkway_m": 22.45
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289806.64,
+        48856.37,
+        78.5
+      ],
+      "fivem_xyz": [
+        2806.644,
+        3656.371,
+        78.201
+      ],
+      "yaw_deg": 14.6,
+      "scale": 1.0,
+      "min_clearance_to_building_m": 12.25,
+      "min_clearance_to_walkway_m": 6.5
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289806.82,
+        49071.01,
+        76.82
+      ],
+      "fivem_xyz": [
+        2806.816,
+        3871.013,
+        76.522
+      ],
+      "yaw_deg": 215.8,
+      "scale": 0.95,
+      "min_clearance_to_building_m": 25.08,
+      "min_clearance_to_walkway_m": 32.89
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289818.13,
+        49010.0,
+        77.71
+      ],
+      "fivem_xyz": [
+        2818.131,
+        3809.997,
+        77.411
+      ],
+      "yaw_deg": 48.6,
+      "scale": 0.92,
+      "min_clearance_to_building_m": 9.62,
+      "min_clearance_to_walkway_m": 33.46
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289818.74,
+        49071.55,
+        77.14
+      ],
+      "fivem_xyz": [
+        2818.736,
+        3871.548,
+        76.835
+      ],
+      "yaw_deg": 201.7,
+      "scale": 0.93,
+      "min_clearance_to_building_m": 22.49,
+      "min_clearance_to_walkway_m": 34.11
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289833.1,
+        49071.54,
+        76.28
+      ],
+      "fivem_xyz": [
+        2833.1,
+        3871.537,
+        75.975
+      ],
+      "yaw_deg": 342.9,
+      "scale": 0.86,
+      "min_clearance_to_building_m": 26.56,
+      "min_clearance_to_walkway_m": 36.55
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289845.86,
+        48878.67,
+        77.68
+      ],
+      "fivem_xyz": [
+        2845.865,
+        3678.666,
+        77.383
+      ],
+      "yaw_deg": 145.3,
+      "scale": 0.85,
+      "min_clearance_to_building_m": 8.84,
+      "min_clearance_to_walkway_m": 18.28
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289842.86,
+        48989.18,
+        77.86
+      ],
+      "fivem_xyz": [
+        2842.856,
+        3789.185,
+        77.559
+      ],
+      "yaw_deg": 309.9,
+      "scale": 0.97,
+      "min_clearance_to_building_m": 10.12,
+      "min_clearance_to_walkway_m": 26.98
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289845.35,
+        49068.79,
+        75.67
+      ],
+      "fivem_xyz": [
+        2845.351,
+        3868.79,
+        75.367
+      ],
+      "yaw_deg": 221.9,
+      "scale": 1.04,
+      "min_clearance_to_building_m": 24.83,
+      "min_clearance_to_walkway_m": 41.28
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289857.08,
+        48891.87,
+        77.57
+      ],
+      "fivem_xyz": [
+        2857.076,
+        3691.873,
+        77.272
+      ],
+      "yaw_deg": 282.5,
+      "scale": 0.9,
+      "min_clearance_to_building_m": 20.42,
+      "min_clearance_to_walkway_m": 13.3
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289854.03,
+        49059.53,
+        77.1
+      ],
+      "fivem_xyz": [
+        2854.032,
+        3859.528,
+        76.801
+      ],
+      "yaw_deg": 98.0,
+      "scale": 0.89,
+      "min_clearance_to_building_m": 21.45,
+      "min_clearance_to_walkway_m": 51.56
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289869.54,
+        48948.76,
+        77.86
+      ],
+      "fivem_xyz": [
+        2869.543,
+        3748.764,
+        77.562
+      ],
+      "yaw_deg": 343.3,
+      "scale": 1.02,
+      "min_clearance_to_building_m": 23.11,
+      "min_clearance_to_walkway_m": 13.55
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289870.89,
+        48960.03,
+        77.99
+      ],
+      "fivem_xyz": [
+        2870.893,
+        3760.028,
+        77.693
+      ],
+      "yaw_deg": 258.2,
+      "scale": 0.84,
+      "min_clearance_to_building_m": 31.37,
+      "min_clearance_to_walkway_m": 20.04
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289879.81,
+        48865.9,
+        78.42
+      ],
+      "fivem_xyz": [
+        2879.814,
+        3665.899,
+        78.118
+      ],
+      "yaw_deg": 320.3,
+      "scale": 0.95,
+      "min_clearance_to_building_m": 30.77,
+      "min_clearance_to_walkway_m": 7.17
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289877.37,
+        48892.78,
+        77.76
+      ],
+      "fivem_xyz": [
+        2877.368,
+        3692.784,
+        77.46
+      ],
+      "yaw_deg": 333.9,
+      "scale": 0.91,
+      "min_clearance_to_building_m": 13.78,
+      "min_clearance_to_walkway_m": 18.4
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289882.31,
+        48974.98,
+        78.29
+      ],
+      "fivem_xyz": [
+        2882.31,
+        3774.978,
+        77.986
+      ],
+      "yaw_deg": 133.5,
+      "scale": 1.04,
+      "min_clearance_to_building_m": 28.06,
+      "min_clearance_to_walkway_m": 22.3
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289877.33,
+        48984.64,
+        78.07
+      ],
+      "fivem_xyz": [
+        2877.333,
+        3784.641,
+        77.765
+      ],
+      "yaw_deg": 177.1,
+      "scale": 1.02,
+      "min_clearance_to_building_m": 17.55,
+      "min_clearance_to_walkway_m": 33.02
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289881.13,
+        49013.06,
+        77.43
+      ],
+      "fivem_xyz": [
+        2881.126,
+        3813.065,
+        77.129
+      ],
+      "yaw_deg": 319.4,
+      "scale": 0.94,
+      "min_clearance_to_building_m": 19.02,
+      "min_clearance_to_walkway_m": 54.31
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289894.07,
+        48867.92,
+        78.33
+      ],
+      "fivem_xyz": [
+        2894.068,
+        3667.915,
+        78.029
+      ],
+      "yaw_deg": 261.8,
+      "scale": 0.89,
+      "min_clearance_to_building_m": 18.83,
+      "min_clearance_to_walkway_m": 7.49
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289892.32,
+        48962.0,
+        78.09
+      ],
+      "fivem_xyz": [
+        2892.324,
+        3762.001,
+        77.791
+      ],
+      "yaw_deg": 57.1,
+      "scale": 1.04,
+      "min_clearance_to_building_m": 37.04,
+      "min_clearance_to_walkway_m": 5.92
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289894.64,
+        48972.96,
+        78.06
+      ],
+      "fivem_xyz": [
+        2894.644,
+        3772.961,
+        77.761
+      ],
+      "yaw_deg": 298.8,
+      "scale": 0.88,
+      "min_clearance_to_building_m": 37.7,
+      "min_clearance_to_walkway_m": 13.62
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289894.51,
+        48985.34,
+        77.85
+      ],
+      "fivem_xyz": [
+        2894.507,
+        3785.337,
+        77.549
+      ],
+      "yaw_deg": 298.6,
+      "scale": 0.87,
+      "min_clearance_to_building_m": 29.96,
+      "min_clearance_to_walkway_m": 23.92
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289906.67,
+        48867.05,
+        78.26
+      ],
+      "fivem_xyz": [
+        2906.674,
+        3667.05,
+        77.959
+      ],
+      "yaw_deg": 198.2,
+      "scale": 1.05,
+      "min_clearance_to_building_m": 10.18,
+      "min_clearance_to_walkway_m": 5.15
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289902.56,
+        48924.17,
+        78.6
+      ],
+      "fivem_xyz": [
+        2902.564,
+        3724.172,
+        78.303
+      ],
+      "yaw_deg": 47.9,
+      "scale": 0.97,
+      "min_clearance_to_building_m": 7.85,
+      "min_clearance_to_walkway_m": 5.98
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289906.9,
+        48977.97,
+        77.87
+      ],
+      "fivem_xyz": [
+        2906.9,
+        3777.966,
+        77.565
+      ],
+      "yaw_deg": 347.4,
+      "scale": 0.89,
+      "min_clearance_to_building_m": 26.29,
+      "min_clearance_to_walkway_m": 10.76
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289916.14,
+        48936.67,
+        78.64
+      ],
+      "fivem_xyz": [
+        2916.141,
+        3736.672,
+        78.341
+      ],
+      "yaw_deg": 120.7,
+      "scale": 1.04,
+      "min_clearance_to_building_m": 17.75,
+      "min_clearance_to_walkway_m": 4.24
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289917.11,
+        49057.98,
+        75.23
+      ],
+      "fivem_xyz": [
+        2917.106,
+        3857.983,
+        74.929
+      ],
+      "yaw_deg": 168.0,
+      "scale": 0.92,
+      "min_clearance_to_building_m": 9.87,
+      "min_clearance_to_walkway_m": 59.68
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289941.66,
+        49037.22,
+        77.03
+      ],
+      "fivem_xyz": [
+        2941.658,
+        3837.223,
+        76.728
+      ],
+      "yaw_deg": 178.4,
+      "scale": 0.89,
+      "min_clearance_to_building_m": 10.28,
+      "min_clearance_to_walkway_m": 36.12
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289937.43,
+        49048.28,
+        76.0
+      ],
+      "fivem_xyz": [
+        2937.433,
+        3848.283,
+        75.704
+      ],
+      "yaw_deg": 307.4,
+      "scale": 0.95,
+      "min_clearance_to_building_m": 10.37,
+      "min_clearance_to_walkway_m": 39.82
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289949.47,
+        48964.63,
+        77.97
+      ],
+      "fivem_xyz": [
+        2949.471,
+        3764.633,
+        77.669
+      ],
+      "yaw_deg": 354.5,
+      "scale": 0.96,
+      "min_clearance_to_building_m": 9.22,
+      "min_clearance_to_walkway_m": 30.23
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289954.02,
+        49023.35,
+        77.66
+      ],
+      "fivem_xyz": [
+        2954.018,
+        3823.349,
+        77.357
+      ],
+      "yaw_deg": 214.3,
+      "scale": 1.0,
+      "min_clearance_to_building_m": 12.95,
+      "min_clearance_to_walkway_m": 24.58
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289954.23,
+        49034.44,
+        77.29
+      ],
+      "fivem_xyz": [
+        2954.23,
+        3834.442,
+        76.993
+      ],
+      "yaw_deg": 177.1,
+      "scale": 1.02,
+      "min_clearance_to_building_m": 19.28,
+      "min_clearance_to_walkway_m": 23.72
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289954.1,
+        49048.98,
+        76.72
+      ],
+      "fivem_xyz": [
+        2954.097,
+        3848.976,
+        76.423
+      ],
+      "yaw_deg": 342.0,
+      "scale": 0.92,
+      "min_clearance_to_building_m": 8.11,
+      "min_clearance_to_walkway_m": 23.15
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289964.2,
+        48879.4,
+        78.23
+      ],
+      "fivem_xyz": [
+        2964.205,
+        3679.405,
+        77.927
+      ],
+      "yaw_deg": 30.2,
+      "scale": 0.9,
+      "min_clearance_to_building_m": 20.63,
+      "min_clearance_to_walkway_m": 6.63
+    },
+    {
+      "archetype_name": "prop_tree_eng_oak_01",
+      "epsg32118_m": [
+        289964.6,
+        49013.31,
+        77.64
+      ],
+      "fivem_xyz": [
+        2964.602,
+        3813.308,
+        77.338
+      ],
+      "yaw_deg": 96.1,
+      "scale": 0.85,
+      "min_clearance_to_building_m": 19.64,
+      "min_clearance_to_walkway_m": 14.59
+    },
+    {
+      "archetype_name": "prop_tree_maple_02",
+      "epsg32118_m": [
+        289964.34,
+        49044.72,
+        77.07
+      ],
+      "fivem_xyz": [
+        2964.341,
+        3844.724,
+        76.767
+      ],
+      "yaw_deg": 302.3,
+      "scale": 0.97,
+      "min_clearance_to_building_m": 9.04,
+      "min_clearance_to_walkway_m": 13.11
+    },
+    {
+      "archetype_name": "prop_tree_maple_03",
+      "epsg32118_m": [
+        289977.59,
+        48962.58,
+        77.72
+      ],
+      "fivem_xyz": [
+        2977.589,
+        3762.576,
+        77.424
+      ],
+      "yaw_deg": 73.9,
+      "scale": 0.95,
+      "min_clearance_to_building_m": 20.96,
+      "min_clearance_to_walkway_m": 4.77
+    },
+    {
+      "archetype_name": "prop_tree_birch_03",
+      "epsg32118_m": [
+        289974.42,
+        49025.58,
+        77.24
+      ],
+      "fivem_xyz": [
+        2974.423,
+        3825.58,
+        76.937
+      ],
+      "yaw_deg": 76.6,
+      "scale": 0.95,
+      "min_clearance_to_building_m": 30.17,
+      "min_clearance_to_walkway_m": 4.08
+    }
+  ]
+}
