@@ -1,0 +1,1694 @@
+[
+  {
+    "name": "atmh_b01_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -952.968,
+      "y": 6618.526,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b01_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -941.57,
+      "y": 6593.269,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b01_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -945.991,
+      "y": 6618.315,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b01_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -940.194,
+      "y": 6618.138,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b01_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -948.507,
+      "y": 6593.479,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b01_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -949.169,
+      "y": 6621.743,
+      "z": 10.267
+    },
+    "heading": 88.26,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -911.648,
+      "y": 6619.885,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -900.258,
+      "y": 6594.624,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -904.671,
+      "y": 6619.671,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -898.874,
+      "y": 6619.493,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -907.195,
+      "y": 6594.837,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b02_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -907.847,
+      "y": 6623.1,
+      "z": 10.893
+    },
+    "heading": 88.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -870.339,
+      "y": 6621.273,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -858.849,
+      "y": 6596.058,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -863.362,
+      "y": 6621.087,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -857.564,
+      "y": 6620.932,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -865.786,
+      "y": 6596.243,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b03_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -866.552,
+      "y": 6624.503,
+      "z": 11.079
+    },
+    "heading": 88.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -828.984,
+      "y": 6622.642,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -817.568,
+      "y": 6597.393,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -822.007,
+      "y": 6622.435,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -816.21,
+      "y": 6622.263,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -824.505,
+      "y": 6597.599,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b04_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -825.187,
+      "y": 6625.861,
+      "z": 11.372
+    },
+    "heading": 88.3,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -776.077,
+      "y": 6589.677,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -766.451,
+      "y": 6581.672,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -773.815,
+      "y": 6582.685,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -759.964,
+      "y": 6601.184,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -763.87,
+      "y": 6598.866,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -760.516,
+      "y": 6596.83,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b05_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -776.194,
+      "y": 6579.825,
+      "z": 11.418
+    },
+    "heading": -129.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b06_p_ext_14_roxbury_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -712.724,
+      "y": 6626.226,
+      "z": 11.766
+    },
+    "heading": 50.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b06_p_ext_166_lockman_daycare",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -705.171,
+      "y": 6609.6,
+      "z": 11.766
+    },
+    "heading": 50.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b06_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -704.716,
+      "y": 6624.61,
+      "z": 11.766
+    },
+    "heading": 50.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b06_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -700.14,
+      "y": 6632.016,
+      "z": 11.766
+    },
+    "heading": 50.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b06_p_daycare_entry_to_play",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -709.603,
+      "y": 6604.272,
+      "z": 11.766
+    },
+    "heading": 50.24,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -722.289,
+      "y": 6553.766,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -731.974,
+      "y": 6561.701,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -724.602,
+      "y": 6560.742,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -738.317,
+      "y": 6542.142,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -734.429,
+      "y": 6544.489,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -737.798,
+      "y": 6546.499,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b07_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -722.244,
+      "y": 6563.62,
+      "z": 11.332
+    },
+    "heading": 50.67,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_ext_208_res_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -715.719,
+      "y": 6485.476,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_ext_200_mgmt_office",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -703.204,
+      "y": 6485.126,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -709.621,
+      "y": 6481.374,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_mgmt_reception_to_suite",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -706.703,
+      "y": 6489.155,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_corr_to_mgmt_sec",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -708.332,
+      "y": 6485.269,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -710.156,
+      "y": 6504.478,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b08_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -711.798,
+      "y": 6500.142,
+      "z": 10.363
+    },
+    "heading": -91.6,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_ext_139_brabant_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -766.193,
+      "y": 6503.524,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_ext_boiler_service",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -745.243,
+      "y": 6488.104,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -757.74,
+      "y": 6501.686,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -771.878,
+      "y": 6486.545,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -770.467,
+      "y": 6491.584,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b09_p_corr_to_boiler_sec",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -756.613,
+      "y": 6497.531,
+      "z": 10.904
+    },
+    "heading": 50.34,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_ext_153_res_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -825.962,
+      "y": 6546.993,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_ext_157_comm_ctr",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -816.297,
+      "y": 6539.035,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -823.667,
+      "y": 6540.012,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_comm_entry_to_hall",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -816.586,
+      "y": 6544.363,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_corr_to_comm_sec",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -820.258,
+      "y": 6542.296,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -809.906,
+      "y": 6558.579,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b10_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -813.864,
+      "y": 6556.164,
+      "z": 10.728
+    },
+    "heading": -129.47,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -871.899,
+      "y": 6527.986,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -881.56,
+      "y": 6535.95,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -874.191,
+      "y": 6534.968,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -887.962,
+      "y": 6516.409,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -884.066,
+      "y": 6518.744,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -887.429,
+      "y": 6520.765,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b11_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -871.825,
+      "y": 6537.839,
+      "z": 10.346
+    },
+    "heading": 50.5,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -933.87,
+      "y": 6554.454,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -922.52,
+      "y": 6529.175,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -926.894,
+      "y": 6554.229,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -921.097,
+      "y": 6554.042,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -929.456,
+      "y": 6529.399,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b12_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -930.064,
+      "y": 6557.663,
+      "z": 9.694
+    },
+    "heading": 88.15,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -945.911,
+      "y": 6467.952,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -958.42,
+      "y": 6468.472,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -951.953,
+      "y": 6472.137,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -951.732,
+      "y": 6449.028,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -950.036,
+      "y": 6453.241,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -953.936,
+      "y": 6452.822,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b13_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -951.798,
+      "y": 6475.854,
+      "z": 8.378
+    },
+    "heading": 87.62,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -893.742,
+      "y": 6455.666,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -903.401,
+      "y": 6463.631,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -896.032,
+      "y": 6462.649,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -909.806,
+      "y": 6444.091,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -905.91,
+      "y": 6446.426,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -909.273,
+      "y": 6448.447,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b14_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -893.666,
+      "y": 6465.519,
+      "z": 9.125
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -860.473,
+      "y": 6427.678,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -870.113,
+      "y": 6435.667,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -862.747,
+      "y": 6434.666,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -876.565,
+      "y": 6416.143,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -872.664,
+      "y": 6418.468,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -876.022,
+      "y": 6420.497,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b15_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -860.373,
+      "y": 6437.531,
+      "z": 9.234
+    },
+    "heading": 50.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -816.002,
+      "y": 6413.021,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -825.639,
+      "y": 6421.014,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -818.274,
+      "y": 6420.011,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -832.099,
+      "y": 6401.492,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -828.197,
+      "y": 6403.816,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -831.554,
+      "y": 6405.846,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b16_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -815.899,
+      "y": 6422.874,
+      "z": 8.704
+    },
+    "heading": 50.33,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_ext_front_lobby",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -756.275,
+      "y": 6418.639,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_ext_rear_courtyard",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -765.934,
+      "y": 6426.604,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_corr_to_stairwell",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -758.565,
+      "y": 6425.622,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_corr_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -772.339,
+      "y": 6407.064,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -768.443,
+      "y": 6409.399,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_corr_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -771.806,
+      "y": 6411.42,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b17_p_corr_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -756.199,
+      "y": 6428.492,
+      "z": 9.493
+    },
+    "heading": 50.49,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -717.444,
+      "y": 6422.125,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -706.006,
+      "y": 6396.886,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -710.467,
+      "y": 6421.924,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -704.669,
+      "y": 6421.757,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -712.943,
+      "y": 6397.086,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b18_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -713.65,
+      "y": 6425.348,
+      "z": 9.189
+    },
+    "heading": 88.35,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -719.803,
+      "y": 6341.027,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -708.189,
+      "y": 6315.868,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -712.825,
+      "y": 6340.875,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -707.026,
+      "y": 6340.748,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -715.127,
+      "y": 6316.019,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b19_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -716.031,
+      "y": 6344.276,
+      "z": 7.416
+    },
+    "heading": 88.75,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -759.183,
+      "y": 6342.117,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -747.561,
+      "y": 6316.962,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -752.205,
+      "y": 6341.967,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -746.406,
+      "y": 6341.843,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -754.499,
+      "y": 6317.111,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b20_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -755.413,
+      "y": 6345.367,
+      "z": 6.965
+    },
+    "heading": 88.77,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -798.266,
+      "y": 6351.983,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -786.898,
+      "y": 6326.712,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -791.289,
+      "y": 6351.763,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -785.492,
+      "y": 6351.58,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -793.835,
+      "y": 6326.931,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b21_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -794.462,
+      "y": 6355.195,
+      "z": 6.712
+    },
+    "heading": 88.19,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_ext_north_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -837.787,
+      "y": 6353.041,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_ext_south_entry",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -826.199,
+      "y": 6327.87,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_north_stair_to_apt1a",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -830.809,
+      "y": 6352.882,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_apt1a_living_to_bed",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -825.01,
+      "y": 6352.749,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_south_stair_to_apt1b",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -833.137,
+      "y": 6328.028,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  },
+  {
+    "name": "atmh_b22_p_north_stair_to_apt1c",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": -834.012,
+      "y": 6356.286,
+      "z": 7.025
+    },
+    "heading": 88.69,
+    "locked": false,
+    "maxDistance": 2.2
+  }
+]

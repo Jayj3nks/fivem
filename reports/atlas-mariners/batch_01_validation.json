@@ -1,0 +1,113 @@
+{
+  "batch_id": "batch_01",
+  "description": "Batch 1 (5x MH-3A: B01, B02, B03, B04, B12)",
+  "added_buildings": [
+    "B01:5110007",
+    "B02:5110016",
+    "B03:5110014",
+    "B04:5110012",
+    "B12:5109123"
+  ],
+  "cumulative_count": 5,
+  "validation_17_checks_passed": "17/17",
+  "rage_binaries_checked": 11,
+  "rage_all_passed": true,
+  "stream_footprint": {
+    "total_kb": 845.29,
+    "total_mb": 0.825,
+    "max_single_file_kb": 789.79,
+    "file_count": 11
+  },
+  "checks": {
+    "01_duplicate_building_placements": {
+      "passed": true,
+      "detail": "5 placements, 20/20 unique GUIDs, 5 HD + 5 MLO instances, dup_prox=False",
+      "metrics": {}
+    },
+    "02_overlapping_buildings": {
+      "passed": true,
+      "detail": "0 overlaps (max=0.000m2), min courtyard clearance=19.66m, min prototype IoU=0.9805",
+      "metrics": {
+        "min_courtyard_gap_m": 19.661,
+        "min_fit_iou": 0.9805
+      }
+    },
+    "03_floating_buildings": {
+      "passed": true,
+      "detail": "All 5 foundations embed >= 1.73m below downhill grade",
+      "metrics": {}
+    },
+    "04_buried_buildings": {
+      "passed": true,
+      "detail": "All 5 ground datums & roofs clear max corner grades",
+      "metrics": {}
+    },
+    "05_road_intersections": {
+      "passed": true,
+      "detail": "Max roadbed overlap across 5 buildings = 0.000m2",
+      "metrics": {}
+    },
+    "06_blocked_sidewalks": {
+      "passed": true,
+      "detail": "Max sidewalk/footpath overlap across 5 buildings = 0.000m2",
+      "metrics": {}
+    },
+    "07_misaligned_entrances": {
+      "passed": true,
+      "detail": "All 10 exterior doorways across 5 buildings passed 5.5m chest-height walk-through raycasts (0 hits)",
+      "metrics": {
+        "doorways_tested": 10
+      }
+    },
+    "08_missing_collision": {
+      "passed": true,
+      "detail": "2 YBN(s) rage-valid, ext_col registered=True, 1 MLO floor+stair raycasts passed",
+      "metrics": {}
+    },
+    "09_incorrect_rotations": {
+      "passed": true,
+      "detail": "All entity & MLO quaternions match canonical yaw (<0.5 deg)",
+      "metrics": {}
+    },
+    "10_incorrect_scale": {
+      "passed": true,
+      "detail": "Zero negative/non-unit scales; all (1.000, 1.000)",
+      "metrics": {}
+    },
+    "11_missing_textures": {
+      "passed": true,
+      "detail": "All shader samplers verified against atmh_shared_arch.ytd (24 textures)",
+      "metrics": {}
+    },
+    "12_duplicate_or_unprefixed_assets": {
+      "passed": true,
+      "detail": "5 unique archetypes, 100% 'atmh_' prefixed",
+      "metrics": {}
+    },
+    "13_broken_lod_relationships": {
+      "passed": true,
+      "detail": "All 5 3-tier LOD chains (1800m -> 650m -> 240m) valid",
+      "metrics": {}
+    },
+    "14_missing_resource_dependencies": {
+      "passed": true,
+      "detail": "fxmanifest.lua registers YTYP & _manifest.ymf rage-valid",
+      "metrics": {}
+    },
+    "15_invalid_room_or_portal_refs": {
+      "passed": true,
+      "detail": "1 MLO archetype(s) hardened (shell 0 in all rooms), 5 placed MLOs with 0 cross-building overlap",
+      "metrics": {}
+    },
+    "16_invalid_streaming_extents": {
+      "passed": true,
+      "detail": "2 YMAPs (<= 20 budget), all streaming extents enclose entity extents",
+      "metrics": {}
+    },
+    "17_worktree_boundary_crossing": {
+      "passed": true,
+      "detail": "All 5 buildings strictly inside 'atlas-mariners' boundary",
+      "metrics": {}
+    }
+  }
+}

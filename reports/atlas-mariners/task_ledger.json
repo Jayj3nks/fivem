@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-mariners",
+  "branch": "atlas-mariners",
+  "updated_utc": "2026-12-13T18:30:03Z",
+  "units": [
+    {
+      "unit": "1. 22-Record Reconciliation, Clustering & Licensed References",
+      "status": "MEASURED",
+      "outputs": "reconciliation_22_records.{json,md}, type_catalog.{json,md}, 22 reference_manifest.json + NYS 2024 orthos + Wikimedia CC BY 4.0 links",
+      "tests": "22/22 CSV/GPKG/PDF reconciled, 6 exterior clusters (>=98% pure-rot IoU), 8 MLO archetypes",
+      "defects": "Corrected PLUTO floor_count=6 -> 3 on 10 walk-ups; flagged B19-B22 V3.2 placeholders; B18 OTI bulkhead height",
+      "next_action": "Build and validate MH-3A representative prototype B01"
+    },
+    {
+      "unit": "2. Representative Prototype B01 (MH-3A, 5110007)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "build/atlas-mariners/stage_01_proto_b01 + GLB + CW-XML + 3D rage renders",
+      "tests": "17/17 validator PASS, rage-cli PASS (0 missing textures), twin doorways 0 raycast hits",
+      "defects": "None (live FiveM client runtime pending)",
+      "next_action": "Validate 2 instances (B01 + B02) before scaling MH-3A"
+    },
+    {
+      "unit": "3. Two-Instance MH-3A Validation Gate (B01 + B02)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "build/atlas-mariners/stage_02_2inst_mh3a",
+      "tests": "17/17 PASS, courtyard clearance=22.364m, 4/4 doorways clear",
+      "defects": "None",
+      "next_action": "Execute Batch 1..5 (<= 5 placements per batch)"
+    },
+    {
+      "unit": "4.01 Batch 1 (5x MH-3A: B01, B02, B03, B04, B12)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "reports/atlas-mariners/batch_01_validation.json (5/22 cumulative)",
+      "tests": "17/17 PASS, 11 rage binaries PASS, 845.29 KB",
+      "defects": "None",
+      "next_action": "Proceed to next batch"
+    },
+    {
+      "unit": "4.02 Batch 2 (3x MH-3A + 2x MH-3B: B18-B22; B19-B22 V3.2 exclusions recorded)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "reports/atlas-mariners/batch_02_validation.json (10/22 cumulative)",
+      "tests": "17/17 PASS, 16 rage binaries PASS, 896.34 KB",
+      "defects": "B19-B22 V3.2 placeholder exclusions logged",
+      "next_action": "Proceed to next batch"
+    },
+    {
+      "unit": "4.03 Batch 3 (5x MH-6A incl. B08 Mgmt Office & B10 Cornerstone Community Center)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "reports/atlas-mariners/batch_03_validation.json (15/22 cumulative)",
+      "tests": "17/17 PASS, 27 rage binaries PASS, 966.8 KB",
+      "defects": "None",
+      "next_action": "Proceed to next batch"
+    },
+    {
+      "unit": "4.04 Batch 4 (5x MH-6B: B13-B17 South-of-Brabant 6-story blocks)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "reports/atlas-mariners/batch_04_validation.json (20/22 cumulative)",
+      "tests": "17/17 PASS, 32 rage binaries PASS, 1013.24 KB",
+      "defects": "None",
+      "next_action": "Proceed to next batch"
+    },
+    {
+      "unit": "4.05 Batch 5 (2x Hybrid Facility Complexes: B06 Day Care & B09 Boiler Plant + Chimney)",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "reports/atlas-mariners/batch_05_validation.json (22/22 cumulative)",
+      "tests": "17/17 PASS, 42 rage binaries PASS, 1097.89 KB",
+      "defects": "None",
+      "next_action": "Promote to production resource & compute performance summary"
+    },
+    {
+      "unit": "5. Consolidated Production Resource, Integration & Performance Audit",
+      "status": "OFFLINE_CHECKED",
+      "outputs": "resources/[atlas]/atlas_mariners/, fragments/atlas-mariners/, worst_case_courtyard_performance.json, mariners_22_site_overlay.png",
+      "tests": "17/17 PASS, 42 rage binaries PASS, integration conflicts=0, stream=1097.8 KB",
+      "defects": "Live FiveM client walkthrough PENDING (single-PC offline rule)",
+      "next_action": "Run pytest tests/test_atlas_foundation.py & tests/test_atlas_mariners.py, inspect 3D renders & overlays, commit locally"
+    }
+  ]
+}

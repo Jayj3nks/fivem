@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-mariners",
+  "resource_name": "atlas_mariners",
+  "note": "Reversible exclusion record for atlas-integration. Original V3.2 files are NOT modified in place.",
+  "replaced_bins": [
+    "5109129",
+    "5109130",
+    "5109131",
+    "5109132"
+  ],
+  "v32_entities_to_mask": [
+    {
+      "nyc_bin": "5109129",
+      "v32_hits": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 21,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 4198397715,
+          "fivem_xyz": [
+            -714.008,
+            6328.453,
+            18.727
+          ]
+        }
+      ],
+      "action": "mask_entity_in_ymap_and_clear_baked_box_from_tile_008_015_gnd_ybn"
+    },
+    {
+      "nyc_bin": "5109130",
+      "v32_hits": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 22,
+          "archetype": "si_v3_ref_dt1_23_build2",
+          "guid": 2513545880,
+          "fivem_xyz": [
+            -753.112,
+            6329.489,
+            19.619
+          ]
+        }
+      ],
+      "action": "mask_entity_in_ymap_and_clear_baked_box_from_tile_008_015_gnd_ybn"
+    },
+    {
+      "nyc_bin": "5109131",
+      "v32_hits": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 17,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 3604409978,
+          "fivem_xyz": [
+            -792.595,
+            6339.353,
+            17.944
+          ]
+        }
+      ],
+      "action": "mask_entity_in_ymap_and_clear_baked_box_from_tile_008_015_gnd_ybn"
+    },
+    {
+      "nyc_bin": "5109132",
+      "v32_hits": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 18,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 1260388299,
+          "fivem_xyz": [
+            -832.006,
+            6340.461,
+            18.342
+          ]
+        }
+      ],
+      "action": "mask_entity_in_ymap_and_clear_baked_box_from_tile_008_015_gnd_ybn"
+    }
+  ]
+}

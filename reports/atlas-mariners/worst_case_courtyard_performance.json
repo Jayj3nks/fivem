@@ -1,0 +1,59 @@
+{
+  "generated_utc": "2026-12-13T18:30:03Z",
+  "asset_reuse_metrics": {
+    "total_buildings_placed": 22,
+    "unique_exterior_prototype_sets": 6,
+    "exterior_prototype_instance_counts": {
+      "MH-3A": 8,
+      "MH-6A": 5,
+      "MH-6B": 5,
+      "MH-3B": 2,
+      "MH-6C-DAYCARE": 1,
+      "MH-6D-BOILER": 1
+    },
+    "unique_exterior_drawables": 20,
+    "placed_exterior_drawable_instances": 68,
+    "exterior_drawable_reduction_pct": 72.7,
+    "unique_mlo_archetypes": 8,
+    "mlo_archetype_instance_counts": {
+      "atmh_t3a_mlo": 8,
+      "atmh_t6a_apt_mlo": 3,
+      "atmh_b06_daycare_mlo": 1,
+      "atmh_b08_mgmt_mlo": 1,
+      "atmh_b09_boiler_mlo": 1,
+      "atmh_b10_comm_mlo": 1,
+      "atmh_t6b_apt_mlo": 5,
+      "atmh_t3b_mlo": 2
+    },
+    "placed_mlo_instances": 22,
+    "mlo_archetype_reduction_pct": 63.6,
+    "shared_ytd_count": 1,
+    "shared_ytd_kb": 789.79,
+    "ymaps_consolidated_count": 2,
+    "ymaps_budget_ceiling": 20,
+    "total_stream_payload_kb": 1097.8,
+    "max_single_file_kb": 789.79,
+    "under_16mb_limit": true
+  },
+  "worst_case_courtyard_performance": {
+    "fivem_xy": [
+      -887.5,
+      6462.36
+    ],
+    "hd_count": 22,
+    "lod1_count": 0,
+    "slod1_count": 0,
+    "active_ext_tris": 27402,
+    "worst_case_with_1_active_mlo_tris": 27946,
+    "unique_material_buckets_per_building": "5-8 shared shaders (all referencing single atmh_shared_arch.ytd)",
+    "live_fivem_client_fps_status": "PENDING_LIVE_PLAYTEST (single-PC offline build; runtime telemetry requires interactive FiveM client profiling via cl_drawPerf 1 + profiler record 500)",
+    "offline_streaming_and_mlo_stress_checks": {
+      "zero_mlo_limbo_room_overlaps": true,
+      "all_44_doorway_walkthrough_raycasts_clear": true,
+      "zero_negative_scale_transforms": true,
+      "min_courtyard_building_clearance_m": 19.661,
+      "max_roadbed_overlap_m2": 0.0,
+      "max_sidewalk_overlap_m2": 0.0
+    }
+  }
+}
