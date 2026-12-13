@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-richmond",
+  "nyc_bin": "5113003",
+  "commissioned_target_id": "res_richmond_terrace_houses_b05_bin5113003",
+  "building_name": "Richmond Terrace Houses \u2014 Building 5",
+  "address": "131 JERSEY STREET",
+  "wgs84_latlon": [
+    40.6446241,
+    -74.0867424
+  ],
+  "generated_utc": "2026-12-13T18:13:33Z",
+  "policy": {
+    "google_maps_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.644624,-74.086742&zoom=19&basemap=satellite",
+    "google_street_view_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.644624,-74.086742",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection; zero ripping, scraping, or feeding restricted imagery to modeling tools."
+  },
+  "nys_ortho_aerial_2024": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 65.0,
+    "author": "NYS Office of Information Technology Services (ITS Geospatial Services)",
+    "license": "Public Domain (NYS ITS Orthoimagery Program)",
+    "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=292597.85,53013.66,292727.85,53143.66&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image",
+    "clean_image": "references\\atlas-richmond\\BIN_5113003_rt_b05_bin5113003\\current\\aerial_ortho\\BIN_5113003_nys_ortho_2024_clean.png",
+    "overlay_image": "references\\atlas-richmond\\BIN_5113003_rt_b05_bin5113003\\current\\aerial_ortho\\BIN_5113003_nys_ortho_2024.png",
+    "sha256_overlay": "4c1e3f02115f1725ce6220ee4cb4d5ab2308e6667b1075dc81175e742931241d"
+  },
+  "researched_public_sources": [
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "source_name": "NYC OTI Building Footprints (5zhs-2jue / jh45-qr5r)",
+      "url": "https://data.cityofnewyork.us/d/jh45-qr5r?bin=5113003",
+      "author": "NYC Office of Technology and Innovation (OTI)",
+      "date": "2026-12-06",
+      "license": "NYC Open Data Public Domain",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "source_name": "NYC DCP PLUTO (64uk-42ks)",
+      "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=5000510001",
+      "author": "NYC Department of City Planning",
+      "date": "2026-11-23",
+      "license": "NYC Open Data Public Access",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "source_name": "NYC OTI 3-D Building Model LoD2 (DA16)",
+      "url": "https://maps.nyc.gov/download/3dmodel/",
+      "author": "NYC OTI",
+      "date": "2014 aerial photogrammetric survey",
+      "license": "NYC Open Data Public Domain",
+      "confidence": "high_measured"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "source_name": "NYCHA Development Data Book (evjd-dqpz)",
+      "url": "https://data.cityofnewyork.us/resource/evjd-dqpz.json",
+      "author": "New York City Housing Authority (NYCHA)",
+      "date": "2025-08-18",
+      "license": "NYC Open Data Public Access",
+      "confidence": "high_verified"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "source_name": "NYCHA Richmond Terrace Site Map PDF & Architectural Record",
+      "url": "https://www.nyc.gov/site/nycha/about/developments/staten-island.page",
+      "author": "NYCHA (Design Architect: LaPierre, Litchfield & Partners, 1963-1964)",
+      "date": "2021-08 (map) / 1964-04-30 (completion)",
+      "license": "NYC.gov Public Information",
+      "confidence": "high_verified"
+    }
+  ],
+  "archive_references_readonly_links": [
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "filename": "01.jpg",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\06 Richmond Terrace Houses\\01.jpg",
+      "sha256": "fedc453188f9f519aa52708cf88c9f71d0f1f35560e46144f372afef4c7c3aa0",
+      "bytes": 234829,
+      "url": "https://images1.apartments.com/i2/DQylpviUxUwOrJUtunHQyfuoyJVa5aKlghVP4FX9CIA/117/richmond-terrace-houses-staten-island-ny-primary-photo.jpg",
+      "author": "Third-party photographer / web archive lead (see Photo sources.csv)",
+      "date": "undated_web_lead",
+      "license": "External web lead \u2014 visual reference ONLY; never redistribute raw bytes",
+      "direct_building_match": false,
+      "confidence": "development_context_only"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "filename": "02.jpg",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\06 Richmond Terrace Houses\\02.jpg",
+      "sha256": "640f37d57e9a860f3376ad19c4ee9342e3cd01160bbf34ac48bd33aff6ccabcf",
+      "bytes": 393965,
+      "url": "https://www.usdoh.org/gallery/2652_ny_456_richmond-terrace-houses_lif.jpg",
+      "author": "Third-party photographer / web archive lead (see Photo sources.csv)",
+      "date": "undated_web_lead",
+      "license": "External web lead \u2014 visual reference ONLY; never redistribute raw bytes",
+      "direct_building_match": false,
+      "confidence": "development_context_only"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "filename": "03.jpg",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\06 Richmond Terrace Houses\\03.jpg",
+      "sha256": "51bfe5a198a560b1c1fe46d1921b23d17c6efcf9754f4da289b7cd40d945e7e4",
+      "bytes": 527408,
+      "url": "https://cdn.businessyab.com/assets/uploads/a317eefff98f3d0b236cc493d1861bf3_-united-states-new-york-richmond-county-staten-island-st-george-richmond-terrace-456-new-york-city-housing-authoritys-richmond-terrace.jpg",
+      "author": "Third-party photographer / web archive lead (see Photo sources.csv)",
+      "date": "undated_web_lead",
+      "license": "External web lead \u2014 visual reference ONLY; never redistribute raw bytes",
+      "direct_building_match": false,
+      "confidence": "development_context_only"
+    },
+    {
+      "target_id": "res_richmond_terrace_houses_b05_bin5113003",
+      "filename": "richmond-terrace.pdf",
+      "readonly_cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References\\06 Richmond Terrace Houses\\richmond-terrace.pdf",
+      "sha256": "0651e674272b305d027b88b87a23ac07abce8e36144e2460ab92b49203a43230",
+      "bytes": 733431,
+      "url": "https://www.nyc.gov/site/nycha/about/developments/staten-island.page",
+      "author": "NYCHA Performance Tracking & Analytics Dept (Aug 2021)",
+      "date": "2021-08",
+      "license": "NYC.gov Public Agency Reference Map (informational/reference use)",
+      "direct_building_match": true,
+      "confidence": "high"
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYS ITS 2024 6-inch Public Domain Aerial Ortho + NYC 3D LoD2 DA16)",
+    "oblique_aerial": "MISSING",
+    "street_context": "PARTIAL_DEVELOPMENT_LEADS (development photos available; building-specific street angle MISSING \u2014 consult Google Street View URL)",
+    "architectural_details": "MISSING",
+    "materials": "INFERRED_FROM_DEVELOPMENT_MATCH (verified same-development brick & fenestration system)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYS ITS 2024 Aerial Ortho + NYC OTI Footprints)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}

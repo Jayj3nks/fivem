@@ -1,0 +1,465 @@
+{
+  "generated_utc": "2026-12-13T18:13:33Z",
+  "worktree": "atlas-richmond",
+  "stgeorge_district_isolation": {
+    "atlas_richmond_max_easting_m": 292724.1,
+    "atlas_curtis_west_boundary_easting_m": 292850.0,
+    "atlas_stgeorge_west_boundary_easting_m": 293250.0,
+    "min_distance_to_curtis_hs_m": 314.15,
+    "min_distance_to_stgeorge_courthouses_m": 689.95,
+    "distinct_from_stgeorge": true
+  },
+  "public_frontages": {
+    "richmond_terrace_houses": [
+      {
+        "frontage": "Richmond Terrace (NW)",
+        "buildings": [
+          "Bldg 1 (456)",
+          "Bldg 2 (476)"
+        ],
+        "dem_range_m": "6.8..10.1",
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      {
+        "frontage": "Jersey Street (SW)",
+        "buildings": [
+          "Bldg 3 (61)",
+          "Bldg 4 (81)",
+          "Bldg 5 (131)",
+          "Bldg 6 (151)"
+        ],
+        "dem_range_m": "9.7..24.3",
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      }
+    ],
+    "cassidy_lafayette_houses": [
+      {
+        "frontage": "Cassidy Place (South)",
+        "buildings": [
+          "Bldg 1 (145)",
+          "Senior Center (125)",
+          "Bldg 2/3 (135/115)",
+          "Bldg 4 (105)"
+        ],
+        "dem_range_m": "17.1..18.5",
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      },
+      {
+        "frontage": "Lafayette Avenue (East)",
+        "buildings": [
+          "Bldg 4 (105 / 90-100 Lafayette)"
+        ],
+        "dem_range_m": "17.9..18.5",
+        "roadbed_overlap_m2": 0.0,
+        "sidewalk_overlap_m2": 0.0
+      }
+    ]
+  },
+  "surveyed_retaining_walls_near_richmond_terrace": [
+    {
+      "source_id": "16400000126.0",
+      "length_m": 84.08,
+      "dem_z_range_m": [
+        15.36,
+        19.82
+      ],
+      "start_epsg32118": [
+        292588.26,
+        53109.82
+      ],
+      "end_epsg32118": [
+        292543.93,
+        53175.64
+      ]
+    },
+    {
+      "source_id": "16400000057.0",
+      "length_m": 27.82,
+      "dem_z_range_m": [
+        4.09,
+        8.79
+      ],
+      "start_epsg32118": [
+        292609.07,
+        53433.52
+      ],
+      "end_epsg32118": [
+        292593.46,
+        53415.63
+      ]
+    },
+    {
+      "source_id": "16400000317.0",
+      "length_m": 34.16,
+      "dem_z_range_m": [
+        13.35,
+        15.05
+      ],
+      "start_epsg32118": [
+        292593.7,
+        53320.05
+      ],
+      "end_epsg32118": [
+        292607.51,
+        53351.25
+      ]
+    },
+    {
+      "source_id": "16400000214.0",
+      "length_m": 48.62,
+      "dem_z_range_m": [
+        10.95,
+        12.18
+      ],
+      "start_epsg32118": [
+        292602.14,
+        53351.92
+      ],
+      "end_epsg32118": [
+        292585.83,
+        53306.56
+      ]
+    }
+  ],
+  "v32_placeholder_building_overlaps": [],
+  "v32_environment_prop_conflicts_within_6m": [
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1037,
+      "guid": 2914185650,
+      "archetype": "prop_tree_birch_01",
+      "fivem_xyz": [
+        4768.51,
+        7613.381,
+        17.746
+      ],
+      "near_bin": "5001763",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 1.526,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1038,
+      "guid": 1815153492,
+      "archetype": "prop_tree_birch_02",
+      "fivem_xyz": [
+        4776.065,
+        7666.345,
+        17.187
+      ],
+      "near_bin": "5001763",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1057,
+      "guid": 1965146493,
+      "archetype": "prop_tree_maple_02",
+      "fivem_xyz": [
+        4856.46,
+        7659.821,
+        17.358
+      ],
+      "near_bin": "5001762",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 4.225,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1067,
+      "guid": 2370041837,
+      "archetype": "prop_tree_maple_03",
+      "fivem_xyz": [
+        4907.746,
+        7673.244,
+        17.442
+      ],
+      "near_bin": "5001761",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1451,
+      "guid": 3678479885,
+      "archetype": "prop_bush_neat_02",
+      "fivem_xyz": [
+        4776.065,
+        7666.345,
+        17.388
+      ],
+      "near_bin": "5001763",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1459,
+      "guid": 12638618,
+      "archetype": "prop_bush_neat_02",
+      "fivem_xyz": [
+        4814.283,
+        7635.073,
+        18.019
+      ],
+      "near_bin": "5001762",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1468,
+      "guid": 3408116880,
+      "archetype": "prop_bush_med_02",
+      "fivem_xyz": [
+        4874.981,
+        7659.21,
+        17.823
+      ],
+      "near_bin": "5001762",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 3.642,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t013_017_props_0.ymap",
+      "entity_index": 1473,
+      "guid": 3852203125,
+      "archetype": "prop_bush_med_02",
+      "fivem_xyz": [
+        4922.881,
+        7651.841,
+        17.868
+      ],
+      "near_bin": "5001761",
+      "development": "Cassidy Lafayette Houses",
+      "distance_m": 4.819,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 847,
+      "guid": 2058659440,
+      "archetype": "prop_tree_cedar_s_02",
+      "fivem_xyz": [
+        5520.831,
+        8112.048,
+        6.476
+      ],
+      "near_bin": "5108497",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 866,
+      "guid": 852117134,
+      "archetype": "prop_rus_olive",
+      "fivem_xyz": [
+        5552.309,
+        8068.04,
+        8.664
+      ],
+      "near_bin": "5108498",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 868,
+      "guid": 695123485,
+      "archetype": "prop_rus_olive",
+      "fivem_xyz": [
+        5559.877,
+        8135.817,
+        8.527
+      ],
+      "near_bin": "5113004",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 874,
+      "guid": 959622238,
+      "archetype": "prop_tree_birch_03",
+      "fivem_xyz": [
+        5581.381,
+        8000.134,
+        11.166
+      ],
+      "near_bin": "5108499",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 876,
+      "guid": 861711806,
+      "archetype": "prop_tree_maple_03",
+      "fivem_xyz": [
+        5585.3,
+        8163.154,
+        9.222
+      ],
+      "near_bin": "5113004",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 883,
+      "guid": 2342721928,
+      "archetype": "prop_tree_maple_03",
+      "fivem_xyz": [
+        5596.746,
+        7975.486,
+        13.669
+      ],
+      "near_bin": "5108499",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 925,
+      "guid": 3218119841,
+      "archetype": "prop_rus_olive",
+      "fivem_xyz": [
+        5711.665,
+        7791.704,
+        23.055
+      ],
+      "near_bin": "5108496",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 3.34,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 926,
+      "guid": 3883953503,
+      "archetype": "prop_tree_maple_03",
+      "fivem_xyz": [
+        5717.13,
+        7813.57,
+        20.622
+      ],
+      "near_bin": "5108496",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 3.302,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1341,
+      "guid": 1333975893,
+      "archetype": "prop_bush_neat_02",
+      "fivem_xyz": [
+        5516.147,
+        8099.965,
+        6.777
+      ],
+      "near_bin": "5108497",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 0.0,
+      "inside_footprint": true
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1347,
+      "guid": 3963753827,
+      "archetype": "prop_bush_med_02",
+      "fivem_xyz": [
+        5538.216,
+        8106.984,
+        8.158
+      ],
+      "near_bin": "5108497",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 3.465,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1352,
+      "guid": 2214467785,
+      "archetype": "prop_bush_med_02",
+      "fivem_xyz": [
+        5561.212,
+        8008.028,
+        11.468
+      ],
+      "near_bin": "5108499",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 3.479,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1373,
+      "guid": 1712164869,
+      "archetype": "prop_bush_neat_02",
+      "fivem_xyz": [
+        5640.046,
+        7886.784,
+        20.169
+      ],
+      "near_bin": "5113003",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 5.561,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1387,
+      "guid": 3347809671,
+      "archetype": "prop_bush_med_02",
+      "fivem_xyz": [
+        5717.13,
+        7813.57,
+        20.898
+      ],
+      "near_bin": "5108496",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 3.302,
+      "inside_footprint": false
+    },
+    {
+      "ymap": "si_v3_t014_017_props_0.ymap",
+      "entity_index": 1527,
+      "guid": 1141978373,
+      "archetype": "prop_bin_01a",
+      "fivem_xyz": [
+        5636.102,
+        7897.643,
+        19.594
+      ],
+      "near_bin": "5113003",
+      "development": "Richmond Terrace Houses",
+      "distance_m": 1.265,
+      "inside_footprint": false
+    }
+  ],
+  "v32_props_strictly_inside_footprints_count": 11,
+  "environment_handoff_requests": [
+    "Mask/relocate 22 V3.2 tree/shrub/bin entities in si_v3_t013_017_props_0.ymap & si_v3_t014_017_props_0.ymap (9 are at 0.0m directly inside new NYCHA footprints because V3.2 raw buildings.json omitted these NYCHA BINs).",
+    "Preserve roadbed/sidewalk grades along Richmond Terrace, Jersey Street, Cassidy Place, and Lafayette Ave; all new buildings use stepped terrace foundations down to min_corner_z - 1.25m and concrete terrace entry stoops."
+  ]
+}
