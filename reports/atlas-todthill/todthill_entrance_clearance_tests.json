@@ -1,0 +1,1026 @@
+{
+  "buildings": [
+    {
+      "building_num": 6,
+      "nyc_bin": "5108961",
+      "slug": "b06_bin5108961",
+      "slope_pct": 3.823,
+      "grade_difference_m": 2.659,
+      "level1_floor_datum_z_m": 77.9,
+      "min_corner_dem_z_m": 75.324,
+      "max_corner_dem_z_m": 77.983,
+      "foundation_bottom_z_m": 73.974,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 9,
+      "basement_vents_count": 13,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            -4.78
+          ],
+          "ext_y_face": -4.78,
+          "toe_local_xy": [
+            -6.575,
+            -9.18
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.9,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 77.98,
+          "toe_surface_z_m": 77.94,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            -4.73
+          ],
+          "ext_y_face": -4.73,
+          "toe_local_xy": [
+            6.575,
+            -9.13
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.9,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 78.033,
+          "toe_surface_z_m": 77.993,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.362,
+          "measured_headroom_m": 5.362,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.581,
+          "measured_headroom_m": 2.581,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.61,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.695,
+        "mid_landing_hit_z": 1.391,
+        "flight2_mid_hit_z": 2.086,
+        "flight2_headroom_m": 3.276,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 3,
+      "nyc_bin": "5108964",
+      "slug": "b03_bin5108964",
+      "slope_pct": 3.532,
+      "grade_difference_m": 2.451,
+      "level1_floor_datum_z_m": 78.3,
+      "min_corner_dem_z_m": 76.109,
+      "max_corner_dem_z_m": 78.56,
+      "foundation_bottom_z_m": 74.759,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 10,
+      "basement_vents_count": 18,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            2.68
+          ],
+          "ext_y_face": 2.68,
+          "toe_local_xy": [
+            -6.575,
+            9.08
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.3,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 76.205,
+          "toe_surface_z_m": 76.145,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            2.68
+          ],
+          "ext_y_face": 2.68,
+          "toe_local_xy": [
+            6.575,
+            9.08
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.3,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 76.25,
+          "toe_surface_z_m": 76.19,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.394,
+          "measured_headroom_m": 5.394,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.597,
+          "measured_headroom_m": 2.597,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.74,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.699,
+        "mid_landing_hit_z": 1.399,
+        "flight2_mid_hit_z": 2.098,
+        "flight2_headroom_m": 3.296,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 2,
+      "nyc_bin": "5108963",
+      "slug": "b02_bin5108963",
+      "slope_pct": 3.468,
+      "grade_difference_m": 2.413,
+      "level1_floor_datum_z_m": 77.85,
+      "min_corner_dem_z_m": 75.77,
+      "max_corner_dem_z_m": 78.183,
+      "foundation_bottom_z_m": 74.42,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 12,
+      "basement_vents_count": 16,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            5.08
+          ],
+          "ext_y_face": 5.08,
+          "toe_local_xy": [
+            -6.575,
+            9.48
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.85,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 77.898,
+          "toe_surface_z_m": 77.858,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            5.08
+          ],
+          "ext_y_face": 5.08,
+          "toe_local_xy": [
+            6.575,
+            9.48
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.85,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 77.821,
+          "toe_surface_z_m": 77.781,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.424,
+          "measured_headroom_m": 5.424,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.612,
+          "measured_headroom_m": 2.612,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 25.38,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.703,
+        "mid_landing_hit_z": 1.406,
+        "flight2_mid_hit_z": 2.109,
+        "flight2_headroom_m": 3.315,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 7,
+      "nyc_bin": "5108960",
+      "slug": "b07_bin5108960",
+      "slope_pct": 3.338,
+      "grade_difference_m": 2.316,
+      "level1_floor_datum_z_m": 76.85,
+      "min_corner_dem_z_m": 74.732,
+      "max_corner_dem_z_m": 77.048,
+      "foundation_bottom_z_m": 73.382,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 8,
+      "basement_vents_count": 19,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            5.98
+          ],
+          "ext_y_face": 5.98,
+          "toe_local_xy": [
+            -6.575,
+            10.38
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 76.85,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 76.517,
+          "toe_surface_z_m": 76.457,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            5.98
+          ],
+          "ext_y_face": 5.98,
+          "toe_local_xy": [
+            6.575,
+            10.38
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 76.85,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 76.931,
+          "toe_surface_z_m": 76.891,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "senior_center_annex",
+          "local_door_xy": [
+            0.0,
+            -10.131
+          ],
+          "ext_y_face": -10.631,
+          "toe_local_xy": [
+            0.0,
+            -15.031
+          ],
+          "threshold_z_rel": -1.95,
+          "threshold_world_z_m": 74.9,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -1.96,
+          "landing_flush": true,
+          "toe_dem_z_m": 74.76,
+          "toe_surface_z_m": 74.72,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.392,
+          "measured_headroom_m": 5.392,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": -1.95,
+          "ray_floor_z_rel": -1.95,
+          "ray_ceiling_z_rel": 1.48,
+          "measured_headroom_m": 3.43,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.596,
+          "measured_headroom_m": 2.596,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.54,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.699,
+        "mid_landing_hit_z": 1.398,
+        "flight2_mid_hit_z": 2.097,
+        "flight2_headroom_m": 3.295,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 4,
+      "nyc_bin": "5108965",
+      "slug": "b04_bin5108965",
+      "slope_pct": 2.811,
+      "grade_difference_m": 1.948,
+      "level1_floor_datum_z_m": 78.9,
+      "min_corner_dem_z_m": 77.086,
+      "max_corner_dem_z_m": 79.034,
+      "foundation_bottom_z_m": 75.736,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 11,
+      "basement_vents_count": 23,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            4.63
+          ],
+          "ext_y_face": 4.63,
+          "toe_local_xy": [
+            -6.575,
+            9.03
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.9,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 79.023,
+          "toe_surface_z_m": 78.983,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            4.63
+          ],
+          "ext_y_face": 4.63,
+          "toe_local_xy": [
+            6.575,
+            9.03
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.9,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 78.96,
+          "toe_surface_z_m": 78.92,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.376,
+          "measured_headroom_m": 5.376,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.588,
+          "measured_headroom_m": 2.588,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.66,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.697,
+        "mid_landing_hit_z": 1.394,
+        "flight2_mid_hit_z": 2.091,
+        "flight2_headroom_m": 3.285,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 1,
+      "nyc_bin": "5110030",
+      "slug": "b01_bin5110030",
+      "slope_pct": 2.708,
+      "grade_difference_m": 1.88,
+      "level1_floor_datum_z_m": 77.95,
+      "min_corner_dem_z_m": 76.33,
+      "max_corner_dem_z_m": 78.21,
+      "foundation_bottom_z_m": 74.98,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 11,
+      "basement_vents_count": 2,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            -4.68
+          ],
+          "ext_y_face": -4.68,
+          "toe_local_xy": [
+            -6.575,
+            -9.08
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.95,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 78.03,
+          "toe_surface_z_m": 77.99,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            -4.63
+          ],
+          "ext_y_face": -4.63,
+          "toe_local_xy": [
+            6.575,
+            -9.03
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 77.95,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 77.984,
+          "toe_surface_z_m": 77.944,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.358,
+          "measured_headroom_m": 5.358,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.58,
+          "measured_headroom_m": 2.58,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.57,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.694,
+        "mid_landing_hit_z": 1.389,
+        "flight2_mid_hit_z": 2.083,
+        "flight2_headroom_m": 3.275,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    },
+    {
+      "building_num": 5,
+      "nyc_bin": "5108962",
+      "slug": "b05_bin5108962",
+      "slope_pct": 2.619,
+      "grade_difference_m": 1.824,
+      "level1_floor_datum_z_m": 78.8,
+      "min_corner_dem_z_m": 77.119,
+      "max_corner_dem_z_m": 78.943,
+      "foundation_bottom_z_m": 75.769,
+      "min_corner_foundation_penetration_m": 1.35,
+      "slope_aware_datum_ok": true,
+      "ground_windows_count": 11,
+      "basement_vents_count": 7,
+      "doorway_tests": [
+        {
+          "entrance": "west_stairhall",
+          "local_door_xy": [
+            -6.575,
+            -4.88
+          ],
+          "ext_y_face": -4.88,
+          "toe_local_xy": [
+            -6.575,
+            -9.28
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.8,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 78.832,
+          "toe_surface_z_m": 78.792,
+          "grade_transition_ok": true
+        },
+        {
+          "entrance": "east_stairhall",
+          "local_door_xy": [
+            6.575,
+            -4.78
+          ],
+          "ext_y_face": -4.78,
+          "toe_local_xy": [
+            6.575,
+            -9.18
+          ],
+          "threshold_z_rel": 0.0,
+          "threshold_world_z_m": 78.8,
+          "ext_wall_blocking_hits": 0,
+          "doorway_clear": true,
+          "landing_surface_z_rel": -0.01,
+          "landing_flush": true,
+          "toe_dem_z_m": 78.851,
+          "toe_surface_z_m": 78.811,
+          "grade_transition_ok": true
+        }
+      ],
+      "room_floor_ceiling_tests": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_central",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_west",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 5.408,
+          "measured_headroom_m": 5.408,
+          "ok": true
+        },
+        {
+          "room_index": 4,
+          "name": "rm_common_space",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_living",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1a_bedroom",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 7,
+          "name": "rm_apt_1b_studio",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        },
+        {
+          "room_index": 8,
+          "name": "rm_lobby_east",
+          "expected_floor_z_rel": 0.0,
+          "ray_floor_z_rel": -0.0,
+          "ray_ceiling_z_rel": 2.604,
+          "measured_headroom_m": 2.604,
+          "ok": true
+        }
+      ],
+      "stairwell_test": {
+        "slope_deg": 27.79,
+        "slope_ok": true,
+        "flight1_mid_hit_z": 0.701,
+        "mid_landing_hit_z": 1.402,
+        "flight2_mid_hit_z": 2.103,
+        "flight2_headroom_m": 3.305,
+        "walkable": true
+      },
+      "all_clearance_tests_passed": true
+    }
+  ]
+}
