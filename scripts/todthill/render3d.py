@@ -338,15 +338,15 @@ def render_uphill_downhill_views(
     up_cam = _outward_cam(max_lx, max_ly, 22.0, (me["max_corner_dem_z_m"] - z_f1) + 5.0)
     up_tgt = (max_lx * 0.65, max_ly * 0.65, 2.5)
 
-    # 3. Courtyard Entrance Close-Up (facing entrance side / ramps / steps / canopies / B7 annex)
+    # 3. Courtyard Entrance Close-Up (clear of cross-wing gable end walls so zero near-plane clipping!)
     sgn = int(spec["entrance_sign_y"])
     wdoor = mlo_plan["exterior_doorway_local"]
-    ent_cam = (wdoor["center_x"] - 8.5, wdoor["y_face"] + sgn * 16.5, 4.2)
-    ent_tgt = (0.0, wdoor["y_face"], 2.4)
+    ent_cam = (0.0, wdoor["y_face"] + sgn * 25.0, 6.2)
+    ent_tgt = (0.0, wdoor["y_face"], 2.8)
     if spec.get("has_senior_annex"):
-        # For B7, capture Senior Center Annex on -Y AND the main courtyard!
-        ent_cam = (-14.5, -24.5, 4.0)
-        ent_tgt = (0.0, -7.0, 1.5)
+        # For B7, capture Senior Center Annex on -Y clear of both flanking wings!
+        ent_cam = (-2.0, -28.0, 5.2)
+        ent_tgt = (0.0, -8.5, 2.5)
 
     # 4. Overall 3/4 Isometric Aerial View (from downhill side so full facade + bulkheads + slope read clearly)
     sx = 1.0 if min_lx >= 0 else -1.0

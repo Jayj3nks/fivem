@@ -196,23 +196,30 @@ def _emit_door_surround_and_landing(
     vis["atth_concrete_trim"].add_box(lx0, lx1, ly0, ly1, -found_drop_m, z_base - 0.01)
     col["atth_concrete_trim"].add_box(lx0, lx1, ly0, ly1, -found_drop_m, z_base - 0.01)
 
-    # Sample local DEM at outer edge of landing + 4.5m out along entrance path
+    # Sample local DEM at outer edge of landing + full downhill/uphill transition toe
     g_edge = _dem_rel(cx, ly_edge + sgn * 0.5, frame, z_f1)
-    g_path = _dem_rel(cx, ly_edge + sgn * 3.4, frame, z_f1)
+    g_path = _dem_rel(cx, ly_edge + sgn * 3.8, frame, z_f1)
     dz_drop = g_path - (z_base - 0.01)
 
     transition_type = "flush_apron"
     stair_slope_deg = 0.0
+    toe_y_local = ly_edge + sgn * 2.20
+    toe_z_rel = g_path
     if dz_drop < -0.22:
-        # Courtyard ground is DOWNHILL: wide stair flight + ADA concrete ramp + retaining cheek curbs + black handrails!
+        # Courtyard ground is DOWNHILL: wide stair flight + retaining cheek curbs + handrails!
         transition_type = "downhill_steps_and_ramp"
-        drop_h = abs(dz_drop) + 0.10  # embed 10cm below path DEM
-        run_len = max(2.2, min(4.2, drop_h / math.tan(math.radians(24.0))))
-        stair_slope_deg = round(math.degrees(math.atan2(drop_h, run_len)), 2)
+        drop_init = abs(dz_drop) + 0.10
+        run_len = max(2.2, min(4.2, drop_init / math.tan(math.radians(24.0))))
         sy_start = ly_edge
         sy_end = ly_edge + sgn * run_len
+        # Re-sample DEM cleanly right at the true toe `sy_end` so bottom step meets hillside flush!
+        g_toe = _dem_rel(cx, sy_end, frame, z_f1)
         z_top = z_base - 0.01
-        z_bot = z_base - 0.01 - drop_h
+        z_bot = min(z_top - 0.25, g_toe - 0.06)
+        drop_h = z_top - z_bot
+        stair_slope_deg = round(math.degrees(math.atan2(drop_h, run_len)), 2)
+        toe_y_local = sy_end
+        toe_z_rel = z_bot
 
         # Smooth inclined collision ramp (zero snagging!)
         if sgn < 0:
@@ -220,40 +227,44 @@ def _emit_door_surround_and_landing(
         else:
             col["atth_concrete_trim"].add_quad((lx0, sy_start, z_top), (lx1, sy_start, z_top), (lx1, sy_end, z_bot), (lx0, sy_end, z_bot))
 
-        # Crisp visual concrete steps (6-10 steps) + solid side cheeks
-        n_steps = max(3, min(12, int(round(drop_h / 0.17))))
+        # Crisp visual concrete steps (6-12 steps) + solid side cheeks
+        n_steps = max(3, min(14, int(round(drop_h / 0.17))))
         for s in range(n_steps):
             t0, t1 = s / n_steps, (s + 1) / n_steps
             ya = sy_start + (sy_end - sy_start) * t0
             yb = sy_start + (sy_end - sy_start) * t1
             zt = z_top + (z_bot - z_top) * t0
-            vis["atth_concrete_trim"].add_box(lx0, lx1, min(ya, yb), max(ya, yb), z_bot - 0.35, zt)
+            vis["atth_concrete_trim"].add_box(lx0, lx1, min(ya, yb), max(ya, yb), z_bot - 0.40, zt)
 
         # Concrete cheek / retaining walls & black iron pipe handrails on both flanks
         if detail_level == "LOD0":
             for rx0, rx1 in ((lx0 - 0.18, lx0), (lx1, lx1 + 0.18)):
-                vis["atth_concrete_trim"].add_box(rx0, rx1, min(sy_start, sy_end), max(sy_start, sy_end), z_bot - 0.35, z_top + 0.12)
-                col["atth_concrete_trim"].add_box(rx0, rx1, min(sy_start, sy_end), max(sy_start, sy_end), z_bot - 0.35, z_top + 0.12)
+                vis["atth_concrete_trim"].add_box(rx0, rx1, min(sy_start, sy_end), max(sy_start, sy_end), z_bot - 0.40, z_top + 0.12)
+                col["atth_concrete_trim"].add_box(rx0, rx1, min(sy_start, sy_end), max(sy_start, sy_end), z_bot - 0.40, z_top + 0.12)
                 # Iron railing posts & top bar
                 vis["atth_metal_dark"].add_box(rx0 + 0.05, rx1 - 0.05, min(sy_start, sy_start + sgn * 0.08), max(sy_start, sy_start + sgn * 0.08), z_top + 0.12, z_top + 0.96)
                 vis["atth_metal_dark"].add_box(rx0 + 0.05, rx1 - 0.05, min(sy_end - sgn * 0.08, sy_end), max(sy_end - sgn * 0.08, sy_end), z_bot + 0.12, z_bot + 0.96)
     elif dz_drop > +0.22:
         # Courtyard ground is UPHILL: concrete entry well + uphill steps/ramp + retaining cheek walls!
         transition_type = "uphill_retaining_well_and_steps"
-        rise_h = abs(dz_drop) + 0.06
-        run_len = max(2.0, min(3.8, rise_h / math.tan(math.radians(22.0))))
-        stair_slope_deg = round(math.degrees(math.atan2(rise_h, run_len)), 2)
+        rise_init = abs(dz_drop) + 0.06
+        run_len = max(2.0, min(3.8, rise_init / math.tan(math.radians(22.0))))
         sy_start = ly_edge
         sy_end = ly_edge + sgn * run_len
+        g_toe = _dem_rel(cx, sy_end, frame, z_f1)
         z_bot = z_base - 0.01
-        z_top = z_base - 0.01 + rise_h
+        z_top = max(z_bot + 0.22, g_toe + 0.04)
+        rise_h = z_top - z_bot
+        stair_slope_deg = round(math.degrees(math.atan2(rise_h, run_len)), 2)
+        toe_y_local = sy_end
+        toe_z_rel = z_top
 
         if sgn < 0:
             col["atth_concrete_trim"].add_quad((lx0, sy_end, z_top), (lx1, sy_end, z_top), (lx1, sy_start, z_bot), (lx0, sy_start, z_bot))
         else:
             col["atth_concrete_trim"].add_quad((lx0, sy_start, z_bot), (lx1, sy_start, z_bot), (lx1, sy_end, z_top), (lx0, sy_end, z_top))
 
-        n_steps = max(3, min(10, int(round(rise_h / 0.17))))
+        n_steps = max(3, min(12, int(round(rise_h / 0.17))))
         for s in range(n_steps):
             t0, t1 = s / n_steps, (s + 1) / n_steps
             ya = sy_start + (sy_end - sy_start) * t0
@@ -269,8 +280,11 @@ def _emit_door_surround_and_landing(
         # Virtually level flush concrete apron bridging landing to courtyard path
         ap_start = ly_edge
         ap_end = ly_edge + sgn * 2.20
+        g_toe = _dem_rel(cx, ap_end, frame, z_f1)
         z_a = z_base - 0.01
-        z_b = g_path - 0.05
+        z_b = g_toe - 0.04
+        toe_y_local = ap_end
+        toe_z_rel = z_b
         stair_slope_deg = round(math.degrees(math.atan2(abs(z_b - z_a), 2.20)), 2)
         if sgn < 0:
             vis["atth_concrete_trim"].add_quad((lx0, ap_end, z_b), (lx1, ap_end, z_b), (lx1, ap_start, z_a), (lx0, ap_start, z_a))
@@ -281,6 +295,8 @@ def _emit_door_surround_and_landing(
 
     return {
         "door_center_local": [round(cx, 3), round(y_ext, 3), round(z_base, 3)],
+        "toe_local_xy": [round(cx, 3), round(toe_y_local, 3)],
+        "toe_z_rel_m": round(toe_z_rel, 3),
         "landing_edge_dem_rel_m": round(g_edge, 3),
         "path_3_4m_dem_rel_m": round(g_path, 3),
         "transition_type": transition_type,
@@ -309,7 +325,7 @@ def generate_todthill_building_geometry(
     plinth_top_z = 0.18
 
     has_annex = bool(spec.get("has_senior_annex", False))
-    annex_box = box(-9.35, -10.80, +9.55, -1.55) if has_annex else None
+    annex_box = box(-9.28, -11.00, +9.45, -1.80) if has_annex else None
     upper_poly = local_poly.difference(annex_box) if annex_box is not None else local_poly
     if isinstance(upper_poly, MultiPolygon):
         upper_poly = max(upper_poly.geoms, key=lambda p: p.area)
@@ -361,8 +377,8 @@ def generate_todthill_building_geometry(
         nx, ny = uy, -ux  # Outward unit normal
         mx, my = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
 
-        # Detect if this edge belongs to Building 7's 1-story Senior Center annex (-Y side between X=[-9.4..+9.5], Y < -2.0)
-        is_annex_edge = has_annex and (-9.6 <= mx <= 9.6) and (my < -2.2) and (abs(nx) < 0.2 or my < -3.0)
+        # Detect if this edge belongs strictly to Building 7's 1-story Senior Center annex south face (-9.28 <= mx <= +9.45, my < -4.0)
+        is_annex_edge = has_annex and (-9.28 <= mx <= 9.45) and (my < -4.0)
         if is_annex_edge:
             # 1-story Senior Center wall (-found_drop_m up to annex roof +1.76m!)
             annex_z_base = float(spec["senior_annex_floor_z_m"]) - z_f1
@@ -536,9 +552,39 @@ def generate_todthill_building_geometry(
         for (ax, ay), (bx, by), (cx_t, cy_t) in _triangulate_polygon_2d(annex_poly):
             vis["atth_roof_membrane"].add_tri((ax, ay, az_roof), (bx, by, az_roof), (cx_t, cy_t, az_roof))
             col["atth_roof_membrane"].add_tri((ax, ay, az_roof), (bx, by, az_roof), (cx_t, cy_t, az_roof))
-        # Upper 6-story courtyard wall bridging above the 1-story annex roof (Y = -1.55, X in [-9.35..+9.55])
-        vis["atth_brick_todthill"].add_quad((+9.55, -1.55, az_roof), (-9.35, -1.55, az_roof), (-9.35, -1.55, super_h + parapet_h), (+9.55, -1.55, super_h + parapet_h))
-        col["atth_brick_todthill"].add_quad((+9.55, -1.55, az_roof), (-9.35, -1.55, az_roof), (-9.35, -1.55, super_h + parapet_h), (+9.55, -1.55, super_h + parapet_h))
+        # Upper 6-story watertight perimeter walls bridging above the 1-story annex roof (`upper_poly` interior cut edges!)
+        uring = list(upper_poly.exterior.coords)
+        if not upper_poly.exterior.is_ccw:
+            uring = list(reversed(uring))
+        for ui in range(len(uring) - 1):
+            ux0, uy0 = uring[ui]
+            ux1, uy1 = uring[ui + 1]
+            uelen = math.hypot(ux1 - ux0, uy1 - uy0)
+            if uelen < 0.05:
+                continue
+            umx, umy = 0.5 * (ux0 + ux1), 0.5 * (uy0 + uy1)
+            # Edges belonging strictly to the 2F..6F recessed notch above annex roof (`Y in [-10.7..-1.75]`, `X in [-9.35..+9.50]`)
+            if (-9.35 <= umx <= +9.52) and (-10.60 <= umy <= -1.70):
+                uux, uuy = (ux1 - ux0) / uelen, (uy1 - uy0) / uelen
+                unx, uny = uuy, -uux
+                vis["atth_brick_todthill"].add_quad((ux0, uy0, az_roof), (ux1, uy1, az_roof), (ux1, uy1, super_h + parapet_h), (ux0, uy0, super_h + parapet_h))
+                col["atth_brick_todthill"].add_quad((ux0, uy0, az_roof), (ux1, uy1, az_roof), (ux1, uy1, super_h + parapet_h), (ux0, uy0, super_h + parapet_h))
+                if detail_level == "LOD0" and uelen >= 2.5:
+                    pzb, pzt = super_h + parapet_h - 0.16, super_h + parapet_h
+                    vis["atth_concrete_trim"].add_quad((ux0 + unx * 0.07, uy0 + uny * 0.07, pzb), (ux1 + unx * 0.07, uy1 + uny * 0.07, pzb), (ux1 + unx * 0.07, uy1 + uny * 0.07, pzt), (ux0 + unx * 0.07, uy0 + uny * 0.07, pzt))
+                    nbays_u = max(1, int(uelen // 3.4))
+                    for ub in range(nbays_u):
+                        utc = ((ub + 0.5) / nbays_u) * uelen
+                        uwx, uwy = ux0 + uux * utc, uy0 + uuy * utc
+                        for fl in range(1, floors):
+                            wz0 = fl * f2f + 0.90
+                            wz1 = min(wz0 + 1.44, (fl + 1) * f2f - 0.34)
+                            if wz0 < az_roof + 0.35 or wz1 - wz0 < 0.75:
+                                continue
+                            wx0, wy0 = uwx - uux * 0.68, uwy - uuy * 0.68
+                            wx1, wy1 = uwx + uux * 0.68, uwy + uuy * 0.68
+                            _add_uv01_quad(vis["atth_window_sash"], (wx0 + unx * 0.045, wy0 + uny * 0.045, wz0), (wx1 + unx * 0.045, wy1 + uny * 0.045, wz0), (wx1 + unx * 0.045, wy1 + uny * 0.045, wz1), (wx0 + unx * 0.045, wy0 + uny * 0.045, wz1))
+                            vis["atth_concrete_trim"].add_quad((wx0 + unx * 0.095, wy0 + uny * 0.095, wz0 - 0.09), (wx1 + unx * 0.095, wy1 + uny * 0.095, wz0 - 0.09), (wx1 + unx * 0.095, wy1 + uny * 0.095, wz0), (wx0 + unx * 0.095, wy0 + uny * 0.095, wz0))
 
     # Surveyed Twin LoD2 Rooftop Stair & Elevator Bulkheads (LOD0 & LOD1)
     if detail_level in ("LOD0", "LOD1"):

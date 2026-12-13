@@ -149,7 +149,1251 @@
           }
         }
       }
+    },
+    {
+      "building_num": 3,
+      "nyc_bin": "5108964",
+      "slug": "b03_bin5108964",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b03_bin5108964",
+        "nyc_bin": "5108964",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "failed_checks": 1,
+        "all_passed": false,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=73.51m (below min downhill corner 76.11m by 2.60m)",
+            "metrics": {
+              "foundation_bottom_z": 73.509,
+              "min_corner_z": 76.109
+            }
+          },
+          "04_buried_buildings": {
+            "passed": false,
+            "detail": "Ground floor datum Z=77.05m vs max corner 78.56m; roof Z=95.02m",
+            "metrics": {
+              "ground_floor_z": 77.05,
+              "max_corner_z": 78.56,
+              "roof_top_z": 95.018
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b03_bin5108964\\b03_bin5108964_rage_mlo_plot.png",
+            "stderr": "atth_b03_bin5108964_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+          }
+        }
+      }
+    },
+    {
+      "building_num": 2,
+      "nyc_bin": "5108963",
+      "slug": "b02_bin5108963",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b02_bin5108963",
+        "nyc_bin": "5108963",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=73.51m (below min downhill corner 75.77m by 2.26m)",
+            "metrics": {
+              "foundation_bottom_z": 73.515,
+              "min_corner_z": 75.77
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=76.94m vs max corner 78.18m; roof Z=95.16m",
+            "metrics": {
+              "ground_floor_z": 76.945,
+              "max_corner_z": 78.183,
+              "roof_top_z": 95.16
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b02_bin5108963\\b02_bin5108963_rage_mlo_plot.png",
+            "stderr": "atth_b02_bin5108963_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+          }
+        }
+      }
+    },
+    {
+      "building_num": 7,
+      "nyc_bin": "5108960",
+      "slug": "b07_bin5108960",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b07_bin5108960",
+        "nyc_bin": "5108960",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "failed_checks": 1,
+        "all_passed": false,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=72.01m (below min downhill corner 74.73m by 2.72m)",
+            "metrics": {
+              "foundation_bottom_z": 72.011,
+              "min_corner_z": 74.732
+            }
+          },
+          "04_buried_buildings": {
+            "passed": false,
+            "detail": "Ground floor datum Z=75.48m vs max corner 77.05m; roof Z=93.82m",
+            "metrics": {
+              "ground_floor_z": 75.479,
+              "max_corner_z": 77.048,
+              "roof_top_z": 93.822
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b07_bin5108960\\b07_bin5108960_rage_mlo_plot.png",
+            "stderr": "atth_b07_bin5108960_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 5 labels hidden to avoid overlap"
+          }
+        }
+      }
+    },
+    {
+      "building_num": 4,
+      "nyc_bin": "5108965",
+      "slug": "b04_bin5108965",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b04_bin5108965",
+        "nyc_bin": "5108965",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 16,
+        "failed_checks": 1,
+        "all_passed": false,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=74.20m (below min downhill corner 77.09m by 2.88m)",
+            "metrics": {
+              "foundation_bottom_z": 74.202,
+              "min_corner_z": 77.086
+            }
+          },
+          "04_buried_buildings": {
+            "passed": false,
+            "detail": "Ground floor datum Z=77.37m vs max corner 79.03m; roof Z=94.96m",
+            "metrics": {
+              "ground_floor_z": 77.366,
+              "max_corner_z": 79.034,
+              "roof_top_z": 94.962
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b04_bin5108965\\b04_bin5108965_rage_mlo_plot.png",
+            "stderr": "atth_b04_bin5108965_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 5 labels hidden to avoid overlap"
+          }
+        }
+      }
+    },
+    {
+      "building_num": 1,
+      "nyc_bin": "5110030",
+      "slug": "b01_bin5110030",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b01_bin5110030",
+        "nyc_bin": "5110030",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=74.96m (below min downhill corner 76.33m by 1.37m)",
+            "metrics": {
+              "foundation_bottom_z": 74.956,
+              "min_corner_z": 76.33
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=77.93m vs max corner 78.21m; roof Z=94.51m",
+            "metrics": {
+              "ground_floor_z": 77.926,
+              "max_corner_z": 78.21,
+              "roof_top_z": 94.513
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b01_bin5110030\\b01_bin5110030_rage_mlo_plot.png",
+            "stderr": "atth_b01_bin5110030_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+          }
+        }
+      }
+    },
+    {
+      "building_num": 5,
+      "nyc_bin": "5108962",
+      "slug": "b05_bin5108962",
+      "foundation_validator_unmodified": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\build\\atlas-todthill\\buildings\\b05_bin5108962",
+        "nyc_bin": "5108962",
+        "expected_worktree": "atlas-todthill",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 6,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=75.69m (below min downhill corner 77.12m by 1.43m)",
+            "metrics": {
+              "foundation_bottom_z": 75.688,
+              "min_corner_z": 77.119
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=78.72m vs max corner 78.94m; roof Z=96.31m",
+            "metrics": {
+              "ground_floor_z": 78.719,
+              "max_corner_z": 78.943,
+              "roof_top_z": 96.315
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (24 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atth_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-todthill' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "clearance_passed": true,
+      "renders": {
+        "footprint_overlay": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_footprint_overlay.png",
+        "terrain_grade_views": {
+          "downhill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_downhill_3d.png",
+          "uphill": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_uphill_3d.png",
+          "entrance": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_entrance_3d.png",
+          "aerial_iso": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_aerial_iso_3d.png",
+          "sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_grade_views_sheet.png"
+        },
+        "rage_renders": {
+          "ext_hd": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_ext_hd_rage_grid.png",
+            "stderr": ""
+          },
+          "int_shell": {
+            "ok": true,
+            "missing_textures": [],
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_int_shell_rage_grid.png",
+            "stderr": ""
+          },
+          "rage_plot": {
+            "ok": true,
+            "png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\reports\\atlas-todthill\\renders\\b05_bin5108962\\b05_bin5108962_rage_mlo_plot.png",
+            "stderr": "atth_b05_bin5108962_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+          }
+        }
+      }
     }
   ],
-  "consolidated": null
+  "consolidated": {
+    "resource_name": "atlas_todthill",
+    "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill",
+    "buildings_count": 7,
+    "archetypes_count": 35,
+    "ext_entities_count": 21,
+    "mlo_instances_count": 7,
+    "ox_doorlock_count": 14,
+    "ymap_count": 2,
+    "total_stream_kb": 1568.63,
+    "max_single_file_kb": 1037.8,
+    "under_16mb_limit": true,
+    "manifest_ymf": {
+      "manifest_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\_manifest.ymf",
+      "exists": true,
+      "returncode": 0,
+      "ok": true,
+      "stdout": "",
+      "stderr": "Wrote C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\_manifest.ymf (896 bytes, PSO): 2 map(s), 1 interior type file(s), 7 interior(s)\nwarning: 21 archetype(s) are declared by no .ytyp here nor in the game, so no dependency is listed for them: hash_125EE092, hash_6BA514AC, hash_F25FE3FD, hash_D2786F70, hash_50824123, hash_2B3A93E1, hash_D8FE9A9D, hash_92E05029 and 13 more; pass --exe / GTAV_PATH so the game's own archetypes resolve"
+    },
+    "rage_all_passed": true,
+    "rage_validation": [
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\_manifest.ymf",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\_manifest.ymf\nFormat:    PSO\nMap dependencies (2):\n  atth_todthill_ext -> atth_todthill\n  atth_todthill_milo_ [INTERIOR_DATA] -> atth_todthill\nType dependencies (1):\n  atth_todthill [INTERIOR_DATA] -> -\nInteriors (7):\n  hash_8A75A441 -> hash_8A75A441\n  hash_C3EB487E -> hash_C3EB487E\n  hash_1093EE81 -> hash_1093EE81\n  hash_FF1CD91D -> hash_FF1CD91D\n  hash_F9D56BFE -> hash_F9D56BFE\n  hash_69EB1D35 -> hash_69EB1D35\n  hash_BA4E9F35 -> hash_BA4E9F35\nUnresolved: 14 hash(es) with no known name; there is no name list yet (`rage names fetch` needs no game install; `rage names harvest --exe` scans one). A name absent from a list older than the file is not proof the asset does not exist.",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20060000 flags -> 24576 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      8533 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000041 flags -> 262144 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      31839 bytes (deflated)\nDrawables: 1\n\n  atth_b01_bin5110030_ext_hd (0xC6168EF1)\n    bounds:   center (0.170, 0.629, 9.410) radius 39.769\n              min (-34.634, -14.100, -2.970) max (34.975, 15.358, 21.789)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 8 geometries, 2099 triangles\n    shaders:  8\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF  ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0021080 flags -> 73728 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      9684 bytes (deflated)\nDrawables: 1\n\n  atth_b01_bin5110030_ext_lod1 (0xA8736CA6)\n    bounds:   center (0.170, 0.630, 9.410) radius 39.735\n              min (-34.607, -14.070, -2.970) max (34.948, 15.330, 21.789)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 527 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0041000 flags -> 49152 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6332 bytes (deflated)\nDrawables: 1\n\n  atth_b01_bin5110030_ext_lod2 (0x2285E0C9)\n    bounds:   center (0.170, 0.630, 7.208) radius 39.029\n              min (-34.547, -14.010, -2.970) max (34.888, 15.270, 17.386)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 333 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6933 bytes (deflated)\nDrawables: 1\n\n  atth_b01_bin5110030_int_shell (0xA5FDA4FE)\n    bounds:   center (-8.835, 4.444, 2.679) radius 26.514\n              min (-33.600, -4.640, 0.000) max (15.930, 13.527, 5.358)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded textures",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b01_bin5110030_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3615 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20020800 flags -> 24576 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      9881 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA1000041 flags -> 270336 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      35581 bytes (deflated)\nDrawables: 1\n\n  atth_b02_bin5108963_ext_hd (0x8A3F74D0)\n    bounds:   center (-0.076, -0.700, 9.297) radius 39.968\n              min (-34.958, -15.490, -3.430) max (34.805, 14.090, 22.025)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 8 geometries, 2140 triangles\n    shaders:  8\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020900 flags -> 90112 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      11178 bytes (deflated)\nDrawables: 1\n\n  atth_b02_bin5108963_ext_lod1 (0xAD3CB3FC)\n    bounds:   center (-0.076, -0.700, 9.297) radius 39.925\n              min (-34.923, -15.455, -3.430) max (34.770, 14.055, 22.025)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 630 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000100 flags -> 65536 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      7800 bytes (deflated)\nDrawables: 1\n\n  atth_b02_bin5108963_ext_lod2 (0xBE5E563F)\n    bounds:   center (-0.076, -0.700, 7.080) radius 39.198\n              min (-34.863, -15.395, -3.430) max (34.710, 13.995, 17.590)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 432 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6943 bytes (deflated)\nDrawables: 1\n\n  atth_b02_bin5108963_int_shell (0xD0429CC9)\n    bounds:   center (-8.775, -5.148, 2.712) radius 26.819\n              min (-33.600, -14.925, 0.000) max (16.050, 4.630, 5.424)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded texture",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b02_bin5108963_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3616 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20001000 flags -> 32768 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      11696 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0040811 flags -> 327680 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      40456 bytes (deflated)\nDrawables: 1\n\n  atth_b03_bin5108964_ext_hd (0x66DC85D6)\n    bounds:   center (0.178, 0.660, 9.343) radius 39.934\n              min (-34.613, -14.115, -3.541) max (34.969, 15.435, 22.227)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 9 geometries, 2642 triangles\n    shaders:  9\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF  ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000120 flags -> 131072 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      16768 bytes (deflated)\nDrawables: 1\n\n  atth_b03_bin5108964_ext_lod1 (0xE1E79964)\n    bounds:   center (0.178, 0.660, 9.343) radius 39.890\n              min (-34.578, -14.080, -3.541) max (34.934, 15.400, 22.227)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 1002 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA00200A0 flags -> 106496 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      13856 bytes (deflated)\nDrawables: 1\n\n  atth_b03_bin5108964_ext_lod2 (0xF3C33D1B)\n    bounds:   center (0.178, 0.660, 6.981) radius 39.115\n              min (-34.518, -14.020, -3.541) max (34.874, 15.340, 17.503)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 800 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6923 bytes (deflated)\nDrawables: 1\n\n  atth_b03_bin5108964_int_shell (0x3071C3F6)\n    bounds:   center (-8.775, 4.577, 2.697) radius 26.535\n              min (-33.600, -4.399, 0.000) max (16.050, 13.553, 5.394)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded textures",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b03_bin5108964_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3619 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20060000 flags -> 24576 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      8698 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000041 flags -> 262144 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      33830 bytes (deflated)\nDrawables: 1\n\n  atth_b04_bin5108965_ext_hd (0x8270AA95)\n    bounds:   center (-0.191, -0.711, 9.224) radius 39.758\n              min (-34.936, -15.544, -3.164) max (34.553, 14.122, 21.612)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 8 geometries, 2118 triangles\n    shaders:  8\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0021080 flags -> 73728 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      9989 bytes (deflated)\nDrawables: 1\n\n  atth_b04_bin5108965_ext_lod1 (0xCFB2B0D9)\n    bounds:   center (-0.191, -0.711, 9.224) radius 39.714\n              min (-34.901, -15.509, -3.164) max (34.518, 14.087, 21.612)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 554 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0040080 flags -> 49152 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6651 bytes (deflated)\nDrawables: 1\n\n  atth_b04_bin5108965_ext_lod2 (0xC1581424)\n    bounds:   center (-0.191, -0.711, 7.141) radius 39.038\n              min (-34.841, -15.449, -3.164) max (34.458, 14.027, 17.445)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 352 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6931 bytes (deflated)\nDrawables: 1\n\n  atth_b04_bin5108965_int_shell (0xD7EDA573)\n    bounds:   center (-8.775, -5.166, 2.688) radius 26.829\n              min (-33.600, -14.979, 0.000) max (16.050, 4.648, 5.376)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded texture",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b04_bin5108965_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3619 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20060000 flags -> 24576 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      8730 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000041 flags -> 262144 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      32356 bytes (deflated)\nDrawables: 1\n\n  atth_b05_bin5108962_ext_hd (0x32572014)\n    bounds:   center (0.110, 0.635, 9.217) radius 39.698\n              min (-34.783, -13.799, -3.031) max (35.003, 15.070, 21.466)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 8 geometries, 2070 triangles\n    shaders:  8\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF  ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0021080 flags -> 73728 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      10007 bytes (deflated)\nDrawables: 1\n\n  atth_b05_bin5108962_ext_lod1 (0xC5323E04)\n    bounds:   center (0.110, 0.638, 9.217) radius 39.671\n              min (-34.763, -13.773, -3.031) max (34.982, 15.049, 21.466)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 544 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0041000 flags -> 49152 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6412 bytes (deflated)\nDrawables: 1\n\n  atth_b05_bin5108962_ext_lod2 (0xAB9F8ADB)\n    bounds:   center (0.112, 0.638, 7.257) radius 39.037\n              min (-34.703, -13.713, -3.031) max (34.927, 14.989, 17.545)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 342 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6898 bytes (deflated)\nDrawables: 1\n\n  atth_b05_bin5108962_int_shell (0x02D3C648)\n    bounds:   center (-8.775, 4.332, 2.704) radius 26.488\n              min (-33.600, -4.502, 0.000) max (16.050, 13.165, 5.408)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded textures",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b05_bin5108962_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3602 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20020800 flags -> 24576 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      9934 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000041 flags -> 262144 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      35177 bytes (deflated)\nDrawables: 1\n\n  atth_b06_bin5108961_ext_hd (0x5C108F79)\n    bounds:   center (0.037, 0.745, 8.948) radius 39.975\n              min (-34.822, -13.990, -3.926) max (34.896, 15.479, 21.822)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 8 geometries, 2074 triangles\n    shaders:  8\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF  ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020900 flags -> 90112 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      11261 bytes (deflated)\nDrawables: 1\n\n  atth_b06_bin5108961_ext_lod1 (0x60216066)\n    bounds:   center (0.034, 0.747, 8.948) radius 39.941\n              min (-34.797, -13.960, -3.926) max (34.865, 15.454, 21.822)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 626 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000100 flags -> 65536 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      7720 bytes (deflated)\nDrawables: 1\n\n  atth_b06_bin5108961_ext_lod2 (0x724F04C1)\n    bounds:   center (0.034, 0.747, 6.740) radius 39.209\n              min (-34.737, -13.900, -3.926) max (34.805, 15.394, 17.406)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 424 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060080 flags -> 57344 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      6913 bytes (deflated)\nDrawables: 1\n\n  atth_b06_bin5108961_int_shell (0x1C68CAAC)\n    bounds:   center (-8.775, 4.491, 2.681) radius 26.493\n              min (-33.600, -4.365, 0.000) max (16.050, 13.347, 5.362)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 378 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded textures",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b06_bin5108961_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3625 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040800 flags -> 32768 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      11059 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020041 flags -> 278528 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      33796 bytes (deflated)\nDrawables: 1\n\n  atth_b07_bin5108960_ext_hd (0xCD306180)\n    bounds:   center (0.033, 0.073, 9.182) radius 39.972\n              min (-34.746, -15.031, -3.468) max (34.812, 15.177, 21.832)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 9 geometries, 2190 triangles\n    shaders:  9\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_win_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_stairwin_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_vent_diff\n      #7   name 0x38DD00DF  ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020180 flags -> 106496 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      13223 bytes (deflated)\nDrawables: 1\n\n  atth_b07_bin5108960_ext_lod1 (0x635E64EC)\n    bounds:   center (0.033, 0.056, 9.182) radius 39.935\n              min (-34.711, -15.031, -3.468) max (34.777, 15.142, 21.832)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 766 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_canopy_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020100 flags -> 73728 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      9285 bytes (deflated)\nDrawables: 1\n\n  atth_b07_bin5108960_ext_lod2 (0xAE73FB16)\n    bounds:   center (0.033, 0.026, 7.016) radius 39.238\n              min (-34.651, -15.031, -3.468) max (34.717, 15.082, 17.499)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 532 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plinth_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0020020 flags -> 73728 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      8844 bytes (deflated)\nDrawables: 1\n\n  atth_b07_bin5108960_int_shell (0x30BA0DEF)\n    bounds:   center (-8.835, -3.906, 1.721) radius 26.817\n              min (-33.600, -13.517, -1.950) max (15.930, 5.706, 5.392)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 7 geometries, 498 triangles\n    shaders:  7\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_metal_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_brick_int_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_plaster_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_ceiling_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_tile_diff\n      #6   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atth_wood_diff\n    embedded textur",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_b07_bin5108960_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20040000 flags -> 16384 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      3733 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_shared_arch.ytd",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_shared_arch.ytd\nFormat:    RSC7  version 13\nEdition:   Legacy\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0xD0000403 flags -> 2097152 bytes\nBody:      1062695 bytes (deflated)\nTextures:  24\n  atth_plaster_nrm \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atth_concrete_nrm \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atth_canopy_diff \u2014 128x128x1 DXT1 8 mip(s) (10922 bytes)\n  atth_roof_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atth_glass_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atth_vent_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atth_stairwin_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atth_ceiling_diff \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atth_brick_nrm \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atth_brick_int_diff \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atth_brick_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atth_metal_diff \u2014 128x128x1 DXT1 8 mip(s) (10922 bytes)\n  atth_tile_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atth_tile_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atth_concrete_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  at",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill.ytyp",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill.ytyp\nFormat:    RSC7  version 2\nSystem:    0x00100000 flags -> 65536 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      10426 bytes (deflated)\nArchetypes: 35 (7 MLO)\n  name                             texture dictionary           lod  bounds\n  atth_b06_bin5108961_ext_hd       atth_shared_arch             240  (-34.82, -13.99, -3.93)..(34.90, 15.48, 21.82)\n  atth_b06_bin5108961_ext_lod1     atth_shared_arch             650  (-34.82, -13.99, -3.93)..(34.90, 15.48, 21.82)\n  atth_b06_bin5108961_ext_lod2     atth_shared_arch            1800  (-34.82, -13.99, -3.93)..(34.90, 15.48, 21.82)\n  atth_b06_bin5108961_int_shell    atth_shared_arch             450  (-34.10, -4.86, -0.40)..(16.55, 13.85, 5.76)\n  hash_8A75A441                    -                            450  (-34.10, -4.86, -0.40)..(16.55, 13.85, 5.76) (MLO)\n  atth_b03_bin5108964_ext_hd       atth_shared_arch             240  (-34.61, -14.12, -3.54)..(34.97, 15.43, 22.23)\n  atth_b03_bin5108964_ext_lod1     atth_shared_arch             650  (-34.61, -14.12, -3.54)..(34.97, 15.43, 22.23)\n  atth_",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill_ext.ymap",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill_ext.ymap\nFormat:    RSC7  version 2\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      2423 bytes (deflated)\nMap:       atth_todthill_ext  parent -\nFlags:     0x0   content 0x43 HD|LOD|Physics\nStreaming: (2410.34, 3272.12, -28.62)..(3359.52, 4292.25, 352.53)\nExtents:   (2760.34, 3622.12, 71.38)..(3009.52, 3942.25, 102.53)\nEntities:  21 (0 MLO instances)\n     #  archetype                                 x          y        z     yaw scale    lod  flags\n     0  atth_b06_bin5108961_ext_lod2       2923.237   3822.258   77.900  -58.3\u00b0  1.00   1800  0x20\n     1  atth_b06_bin5108961_ext_lod1       2923.237   3822.258   77.900  -58.3\u00b0  1.00    650  0x20\n     2  atth_b06_bin5108961_ext_hd         2923.237   3822.258   77.900  -58.3\u00b0  1.00    240  0x20\n     3  atth_b03_bin5108964_ext_lod2       2815.340   3677.124   78.300  -21.7\u00b0  1.00   1800  0x20\n     4  atth_b03_bin5108964_ext_lod1       2815.340   3677.124   78.300  -21.7\u00b0  1.00    650  0x20\n     5  atth_b03_bin5108964_ext_hd         2815.340   3677.124   78.300  -21",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill_milo_.ymap",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill\\resources\\[atlas]\\atlas_todthill\\stream\\atth_todthill_milo_.ymap\nFormat:    RSC7  version 2\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      1558 bytes (deflated)\nMap:       atth_todthill_milo_  parent -\nFlags:     0x0   content 0x9 HD|Interior\nStreaming: (2510.34, 3372.12, -8.62)..(3259.52, 4192.25, 252.53)\nExtents:   (2760.34, 3622.12, 71.38)..(3009.52, 3942.25, 102.53)\nEntities:  7 (7 MLO instances)\n     #  archetype                                 x          y        z     yaw scale    lod  flags\n     0  hash_8A75A441                      2923.237   3822.258   77.900  -58.3\u00b0  1.00    450  0x180000 (MLO)\n     1  hash_C3EB487E                      2815.340   3677.124   78.300  -21.7\u00b0  1.00    450  0x180000 (MLO)\n     2  hash_1093EE81                      2827.950   3735.937   77.850  -37.5\u00b0  1.00    450  0x180000 (MLO)\n     3  hash_FF1CD91D                      2953.953   3887.246   76.850  -74.6\u00b0  1.00    450  0x180000 (MLO)\n     4  hash_F9D56BFE                      2913.807   3695.050   78.900  -41.8\u00b0  1.00    450  0x180000 (MLO)\n     5  hash_69EB1D35       ",
+        "stderr": ""
+      }
+    ],
+    "duplicate_guids_count": 0,
+    "ymap_budget_limit": 20,
+    "within_ymap_budget": true,
+    "all_consolidated_passed": true
+  }
 }

@@ -1,0 +1,212 @@
+[
+  {
+    "name": "todthill_b6_rm1_door",
+    "nyc_bin": "5108961",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2916.147,
+      3825.611,
+      77.9
+    ],
+    "heading": 301.66,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b6_rm8_door",
+    "nyc_bin": "5108961",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2923.049,
+      3814.418,
+      77.9
+    ],
+    "heading": 301.66,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b3_rm1_door",
+    "nyc_bin": "5108964",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2810.053,
+      3681.625,
+      78.3
+    ],
+    "heading": 158.34,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b3_rm8_door",
+    "nyc_bin": "5108964",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2822.275,
+      3676.771,
+      78.3
+    ],
+    "heading": 158.34,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b2_rm1_door",
+    "nyc_bin": "5108963",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2825.534,
+      3743.595,
+      77.85
+    ],
+    "heading": 142.54,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b2_rm8_door",
+    "nyc_bin": "5108963",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2835.973,
+      3735.598,
+      77.85
+    ],
+    "heading": 142.54,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b7_rm1_door",
+    "nyc_bin": "5108960",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2957.527,
+      3895.05,
+      76.85
+    ],
+    "heading": 105.39,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b7_rm8_door",
+    "nyc_bin": "5108960",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2961.017,
+      3882.371,
+      76.85
+    ],
+    "heading": 105.39,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b4_rm1_door",
+    "nyc_bin": "5108965",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2911.689,
+      3702.544,
+      78.9
+    ],
+    "heading": 138.19,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b4_rm8_door",
+    "nyc_bin": "5108965",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2921.49,
+      3693.778,
+      78.9
+    ],
+    "heading": 138.19,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b1_rm1_door",
+    "nyc_bin": "5110030",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2831.832,
+      3823.059,
+      77.95
+    ],
+    "heading": 311.84,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b1_rm8_door",
+    "nyc_bin": "5110030",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2840.604,
+      3813.261,
+      77.95
+    ],
+    "heading": 311.84,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b5_rm1_door",
+    "nyc_bin": "5108962",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2947.156,
+      3735.995,
+      78.8
+    ],
+    "heading": 306.22,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  },
+  {
+    "name": "todthill_b5_rm8_door",
+    "nyc_bin": "5108962",
+    "model": "v_ilev_fh_frontdoor",
+    "coords": [
+      2954.926,
+      3725.386,
+      78.8
+    ],
+    "heading": 306.22,
+    "doors": false,
+    "auto": true,
+    "lockpick": true,
+    "groups": null
+  }
+]

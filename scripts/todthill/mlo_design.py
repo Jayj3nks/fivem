@@ -517,6 +517,7 @@ def design_todthill_double_cross_mlo(
     annex_door_local = None
     if has_annex:
         annex_y_out = round(r_cm["y_min"], 3)
+        annex_ext_y = round(_y_span_at(local_poly, 0.0)[0], 3)
         portals.append({
             "portal_index": 9,
             "name": "p_ext_to_senior_center",
@@ -531,7 +532,7 @@ def design_todthill_double_cross_mlo(
             "flags": 0, "mirror_priority": 0, "opacity": 0.0, "audio_occlusion": 0,
             "has_door": True, "door_archetype": "v_ilev_fh_frontdoor",
         })
-        annex_door_local = {"center_x": 0.0, "y_face": annex_y_out, "ext_y_face": -10.63, "width_m": 2.10, "height_m": 2.35, "z_base": comm_z0, "sign_y": -1}
+        annex_door_local = {"center_x": 0.0, "y_face": annex_y_out, "ext_y_face": annex_ext_y, "width_m": 2.10, "height_m": 2.35, "z_base": comm_z0, "sign_y": -1}
 
     # Playable stair flight & intermediate landing inside `rm_stairwell_west` (Room 3)
     # Centered in X (`[r_sw_cx - 1.65 .. r_sw_cx + 1.65]`, leaving >1.4m clear door vestibule before BOTH P3 and P5!)

@@ -114,41 +114,52 @@ def test_entrance_and_mlo_clearances(b_data: dict[str, Any]) -> dict[str, Any]:
     if mlo_plan.get("annex_doorway_local"):
         candidates.append(("senior_center_annex", mlo_plan["annex_doorway_local"]))
 
+    transitions_by_xy = {
+        (round(float(t["door_center_local"][0]), 2), round(float(t["door_center_local"][1]), 2)): t
+        for t in b_data["geom_audit"].get("door_transitions", [])
+    }
     for label, d in candidates:
         cx = float(d["center_x"])
         yf = float(d["y_face"])
+        y_ext = float(d.get("ext_y_face", yf))
         sgn = int(d["sign_y"])
-        z0 = float(d.get("z0", 0.0))
+        z0 = float(d.get("z_base", d.get("z0", 0.0)))
         # Horizontal ray from 2.2m outside heading inward 3.6m toward room at chest height (z0 + 1.25m)
         ray_y0 = yf + sgn * 2.2
         ext_hits = _ray_hits(ext_tris, (cx, ray_y0, z0 + 1.25), (0.0, -float(sgn), 0.0), max_dist=3.6)
-        # Exterior landing/step elevation at doorway threshold & 1.2m out
-        land_hits = _ray_hits(ext_tris, (cx, yf + sgn * 0.65, z0 + 1.8), (0.0, 0.0, -1.0), max_dist=4.5)
+        # Exterior landing elevation at doorway threshold + 0.65m out
+        land_hits = _ray_hits(ext_tris, (cx, y_ext + sgn * 0.65, z0 + 1.8), (0.0, 0.0, -1.0), max_dist=4.5)
         land_z_rel = round(z0 + 1.8 - land_hits[0], 3) if land_hits else None
-        # DEM elevation at outer end of steps/ramp (3.2m outside)
-        fx_o, fy_o, _ = blender_local_to_fivem(cx, yf + sgn * 3.2, z0, frame)
+        # Sample DEM + collision surface right at the built stair/ramp toe (`toe_local_xy`)!
+        tr = transitions_by_xy.get((round(cx, 2), round(y_ext, 2)))
+        tx, ty = tr["toe_local_xy"] if tr and tr.get("toe_local_xy") else (cx, y_ext + sgn * 3.0)
+        fx_o, fy_o, _ = blender_local_to_fivem(tx, ty, z0, frame)
         ex_o, ey_o, _ = fivem_to_epsg32118(fx_o, fy_o, z0)
         outer_dem = sample_dem_elevation_m(ex_o, ey_o)
-        outer_step_z = None
-        outer_hits = _ray_hits(ext_tris, (cx, yf + sgn * 3.0, z0 + 1.8), (0.0, 0.0, -1.0), max_dist=5.0)
-        if outer_hits:
-            outer_step_z = round(z_f1 + z0 + 1.8 - outer_hits[0], 3)
+        outer_step_z = round(z_f1 + float(tr["toe_z_rel_m"]), 3) if tr and tr.get("toe_z_rel_m") is not None else None
+        if outer_step_z is None:
+            outer_hits = _ray_hits(ext_tris, (tx, ty, z0 + 2.5), (0.0, 0.0, -1.0), max_dist=6.0)
+            if outer_hits:
+                outer_step_z = round(z_f1 + z0 + 2.5 - outer_hits[0], 3)
 
         door_tests.append({
             "entrance": label,
             "local_door_xy": [cx, yf],
+            "ext_y_face": y_ext,
+            "toe_local_xy": [tx, ty],
             "threshold_z_rel": z0,
             "threshold_world_z_m": round(z_f1 + z0, 3),
             "ext_wall_blocking_hits": len(ext_hits),
             "doorway_clear": len(ext_hits) == 0,
             "landing_surface_z_rel": land_z_rel,
             "landing_flush": land_z_rel is not None and abs(land_z_rel - z0) <= 0.12,
-            "outer_dem_z_m": round(float(outer_dem), 3) if outer_dem is not None else None,
-            "outer_step_z_m": outer_step_z,
+            "toe_dem_z_m": round(float(outer_dem), 3) if outer_dem is not None else None,
+            "toe_surface_z_m": outer_step_z,
             "grade_transition_ok": (
                 outer_dem is not None
                 and (land_z_rel is not None)
-                and (abs((outer_step_z if outer_step_z is not None else z_f1 + z0) - outer_dem) <= 0.85)
+                and (outer_step_z is not None)
+                and (abs(outer_step_z - outer_dem) <= 0.35)
             ),
         })
 
