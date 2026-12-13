@@ -1,0 +1,2772 @@
+{
+  "total_active_tiles": 190,
+  "status_counts": {
+    "PENDING": 170,
+    "RESEARCHED": 12,
+    "OFFLINE_CHECKED": 4,
+    "MEASURED": 4
+  },
+  "priority_route_tiles": [
+    "tile_015_017",
+    "tile_014_017",
+    "tile_014_015",
+    "tile_015_015"
+  ],
+  "priority_seam_tiles": [
+    "tile_015_016",
+    "tile_014_016",
+    "tile_013_017",
+    "tile_013_016"
+  ],
+  "tiles": [
+    {
+      "tile_id": "tile_000_001",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_001_001",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_002_001",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_003_001",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_000_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_001_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_002_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_003_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_004_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_005_002",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_000_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_001_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_002_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_003_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_005_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_006_003",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_003",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_001_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_002_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_003_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_005_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_004",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_007_004",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_004",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_004",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_010_004",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_001_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_002_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_003_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_005_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_005",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_007_005",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_005",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_005",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_005",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_011_005",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_001_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_002_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_003_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_005_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_006",
+      "district": "south_shore_west",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_west"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_007_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_011_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_012_006",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_001_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_002_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_003_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_005_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_007_007",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_013_007",
+      "district": "south_shore_east",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_south_shore_east"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_008",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_005_008",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_008",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_007_008",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_008_008",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_009_008",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_008",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_008",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_008",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_008",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_008",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_017_008",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_009",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_005_009",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_009",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_009",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_008_009",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_009",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_010_009",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_009",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_009",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_009",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_009",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_009",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_017_009",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_010",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_005_010",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_010",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_010",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_008_010",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_010",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_010",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_011_010",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_010",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_010",
+      "district": "east_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5109569",
+        "5109570",
+        "5109574",
+        "5109573"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_010",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_010",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_016_010",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_017_010",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_011",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_011",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_011",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_007_011",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_008_011",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_011",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_011",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_011_011",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_012_011",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_013_011",
+      "district": "east_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5116737",
+        "5109572",
+        "5109567",
+        "5109568"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_011",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_011",
+      "district": "east_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5116731",
+        "5109511",
+        "5109510",
+        "5109509",
+        "5109513",
+        "5109514",
+        "5109512"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_016_011",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_012",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_012",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_012",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_012",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_012",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_012",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_010_012",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_012",
+      "district": "mid_island",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_mid_island"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_012",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_013_012",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_012",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_012",
+      "district": "east_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5109508"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_016_012",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_017_012",
+      "district": "east_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_east_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_013",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_013",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_013",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_013",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_013",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5110030",
+        "5108963",
+        "5108964",
+        "5108965",
+        "5108962",
+        "5108961",
+        "5108960"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_016_013",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5042254"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_017_013",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_004_014",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_014",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_014",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_014",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_008_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_clove",
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_014",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5157567",
+        "5108861",
+        "5108862"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_014",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5108863",
+        "5113114"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_016_014",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_004_015",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_015",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_015",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_015",
+      "district": "west_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5109989"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_008_015",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5109119",
+        "5109120",
+        "5109128",
+        "5109127",
+        "5109126",
+        "5109125",
+        "5109124",
+        "5109129",
+        "5109130",
+        "5109131",
+        "5109132"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_015",
+      "district": "north_shore",
+      "status": "OFFLINE_CHECKED",
+      "wave": "Wave_1_Rebuilt",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "dense_nycha_and_commercial_corridor"
+    },
+    {
+      "tile_id": "tile_015_015",
+      "district": "north_shore",
+      "status": "OFFLINE_CHECKED",
+      "wave": "Wave_1_Rebuilt",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5108859"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "dense_nycha_and_commercial_corridor"
+    },
+    {
+      "tile_id": "tile_016_015",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_005_016",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_006_016",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "low_density_suburban_open"
+    },
+    {
+      "tile_id": "tile_007_016",
+      "district": "west_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": false,
+      "commissioned_bins": [
+        "5110007"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_008_016",
+      "district": "north_shore",
+      "status": "RESEARCHED",
+      "wave": "Wave_2_Commissioned_Corridor",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5110016",
+        "5110014",
+        "5110012",
+        "5109114",
+        "5110121",
+        "5109118",
+        "5109121",
+        "5109122",
+        "5109123"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_009_016",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_010_016",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_011_016",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_012_016",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_013_016",
+      "district": "north_shore",
+      "status": "MEASURED",
+      "wave": "Wave_1_Seam_Neighbor",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_014_016",
+      "district": "north_shore",
+      "status": "MEASURED",
+      "wave": "Wave_1_Seam_Neighbor",
+      "is_coastal": false,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_015_016",
+      "district": "north_shore",
+      "status": "MEASURED",
+      "wave": "Wave_1_Seam_Neighbor",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5151736",
+        "5151735"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_rowhouse_and_corridor"
+    },
+    {
+      "tile_id": "tile_006_017",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_007_017",
+      "district": "west_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_west_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_008_017",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_010_017",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_011_017",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "coastal_shoreline_fringe"
+    },
+    {
+      "tile_id": "tile_012_017",
+      "district": "north_shore",
+      "status": "PENDING",
+      "wave": "Wave_3_Island_Backlog",
+      "is_coastal": true,
+      "commissioned_bins": [],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_013_017",
+      "district": "north_shore",
+      "status": "MEASURED",
+      "wave": "Wave_1_Seam_Neighbor",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5001763",
+        "5001762",
+        "5001762",
+        "5001761"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "suburban_residential_grid"
+    },
+    {
+      "tile_id": "tile_014_017",
+      "district": "north_shore",
+      "status": "OFFLINE_CHECKED",
+      "wave": "Wave_1_Rebuilt",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5113004",
+        "5108497",
+        "5108498",
+        "5108499",
+        "5113003",
+        "5108496",
+        "5166146",
+        "5106483",
+        "5165063"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "urban_civic_school_and_nycha_hills"
+    },
+    {
+      "tile_id": "tile_015_017",
+      "district": "north_shore",
+      "status": "OFFLINE_CHECKED",
+      "wave": "Wave_1_Rebuilt",
+      "is_coastal": true,
+      "commissioned_bins": [
+        "5000064",
+        "5000090",
+        "5000085",
+        "5000063"
+      ],
+      "has_raw_gis": true,
+      "has_dem_npy": true,
+      "v3_clean_streams": [
+        "si_clean_north_shore"
+      ],
+      "neighborhood_character": "civic_transit_waterfront_hub"
+    }
+  ]
+}
