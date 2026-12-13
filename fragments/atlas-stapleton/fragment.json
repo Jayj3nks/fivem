@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stapleton",
+  "branch": "atlas-stapleton",
+  "asset_prefix": "atst_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:51:32Z",
+  "replaced_bins": [
+    "5108859",
+    "5108860",
+    "5108861",
+    "5108862",
+    "5108863",
+    "5113114",
+    "5154312",
+    "5154565",
+    "5157567"
+  ],
+  "resources": [
+    {
+      "resource_name": "atlas_stapleton",
+      "path": "resources/[atlas]/atlas_stapleton",
+      "enabled": true,
+      "ymap_count": 3,
+      "buildings": [
+        "5157567",
+        "5108859",
+        "5108861",
+        "5108862",
+        "5108863",
+        "5113114"
+      ],
+      "ancillary_buildings": [
+        "5108860",
+        "5154312",
+        "5154565"
+      ],
+      "supersedes_pilot": "atlas_pilot_stapleton"
+    }
+  ]
+}

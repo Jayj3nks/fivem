@@ -1,0 +1,1429 @@
+{
+  "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\resources\\[atlas]\\atlas_stapleton",
+  "stream_file_count": 71,
+  "ymap_count": 3,
+  "ytd_size_bytes": 476521,
+  "max_single_file_bytes": 476521,
+  "manifest_ymf": {
+    "ymf_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\resources\\[atlas]\\atlas_stapleton\\stream\\_manifest.ymf",
+    "returncode": 0,
+    "ok": true,
+    "has_cutsobjects": false,
+    "has_ityp_dependencies": true,
+    "xml_returncode": 0,
+    "stdout": "",
+    "stderr": "Wrote C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\resources\\[atlas]\\atlas_stapleton\\stream\\_manifest.ymf (940 bytes, PSO): 3 map(s), 1 interior type file(s), 6 interior(s)\n24 archetype(s) resolved to the game's own type files\n"
+  },
+  "variants_built": {
+    "atst_var_wing108": {
+      "variant": "atst_var_wing108",
+      "hd_name": "atst_var_wing108_ext_hd",
+      "lod1_name": "atst_var_wing108_ext_lod1",
+      "lod2_name": "atst_var_wing108_ext_lod2",
+      "col_name": "atst_var_wing108_ext_col",
+      "bmin": [
+        -54.34000015258789,
+        -8.130000114440918,
+        -1.5499999523162842
+      ],
+      "bmax": [
+        54.0,
+        11.800000190734863,
+        29.448999404907227
+      ],
+      "tris_hd": 9076,
+      "tris_lod1": 940,
+      "tris_lod2": 96,
+      "tris_col": 420
+    },
+    "atst_var_slab108": {
+      "variant": "atst_var_slab108",
+      "hd_name": "atst_var_slab108_ext_hd",
+      "lod1_name": "atst_var_slab108_ext_lod1",
+      "lod2_name": "atst_var_slab108_ext_lod2",
+      "col_name": "atst_var_slab108_ext_col",
+      "bmin": [
+        -54.13999938964844,
+        -6.420000076293945,
+        -2.1500000953674316
+      ],
+      "bmax": [
+        54.08000183105469,
+        6.010000228881836,
+        29.542999267578125
+      ],
+      "tris_hd": 9208,
+      "tris_lod1": 892,
+      "tris_lod2": 84,
+      "tris_col": 408
+    },
+    "atst_var_slab107": {
+      "variant": "atst_var_slab107",
+      "hd_name": "atst_var_slab107_ext_hd",
+      "lod1_name": "atst_var_slab107_ext_lod1",
+      "lod2_name": "atst_var_slab107_ext_lod2",
+      "col_name": "atst_var_slab107_ext_col",
+      "bmin": [
+        -53.61000061035156,
+        -6.440000057220459,
+        -2.25
+      ],
+      "bmax": [
+        53.709999084472656,
+        6.010000228881836,
+        29.517000198364258
+      ],
+      "tris_hd": 9016,
+      "tris_lod1": 892,
+      "tris_lod2": 84,
+      "tris_col": 408
+    },
+    "atst_var_slab107w": {
+      "variant": "atst_var_slab107w",
+      "hd_name": "atst_var_slab107w_ext_hd",
+      "lod1_name": "atst_var_slab107w_ext_lod1",
+      "lod2_name": "atst_var_slab107w_ext_lod2",
+      "col_name": "atst_var_slab107w_ext_col",
+      "bmin": [
+        -53.7599983215332,
+        -6.650000095367432,
+        -1.649999976158142
+      ],
+      "bmax": [
+        53.86000061035156,
+        6.21999979019165,
+        29.73900032043457
+      ],
+      "tris_hd": 9064,
+      "tris_lod1": 892,
+      "tris_lod2": 84,
+      "tris_col": 408
+    }
+  },
+  "ancillary_built": [
+    {
+      "nyc_bin": "5108860",
+      "hd_name": "atst_anc_5108860_hd",
+      "lod1_name": "atst_anc_5108860_lod1",
+      "col_name": "atst_anc_5108860_col",
+      "bmin": [
+        -19.20663833618164,
+        -7.843418121337891,
+        -1.399999976158142
+      ],
+      "bmax": [
+        18.02585792541504,
+        9.977495193481445,
+        3.930000066757202
+      ],
+      "tris": 48,
+      "fivem_xyz": [
+        6030.731,
+        5479.386,
+        9.788
+      ],
+      "yaw_deg": -67.577
+    },
+    {
+      "nyc_bin": "5154312",
+      "hd_name": "atst_anc_5154312_hd",
+      "lod1_name": "atst_anc_5154312_lod1",
+      "col_name": "atst_anc_5154312_col",
+      "bmin": [
+        -3.0461435317993164,
+        -2.382509469985962,
+        -1.399999976158142
+      ],
+      "bmax": [
+        3.0464136600494385,
+        2.381610155105591,
+        3.2890000343322754
+      ],
+      "tris": 48,
+      "fivem_xyz": [
+        6062.441,
+        5502.279,
+        9.743
+      ],
+      "yaw_deg": 21.649
+    },
+    {
+      "nyc_bin": "5154565",
+      "hd_name": "atst_anc_5154565_hd",
+      "lod1_name": "atst_anc_5154565_lod1",
+      "col_name": "atst_anc_5154565_col",
+      "bmin": [
+        -28.956518173217773,
+        -24.301013946533203,
+        -1.6629999876022339
+      ],
+      "bmax": [
+        45.81244659423828,
+        16.028541564941406,
+        12.442000389099121
+      ],
+      "tris": 348,
+      "fivem_xyz": [
+        6077.3,
+        5528.158,
+        8.655
+      ],
+      "yaw_deg": -67.451
+    }
+  ],
+  "grounds_metrics": {
+    "parcel_area_m2": 56689.46,
+    "walkway_area_m2": 2490.44,
+    "lawn_area_m2": 2083.52,
+    "courts_and_pads": 5,
+    "picket_fence_segments": 44,
+    "trees": 5,
+    "total_grounds_entities": 79,
+    "road_encroachment_m2": 0.0,
+    "sidewalk_encroachment_m2": 0.0,
+    "parcel_outside_m2": 0.0
+  },
+  "site_overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\stapleton_site_grounds_overlay.png",
+  "qc_grids_all_ok": true,
+  "qc_grids": [
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_var_wing108_ext_hd.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_wing108_ext_hd\\_rage_atst_var_wing108_ext_hd\\atst_var_wing108_ext_hd_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_var_slab108_ext_hd.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab108_ext_hd\\_rage_atst_var_slab108_ext_hd\\atst_var_slab108_ext_hd_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_var_slab107_ext_hd.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107_ext_hd\\_rage_atst_var_slab107_ext_hd\\atst_var_slab107_ext_hd_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_var_slab107w_ext_hd.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_var_slab107w_ext_hd\\_rage_atst_var_slab107w_ext_hd\\atst_var_slab107w_ext_hd_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\atst_b02_int_shell_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_b02_int_shell.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b02_int_shell\\_rage_atst_b02_int_shell\\atst_b02_int_shell_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\atst_b03_int_shell_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_b03_int_shell.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_b03_int_shell\\_rage_atst_b03_int_shell\\atst_b03_int_shell_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\atst_bball_hoop_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_bball_hoop.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_bball_hoop\\_rage_atst_bball_hoop\\atst_bball_hoop_top.png"
+      ]
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\atst_picket_fence_4m_grid.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": "",
+      "ydr": "atst_picket_fence_4m.ydr",
+      "images": [
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_back.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_front.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_grid.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_iso.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_left.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_right.png",
+        "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\qc_atst_picket_fence_4m\\_rage_atst_picket_fence_4m\\atst_picket_fence_4m_top.png"
+      ]
+    }
+  ],
+  "per_building_validation": [
+    {
+      "building_number": 1,
+      "nyc_bin": "5157567",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5157567",
+        "nyc_bin": "5157567",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 2,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=8.30m (below min downhill corner 9.52m by 1.22m)",
+            "metrics": {
+              "foundation_bottom_z": 8.304,
+              "min_corner_z": 9.524
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=9.85m vs max corner 10.27m; roof Z=34.24m",
+            "metrics": {
+              "ground_floor_z": 9.854,
+              "max_corner_z": 10.273,
+              "roof_top_z": 34.238
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.28
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b01_5157567_footprint_overlay.png",
+      "plots": {}
+    },
+    {
+      "building_number": 2,
+      "nyc_bin": "5108859",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5108859",
+        "nyc_bin": "5108859",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 0,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=6.72m (below min downhill corner 7.88m by 1.16m)",
+            "metrics": {
+              "foundation_bottom_z": 6.723,
+              "min_corner_z": 7.885
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=8.87m vs max corner 9.25m; roof Z=32.84m",
+            "metrics": {
+              "ground_floor_z": 8.873,
+              "max_corner_z": 9.251,
+              "roof_top_z": 32.836
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.27
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b02_5108859_footprint_overlay.png",
+      "plots": {
+        "f1": {
+          "out_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b02_5108859_floor1_plan.png",
+          "ok": true,
+          "stderr": "atst_b02_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 2 labels hidden to avoid overlap\n"
+        },
+        "f2": {
+          "out_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b02_5108859_floor2_plan.png",
+          "ok": true,
+          "stderr": "atst_b02_ext_col.ybn: not the interior's own collision; drawn in world space\n"
+        }
+      }
+    },
+    {
+      "building_number": 3,
+      "nyc_bin": "5108861",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5108861",
+        "nyc_bin": "5108861",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 2,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=8.42m (below min downhill corner 10.21m by 1.79m)",
+            "metrics": {
+              "foundation_bottom_z": 8.422,
+              "min_corner_z": 10.212
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=10.57m vs max corner 11.78m; roof Z=34.60m",
+            "metrics": {
+              "ground_floor_z": 10.572,
+              "max_corner_z": 11.777,
+              "roof_top_z": 34.599
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.27
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b03_5108861_footprint_overlay.png",
+      "plots": {
+        "f1": {
+          "out_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b03_5108861_floor1_plan.png",
+          "ok": true,
+          "stderr": "atst_b03_ext_col.ybn: not the interior's own collision; drawn in world space\nwarning: 3 labels hidden to avoid overlap\n"
+        },
+        "f2": {
+          "out_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b03_5108861_floor2_plan.png",
+          "ok": true,
+          "stderr": "atst_b03_ext_col.ybn: not the interior's own collision; drawn in world space\n"
+        }
+      }
+    },
+    {
+      "building_number": 4,
+      "nyc_bin": "5108862",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5108862",
+        "nyc_bin": "5108862",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 2,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=10.46m (below min downhill corner 11.56m by 1.10m)",
+            "metrics": {
+              "foundation_bottom_z": 10.464,
+              "min_corner_z": 11.561
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=12.71m vs max corner 14.21m; roof Z=36.79m",
+            "metrics": {
+              "ground_floor_z": 12.714,
+              "max_corner_z": 14.209,
+              "roof_top_z": 36.793
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.28
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b04_5108862_footprint_overlay.png",
+      "plots": {}
+    },
+    {
+      "building_number": 5,
+      "nyc_bin": "5108863",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5108863",
+        "nyc_bin": "5108863",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 1,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=8.54m (below min downhill corner 10.47m by 1.93m)",
+            "metrics": {
+              "foundation_bottom_z": 8.538,
+              "min_corner_z": 10.472
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=10.79m vs max corner 11.45m; roof Z=35.85m",
+            "metrics": {
+              "ground_floor_z": 10.788,
+              "max_corner_z": 11.446,
+              "roof_top_z": 35.852
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.28
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b05_5108863_footprint_overlay.png",
+      "plots": {}
+    },
+    {
+      "building_number": 6,
+      "nyc_bin": "5113114",
+      "validator_17": {
+        "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\atlas-stapleton\\validate_bins\\bin_5113114",
+        "nyc_bin": "5113114",
+        "expected_worktree": "atlas-stapleton",
+        "total_checks": 17,
+        "passed_checks": 17,
+        "failed_checks": 0,
+        "all_passed": true,
+        "checks": {
+          "01_duplicate_building_placements": {
+            "passed": true,
+            "detail": "Zero duplicate GUIDs or duplicate HD placements",
+            "metrics": {
+              "total_entities": 4,
+              "unique_guids": 4
+            }
+          },
+          "02_overlapping_buildings": {
+            "passed": true,
+            "detail": "Zero neighbor building overlaps (>1 m^2)",
+            "metrics": {
+              "checked_tile_neighbors": 1,
+              "max_overlap_m2": 0.0
+            }
+          },
+          "03_floating_buildings": {
+            "passed": true,
+            "detail": "Foundation extends to Z=10.61m (below min downhill corner 12.08m by 1.48m)",
+            "metrics": {
+              "foundation_bottom_z": 10.607,
+              "min_corner_z": 12.084
+            }
+          },
+          "04_buried_buildings": {
+            "passed": true,
+            "detail": "Ground floor datum Z=12.26m vs max corner 13.27m; roof Z=36.31m",
+            "metrics": {
+              "ground_floor_z": 12.257,
+              "max_corner_z": 13.27,
+              "roof_top_z": 36.315
+            }
+          },
+          "05_road_intersections": {
+            "passed": true,
+            "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_road_overlap_m2": 0.0
+            }
+          },
+          "06_blocked_sidewalks": {
+            "passed": true,
+            "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+            "metrics": {
+              "max_sidewalk_overlap_m2": 0.0
+            }
+          },
+          "07_misaligned_entrances": {
+            "passed": true,
+            "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+            "metrics": {}
+          },
+          "08_missing_collision": {
+            "passed": true,
+            "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+            "metrics": {}
+          },
+          "09_incorrect_rotations": {
+            "passed": true,
+            "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+            "metrics": {}
+          },
+          "10_incorrect_scale": {
+            "passed": true,
+            "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+            "metrics": {}
+          },
+          "11_missing_textures": {
+            "passed": true,
+            "detail": "All shader samplers verified against local YTD (37 textures)",
+            "metrics": {}
+          },
+          "12_duplicate_or_unprefixed_assets": {
+            "passed": true,
+            "detail": "5 unique archetypes, all matching allowed prefixes ('atst_',)",
+            "metrics": {}
+          },
+          "13_broken_lod_relationships": {
+            "passed": true,
+            "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+            "metrics": {}
+          },
+          "14_missing_resource_dependencies": {
+            "passed": true,
+            "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+            "metrics": {}
+          },
+          "15_invalid_room_or_portal_refs": {
+            "passed": true,
+            "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+            "metrics": {}
+          },
+          "16_invalid_streaming_extents": {
+            "passed": true,
+            "detail": "All YMAP streaming extents cleanly enclose entity extents",
+            "metrics": {}
+          },
+          "17_worktree_boundary_crossing": {
+            "passed": true,
+            "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+            "metrics": {}
+          }
+        }
+      },
+      "walkability": {
+        "valid": true,
+        "routes_tested": [
+          {
+            "route": "approach_to_f1_lobby",
+            "ok": true,
+            "min_headroom_m": 2.28
+          },
+          {
+            "route": "f1_lobby_to_apt1_and_bed",
+            "ok": true,
+            "min_headroom_m": 3.4
+          },
+          {
+            "route": "f1_lobby_stairwell_ascent_to_f2_landing",
+            "ok": true,
+            "min_headroom_m": 2.66
+          },
+          {
+            "route": "f2_landing_exit_to_open_air_gallery",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_west_to_apt2a_and_bed2a",
+            "ok": true,
+            "min_headroom_m": 2.26
+          },
+          {
+            "route": "gallery_east_to_apt2b",
+            "ok": true,
+            "min_headroom_m": 2.26
+          }
+        ],
+        "gallery_guardrail_verified": true,
+        "failures": []
+      },
+      "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\reports\\atlas-stapleton\\renders\\b06_5113114_footprint_overlay.png",
+      "plots": {}
+    }
+  ],
+  "cross_instance_isolation": {
+    "valid": true,
+    "unique_mlo_archetypes": 6,
+    "unique_milo_instances": 6,
+    "unique_ymap_guids": 109,
+    "unique_door_locks": 42,
+    "errors": []
+  },
+  "paired_b02_b03_test": {
+    "building_a_b02": {
+      "nyc_bin": "5108859",
+      "addresses": "212/218 Broad St + 210 Broad St Mgmt Office",
+      "f1_rooms": [
+        "rm_lobby_f1",
+        "rm_mgmt_office_f1",
+        "rm_mgmt_records_f1",
+        "rm_stairwell_f1_f2"
+      ],
+      "f2_rooms": [
+        "rm_landing_f2",
+        "rm_apt_2a_living",
+        "rm_apt_2a_bedroom",
+        "rm_apt_2b_unit"
+      ],
+      "doors": [
+        "atst_b02_door_p0",
+        "atst_b02_door_p1",
+        "atst_b02_door_p2",
+        "atst_b02_door_p4",
+        "atst_b02_door_p5",
+        "atst_b02_door_p6",
+        "atst_b02_door_p7"
+      ],
+      "walkability_ok": true,
+      "validator_17_ok": true
+    },
+    "building_b_b03": {
+      "nyc_bin": "5108861",
+      "addresses": "27/29 Warren St (Pilot Adopted)",
+      "f1_rooms": [
+        "rm_lobby_f1",
+        "rm_apt_1a_living",
+        "rm_apt_1a_bedroom",
+        "rm_stairwell_f1_f2"
+      ],
+      "f2_rooms": [
+        "rm_landing_f2",
+        "rm_apt_2a_living",
+        "rm_apt_2a_bedroom",
+        "rm_apt_2b_unit"
+      ],
+      "doors": [
+        "atst_b03_door_p0",
+        "atst_b03_door_p1",
+        "atst_b03_door_p2",
+        "atst_b03_door_p4",
+        "atst_b03_door_p5",
+        "atst_b03_door_p6",
+        "atst_b03_door_p7"
+      ],
+      "walkability_ok": true,
+      "validator_17_ok": true
+    },
+    "distinct_f1_programs": true,
+    "zero_shared_doors": true,
+    "zero_shared_archetypes": true,
+    "cross_instance_isolation_ok": true
+  },
+  "rage_errors": [],
+  "fragment_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\fragments\\atlas-stapleton\\fragment.json",
+  "integration_report": {
+    "generated_utc": "2026-12-13T17:51:32Z",
+    "fragments_loaded": [
+      "atlas-foundation",
+      "atlas-stapleton"
+    ],
+    "enabled_resource_count": 1,
+    "disabled_resource_count": 1,
+    "active_bin_count": 0,
+    "conflict_count": 0,
+    "conflicts": [],
+    "valid": true,
+    "generated_cfg": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\build\\integration\\atlas_resources.generated.cfg",
+    "enabled_resources": [
+      {
+        "worktree_id": "atlas-stapleton",
+        "resource_name": "atlas_stapleton",
+        "path": "resources/[atlas]/atlas_stapleton",
+        "enabled": true,
+        "ymap_count": 3,
+        "buildings": [
+          "5157567",
+          "5108859",
+          "5108861",
+          "5108862",
+          "5108863",
+          "5113114"
+        ],
+        "ancillary_buildings": [
+          "5108860",
+          "5154312",
+          "5154565"
+        ],
+        "supersedes_pilot": "atlas_pilot_stapleton"
+      }
+    ],
+    "disabled_resources": [
+      {
+        "worktree_id": "atlas-foundation",
+        "resource_name": "atlas_pilot_stapleton",
+        "resource_path": "resources/[atlas]/atlas_pilot_stapleton",
+        "enabled": false,
+        "disabled_reason": "Disposable Phase 0 pilot test resource; enable ONLY in isolated pilot profile and exclude when atlas-stapleton ships production BIN 5108861",
+        "bins": [
+          "5108861"
+        ],
+        "archetypes": [
+          "atf_pilot_bin5108861_ext_hd",
+          "atf_pilot_bin5108861_ext_lod1",
+          "atf_pilot_bin5108861_ext_lod2",
+          "atf_pilot_bin5108861_int_shell",
+          "atf_pilot_bin5108861_mlo"
+        ],
+        "handoff_owner": "atlas-stapleton"
+      }
+    ]
+  }
+}

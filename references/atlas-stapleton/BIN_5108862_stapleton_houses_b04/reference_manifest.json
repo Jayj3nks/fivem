@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stapleton",
+  "nyc_bin": "5108862",
+  "building_name": "Stapleton Houses \u2014 Building 4",
+  "address": "45 WARREN STREET / 67 WARREN STREET",
+  "wgs84_latlon": [
+    40.6216312,
+    -74.0817327
+  ],
+  "generated_utc": "2026-12-13T17:19:54Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.621631,-74.081733&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.621631,-74.081733",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\references\\atlas-stapleton\\BIN_5108862_stapleton_houses_b04\\current\\aerial_ortho\\BIN_5108862_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton\\references\\atlas-stapleton\\BIN_5108862_stapleton_houses_b04\\current\\aerial_ortho\\BIN_5108862_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "078a31f7950e98bae003a740f00e659d565a4428615796dbe631458806515eca",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=293009.21,50449.96,293159.21,50599.96&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\01.jpg",
+      "sha256": "5a5d6146d7c6d04924445dfd80f61da7c8daf3de9f658e662e7ad2a7b8faf7bb",
+      "bytes": 294448,
+      "source_url": "https://s7d2.scene7.com/is/image/TWCNews/SI_Stapleton_Houses_Lights_Come_Back_On_VO_32124_129281780_656?%24wide-bg%24=&hei=703&wid=1250",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\02.jpg",
+      "sha256": "96b796c25784db80181ebe9a7677c911e9028c6ff206d32e8b4bdcce15330237",
+      "bytes": 1256194,
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Stapelton_houses_Staten_Island_03_2008.jpg",
+      "temporal_bucket": "historical",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\03.jpg",
+      "sha256": "b03097edb7f6d4df6446c8044b4d12426f3b9590f85d377c1e55dfa4cf411d35",
+      "bytes": 543993,
+      "source_url": "https://images.paramount.tech/uri/mgid%3Aarc%3Aimageassetref%3Ashared.bet.us%3Aa287d9a1-4885-11e7-a442-0e40cf2fc285?crop=true&format=jpg&gen=ntrn&height=630&quality=0.7&width=1200",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\04.jpg",
+      "sha256": "b4c9decc952a2a06709e5efbc41c8ffd3d607c914bf4292971fff4a2e5ecd2e7",
+      "bytes": 409726,
+      "source_url": "https://pbs.twimg.com/media/G6oez_vXQAAGK_u.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "stapleton.pdf",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\stapleton.pdf",
+      "sha256": "8b7121fbb6b16a057ab1dbec00a343ecc61d748c52aec7a03c0fbeb8a9dceb0a",
+      "bytes": 568115,
+      "source_url": "NYCHA official development PDF / local archive",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (5 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "MISSING",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}
