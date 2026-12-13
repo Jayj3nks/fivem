@@ -1,0 +1,34 @@
+[
+  {
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "source_resource": "si_clean_north_shore",
+    "source_ymap": "si_v3_t016_013_bldgs.ymap",
+    "entity_index": 0,
+    "guid": 3007858212,
+    "archetype_name": "si_v3_ref_sm_18_build4",
+    "position_fivem": [
+      7765.118,
+      4357.684,
+      27.236
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t016_013_q*_gnd.ybn contains proxy collider overlapping BBL 5028320068",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "source_resource": "si_clean_north_shore",
+    "source_ymap": "si_v3_t016_013_bldgs.ymap",
+    "entity_index": 1,
+    "guid": 634285526,
+    "archetype_name": "si_v3_ref_kt1_11_apt_02",
+    "position_fivem": [
+      7765.146,
+      4357.696,
+      27.584
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t016_013_q*_gnd.ybn contains proxy collider overlapping BBL 5028320068",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  }
+]

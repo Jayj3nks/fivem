@@ -1,0 +1,162 @@
+[
+  {
+    "nyc_bin": "5109511",
+    "building_name": "South Beach Houses \u2014 Building 2",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 3,
+    "guid": 2868322672,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6379.052,
+      2399.746,
+      20.004
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109514",
+    "building_name": "South Beach Houses \u2014 Building 7",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 6,
+    "guid": 3886472152,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6309.396,
+      2367.371,
+      18.732
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5116731",
+    "building_name": "South Beach Houses \u2014 Building 1",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 7,
+    "guid": 3611091534,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6413.31,
+      2338.497,
+      18.828
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109510",
+    "building_name": "South Beach Houses \u2014 Building 3",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 8,
+    "guid": 907840738,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6347.948,
+      2471.226,
+      21.509
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109509",
+    "building_name": "South Beach Houses \u2014 Building 5",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 9,
+    "guid": 3355138170,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6245.599,
+      2491.238,
+      22.858
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109509",
+    "building_name": "South Beach Houses \u2014 Building 5",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 10,
+    "guid": 2922955805,
+    "archetype_name": "si_v3_ref_ss1_13_build01",
+    "position_fivem": [
+      6245.611,
+      2491.275,
+      24.408
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109513",
+    "building_name": "South Beach Houses \u2014 Building 6",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 11,
+    "guid": 3954585221,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6272.579,
+      2435.064,
+      21.876
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109512",
+    "building_name": "South Beach Houses \u2014 Building 8",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_011_bldgs.ymap",
+    "entity_index": 14,
+    "guid": 2667942781,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6345.703,
+      2308.757,
+      17.581
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_011_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109508",
+    "building_name": "South Beach Houses \u2014 Building 4",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_012_bldgs.ymap",
+    "entity_index": 13,
+    "guid": 2259883816,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      6320.69,
+      2527.351,
+      22.657
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_012_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109508",
+    "building_name": "South Beach Houses \u2014 Building 4",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t015_012_bldgs.ymap",
+    "entity_index": 14,
+    "guid": 3645146890,
+    "archetype_name": "si_v3_ref_dt1_23_build2",
+    "position_fivem": [
+      6320.955,
+      2527.26,
+      24.268
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t015_012_q*_gnd.ybn contains proxy collider overlapping BBL 5032430100",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  }
+]

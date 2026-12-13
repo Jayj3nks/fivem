@@ -1,0 +1,146 @@
+[
+  {
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_010_bldgs.ymap",
+    "entity_index": 10,
+    "guid": 2059012605,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4400.06,
+      1393.457,
+      17.532
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_010_bldgs.ymap",
+    "entity_index": 11,
+    "guid": 4101268568,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4345.505,
+      1417.476,
+      17.552
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_010_bldgs.ymap",
+    "entity_index": 12,
+    "guid": 116371766,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4428.772,
+      1473.29,
+      16.811
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_010_bldgs.ymap",
+    "entity_index": 13,
+    "guid": 1845236629,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4290.275,
+      1469.383,
+      20.371
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_010_bldgs.ymap",
+    "entity_index": 14,
+    "guid": 2282646298,
+    "archetype_name": "si_v3_ref_dt1_23_build2",
+    "position_fivem": [
+      4290.258,
+      1469.671,
+      22.11
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_011_bldgs.ymap",
+    "entity_index": 8,
+    "guid": 2858114201,
+    "archetype_name": "si_v3_ref_ss1_13_build01",
+    "position_fivem": [
+      4276.696,
+      1513.605,
+      23.431
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_011_bldgs.ymap",
+    "entity_index": 10,
+    "guid": 2516010081,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4461.906,
+      1550.379,
+      19.79
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_011_bldgs.ymap",
+    "entity_index": 14,
+    "guid": 139733291,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4399.246,
+      1595.821,
+      21.191
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  },
+  {
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "source_resource": "si_clean_east_shore",
+    "source_ymap": "si_v3_t013_011_bldgs.ymap",
+    "entity_index": 15,
+    "guid": 2287314901,
+    "archetype_name": "si_v3_ref_hw1_06_build04cm",
+    "position_fivem": [
+      4345.363,
+      1587.733,
+      22.386
+    ],
+    "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+    "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+  }
+]

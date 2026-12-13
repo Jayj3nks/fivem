@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-southbeach",
+  "nyc_bin": "5109572",
+  "building_name": "Berry Houses \u2014 Building 2",
+  "address": "1726 RICHMOND ROAD / 1718 RICHMOND ROAD",
+  "wgs84_latlon": [
+    40.5879602,
+    -74.1022318
+  ],
+  "generated_utc": "2026-12-13T18:37:01Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.587960,-74.102232&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.587960,-74.102232",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\references\\atlas-southbeach\\BIN_5109572_berry_b02\\current\\aerial_ortho\\BIN_5109572_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\references\\atlas-southbeach\\BIN_5109572_berry_b02\\current\\aerial_ortho\\BIN_5109572_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "a9682f624c8b70888e73202a5fedd4636d681a61c33a3a1059b04453dea9c90c",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=291270.32,46712.73,291420.32,46862.73&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "MISSING",
+    "architectural_details": "MISSING",
+    "materials": "MISSING",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "street_context",
+    "architectural_details",
+    "materials"
+  ]
+}
