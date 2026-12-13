@@ -9,7 +9,7 @@
 ## Checkpoint History
 
 ### Checkpoint #1 — Research, Ten-Record Audit, Textures YTD & MLO Plans (`MEASURED`)
-- **Commit:** *(pending local commit after writing ledger — updated on next ledger checkpoint)*
+- **Commit:** `bcf4e2d` (`atlas-richmond`)
 - **Source IDs & Evidence:**
   - `commissioned_targets.gpkg` (10 `atlas-richmond` records reconciled across 9 unique physical BINs: `5113004, 5108497, 5108498, 5108499, 5113003, 5108496, 5001763, 5001762, 5001761` plus ancillary `5166134` pavilion & `5146062` garage).
   - NYC 3D LoD2 (`tile_013_017.json`, `tile_014_017.json`), DEM corner samples, `retaining_walls.json`, `roadbed.json`, `sidewalk.json`.
@@ -44,3 +44,30 @@
   - `5001761` (`105 CASSIDY PLACE`, CL B04): `MEASURED`
   - `5166134` (CL Courtyard Pavilion) & `5146062` (RT B07 Garage): `MEASURED`
 - **Next Action:** Implement `atlas_richmond/geometry.py` & `atlas_richmond/build_pilots.py`; build & offline-check pilots `RT B01 (5113004)` and `CL B01 (5001763)` in isolated `build/atlas-richmond/pilots/`.
+
+---
+
+### Checkpoint #2 — Isolated Pilot Builds & Side-by-Side Comparison (`OFFLINE_CHECKED` for Pilots `5113004` & `5001763`, `RUNTIME_PASSED: PENDING`)
+- **Files Created / Modified:**
+  - `atlas_richmond/geometry.py`
+  - `atlas_richmond/packaging.py`
+  - `atlas_richmond/build_pilots.py`
+  - `atlas_richmond/textures.py` (refined two-tone brick contrast & russet-tan CL palette)
+  - `reports/atlas-richmond/pilot_comparison.{json,md}`
+  - `reports/atlas-richmond/pilot_comparison_rt_cl.png`
+- **Isolated Pilot Locations (kept separate from accepted placements):**
+  - `build/atlas-richmond/pilots/rt_b01/` (`BIN 5113004`, `456 RICHMOND TERRACE`)
+  - `build/atlas-richmond/pilots/cl_b01/` (`BIN 5001763`, `145 CASSIDY PLACE`)
+- **Commands & Test Results:**
+  - `python -m atlas_richmond.build_pilots` -> exit `0`, `"all_pilots_offline_checked": true`
+  - `RT B01 (5113004)`: `11/11` RSC7 `rage.exe resource info` valid, Ext Tris `1807/251/195`, Int Tris `312`, Ext Col `87`, Int Col `218`, Doorways Clear=`True`, Rooms Solid Floor=`True`, Missing Textures=`0`, Yaw Err `<0.01°`, `rage.exe screenshot` OK, `rage.exe plot` OK.
+  - `CL B01 (5001763)`: `11/11` RSC7 `rage.exe resource info` valid, Ext Tris `1881/465/361`, Int Tris `312`, Ext Col `257`, Int Col `218`, Doorways Clear=`True`, Rooms Solid Floor=`True`, Missing Textures=`0`, Yaw Err `<0.01°`, `rage.exe screenshot` OK, `rage.exe plot` OK.
+- **Visual Inspection Decisions Before Scaling:**
+  - Lightened `atrm_rt_brick_brown` and `atrm_cl_brick_brown` mortar/diffuse brightness after inspecting `6-view` `rage.exe screenshot` renders so side walls read as warm terracotta/brown rather than dark shadow.
+  - Expanded Cassidy-Lafayette exterior fire escape placement condition to `8.5 <= elen <= 22.0` so both serrated wing sides and end bays display black steel fire escapes accurately.
+  - Lowered multi-wing interior step-up seam cutoff to `2.95 m` in `geometry.py` so lower 1F wings (`3.10 m`, `4.09 m`, `4.30 m`) join upper towers cleanly with zero gap.
+- **Unit Status Updates:**
+  - `5113004` (`456 RICHMOND TERRACE`, RT B01): `OFFLINE_CHECKED` *(isolated pilot; Runtime Pending)*
+  - `5001763` (`145 CASSIDY PLACE`, CL B01): `OFFLINE_CHECKED` *(isolated pilot; Runtime Pending)*
+  - Remaining `7` physical BINs (`5108497, 5108498, 5108499, 5113003, 5108496, 5001762, 5001761`) + `2` ancillary structures (`5166134, 5146062`): `MEASURED` -> scaling next.
+- **Next Action:** Create `atlas_richmond/validator.py` & `atlas_richmond/build_developments.py` to build unified production resource `resources/[atlas]/atlas_richmond/` with two independent placement layers (`atrm_richmond_terrace_*` & `atrm_cassidy_lafayette_*`), generate site visual comparison boards, write `fragments/atlas-richmond/`, run `atlas_foundation.integrate`, run `pytest`, and commit final deliverables.

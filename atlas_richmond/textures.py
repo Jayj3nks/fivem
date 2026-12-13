@@ -35,12 +35,12 @@ PH_METAL = 64
 ATRM_MATERIALS: dict[str, dict[str, Any]] = {
     # Richmond Terrace Exterior Materials
     "atrm_rt_brick_buff": {"diff": "atrm_rt_brick_buff_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (196, 184, 162, 255)},
-    "atrm_rt_brick_brown": {"diff": "atrm_rt_brick_brown_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (118, 88, 68, 255)},
-    "atrm_rt_brick_base": {"diff": "atrm_rt_brick_base_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (88, 48, 40, 255)},
+    "atrm_rt_brick_brown": {"diff": "atrm_rt_brick_brown_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (138, 102, 78, 255)},
+    "atrm_rt_brick_base": {"diff": "atrm_rt_brick_base_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (94, 52, 42, 255)},
     "atrm_roof_rt": {"diff": "atrm_roof_rt_diff", "nrm": "atrm_flat_nrm", "spec": "atrm_flat_spec", "ph": PH_CONCRETE, "color": (152, 150, 145, 255)},
 
     # Cassidy-Lafayette Exterior Materials
-    "atrm_cl_brick_brown": {"diff": "atrm_cl_brick_brown_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (146, 108, 80, 255)},
+    "atrm_cl_brick_brown": {"diff": "atrm_cl_brick_brown_diff", "nrm": "atrm_brick_nrm", "spec": "atrm_brick_spec", "ph": PH_BRICK, "color": (158, 118, 88, 255)},
     "atrm_cl_screen": {"diff": "atrm_cl_screen_diff", "nrm": "atrm_flat_nrm", "spec": "atrm_metal_spec", "ph": PH_METAL, "color": (68, 56, 48, 255)},
     "atrm_roof_cl": {"diff": "atrm_roof_cl_diff", "nrm": "atrm_flat_nrm", "spec": "atrm_flat_spec", "ph": PH_CONCRETE, "color": (214, 216, 218, 255)},
 
@@ -167,9 +167,9 @@ def build_atrm_shared_ytd(out_stream_dir: Path, cwxml_dir: Path | None = None, y
         _pack("atrm_brick_spec", Image.new("RGB", (64, 64), (36, 56, 48)))
 
         _pack("atrm_rt_brick_buff_diff", _grade_brick_from_cc0(bw_diff, (186, 174, 154), contrast=0.85))
-        _pack("atrm_rt_brick_brown_diff", _grade_brick_from_cc0(bw_diff, (110, 82, 64), contrast=1.05))
-        _pack("atrm_rt_brick_base_diff", _grade_brick_from_cc0(bw_diff, (82, 46, 38), contrast=1.10))
-        _pack("atrm_cl_brick_brown_diff", _grade_brick_from_cc0(bw_diff, (142, 104, 78), contrast=1.00))
+        _pack("atrm_rt_brick_brown_diff", _grade_brick_from_cc0(bw_diff, (138, 102, 78), contrast=0.90))
+        _pack("atrm_rt_brick_base_diff", _grade_brick_from_cc0(bw_diff, (94, 52, 42), contrast=1.05))
+        _pack("atrm_cl_brick_brown_diff", _grade_brick_from_cc0(bw_diff, (158, 118, 88), contrast=0.90))
         _pack("atrm_int_brick_diff", _grade_brick_from_cc0(bw_diff, (170, 144, 120), contrast=0.75))
 
         # 2. Concrete & plaster from CC0

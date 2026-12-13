@@ -1,0 +1,233 @@
+{
+  "generated_utc": "2026-12-13T18:25:27Z",
+  "comparison_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\reports\\atlas-richmond\\pilot_comparison_rt_cl.png",
+  "pilots": [
+    {
+      "nyc_bin": "5113004",
+      "address": "456 RICHMOND TERRACE",
+      "development": "Richmond Terrace Houses",
+      "style_family": "rt_tower",
+      "pilot_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01",
+      "rsc_all_ok": true,
+      "rsc_count": 11,
+      "tris": {
+        "lod0": 1807,
+        "lod1": 251,
+        "lod2": 195,
+        "ext_col": 87,
+        "int_shell": 312,
+        "int_col": 218
+      },
+      "slope_summary": {
+        "floor_datum_z_m": 9.4,
+        "corner_z_range_m": [
+          8.629,
+          11.248
+        ],
+        "entrance_dem_z_m": 9.23,
+        "entrance_dem_delta_m": -0.17,
+        "foundation_drop_m": 2.021
+      },
+      "ext_render": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01\\renders\\atrm_rt_b01_bin5113004_ext_hd_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01\\renders\\_rage_atrm_rt_b01_bin5113004_ext_hd",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "int_render": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01\\renders\\atrm_rt_b01_bin5113004_int_shell_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01\\renders\\_rage_atrm_rt_b01_bin5113004_int_shell",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "plot_res": {
+        "ok": true,
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\rt_b01\\renders\\atrm_rt_b01_bin5113004_plot.png",
+        "returncode": 0,
+        "stderr": "atrm_rt_b01_bin5113004_mlo_col.ybn: not the interior's own collision; drawn in world space\natrm_rt_b01_bin5113004_int_shell.ydr: not the interior's own shell; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+      },
+      "qa": {
+        "nyc_bin": "5113004",
+        "stem": "atrm_rt_b01_bin5113004",
+        "downhill_foundation_ok": true,
+        "all_doors_walkable": true,
+        "door_checks": [
+          {
+            "label": "Main Street Entry",
+            "ext_blocking_hits": 0,
+            "int_blocking_hits": 0,
+            "clear": true
+          }
+        ],
+        "all_room_floors_solid": true,
+        "room_floor_checks": [
+          {
+            "room": "rm_lobby_f1",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_corridor_f1",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_stairwell_core",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_apt_1a_living",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_apt_1a_bed",
+            "floor_z": 0.0,
+            "hit_count": 2,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_apt_1b_studio",
+            "floor_z": 0.0,
+            "hit_count": 2,
+            "solid_floor": true
+          }
+        ],
+        "exterior_roof_collision_hits": 1,
+        "missing_textures": [],
+        "yaw_roundtrip_error_deg": 0.0,
+        "scale_exact": true,
+        "lod_hierarchy_valid": true,
+        "streaming_extents_enclose_entities": true,
+        "fxmanifest_valid": true,
+        "mlo_clearance_valid": true,
+        "overall_pass": true
+      }
+    },
+    {
+      "nyc_bin": "5001763",
+      "address": "145 CASSIDY PLACE",
+      "development": "Cassidy Lafayette Houses",
+      "style_family": "cl_serrated",
+      "pilot_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01",
+      "rsc_all_ok": true,
+      "rsc_count": 11,
+      "tris": {
+        "lod0": 1881,
+        "lod1": 465,
+        "lod2": 361,
+        "ext_col": 257,
+        "int_shell": 312,
+        "int_col": 218
+      },
+      "slope_summary": {
+        "floor_datum_z_m": 18.0,
+        "corner_z_range_m": [
+          17.059,
+          18.406
+        ],
+        "entrance_dem_z_m": 18.098,
+        "entrance_dem_delta_m": 0.098,
+        "foundation_drop_m": 2.191
+      },
+      "ext_render": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01\\renders\\atrm_cl_b01_bin5001763_ext_hd_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01\\renders\\_rage_atrm_cl_b01_bin5001763_ext_hd",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "int_render": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01\\renders\\atrm_cl_b01_bin5001763_int_shell_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01\\renders\\_rage_atrm_cl_b01_bin5001763_int_shell",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "plot_res": {
+        "ok": true,
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond\\build\\atlas-richmond\\pilots\\cl_b01\\renders\\atrm_cl_b01_bin5001763_plot.png",
+        "returncode": 0,
+        "stderr": "atrm_cl_b01_bin5001763_mlo_col.ybn: not the interior's own collision; drawn in world space\natrm_cl_b01_bin5001763_int_shell.ydr: not the interior's own shell; drawn in world space\nwarning: 4 labels hidden to avoid overlap"
+      },
+      "qa": {
+        "nyc_bin": "5001763",
+        "stem": "atrm_cl_b01_bin5001763",
+        "downhill_foundation_ok": true,
+        "all_doors_walkable": true,
+        "door_checks": [
+          {
+            "label": "Courtyard Senior Lobby Entry",
+            "ext_blocking_hits": 0,
+            "int_blocking_hits": 0,
+            "clear": true
+          }
+        ],
+        "all_room_floors_solid": true,
+        "room_floor_checks": [
+          {
+            "room": "rm_senior_lobby_f1",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_senior_corridor_f1",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_stairwell_core",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_senior_apt_1a_living",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_senior_apt_1a_bed",
+            "floor_z": 0.0,
+            "hit_count": 2,
+            "solid_floor": true
+          },
+          {
+            "room": "rm_senior_apt_1b_studio",
+            "floor_z": 0.0,
+            "hit_count": 1,
+            "solid_floor": true
+          }
+        ],
+        "exterior_roof_collision_hits": 2,
+        "missing_textures": [],
+        "yaw_roundtrip_error_deg": 0.0,
+        "scale_exact": true,
+        "lod_hierarchy_valid": true,
+        "streaming_extents_enclose_entities": true,
+        "fxmanifest_valid": true,
+        "mlo_clearance_valid": true,
+        "overall_pass": true
+      }
+    }
+  ],
+  "all_pilots_offline_checked": true
+}
