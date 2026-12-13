@@ -62,17 +62,24 @@ foreach ($j in $jobs) {
 
     if ($existingByTitle.ContainsKey($j.Title)) {
         $ec = $existingByTitle[$j.Title]
-        $results += [PSCustomObject]@{
-            Num            = $j.Num
-            Worktree       = $j.Name
-            Wave           = $j.Wave
-            ConversationId = $ec.id
-            RunState       = $ec.state.runState
-            SessionStatus  = "EXISTING"
-            WorktreePath   = $wtPath
-            ReferencePath  = $refDir
+        $isEmptyPlaceholder = (-not $ec.state.PSObject.Properties['updateTime']) -or (-not $ec.state.updateTime)
+        if ($shouldActivate -and $ec.state.runState -eq "RUN_STATE_IDLE" -and $isEmptyPlaceholder) {
+            # Replace empty queued Wave-2 placeholder with an activated session containing the full prompt
+            $delBody = [System.Text.Encoding]::UTF8.GetBytes((@{ conversationId = $ec.id } | ConvertTo-Json -Compress))
+            Invoke-RestMethod -Uri "$baseUrl/DeleteConversation" -Method Post -Headers $headers -Body $delBody | Out-Null
+        } else {
+            $results += [PSCustomObject]@{
+                Num            = $j.Num
+                Worktree       = $j.Name
+                Wave           = $j.Wave
+                ConversationId = $ec.id
+                RunState       = $ec.state.runState
+                SessionStatus  = "EXISTING"
+                WorktreePath   = $wtPath
+                ReferencePath  = $refDir
+            }
+            continue
         }
-        continue
     }
 
     $fullPrompt = @"
