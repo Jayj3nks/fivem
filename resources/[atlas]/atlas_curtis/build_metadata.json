@@ -1,0 +1,3561 @@
+{
+  "stage": "full",
+  "nyc_bin": "5106483",
+  "campus_bins": [
+    "5106483",
+    "5165063",
+    "5166146"
+  ],
+  "nyc_bbl": "5000220001",
+  "building_name": "Curtis High School Campus",
+  "archetype_name": "atcu_w1_1904_hd",
+  "hd_archetypes": [
+    "atcu_w1_1904_hd",
+    "atcu_w2_1922_hd",
+    "atcu_w3_1925_hd",
+    "atcu_w4_1937_pool_hd",
+    "atcu_w5_1937_ngym_hd",
+    "atcu_w6_1961_hd",
+    "atcu_w7_2017_hd",
+    "atcu_b2_bleachers_hd",
+    "atcu_b3_fieldhouse_hd",
+    "atcu_campus_grounds_hd"
+  ],
+  "ytd_name": "atcu_shared_arch",
+  "ytd_size_bytes": 970613,
+  "world_anchor_fivem_xyz": [
+    6068.772,
+    7974.405,
+    40.35
+  ],
+  "world_pos_gta": [
+    6068.772,
+    7974.405,
+    40.35
+  ],
+  "heading_deg_ccw": -80.945,
+  "heading_deg": -80.945,
+  "foundation_drop_m": 1.35,
+  "campus_grid_azimuth_deg": -18.2,
+  "placed_floor_z_navd88": 40.35,
+  "measured_footprint_m2": 7534.99,
+  "mesh_footprint_m2": 7534.99,
+  "measured_height_m": 29.706,
+  "mesh_dimensions_m": [
+    230.096,
+    252.625,
+    41.75
+  ],
+  "ext_bbox_local_min": [
+    -121.957,
+    -175.951,
+    -13.07
+  ],
+  "ext_bbox_local_max": [
+    108.138,
+    76.674,
+    28.68
+  ],
+  "drawables": [
+    {
+      "name": "atcu_w1_1904_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w1_1904_hd.ydr",
+      "size_bytes": 79706,
+      "bmin": [
+        -4.575541019439697,
+        7.3459625244140625,
+        -5.121932506561279
+      ],
+      "bmax": [
+        53.13005065917969,
+        50.82070541381836,
+        28.68000030517578
+      ],
+      "triangles": 4255,
+      "vertices": 8575,
+      "geometries": 9
+    },
+    {
+      "name": "atcu_w2_1922_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w2_1922_hd.ydr",
+      "size_bytes": 30929,
+      "bmin": [
+        37.85943603515625,
+        -26.441207885742188,
+        -5.248645782470703
+      ],
+      "bmax": [
+        73.75334930419922,
+        19.67728042602539,
+        21.450000762939453
+      ],
+      "triangles": 1601,
+      "vertices": 3223,
+      "geometries": 5
+    },
+    {
+      "name": "atcu_w3_1925_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w3_1925_hd.ydr",
+      "size_bytes": 34692,
+      "bmin": [
+        -46.269737243652344,
+        17.886343002319336,
+        -9.434499740600586
+      ],
+      "bmax": [
+        5.064802646636963,
+        55.4892578125,
+        26.200000762939453
+      ],
+      "triangles": 1592,
+      "vertices": 3258,
+      "geometries": 6
+    },
+    {
+      "name": "atcu_w4_1937_pool_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w4_1937_pool_hd.ydr",
+      "size_bytes": 10117,
+      "bmin": [
+        -15.645706176757812,
+        -15.095852851867676,
+        -5.742177486419678
+      ],
+      "bmax": [
+        38.0155143737793,
+        32.10683059692383,
+        13.300000190734863
+      ],
+      "triangles": 397,
+      "vertices": 821,
+      "geometries": 6
+    },
+    {
+      "name": "atcu_w5_1937_ngym_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w5_1937_ngym_hd.ydr",
+      "size_bytes": 21771,
+      "bmin": [
+        -70.47309112548828,
+        -11.712185859680176,
+        -11.306089401245117
+      ],
+      "bmax": [
+        -11.90887451171875,
+        35.58714294433594,
+        16.110000610351562
+      ],
+      "triangles": 989,
+      "vertices": 2023,
+      "geometries": 4
+    },
+    {
+      "name": "atcu_w6_1961_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w6_1961_hd.ydr",
+      "size_bytes": 18684,
+      "bmin": [
+        25.423152923583984,
+        -58.53494644165039,
+        -3.884744167327881
+      ],
+      "bmax": [
+        77.7428207397461,
+        -14.788337707519531,
+        19.049999237060547
+      ],
+      "triangles": 999,
+      "vertices": 2017,
+      "geometries": 6
+    },
+    {
+      "name": "atcu_w7_2017_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_w7_2017_hd.ydr",
+      "size_bytes": 17376,
+      "bmin": [
+        -93.32976531982422,
+        -58.67940902709961,
+        -12.508993148803711
+      ],
+      "bmax": [
+        -50.968868255615234,
+        -1.664698839187622,
+        13.199999809265137
+      ],
+      "triangles": 814,
+      "vertices": 1648,
+      "geometries": 7
+    },
+    {
+      "name": "atcu_b2_bleachers_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_b2_bleachers_hd.ydr",
+      "size_bytes": 4503,
+      "bmin": [
+        -74.66120147705078,
+        -67.3886489868164,
+        -2.3499999046325684
+      ],
+      "bmax": [
+        -53.53339767456055,
+        -34.235225677490234,
+        5.684999942779541
+      ],
+      "triangles": 184,
+      "vertices": 368,
+      "geometries": 5
+    },
+    {
+      "name": "atcu_b3_fieldhouse_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_b3_fieldhouse_hd.ydr",
+      "size_bytes": 1588,
+      "bmin": [
+        -45.21186447143555,
+        -23.84415054321289,
+        -2.3499999046325684
+      ],
+      "bmax": [
+        -32.169410705566406,
+        -9.293431282043457,
+        4.730000019073486
+      ],
+      "triangles": 28,
+      "vertices": 60,
+      "geometries": 3
+    },
+    {
+      "name": "atcu_campus_grounds_hd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_campus_grounds_hd.ydr",
+      "size_bytes": 49369,
+      "bmin": [
+        -121.95707702636719,
+        -175.950927734375,
+        -13.070393562316895
+      ],
+      "bmax": [
+        108.13843536376953,
+        76.67416381835938,
+        17.950000762939453
+      ],
+      "triangles": 1797,
+      "vertices": 4303,
+      "geometries": 9
+    },
+    {
+      "name": "atcu_campus_lod1",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_campus_lod1.ydr",
+      "size_bytes": 12138,
+      "bmin": [
+        -92.43148040771484,
+        -138.46865844726562,
+        -2.5
+      ],
+      "bmax": [
+        75.7811508178711,
+        55.4892578125,
+        28.399999618530273
+      ],
+      "triangles": 431,
+      "vertices": 979,
+      "geometries": 6
+    },
+    {
+      "name": "atcu_campus_slod1",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_campus_slod1.ydr",
+      "size_bytes": 9618,
+      "bmin": [
+        -92.43148040771484,
+        -138.46865844726562,
+        -2.5
+      ],
+      "bmax": [
+        75.7811508178711,
+        55.4892578125,
+        28.399999618530273
+      ],
+      "triangles": 323,
+      "vertices": 727,
+      "geometries": 6
+    },
+    {
+      "name": "atcu_curtis_int_shell",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis_int_shell.ydr",
+      "size_bytes": 16048,
+      "bmin": [
+        -90.78406524658203,
+        -57.1466064453125,
+        -2.25
+      ],
+      "bmax": [
+        70.947021484375,
+        52.68507385253906,
+        12.199999809265137
+      ],
+      "triangles": 690,
+      "vertices": 1380,
+      "geometries": 9
+    }
+  ],
+  "ext_collision": {
+    "path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis_ext_col.ybn",
+    "triangles": 3256
+  },
+  "mlo_collision": {
+    "path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis_mlo_col.ybn",
+    "triangles": 514
+  },
+  "mlo_plan": {
+    "stage": "full",
+    "inscribed_interior_bounds_local": [
+      -90.784,
+      70.947,
+      -57.147,
+      52.685
+    ],
+    "exterior_doorway_local": {
+      "center_x": 29.222,
+      "y_face": 38.319,
+      "width_m": 3.8,
+      "height_m": 3.2,
+      "portal_index": 0
+    },
+    "rooms": [
+      {
+        "room_index": 1,
+        "name": "rm_1904_grand_lobby",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -8.2,
+        "u_max": -0.45,
+        "v_min": -3.65,
+        "v_max": 3.85,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_limestone",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            -3.65
+          ],
+          [
+            -0.45,
+            -3.65
+          ],
+          [
+            -0.45,
+            3.85
+          ],
+          [
+            -8.2,
+            3.85
+          ]
+        ],
+        "corners_bf": [
+          [
+            28.711183937299232,
+            29.35793549354175
+          ],
+          [
+            32.26030802164685,
+            36.247508646785974
+          ],
+          [
+            25.592979163668563,
+            39.68214485744497
+          ],
+          [
+            22.04385507932094,
+            32.79257170420074
+          ]
+        ],
+        "x_min": 22.044,
+        "x_max": 32.26,
+        "y_min": 29.358,
+        "y_max": 39.682
+      },
+      {
+        "room_index": 2,
+        "name": "rm_1904_corridor_spine",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -12.6,
+        "u_max": -8.36,
+        "v_min": -26.4,
+        "v_max": 26.4,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -12.6,
+            -26.4
+          ],
+          [
+            -8.36,
+            -26.4
+          ],
+          [
+            -8.36,
+            26.4
+          ],
+          [
+            -12.6,
+            26.4
+          ]
+        ],
+        "corners_bf": [
+          [
+            46.9204282295801,
+            15.028039391195556
+          ],
+          [
+            48.86214256733931,
+            18.797302638905947
+          ],
+          [
+            1.924147407172164,
+            42.977141561945224
+          ],
+          [
+            -0.017566930587047835,
+            39.20787831423483
+          ]
+        ],
+        "x_min": -0.018,
+        "x_max": 48.862,
+        "y_min": 15.028,
+        "y_max": 42.977
+      },
+      {
+        "room_index": 3,
+        "name": "rm_1904_stair_core",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -18.2,
+        "u_max": -12.76,
+        "v_min": 2.0,
+        "v_max": 14.8,
+        "z_min": 0.0,
+        "z_max": 8.25,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -18.2,
+            2.0
+          ],
+          [
+            -12.76,
+            2.0
+          ],
+          [
+            -12.76,
+            14.8
+          ],
+          [
+            -18.2,
+            14.8
+          ]
+        ],
+        "corners_bf": [
+          [
+            19.108947916743602,
+            23.055589628267136
+          ],
+          [
+            21.600204048208255,
+            27.891625493254054
+          ],
+          [
+            10.221296130591977,
+            33.75340462611206
+          ],
+          [
+            7.7300399991273245,
+            28.917368761125143
+          ]
+        ],
+        "x_min": 7.73,
+        "x_max": 21.6,
+        "y_min": 23.056,
+        "y_max": 33.753
+      },
+      {
+        "room_index": 4,
+        "name": "rm_1904_library_north",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -8.2,
+        "u_max": -0.45,
+        "v_min": 17.1,
+        "v_max": 26.4,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_carpet_aud",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            17.1
+          ],
+          [
+            -0.45,
+            17.1
+          ],
+          [
+            -0.45,
+            26.4
+          ],
+          [
+            -8.2,
+            26.4
+          ]
+        ],
+        "corners_bf": [
+          [
+            10.264907430225966,
+            38.86042900969829
+          ],
+          [
+            13.814031514573587,
+            45.750002162942515
+          ],
+          [
+            5.546543730680511,
+            50.00895106415966
+          ],
+          [
+            1.9974196463328902,
+            43.11937791091543
+          ]
+        ],
+        "x_min": 1.997,
+        "x_max": 13.814,
+        "y_min": 38.86,
+        "y_max": 50.009
+      },
+      {
+        "room_index": 5,
+        "name": "rm_1904_classroom_101",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -8.2,
+        "u_max": -0.7,
+        "v_min": -26.4,
+        "v_max": -17.1,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_wood_gym",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            -26.4
+          ],
+          [
+            -0.7,
+            -26.4
+          ],
+          [
+            -0.7,
+            -17.1
+          ],
+          [
+            -8.2,
+            -17.1
+          ]
+        ],
+        "corners_bf": [
+          [
+            48.935414806500035,
+            18.93953898787615
+          ],
+          [
+            52.37005101715903,
+            25.606867845854442
+          ],
+          [
+            44.102563233265954,
+            29.865816747071587
+          ],
+          [
+            40.66792702260696,
+            23.198487889093297
+          ]
+        ],
+        "x_min": 40.668,
+        "x_max": 52.37,
+        "y_min": 18.94,
+        "y_max": 29.866
+      },
+      {
+        "room_index": 6,
+        "name": "rm_1904_corridor_f2",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 2,
+        "u_min": -12.6,
+        "u_max": -8.36,
+        "v_min": -16.0,
+        "v_max": 18.0,
+        "z_min": 4.55,
+        "z_max": 8.25,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -12.6,
+            -16.0
+          ],
+          [
+            -8.36,
+            -16.0
+          ],
+          [
+            -8.36,
+            18.0
+          ],
+          [
+            -12.6,
+            18.0
+          ]
+        ],
+        "corners_bf": [
+          [
+            37.675065546516876,
+            19.790734936642686
+          ],
+          [
+            39.616779884276085,
+            23.559998184353077
+          ],
+          [
+            9.391555728107846,
+            39.13034900600716
+          ],
+          [
+            7.4498413903486345,
+            35.36108575829677
+          ]
+        ],
+        "x_min": 7.45,
+        "x_max": 39.617,
+        "y_min": 19.791,
+        "y_max": 39.13
+      },
+      {
+        "room_index": 7,
+        "name": "rm_1904_classroom_201",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 2,
+        "u_min": -8.2,
+        "u_max": -2.5,
+        "v_min": -15.5,
+        "v_max": -4.8,
+        "z_min": 4.55,
+        "z_max": 8.25,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_wood_gym",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            -15.5
+          ],
+          [
+            -2.5,
+            -15.5
+          ],
+          [
+            -2.5,
+            -4.8
+          ],
+          [
+            -8.2,
+            -4.8
+          ]
+        ],
+        "corners_bf": [
+          [
+            39.245563532904924,
+            23.931210280700547
+          ],
+          [
+            41.85588705300576,
+            28.998380212764047
+          ],
+          [
+            32.343831215623396,
+            33.898461206637535
+          ],
+          [
+            29.73350769552257,
+            28.83129127457404
+          ]
+        ],
+        "x_min": 29.734,
+        "x_max": 41.856,
+        "y_min": 23.931,
+        "y_max": 33.898
+      },
+      {
+        "room_index": 8,
+        "name": "rm_1922_south_hall",
+        "wing": "W2_1922_south_wing",
+        "floor_number": 1,
+        "u_min": -14.1,
+        "u_max": -7.5,
+        "v_min": -50.8,
+        "v_max": -26.56,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -14.1,
+            -50.8
+          ],
+          [
+            -7.5,
+            -50.8
+          ],
+          [
+            -7.5,
+            -26.56
+          ],
+          [
+            -14.1,
+            -26.56
+          ]
+        ],
+        "corners_bf": [
+          [
+            67.92454420540433,
+            2.5205571475893223
+          ],
+          [
+            70.94702407078424,
+            8.387806542610218
+          ],
+          [
+            49.39821720179842,
+            19.48855077546007
+          ],
+          [
+            46.37573733641851,
+            13.621301380439172
+          ]
+        ],
+        "x_min": 46.376,
+        "x_max": 70.947,
+        "y_min": 2.521,
+        "y_max": 19.489
+      },
+      {
+        "room_index": 9,
+        "name": "rm_1961_cafeteria_commons",
+        "wing": "W6_1961_sw_cafeteria",
+        "floor_number": 1,
+        "u_min": -70.5,
+        "u_max": -14.26,
+        "v_min": -50.8,
+        "v_max": -35.8,
+        "z_min": -0.95,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -70.5,
+            -50.8
+          ],
+          [
+            -14.26,
+            -50.8
+          ],
+          [
+            -14.26,
+            -35.8
+          ],
+          [
+            -70.5,
+            -35.8
+          ]
+        ],
+        "corners_bf": [
+          [
+            42.09607990124874,
+            -47.61775586440741
+          ],
+          [
+            67.8512719662436,
+            2.3783207986191215
+          ],
+          [
+            54.51661425028703,
+            9.247593219937098
+          ],
+          [
+            28.76142218529216,
+            -40.74848344308943
+          ]
+        ],
+        "x_min": 28.761,
+        "x_max": 67.851,
+        "y_min": -47.618,
+        "y_max": 9.248
+      },
+      {
+        "room_index": 10,
+        "name": "rm_1925_auditorium_foyer",
+        "wing": "W3_1925_north_auditorium",
+        "floor_number": 1,
+        "u_min": -16.34,
+        "u_max": -7.5,
+        "v_min": 26.56,
+        "v_max": 35.6,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_limestone",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -16.34,
+            26.56
+          ],
+          [
+            -7.5,
+            26.56
+          ],
+          [
+            -7.5,
+            35.6
+          ],
+          [
+            -16.34,
+            35.6
+          ]
+        ],
+        "corners_bf": [
+          [
+            -1.8725418699392016,
+            35.956375896217054
+          ],
+          [
+            2.175749343690857,
+            43.81493417682079
+          ],
+          [
+            -5.860604373125643,
+            47.95481568940176
+          ],
+          [
+            -9.908895586755701,
+            40.096257408798024
+          ]
+        ],
+        "x_min": -9.909,
+        "x_max": 2.176,
+        "y_min": 35.956,
+        "y_max": 47.955
+      },
+      {
+        "room_index": 11,
+        "name": "rm_1925_auditorium",
+        "wing": "W3_1925_north_auditorium",
+        "floor_number": 1,
+        "u_min": -35.8,
+        "u_max": -16.5,
+        "v_min": 30.8,
+        "v_max": 63.4,
+        "z_min": -0.85,
+        "z_max": 12.2,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_carpet_aud",
+        "wall_material": "atcu_brick_buff",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -35.8,
+            30.8
+          ],
+          [
+            -16.5,
+            30.8
+          ],
+          [
+            -16.5,
+            63.4
+          ],
+          [
+            -35.8,
+            63.4
+          ]
+        ],
+        "corners_bf": [
+          [
+            -14.553541205572781,
+            20.598594290475273
+          ],
+          [
+            -5.715077356810319,
+            37.75585388500606
+          ],
+          [
+            -34.695733459489276,
+            52.6850726140038
+          ],
+          [
+            -43.53419730825174,
+            35.52781301947301
+          ]
+        ],
+        "x_min": -43.534,
+        "x_max": -5.715,
+        "y_min": 20.599,
+        "y_max": 52.685
+      },
+      {
+        "room_index": 12,
+        "name": "rm_1904_west_pool_link",
+        "wing": "W4_1937_pool_west",
+        "floor_number": 1,
+        "u_min": -28.14,
+        "u_max": -12.76,
+        "v_min": -4.6,
+        "v_max": 1.8,
+        "z_min": -0.95,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -28.14,
+            -4.6
+          ],
+          [
+            -12.76,
+            -4.6
+          ],
+          [
+            -12.76,
+            1.8
+          ],
+          [
+            -28.14,
+            1.8
+          ]
+        ],
+        "corners_bf": [
+          [
+            20.42415945390445,
+            11.196676583113334
+          ],
+          [
+            27.46745344322915,
+            24.869145627874143
+          ],
+          [
+            21.77799948442101,
+            27.80003519430315
+          ],
+          [
+            14.734705495096312,
+            14.127566149542337
+          ]
+        ],
+        "x_min": 14.735,
+        "x_max": 27.467,
+        "y_min": 11.197,
+        "y_max": 27.8
+      },
+      {
+        "room_index": 13,
+        "name": "rm_1937_pool_hall",
+        "wing": "W4_1937_pool_west",
+        "floor_number": 1,
+        "u_min": -46.48,
+        "u_max": -28.3,
+        "v_min": -21.0,
+        "v_max": 18.0,
+        "z_min": -0.95,
+        "z_max": 7.6,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_brick_buff",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -46.48,
+            -21.0
+          ],
+          [
+            -28.3,
+            -21.0
+          ],
+          [
+            -28.3,
+            18.0
+          ],
+          [
+            -46.48,
+            18.0
+          ]
+        ],
+        "corners_bf": [
+          [
+            26.604554809552194,
+            -12.61756943157056
+          ],
+          [
+            34.93011298418958,
+            3.544035720168809
+          ],
+          [
+            0.2600029227024834,
+            21.40414401559555
+          ],
+          [
+            -8.065555251934903,
+            5.242538863856179
+          ]
+        ],
+        "x_min": -8.066,
+        "x_max": 34.93,
+        "y_min": -12.618,
+        "y_max": 21.404
+      },
+      {
+        "room_index": 14,
+        "name": "rm_1937_north_gallery_link",
+        "wing": "W5_1937_north_gym_connector",
+        "floor_number": 1,
+        "u_min": -41.84,
+        "u_max": -35.96,
+        "v_min": 33.2,
+        "v_max": 36.4,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -41.84,
+            33.2
+          ],
+          [
+            -35.96,
+            33.2
+          ],
+          [
+            -35.96,
+            36.4
+          ],
+          [
+            -41.84,
+            36.4
+          ]
+        ],
+        "corners_bf": [
+          [
+            -19.45311346844321,
+            16.32825570426096
+          ],
+          [
+            -16.76035867928656,
+            21.555441528915942
+          ],
+          [
+            -19.60508565869063,
+            23.02088631213044
+          ],
+          [
+            -22.29784044784728,
+            17.793700487475462
+          ]
+        ],
+        "x_min": -22.298,
+        "x_max": -16.76,
+        "y_min": 16.328,
+        "y_max": 23.021
+      },
+      {
+        "room_index": 15,
+        "name": "rm_1937_north_connector_hall",
+        "wing": "W5_1937_north_gym_connector",
+        "floor_number": 1,
+        "u_min": -56.0,
+        "u_max": -42.0,
+        "v_min": 33.2,
+        "v_max": 48.84,
+        "z_min": -0.95,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -56.0,
+            33.2
+          ],
+          [
+            -42.0,
+            33.2
+          ],
+          [
+            -42.0,
+            48.84
+          ],
+          [
+            -56.0,
+            48.84
+          ]
+        ],
+        "corners_bf": [
+          [
+            -25.937706634167377,
+            3.7403388203979535
+          ],
+          [
+            -19.526385707603932,
+            16.18601935529076
+          ],
+          [
+            -33.42998881944133,
+            23.34838073325164
+          ],
+          [
+            -39.84130974600477,
+            10.902700198358833
+          ]
+        ],
+        "x_min": -39.841,
+        "x_max": -19.526,
+        "y_min": 3.74,
+        "y_max": 23.348
+      },
+      {
+        "room_index": 16,
+        "name": "rm_1937_north_gym",
+        "wing": "W5_1937_north_gym_connector",
+        "floor_number": 1,
+        "u_min": -80.4,
+        "u_max": -42.0,
+        "v_min": 49.0,
+        "v_max": 65.6,
+        "z_min": -0.95,
+        "z_max": 9.2,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_wood_gym",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -80.4,
+            49.0
+          ],
+          [
+            -42.0,
+            49.0
+          ],
+          [
+            -42.0,
+            65.6
+          ],
+          [
+            -80.4,
+            65.6
+          ]
+        ],
+        "corners_bf": [
+          [
+            -51.15756256698555,
+            -10.71507078043648
+          ],
+          [
+            -33.57222516841153,
+            23.421652972412364
+          ],
+          [
+            -48.32924637407013,
+            31.023647785337587
+          ],
+          [
+            -65.91458377264415,
+            -3.113075967511257
+          ]
+        ],
+        "x_min": -65.915,
+        "x_max": -33.572,
+        "y_min": -10.715,
+        "y_max": 31.024
+      },
+      {
+        "room_index": 17,
+        "name": "rm_2017_skybridge",
+        "wing": "W7_2017_nw_annex",
+        "floor_number": 1,
+        "u_min": -92.6,
+        "u_max": -80.56,
+        "v_min": 56.2,
+        "v_max": 60.2,
+        "z_min": -0.95,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -92.6,
+            56.2
+          ],
+          [
+            -80.56,
+            56.2
+          ],
+          [
+            -80.56,
+            60.2
+          ],
+          [
+            -92.6,
+            60.2
+          ]
+        ],
+        "corners_bf": [
+          [
+            -63.145206506649984,
+            -18.263341627181855
+          ],
+          [
+            -57.631470509805425,
+            -7.560056367174052
+          ],
+          [
+            -61.187379234060515,
+            -5.728250388155924
+          ],
+          [
+            -66.70111523090507,
+            -16.431535648163727
+          ]
+        ],
+        "x_min": -66.701,
+        "x_max": -57.631,
+        "y_min": -18.263,
+        "y_max": -5.728
+      },
+      {
+        "room_index": 18,
+        "name": "rm_2017_competition_gym",
+        "wing": "W7_2017_nw_annex",
+        "floor_number": 1,
+        "u_min": -131.6,
+        "u_max": -92.76,
+        "v_min": 47.0,
+        "v_max": 67.2,
+        "z_min": -0.95,
+        "z_max": 9.2,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_wood_gym",
+        "wall_material": "atcu_int_wainscot",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -131.6,
+            47.0
+          ],
+          [
+            -92.76,
+            47.0
+          ],
+          [
+            -92.76,
+            67.2
+          ],
+          [
+            -131.6,
+            67.2
+          ]
+        ],
+        "corners_bf": [
+          [
+            -72.82672473629003,
+            -57.14660544041064
+          ],
+          [
+            -55.03988868002402,
+            -22.618731727893763
+          ],
+          [
+            -72.9972277375122,
+            -13.368111533852218
+          ],
+          [
+            -90.78406379377822,
+            -47.895985246369094
+          ]
+        ],
+        "x_min": -90.784,
+        "x_max": -55.04,
+        "y_min": -57.147,
+        "y_max": -13.368
+      },
+      {
+        "room_index": 19,
+        "name": "rm_1904_south_vestibule",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -8.2,
+        "u_max": -2.44,
+        "v_min": -16.1,
+        "v_max": -9.8,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_limestone",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            -16.1
+          ],
+          [
+            -2.44,
+            -16.1
+          ],
+          [
+            -2.44,
+            -9.8
+          ],
+          [
+            -8.2,
+            -9.8
+          ]
+        ],
+        "corners_bf": [
+          [
+            39.778949841543195,
+            23.656439383847825
+          ],
+          [
+            42.41675045132929,
+            28.776947946775152
+          ],
+          [
+            36.81619421062753,
+            31.662042363728705
+          ],
+          [
+            34.17839360084143,
+            26.54153380080138
+          ]
+        ],
+        "x_min": 34.178,
+        "x_max": 42.417,
+        "y_min": 23.656,
+        "y_max": 31.662
+      },
+      {
+        "room_index": 20,
+        "name": "rm_1904_north_vestibule",
+        "wing": "W1_1904_core_tower",
+        "floor_number": 1,
+        "u_min": -8.2,
+        "u_max": -2.44,
+        "v_min": 9.8,
+        "v_max": 16.1,
+        "z_min": 0.0,
+        "z_max": 4.15,
+        "timecycle": "int_cleanapt",
+        "floor_material": "atcu_int_terrazzo",
+        "wall_material": "atcu_limestone",
+        "ceiling_material": "atcu_int_ceiling",
+        "provenance": "fictionalized_playable",
+        "corners_cg": [
+          [
+            -8.2,
+            9.8
+          ],
+          [
+            -2.44,
+            9.8
+          ],
+          [
+            -2.44,
+            16.1
+          ],
+          [
+            -8.2,
+            16.1
+          ]
+        ],
+        "corners_bf": [
+          [
+            16.7544408519915,
+            35.517383097990205
+          ],
+          [
+            19.392241461777605,
+            40.63789166091753
+          ],
+          [
+            13.791685221075841,
+            43.52298607787108
+          ],
+          [
+            11.153884611289737,
+            38.402477514943754
+          ]
+        ],
+        "x_min": 11.154,
+        "x_max": 19.392,
+        "y_min": 35.517,
+        "y_max": 43.523
+      }
+    ],
+    "portals": [
+      {
+        "portal_index": 0,
+        "name": "p_ext_main_tower_to_lobby",
+        "room_from": 0,
+        "room_to": 1,
+        "corners": [
+          [
+            30.81,
+            37.253,
+            0.0
+          ],
+          [
+            27.432,
+            38.994,
+            0.0
+          ],
+          [
+            27.432,
+            38.994,
+            3.2
+          ],
+          [
+            30.81,
+            37.253,
+            3.2
+          ]
+        ],
+        "corners_cg": [
+          [
+            -0.22,
+            -1.9,
+            0.0
+          ],
+          [
+            -0.22,
+            1.9,
+            0.0
+          ],
+          [
+            -0.22,
+            1.9,
+            3.2
+          ],
+          [
+            -0.22,
+            -1.9,
+            3.2
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 1,
+        "name": "p_lobby_to_spine",
+        "room_from": 1,
+        "room_to": 2,
+        "corners": [
+          [
+            26.941,
+            30.18,
+            0.0
+          ],
+          [
+            23.919,
+            31.737,
+            0.0
+          ],
+          [
+            23.919,
+            31.737,
+            3.2
+          ],
+          [
+            26.941,
+            30.18,
+            3.2
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            -1.7,
+            0.0
+          ],
+          [
+            -8.28,
+            1.7,
+            0.0
+          ],
+          [
+            -8.28,
+            1.7,
+            3.2
+          ],
+          [
+            -8.28,
+            -1.7,
+            3.2
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 2,
+        "name": "p_spine_to_stairs",
+        "room_from": 2,
+        "room_to": 3,
+        "corners": [
+          [
+            21.637,
+            27.963,
+            0.0
+          ],
+          [
+            19.503,
+            29.062,
+            0.0
+          ],
+          [
+            19.503,
+            29.062,
+            2.8
+          ],
+          [
+            21.637,
+            27.963,
+            2.8
+          ]
+        ],
+        "corners_cg": [
+          [
+            -12.68,
+            2.0,
+            0.0
+          ],
+          [
+            -12.68,
+            4.4,
+            0.0
+          ],
+          [
+            -12.68,
+            4.4,
+            2.8
+          ],
+          [
+            -12.68,
+            2.0,
+            2.8
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 3,
+        "name": "p_spine_to_library",
+        "room_from": 2,
+        "room_to": 4,
+        "corners": [
+          [
+            5.339,
+            41.308,
+            0.0
+          ],
+          [
+            7.295,
+            40.301,
+            0.0
+          ],
+          [
+            7.295,
+            40.301,
+            2.75
+          ],
+          [
+            5.339,
+            41.308,
+            2.75
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            22.6,
+            0.0
+          ],
+          [
+            -8.28,
+            20.4,
+            0.0
+          ],
+          [
+            -8.28,
+            20.4,
+            2.75
+          ],
+          [
+            -8.28,
+            22.6,
+            2.75
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 4,
+        "name": "p_spine_to_cls101",
+        "room_from": 2,
+        "room_to": 5,
+        "corners": [
+          [
+            43.743,
+            21.525,
+            0.0
+          ],
+          [
+            45.343,
+            20.7,
+            0.0
+          ],
+          [
+            45.343,
+            20.7,
+            2.5
+          ],
+          [
+            43.743,
+            21.525,
+            2.5
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            -20.6,
+            0.0
+          ],
+          [
+            -8.28,
+            -22.4,
+            0.0
+          ],
+          [
+            -8.28,
+            -22.4,
+            2.5
+          ],
+          [
+            -8.28,
+            -20.6,
+            2.5
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 5,
+        "name": "p_stairs_to_f2_corr",
+        "room_from": 3,
+        "room_to": 6,
+        "corners": [
+          [
+            10.347,
+            33.779,
+            4.55
+          ],
+          [
+            12.391,
+            32.725,
+            4.55
+          ],
+          [
+            12.391,
+            32.725,
+            7.25
+          ],
+          [
+            10.347,
+            33.779,
+            7.25
+          ]
+        ],
+        "corners_cg": [
+          [
+            -12.68,
+            14.700000000000001,
+            4.55
+          ],
+          [
+            -12.68,
+            12.4,
+            4.55
+          ],
+          [
+            -12.68,
+            12.4,
+            7.25
+          ],
+          [
+            -12.68,
+            14.700000000000001,
+            7.25
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 6,
+        "name": "p_f2_corr_to_cls201",
+        "room_from": 6,
+        "room_to": 7,
+        "corners": [
+          [
+            33.342,
+            26.883,
+            4.55
+          ],
+          [
+            34.942,
+            26.058,
+            4.55
+          ],
+          [
+            34.942,
+            26.058,
+            7.05
+          ],
+          [
+            33.342,
+            26.883,
+            7.05
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            -8.9,
+            4.55
+          ],
+          [
+            -8.28,
+            -10.700000000000001,
+            4.55
+          ],
+          [
+            -8.28,
+            -10.700000000000001,
+            7.05
+          ],
+          [
+            -8.28,
+            -8.9,
+            7.05
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 7,
+        "name": "p_spine_to_1922_south",
+        "room_from": 2,
+        "room_to": 8,
+        "corners": [
+          [
+            48.604,
+            18.121,
+            0.0
+          ],
+          [
+            47.321,
+            15.631,
+            0.0
+          ],
+          [
+            47.321,
+            15.631,
+            2.95
+          ],
+          [
+            48.604,
+            18.121,
+            2.95
+          ]
+        ],
+        "corners_cg": [
+          [
+            -9.08,
+            -26.48,
+            0.0
+          ],
+          [
+            -11.88,
+            -26.48,
+            0.0
+          ],
+          [
+            -11.88,
+            -26.48,
+            2.95
+          ],
+          [
+            -9.08,
+            -26.48,
+            2.95
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 8,
+        "name": "p_1922_to_1961_cafe",
+        "room_from": 8,
+        "room_to": 9,
+        "corners": [
+          [
+            62.376,
+            5.289,
+            0.0
+          ],
+          [
+            59.532,
+            6.754,
+            0.0
+          ],
+          [
+            59.532,
+            6.754,
+            3.2
+          ],
+          [
+            62.376,
+            5.289,
+            3.2
+          ]
+        ],
+        "corners_cg": [
+          [
+            -14.18,
+            -44.6,
+            0.0
+          ],
+          [
+            -14.18,
+            -41.4,
+            0.0
+          ],
+          [
+            -14.18,
+            -41.4,
+            3.2
+          ],
+          [
+            -14.18,
+            -44.6,
+            3.2
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 9,
+        "name": "p_spine_to_aud_foyer",
+        "room_from": 2,
+        "room_to": 10,
+        "corners": [
+          [
+            0.195,
+            39.796,
+            0.0
+          ],
+          [
+            1.569,
+            42.463,
+            0.0
+          ],
+          [
+            1.569,
+            42.463,
+            3.2
+          ],
+          [
+            0.195,
+            39.796,
+            3.2
+          ]
+        ],
+        "corners_cg": [
+          [
+            -11.98,
+            26.48,
+            0.0
+          ],
+          [
+            -8.98,
+            26.48,
+            0.0
+          ],
+          [
+            -8.98,
+            26.48,
+            3.2
+          ],
+          [
+            -11.98,
+            26.48,
+            3.2
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 10,
+        "name": "p_foyer_to_1925_aud",
+        "room_from": 10,
+        "room_to": 11,
+        "corners": [
+          [
+            -6.39,
+            38.193,
+            0.0
+          ],
+          [
+            -9.234,
+            39.659,
+            0.0
+          ],
+          [
+            -9.234,
+            39.659,
+            3.4
+          ],
+          [
+            -6.39,
+            38.193,
+            3.4
+          ]
+        ],
+        "corners_cg": [
+          [
+            -16.42,
+            31.6,
+            0.0
+          ],
+          [
+            -16.42,
+            34.800000000000004,
+            0.0
+          ],
+          [
+            -16.42,
+            34.800000000000004,
+            3.4
+          ],
+          [
+            -16.42,
+            31.6,
+            3.4
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 11,
+        "name": "p_spine_to_pool_link",
+        "room_from": 2,
+        "room_to": 12,
+        "corners": [
+          [
+            25.904,
+            25.765,
+            0.0
+          ],
+          [
+            23.415,
+            27.047,
+            0.0
+          ],
+          [
+            23.415,
+            27.047,
+            3.1
+          ],
+          [
+            25.904,
+            25.765,
+            3.1
+          ]
+        ],
+        "corners_cg": [
+          [
+            -12.68,
+            -2.8,
+            0.0
+          ],
+          [
+            -12.68,
+            0.0,
+            0.0
+          ],
+          [
+            -12.68,
+            0.0,
+            3.1
+          ],
+          [
+            -12.68,
+            -2.8,
+            3.1
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 12,
+        "name": "p_link_to_1937_pool",
+        "room_from": 12,
+        "room_to": 13,
+        "corners": [
+          [
+            18.787,
+            11.95,
+            -0.95
+          ],
+          [
+            16.298,
+            13.232,
+            -0.95
+          ],
+          [
+            16.298,
+            13.232,
+            2.85
+          ],
+          [
+            18.787,
+            11.95,
+            2.85
+          ]
+        ],
+        "corners_cg": [
+          [
+            -28.22,
+            -2.8,
+            -0.95
+          ],
+          [
+            -28.22,
+            0.0,
+            -0.95
+          ],
+          [
+            -28.22,
+            0.0,
+            2.8499999999999996
+          ],
+          [
+            -28.22,
+            -2.8,
+            2.8499999999999996
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 13,
+        "name": "p_aud_to_gallery_link",
+        "room_from": 11,
+        "room_to": 14,
+        "corners": [
+          [
+            -16.99,
+            21.764,
+            0.0
+          ],
+          [
+            -19.302,
+            22.955,
+            0.0
+          ],
+          [
+            -19.302,
+            22.955,
+            3.1
+          ],
+          [
+            -16.99,
+            21.764,
+            3.1
+          ]
+        ],
+        "corners_cg": [
+          [
+            -35.88,
+            33.5,
+            0.0
+          ],
+          [
+            -35.88,
+            36.099999999999994,
+            0.0
+          ],
+          [
+            -35.88,
+            36.099999999999994,
+            3.1
+          ],
+          [
+            -35.88,
+            33.5,
+            3.1
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 14,
+        "name": "p_gallery_to_conn_hall",
+        "room_from": 14,
+        "room_to": 15,
+        "corners": [
+          [
+            -19.756,
+            16.395,
+            0.0
+          ],
+          [
+            -22.068,
+            17.585,
+            0.0
+          ],
+          [
+            -22.068,
+            17.585,
+            3.1
+          ],
+          [
+            -19.756,
+            16.395,
+            3.1
+          ]
+        ],
+        "corners_cg": [
+          [
+            -41.92,
+            33.5,
+            0.0
+          ],
+          [
+            -41.92,
+            36.099999999999994,
+            0.0
+          ],
+          [
+            -41.92,
+            36.099999999999994,
+            3.1
+          ],
+          [
+            -41.92,
+            33.5,
+            3.1
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 15,
+        "name": "p_conn_to_1937_gym",
+        "room_from": 15,
+        "room_to": 16,
+        "corners": [
+          [
+            -37.531,
+            15.562,
+            -0.95
+          ],
+          [
+            -36.066,
+            18.407,
+            -0.95
+          ],
+          [
+            -36.066,
+            18.407,
+            2.85
+          ],
+          [
+            -37.531,
+            15.562,
+            2.85
+          ]
+        ],
+        "corners_cg": [
+          [
+            -50.800000000000004,
+            48.92,
+            -0.95
+          ],
+          [
+            -47.6,
+            48.92,
+            -0.95
+          ],
+          [
+            -47.6,
+            48.92,
+            2.8499999999999996
+          ],
+          [
+            -50.800000000000004,
+            48.92,
+            2.8499999999999996
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 16,
+        "name": "p_gym_to_2017_skybridge",
+        "room_from": 16,
+        "room_to": 17,
+        "corners": [
+          [
+            -58.128,
+            -7.214,
+            -0.95
+          ],
+          [
+            -60.617,
+            -5.932,
+            -0.95
+          ],
+          [
+            -60.617,
+            -5.932,
+            2.85
+          ],
+          [
+            -58.128,
+            -7.214,
+            2.85
+          ]
+        ],
+        "corners_cg": [
+          [
+            -80.48,
+            56.800000000000004,
+            -0.95
+          ],
+          [
+            -80.48,
+            59.6,
+            -0.95
+          ],
+          [
+            -80.48,
+            59.6,
+            2.8499999999999996
+          ],
+          [
+            -80.48,
+            56.800000000000004,
+            2.8499999999999996
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 17,
+        "name": "p_skybridge_to_2017_gym",
+        "room_from": 17,
+        "room_to": 18,
+        "corners": [
+          [
+            -63.715,
+            -18.06,
+            -0.95
+          ],
+          [
+            -66.204,
+            -16.777,
+            -0.95
+          ],
+          [
+            -66.204,
+            -16.777,
+            2.85
+          ],
+          [
+            -63.715,
+            -18.06,
+            2.85
+          ]
+        ],
+        "corners_cg": [
+          [
+            -92.68,
+            56.800000000000004,
+            -0.95
+          ],
+          [
+            -92.68,
+            59.6,
+            -0.95
+          ],
+          [
+            -92.68,
+            59.6,
+            2.8499999999999996
+          ],
+          [
+            -92.68,
+            56.800000000000004,
+            2.8499999999999996
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 18,
+        "name": "p_ext_pool_to_field",
+        "room_from": 0,
+        "room_to": 13,
+        "corners": [
+          [
+            7.929,
+            -3.233,
+            -0.95
+          ],
+          [
+            10.24,
+            -4.424,
+            -0.95
+          ],
+          [
+            10.24,
+            -4.424,
+            1.7
+          ],
+          [
+            7.929,
+            -3.233,
+            1.7
+          ]
+        ],
+        "corners_cg": [
+          [
+            -46.69,
+            -0.09999999999999987,
+            -0.95
+          ],
+          [
+            -46.69,
+            -2.7,
+            -0.95
+          ],
+          [
+            -46.69,
+            -2.7,
+            1.7
+          ],
+          [
+            -46.69,
+            -0.09999999999999987,
+            1.7
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 19,
+        "name": "p_ext_cafe_to_field",
+        "room_from": 0,
+        "room_to": 9,
+        "corners": [
+          [
+            33.938,
+            -43.584,
+            -0.95
+          ],
+          [
+            36.249,
+            -44.774,
+            -0.95
+          ],
+          [
+            36.249,
+            -44.774,
+            1.7
+          ],
+          [
+            33.938,
+            -43.584,
+            1.7
+          ]
+        ],
+        "corners_cg": [
+          [
+            -70.65,
+            -41.7,
+            -0.95
+          ],
+          [
+            -70.65,
+            -44.3,
+            -0.95
+          ],
+          [
+            -70.65,
+            -44.3,
+            1.7
+          ],
+          [
+            -70.65,
+            -41.7,
+            1.7
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 20,
+        "name": "p_ext_2017_gym_to_field",
+        "room_from": 0,
+        "room_to": 18,
+        "corners": [
+          [
+            -58.131,
+            -28.946,
+            -0.95
+          ],
+          [
+            -56.94,
+            -26.634,
+            -0.95
+          ],
+          [
+            -56.94,
+            -26.634,
+            1.7
+          ],
+          [
+            -58.131,
+            -28.946,
+            1.7
+          ]
+        ],
+        "corners_cg": [
+          [
+            -99.8,
+            46.85,
+            -0.95
+          ],
+          [
+            -97.2,
+            46.85,
+            -0.95
+          ],
+          [
+            -97.2,
+            46.85,
+            1.7
+          ],
+          [
+            -99.8,
+            46.85,
+            1.7
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 21,
+        "name": "p_ext_south_lateral_to_vestibule",
+        "room_from": 0,
+        "room_to": 19,
+        "corners": [
+          [
+            41.179,
+            29.651,
+            0.0
+          ],
+          [
+            39.224,
+            30.658,
+            0.0
+          ],
+          [
+            39.224,
+            30.658,
+            2.65
+          ],
+          [
+            41.179,
+            29.651,
+            2.65
+          ]
+        ],
+        "corners_cg": [
+          [
+            -2.23,
+            -14.6,
+            0.0
+          ],
+          [
+            -2.23,
+            -12.4,
+            0.0
+          ],
+          [
+            -2.23,
+            -12.4,
+            2.65
+          ],
+          [
+            -2.23,
+            -14.6,
+            2.65
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 22,
+        "name": "p_ext_north_lateral_to_vestibule",
+        "room_from": 0,
+        "room_to": 20,
+        "corners": [
+          [
+            17.177,
+            42.015,
+            0.0
+          ],
+          [
+            15.221,
+            43.023,
+            0.0
+          ],
+          [
+            15.221,
+            43.023,
+            2.65
+          ],
+          [
+            17.177,
+            42.015,
+            2.65
+          ]
+        ],
+        "corners_cg": [
+          [
+            -2.23,
+            12.4,
+            0.0
+          ],
+          [
+            -2.23,
+            14.6,
+            0.0
+          ],
+          [
+            -2.23,
+            14.6,
+            2.65
+          ],
+          [
+            -2.23,
+            12.4,
+            2.65
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": true,
+        "door_archetype": "v_ilev_fh_frontdoor"
+      },
+      {
+        "portal_index": 23,
+        "name": "p_south_vestibule_to_spine",
+        "room_from": 19,
+        "room_to": 2,
+        "corners": [
+          [
+            38.498,
+            24.226,
+            0.0
+          ],
+          [
+            36.364,
+            25.326,
+            0.0
+          ],
+          [
+            36.364,
+            25.326,
+            2.9
+          ],
+          [
+            38.498,
+            24.226,
+            2.9
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            -14.7,
+            0.0
+          ],
+          [
+            -8.28,
+            -12.3,
+            0.0
+          ],
+          [
+            -8.28,
+            -12.3,
+            2.9
+          ],
+          [
+            -8.28,
+            -14.7,
+            2.9
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      },
+      {
+        "portal_index": 24,
+        "name": "p_north_vestibule_to_spine",
+        "room_from": 20,
+        "room_to": 2,
+        "corners": [
+          [
+            14.495,
+            36.591,
+            0.0
+          ],
+          [
+            12.362,
+            37.69,
+            0.0
+          ],
+          [
+            12.362,
+            37.69,
+            2.9
+          ],
+          [
+            14.495,
+            36.591,
+            2.9
+          ]
+        ],
+        "corners_cg": [
+          [
+            -8.28,
+            12.3,
+            0.0
+          ],
+          [
+            -8.28,
+            14.7,
+            0.0
+          ],
+          [
+            -8.28,
+            14.7,
+            2.9
+          ],
+          [
+            -8.28,
+            12.3,
+            2.9
+          ]
+        ],
+        "flags": 0,
+        "mirror_priority": 0,
+        "opacity": 0.0,
+        "audio_occlusion": 0,
+        "has_door": false,
+        "door_archetype": ""
+      }
+    ],
+    "stair_ramp": {
+      "room_index": 3,
+      "u_min": -18.0,
+      "u_max": -15.4,
+      "v_start": 4.0,
+      "v_end": 13.0,
+      "x_min": 10.612,
+      "x_max": 17.423,
+      "y_start": 24.149,
+      "y_end": 30.582,
+      "z_start": 0.0,
+      "z_end": 4.55,
+      "width_m": 2.6,
+      "run_m": 9.0,
+      "rise_m": 4.55,
+      "slope_deg": 26.82
+    },
+    "interior_props": [
+      {
+        "arch": "prop_bench_01a",
+        "room_index": 1,
+        "x": 31.099,
+        "y": 34.54,
+        "z": 0.0,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_bench_01a",
+        "room_index": 1,
+        "x": 25.054,
+        "y": 37.654,
+        "z": 0.0,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bin_11a",
+        "room_index": 1,
+        "x": 22.546,
+        "y": 33.659,
+        "z": 0.0,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_bin_11a",
+        "room_index": 1,
+        "x": 29.302,
+        "y": 30.178,
+        "z": 0.0,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 4,
+        "x": 9.826,
+        "y": 43.249,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 4,
+        "x": 6.27,
+        "y": 45.081,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "v_16_midapt_cabinet",
+        "room_index": 4,
+        "x": 10.893,
+        "y": 46.411,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "v_16_midapt_cabinet",
+        "room_index": 4,
+        "x": 8.226,
+        "y": 47.785,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 47.456,
+        "y": 22.401,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 44.79,
+        "y": 23.775,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 42.123,
+        "y": 25.149,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 48.51,
+        "y": 24.446,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 45.843,
+        "y": 25.82,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 5,
+        "x": 43.176,
+        "y": 27.194,
+        "z": 0.0,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 37.678,
+        "y": 27.439,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 35.277,
+        "y": 28.675,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 32.966,
+        "y": 29.866,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 38.731,
+        "y": 29.483,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 36.331,
+        "y": 30.72,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_bench_01b",
+        "room_index": 7,
+        "x": 34.019,
+        "y": 31.91,
+        "z": 4.55,
+        "yaw_deg": 152.75
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 43.931,
+        "y": -40.126,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 39.486,
+        "y": -37.836,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 35.041,
+        "y": -35.547,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 47.594,
+        "y": -33.014,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 43.149,
+        "y": -30.725,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 38.704,
+        "y": -28.435,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 51.258,
+        "y": -25.902,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 46.813,
+        "y": -23.613,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_picnictable_01",
+        "room_index": 9,
+        "x": 42.368,
+        "y": -21.323,
+        "z": -0.95,
+        "yaw_deg": 62.74
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -18.54,
+        "y": 27.489,
+        "z": -0.0,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -16.113,
+        "y": 32.201,
+        "z": -0.0,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -13.732,
+        "y": 36.824,
+        "z": -0.0,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -21.652,
+        "y": 29.092,
+        "z": -0.15,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -19.225,
+        "y": 33.804,
+        "z": -0.15,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -16.843,
+        "y": 38.427,
+        "z": -0.15,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -24.763,
+        "y": 30.695,
+        "z": -0.3,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -22.336,
+        "y": 35.407,
+        "z": -0.3,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -19.955,
+        "y": 40.029,
+        "z": -0.3,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -27.875,
+        "y": 32.298,
+        "z": -0.45,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -25.448,
+        "y": 37.01,
+        "z": -0.45,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -23.066,
+        "y": 41.632,
+        "z": -0.45,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -30.986,
+        "y": 33.901,
+        "z": -0.6,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -28.559,
+        "y": 38.612,
+        "z": -0.6,
+        "yaw_deg": 242.75
+      },
+      {
+        "arch": "prop_bench_03",
+        "room_index": 11,
+        "x": -26.178,
+        "y": 43.235,
+        "z": -0.6,
+        "yaw_deg": 242.75
+      }
+    ],
+    "floor_tracking": [
+      {
+        "wing": "W1_1904_core_tower",
+        "floors_total": 4,
+        "playable_floors": [
+          1,
+          2
+        ],
+        "shell_floors": [
+          3,
+          4
+        ]
+      },
+      {
+        "wing": "W2_1922_south_wing",
+        "floors_total": 3,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": [
+          2,
+          3
+        ]
+      },
+      {
+        "wing": "W3_1925_north_auditorium",
+        "floors_total": 2,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": [
+          0
+        ]
+      },
+      {
+        "wing": "W4_1937_pool_west",
+        "floors_total": 1,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": []
+      },
+      {
+        "wing": "W5_1937_north_gym_connector",
+        "floors_total": 2,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": [
+          0
+        ]
+      },
+      {
+        "wing": "W6_1961_sw_cafeteria",
+        "floors_total": 4,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "wing": "W7_2017_nw_annex",
+        "floors_total": 3,
+        "playable_floors": [
+          1
+        ],
+        "shell_floors": [
+          2,
+          3
+        ]
+      },
+      {
+        "wing": "B2_5165063_bleachers",
+        "floors_total": 1,
+        "playable_floors": [],
+        "shell_floors": []
+      },
+      {
+        "wing": "B3_5166146_fieldhouse",
+        "floors_total": 1,
+        "playable_floors": [],
+        "shell_floors": []
+      }
+    ],
+    "provenance_breakdown": {
+      "verified_measured": [
+        "BIN_5106483_5165063_5166146_footprints",
+        "31_LoD2_roof_surfaces",
+        "NYS_1m_LiDAR_DEM",
+        "NYS_2024_6in_ortho",
+        "LPC_LP_1214_dates_and_styles"
+      ],
+      "inferred": [
+        "exterior_masonry_wall_0.45m",
+        "interior_partition_0.16m",
+        "2017_annex_ridge_53.55m_from_photo_triangulation"
+      ],
+      "fictionalized_playable": [
+        "20_room_connected_school_layout",
+        "corridors_library_classrooms_auditorium_pool_cafeteria_gym",
+        "timecycle_int_cleanapt"
+      ]
+    },
+    "clearance_report": {
+      "valid": true,
+      "exterior_width_m": 168.213,
+      "exterior_depth_m": 114.024,
+      "exterior_height_m": 29.706,
+      "floor_to_floor_height_m": 4.55,
+      "ceiling_height_m": 4.15,
+      "corridor_width_m": 4.24,
+      "stair_width_m": 2.6,
+      "stair_slope_deg": 26.82,
+      "stair_headroom_m": 3.55,
+      "exterior_door_width_m": 3.8,
+      "exterior_door_height_m": 3.2,
+      "player_clearance_m": 3.34,
+      "camera_clearance_m": 1.85,
+      "fits_inside_exterior_shell": true,
+      "exterior_door_aligned_to_portal": true,
+      "violations": []
+    }
+  },
+  "mlo_export": {
+    "ytyp_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis.ytyp",
+    "ext_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis_ext.ymap",
+    "milo_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\atcu_curtis_milo_.ymap",
+    "rooms_count": 21,
+    "portals_count": 25,
+    "mlo_entities_count": 45,
+    "ext_bbox_min": [
+      -121.95707702636719,
+      -175.950927734375,
+      -13.070393562316895
+    ],
+    "ext_bbox_max": [
+      108.13843536376953,
+      76.67416381835938,
+      28.68000030517578
+    ]
+  },
+  "wings_metadata": [
+    {
+      "wing_id": "W1_1904_core_tower",
+      "name": "1904 Original Core & 5-Story Central Tower",
+      "year_built": 1904,
+      "architect": "C.B.J. Snyder (LPC LP-1214)",
+      "provenance": "verified_measured (OTI 2022 + LoD2 R13/R14 + LP-1214 + 1904/2023 photos)",
+      "roof_navd88_m": {
+        "tower_pinnacles": 69.03,
+        "tower_crown": 67.5,
+        "gable_peaks": 64.46,
+        "main_parapet": 58.95
+      },
+      "footprint_m2": 1222.0,
+      "floors_total": 4,
+      "playable_floors": [
+        1,
+        2
+      ],
+      "shell_floors": [
+        3,
+        4
+      ]
+    },
+    {
+      "wing_id": "W2_1922_south_wing",
+      "name": "1922 South Classroom/Workshop Wing & 4-Story Rear Tower",
+      "year_built": 1922,
+      "architect": "C.B.J. Snyder (LP-1214)",
+      "provenance": "verified_measured (LoD2 R02/R03/R04/R07/R08/R09/R10 + LP-1214 + 1926 NYPL postcard)",
+      "roof_navd88_m": {
+        "east_ridge": 61.8,
+        "rear_tower": 61.25,
+        "east_parapet": 55.25
+      },
+      "footprint_m2": 756.0,
+      "floors_total": 3,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3
+      ]
+    },
+    {
+      "wing_id": "W3_1925_north_auditorium",
+      "name": "1925 Perpendicular Gothic North Auditorium Wing",
+      "year_built": 1925,
+      "architect": "C.B.J. Snyder (LP-1214)",
+      "provenance": "verified_measured (LoD2 R25/R26/R30 + LP-1214 + 2008 Wikimedia + 04.jpg)",
+      "roof_navd88_m": {
+        "spire_turrets": 65.2,
+        "roof_ridge": 62.16,
+        "parapet": 58.65
+      },
+      "footprint_m2": 782.0,
+      "floors_total": 2,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        0
+      ]
+    },
+    {
+      "wing_id": "W4_1937_pool_west",
+      "name": "1937 West Natatorium / Athletic Hall (Copper Gable)",
+      "year_built": 1937,
+      "architect": "NYC Board of Education (LP-1214)",
+      "provenance": "verified_measured (LoD2 R15 + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "copper_ridge": 53.65,
+        "eave_parapet": 49.75
+      },
+      "footprint_m2": 994.0,
+      "floors_total": 1,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": []
+    },
+    {
+      "wing_id": "W5_1937_north_gym_connector",
+      "name": "1937 North-Center Gymnasium & Courtyard Connector",
+      "year_built": 1937,
+      "architect": "NYC Board of Education (LP-1214)",
+      "provenance": "verified_measured (LoD2 R20/R28 + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "gym_parapet": 55.33,
+        "connector_parapet": 50.94
+      },
+      "footprint_m2": 1178.0,
+      "floors_total": 2,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        0
+      ]
+    },
+    {
+      "wing_id": "W6_1961_sw_cafeteria",
+      "name": "1961 South-West Cafeteria & Classroom Addition",
+      "year_built": 1961,
+      "architect": "NYC Board of Education (LP-1214)",
+      "provenance": "verified_measured (LoD2 R05/R11/R12 + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "stair_tower": 59.25,
+        "upper_block": 56.64,
+        "south_block": 46.1
+      },
+      "footprint_m2": 1311.0,
+      "floors_total": 4,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "wing_id": "W7_2017_nw_annex",
+      "name": "2017 Northwest Competition Gym & Media Annex",
+      "year_built": 2017,
+      "architect": "STV / NYC SCA",
+      "provenance": "measured_2022_oti_plus_photo_triangulation (OTI 2022 delta + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "copper_ridge": 53.55,
+        "brick_parapet": 50.55
+      },
+      "footprint_m2": 1036.0,
+      "floors_total": 3,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3
+      ]
+    },
+    {
+      "wing_id": "B2_5165063_bleachers",
+      "name": "North Grandstand Bleachers & Retaining Sub-Structure (BIN 5165063)",
+      "year_built": 1937,
+      "architect": "Campus Athletic Works",
+      "provenance": "verified_measured (OTI BIN 5165063 + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "crest": 44.97
+      },
+      "footprint_m2": 180.2,
+      "floors_total": 1,
+      "playable_floors": [],
+      "shell_floors": []
+    },
+    {
+      "wing_id": "B3_5166146_fieldhouse",
+      "name": "Athletic Track Fieldhouse Pavilion (BIN 5166146)",
+      "year_built": 1937,
+      "architect": "Campus Athletic Works",
+      "provenance": "verified_measured (OTI BIN 5166146 + LoD2 + 2024 Ortho + 05.jpg)",
+      "roof_navd88_m": {
+        "ridge": 44.36
+      },
+      "footprint_m2": 76.3,
+      "floors_total": 1,
+      "playable_floors": [],
+      "shell_floors": []
+    }
+  ],
+  "manifest_ymf": {
+    "manifest_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\_manifest.ymf",
+    "exists": true,
+    "returncode": 0,
+    "ok": true,
+    "stdout": "",
+    "stderr": "Wrote C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis\\stream\\_manifest.ymf (728 bytes, PSO): 2 map(s), 1 interior type file(s), 1 interior(s)\nwarning: 6 archetype(s) are declared by no .ytyp here nor in the game, so no dependency is listed for them: hash_6BA514AC, hash_EBA60087, hash_A24CE57E, hash_3D55D44A, hash_7977B051, hash_C0A6CBCD; pass --exe / GTAV_PATH so the game's own archetypes resolve"
+  },
+  "rage_rsc7_ok": true,
+  "rage_rsc7_count": 20,
+  "rage_rsc7_failures": []
+}

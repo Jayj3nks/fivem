@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-curtis",
+  "branch": "atlas-curtis",
+  "asset_prefix": "atcu_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:53:53Z",
+  "replaced_bins": [
+    "5106483",
+    "5165063",
+    "5166146"
+  ],
+  "resources": [
+    {
+      "resource_name": "atlas_curtis",
+      "resource_path": "resources/[atlas]/atlas_curtis",
+      "enabled": true,
+      "bins": [
+        "5106483",
+        "5165063",
+        "5166146"
+      ],
+      "bbls": [
+        "5000220001"
+      ],
+      "archetypes": [
+        "atcu_b2_bleachers_hd",
+        "atcu_b3_fieldhouse_hd",
+        "atcu_campus_grounds_hd",
+        "atcu_campus_lod1",
+        "atcu_campus_slod1",
+        "atcu_curtis_int_shell",
+        "atcu_curtis_mlo",
+        "atcu_w1_1904_hd",
+        "atcu_w2_1922_hd",
+        "atcu_w3_1925_hd",
+        "atcu_w4_1937_pool_hd",
+        "atcu_w5_1937_ngym_hd",
+        "atcu_w6_1961_hd",
+        "atcu_w7_2017_hd"
+      ],
+      "handoff_owner": "atlas-curtis",
+      "v32_placeholder_exclusions": [
+        {
+          "nyc_bin": "5106483",
+          "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+          "entity_index": 0,
+          "guid": 1632207188,
+          "archetype_name": "si_v3_ref_bh1_35_campusbuild_01a",
+          "fivem_xyz": [
+            6068.77,
+            7974.4,
+            44.42
+          ]
+        },
+        {
+          "nyc_bin": "5165063",
+          "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+          "entity_index": 30,
+          "guid": 4038302472,
+          "archetype_name": "si_v3_ref_hw1_07_wtrbuild01",
+          "fivem_xyz": [
+            6007.4,
+            8030.49,
+            42.07
+          ]
+        },
+        {
+          "nyc_bin": "5166146",
+          "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+          "entity_index": 195,
+          "guid": 109145892,
+          "archetype_name": "si_v3_ref_hw1_07_wtrbuild01",
+          "fivem_xyz": [
+            6046.32,
+            8010.01,
+            41.21
+          ]
+        }
+      ],
+      "notes": "Replaces V3.2 procedural placeholders GUID 1632207188 (BIN 5106483), 4038302472 (BIN 5165063), and 109145892 (BIN 5166146) in si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap via reversible atlas-integration exclusion only; shared V3.2 files untouched."
+    }
+  ],
+  "reversible_placeholder_replacement_record": [
+    {
+      "nyc_bin": "5106483",
+      "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+      "entity_index": 0,
+      "guid": 1632207188,
+      "archetype_name": "si_v3_ref_bh1_35_campusbuild_01a",
+      "fivem_xyz": [
+        6068.77,
+        7974.4,
+        44.42
+      ]
+    },
+    {
+      "nyc_bin": "5165063",
+      "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+      "entity_index": 30,
+      "guid": 4038302472,
+      "archetype_name": "si_v3_ref_hw1_07_wtrbuild01",
+      "fivem_xyz": [
+        6007.4,
+        8030.49,
+        42.07
+      ]
+    },
+    {
+      "nyc_bin": "5166146",
+      "ymap": "si_clean_north_shore/stream/si_v3_t014_017_bldgs.ymap",
+      "entity_index": 195,
+      "guid": 109145892,
+      "archetype_name": "si_v3_ref_hw1_07_wtrbuild01",
+      "fivem_xyz": [
+        6046.32,
+        8010.01,
+        41.21
+      ]
+    }
+  ],
+  "requested_shared_changes": [
+    {
+      "target": "COORDINATE_SYSTEM.md / config/atlas/commissioned_targets.gpkg",
+      "request": "Document that BBL 5000220001 campus encompasses BINs 5106483, 5165063, and 5166146 (BIN 5000336 referenced as an example in COORDINATE_SYSTEM.md is an adjacent private dwelling across Hamilton Ave), and note the 11.8m hillslope span for Check 03/04 terrain evaluation."
+    },
+    {
+      "target": "atlas-environment (St. Marks Pl / Hamilton Ave street corridor)",
+      "request": "Coordinate final sidewalk/curb seam along sidewalk polygon 76 (1.30m2 NYC OTI footprint corner overlap) during atlas-integration."
+    }
+  ]
+}

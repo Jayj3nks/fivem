@@ -1,0 +1,127 @@
+{
+  "total_rooms_including_limbo": 21,
+  "playable_rooms_count": 20,
+  "total_playable_mlo_floor_area_m2": 4999.24,
+  "floor_tracking": [
+    {
+      "wing": "W1_1904_core_tower",
+      "floors_total": 4,
+      "playable_floors": [
+        1,
+        2
+      ],
+      "shell_floors": [
+        3,
+        4
+      ]
+    },
+    {
+      "wing": "W2_1922_south_wing",
+      "floors_total": 3,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3
+      ]
+    },
+    {
+      "wing": "W3_1925_north_auditorium",
+      "floors_total": 2,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        0
+      ]
+    },
+    {
+      "wing": "W4_1937_pool_west",
+      "floors_total": 1,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": []
+    },
+    {
+      "wing": "W5_1937_north_gym_connector",
+      "floors_total": 2,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        0
+      ]
+    },
+    {
+      "wing": "W6_1961_sw_cafeteria",
+      "floors_total": 4,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "wing": "W7_2017_nw_annex",
+      "floors_total": 3,
+      "playable_floors": [
+        1
+      ],
+      "shell_floors": [
+        2,
+        3
+      ]
+    },
+    {
+      "wing": "B2_5165063_bleachers",
+      "floors_total": 1,
+      "playable_floors": [],
+      "shell_floors": []
+    },
+    {
+      "wing": "B3_5166146_fieldhouse",
+      "floors_total": 1,
+      "playable_floors": [],
+      "shell_floors": []
+    }
+  ],
+  "shell_floors_explicitly_labeled_inaccessible": true,
+  "portals_count": 25,
+  "exterior_doorways": [
+    {
+      "portal_index": 0,
+      "name": "p_ext_main_tower_to_lobby",
+      "room_to": 1
+    },
+    {
+      "portal_index": 18,
+      "name": "p_ext_pool_to_field",
+      "room_to": 13
+    },
+    {
+      "portal_index": 19,
+      "name": "p_ext_cafe_to_field",
+      "room_to": 9
+    },
+    {
+      "portal_index": 20,
+      "name": "p_ext_2017_gym_to_field",
+      "room_to": 18
+    },
+    {
+      "portal_index": 21,
+      "name": "p_ext_south_lateral_to_vestibule",
+      "room_to": 19
+    },
+    {
+      "portal_index": 22,
+      "name": "p_ext_north_lateral_to_vestibule",
+      "room_to": 20
+    }
+  ]
+}
