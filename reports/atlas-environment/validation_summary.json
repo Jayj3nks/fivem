@@ -1,0 +1,206 @@
+{
+  "worktree": "atlas-environment",
+  "rsc7_files_checked": 29,
+  "rsc7_failures": [],
+  "rage_3d_renders_count": 7,
+  "rage_3d_renders_ok": true,
+  "render_details": [
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_upole_std_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_upole_std",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_sign_stop_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_sign_stop",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_sign_speed25_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_sign_speed25",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_sign_street_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_sign_street",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_sg_shore_apron_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_sg_shore_apron",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_seams_t015_017_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_seams_t015_017",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\atenv_wires_t015_017_3d.png",
+      "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\reports\\atlas-environment\\renders\\_rage_atenv_wires_t015_017",
+      "exists": true,
+      "returncode": 0,
+      "missing_textures": [],
+      "ok": true,
+      "stderr": ""
+    }
+  ],
+  "before_defects": {
+    "trees_intersecting_lanes_or_overhang": 574,
+    "trees_blocking_entrances": 78,
+    "poles_in_paths_or_lanes": 470,
+    "disconnected_or_unbuilt_wire_poles": 949,
+    "floating_or_sunk_props": 1065,
+    "misoriented_furniture": 86,
+    "boundary_curb_wall_verts": 724,
+    "duplicate_road_overlap_m2_int": 1870
+  },
+  "after_defects": {
+    "trees_intersecting_lanes_or_overhang": 0,
+    "trees_blocking_entrances": 0,
+    "poles_in_paths_or_lanes": 0,
+    "disconnected_or_unbuilt_wire_poles": 0,
+    "floating_or_sunk_props": 0,
+    "misoriented_furniture": 0,
+    "boundary_curb_wall_gaps": 0,
+    "duplicate_road_overlap_conflicts": 0
+  },
+  "walk_drive_checks": {
+    "seam_traversal_checks": [
+      {
+        "seam_id": "seam_stgeorge_curtis_richmond_terr",
+        "tiles": [
+          "tile_014_017",
+          "tile_015_017"
+        ],
+        "walk_seam_points": 28,
+        "walk_ybn_bridge_hits": 28,
+        "drive_seam_points": 45,
+        "drive_ybn_bridge_hits": 43,
+        "missing_ground_hits": 0,
+        "night_lit_coverage_pct": 97.3,
+        "day_drive_walk_pass": true
+      },
+      {
+        "seam_id": "seam_stgeorge_south_bay_st",
+        "tiles": [
+          "tile_015_016",
+          "tile_015_017"
+        ],
+        "walk_seam_points": 0,
+        "walk_ybn_bridge_hits": 0,
+        "drive_seam_points": 36,
+        "drive_ybn_bridge_hits": 36,
+        "missing_ground_hits": 0,
+        "night_lit_coverage_pct": 86.1,
+        "day_drive_walk_pass": true
+      },
+      {
+        "seam_id": "seam_curtis_south_victory_blvd",
+        "tiles": [
+          "tile_014_016",
+          "tile_014_017"
+        ],
+        "walk_seam_points": 16,
+        "walk_ybn_bridge_hits": 16,
+        "drive_seam_points": 51,
+        "drive_ybn_bridge_hits": 51,
+        "missing_ground_hits": 0,
+        "night_lit_coverage_pct": 82.1,
+        "day_drive_walk_pass": true
+      },
+      {
+        "seam_id": "seam_stapleton_broad_st_ew",
+        "tiles": [
+          "tile_014_015",
+          "tile_015_015"
+        ],
+        "walk_seam_points": 18,
+        "walk_ybn_bridge_hits": 18,
+        "drive_seam_points": 33,
+        "drive_ybn_bridge_hits": 33,
+        "missing_ground_hits": 0,
+        "night_lit_coverage_pct": 98.0,
+        "day_drive_walk_pass": true
+      },
+      {
+        "seam_id": "seam_stapleton_north_canal",
+        "tiles": [
+          "tile_015_015",
+          "tile_015_016"
+        ],
+        "walk_seam_points": 16,
+        "walk_ybn_bridge_hits": 16,
+        "drive_seam_points": 29,
+        "drive_ybn_bridge_hits": 29,
+        "missing_ground_hits": 0,
+        "night_lit_coverage_pct": 88.9,
+        "day_drive_walk_pass": true
+      }
+    ],
+    "st_george_shore_apron_col_checks": [
+      {
+        "point": "shore_abutment",
+        "world_xy": [
+          6913.0,
+          7828.5
+        ],
+        "top_col_z": 2.3
+      },
+      {
+        "point": "bent1_under_gangway",
+        "world_xy": [
+          6914.9,
+          7829.9
+        ],
+        "top_col_z": 5.22
+      },
+      {
+        "point": "bent2_under_gangway",
+        "world_xy": [
+          6918.65,
+          7832.73
+        ],
+        "top_col_z": 5.22
+      }
+    ],
+    "live_fivem_client_runtime_status": "PENDING_SINGLE_PC_LIVE_CLIENT"
+  },
+  "backlog_summary": {
+    "backlog_status_counts": {
+      "PENDING": 170,
+      "RESEARCHED": 12,
+      "OFFLINE_CHECKED": 4,
+      "MEASURED": 4
+    },
+    "ortho_verified": 6,
+    "tile_count": 190
+  },
+  "integration_conflicts": 0,
+  "overall_offline_passed": true,
+  "live_runtime_status": "PENDING_LIVE_FIVEM_CLIENT_TEST"
+}

@@ -1,0 +1,229 @@
+{
+  "phase": "before_fix_baseline",
+  "tiles": {
+    "tile_015_017": {
+      "tile_id": "tile_015_017",
+      "v3_clean_audit": {
+        "present": true,
+        "entity_count": 1157,
+        "trees_intersecting_lanes_or_overhang": 113,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 113,
+        "trees_blocking_entrances": 15,
+        "poles_lights_in_paths_or_lanes": 13,
+        "floating_or_sunk_gt_035m": 262,
+        "misoriented_furniture_gt_20deg": 28,
+        "inside_building_or_water": 0
+      },
+      "v2_world_audit": {
+        "present": true,
+        "entity_count": 1119,
+        "trees_intersecting_lanes_or_overhang": 0,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 0,
+        "trees_blocking_entrances": 0,
+        "poles_lights_in_paths_or_lanes": 80,
+        "floating_or_sunk_gt_035m": 0,
+        "misoriented_furniture_gt_20deg": 0,
+        "inside_building_or_water": 18
+      },
+      "sid_manifest_audit": {
+        "utility_poles_planned": 130,
+        "utility_poles_in_paths_or_bldg_or_lane": 55,
+        "disconnected_or_unbuilt_wire_poles": 130,
+        "blind_ne6m_signs_in_lane_or_bldg": 22
+      },
+      "ground_and_seam_audit": {
+        "duplicate_roadbed_overlap_m2": 1870.42,
+        "curb_wall_border_verts": 106,
+        "clipped_sidewalks": 0
+      }
+    },
+    "tile_014_017": {
+      "tile_id": "tile_014_017",
+      "v3_clean_audit": {
+        "present": true,
+        "entity_count": 1784,
+        "trees_intersecting_lanes_or_overhang": 125,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 125,
+        "trees_blocking_entrances": 16,
+        "poles_lights_in_paths_or_lanes": 42,
+        "floating_or_sunk_gt_035m": 274,
+        "misoriented_furniture_gt_20deg": 11,
+        "inside_building_or_water": 0
+      },
+      "v2_world_audit": {
+        "present": true,
+        "entity_count": 1800,
+        "trees_intersecting_lanes_or_overhang": 0,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 0,
+        "trees_blocking_entrances": 0,
+        "poles_lights_in_paths_or_lanes": 223,
+        "floating_or_sunk_gt_035m": 0,
+        "misoriented_furniture_gt_20deg": 0,
+        "inside_building_or_water": 1
+      },
+      "sid_manifest_audit": {
+        "utility_poles_planned": 238,
+        "utility_poles_in_paths_or_bldg_or_lane": 95,
+        "disconnected_or_unbuilt_wire_poles": 238,
+        "blind_ne6m_signs_in_lane_or_bldg": 23
+      },
+      "ground_and_seam_audit": {
+        "duplicate_roadbed_overlap_m2": 0.0,
+        "curb_wall_border_verts": 272,
+        "clipped_sidewalks": 4
+      }
+    },
+    "tile_014_015": {
+      "tile_id": "tile_014_015",
+      "v3_clean_audit": {
+        "present": true,
+        "entity_count": 1904,
+        "trees_intersecting_lanes_or_overhang": 148,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 148,
+        "trees_blocking_entrances": 15,
+        "poles_lights_in_paths_or_lanes": 31,
+        "floating_or_sunk_gt_035m": 344,
+        "misoriented_furniture_gt_20deg": 13,
+        "inside_building_or_water": 0
+      },
+      "v2_world_audit": {
+        "present": true,
+        "entity_count": 1800,
+        "trees_intersecting_lanes_or_overhang": 0,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 0,
+        "trees_blocking_entrances": 0,
+        "poles_lights_in_paths_or_lanes": 91,
+        "floating_or_sunk_gt_035m": 0,
+        "misoriented_furniture_gt_20deg": 0,
+        "inside_building_or_water": 2
+      },
+      "sid_manifest_audit": {
+        "utility_poles_planned": 299,
+        "utility_poles_in_paths_or_bldg_or_lane": 70,
+        "disconnected_or_unbuilt_wire_poles": 299,
+        "blind_ne6m_signs_in_lane_or_bldg": 38
+      },
+      "ground_and_seam_audit": {
+        "duplicate_roadbed_overlap_m2": 0.0,
+        "curb_wall_border_verts": 156,
+        "clipped_sidewalks": 5
+      }
+    },
+    "tile_015_015": {
+      "tile_id": "tile_015_015",
+      "v3_clean_audit": {
+        "present": true,
+        "entity_count": 1878,
+        "trees_intersecting_lanes_or_overhang": 188,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 188,
+        "trees_blocking_entrances": 32,
+        "poles_lights_in_paths_or_lanes": 55,
+        "floating_or_sunk_gt_035m": 185,
+        "misoriented_furniture_gt_20deg": 34,
+        "inside_building_or_water": 0
+      },
+      "v2_world_audit": {
+        "present": true,
+        "entity_count": 1800,
+        "trees_intersecting_lanes_or_overhang": 0,
+        "trees_in_roadbed_core": 0,
+        "trees_overhang_lt_135cm": 0,
+        "trees_blocking_entrances": 0,
+        "poles_lights_in_paths_or_lanes": 208,
+        "floating_or_sunk_gt_035m": 0,
+        "misoriented_furniture_gt_20deg": 0,
+        "inside_building_or_water": 6
+      },
+      "sid_manifest_audit": {
+        "utility_poles_planned": 282,
+        "utility_poles_in_paths_or_bldg_or_lane": 109,
+        "disconnected_or_unbuilt_wire_poles": 282,
+        "blind_ne6m_signs_in_lane_or_bldg": 33
+      },
+      "ground_and_seam_audit": {
+        "duplicate_roadbed_overlap_m2": 0.0,
+        "curb_wall_border_verts": 190,
+        "clipped_sidewalks": 3
+      }
+    }
+  },
+  "seams": [
+    {
+      "seam_id": "seam_stgeorge_curtis_richmond_terr",
+      "tiles": [
+        "tile_014_017",
+        "tile_015_017"
+      ],
+      "samples": 40,
+      "missing_dem_samples": 0,
+      "max_step_m": 0.561,
+      "p95_step_m": 0.438,
+      "step_gt_035m": 3
+    },
+    {
+      "seam_id": "seam_stgeorge_south_bay_st",
+      "tiles": [
+        "tile_015_016",
+        "tile_015_017"
+      ],
+      "samples": 40,
+      "missing_dem_samples": 0,
+      "max_step_m": 2.661,
+      "p95_step_m": 0.805,
+      "step_gt_035m": 6
+    },
+    {
+      "seam_id": "seam_curtis_south_victory_blvd",
+      "tiles": [
+        "tile_014_016",
+        "tile_014_017"
+      ],
+      "samples": 40,
+      "missing_dem_samples": 0,
+      "max_step_m": 0.328,
+      "p95_step_m": 0.223,
+      "step_gt_035m": 0
+    },
+    {
+      "seam_id": "seam_stapleton_broad_st_ew",
+      "tiles": [
+        "tile_014_015",
+        "tile_015_015"
+      ],
+      "samples": 40,
+      "missing_dem_samples": 0,
+      "max_step_m": 0.877,
+      "p95_step_m": 0.359,
+      "step_gt_035m": 3
+    },
+    {
+      "seam_id": "seam_stapleton_north_canal",
+      "tiles": [
+        "tile_015_015",
+        "tile_015_016"
+      ],
+      "samples": 40,
+      "missing_dem_samples": 0,
+      "max_step_m": 0.246,
+      "p95_step_m": 0.135,
+      "step_gt_035m": 0
+    }
+  ],
+  "total_baseline_defects": {
+    "trees_intersecting_lanes_or_overhang": 574,
+    "trees_blocking_entrances": 78,
+    "poles_in_paths_or_lanes": 470,
+    "disconnected_or_unbuilt_wire_poles": 949,
+    "floating_or_sunk_props": 1065,
+    "misoriented_furniture": 86,
+    "boundary_curb_wall_verts": 724,
+    "duplicate_road_overlap_m2_int": 1870
+  }
+}

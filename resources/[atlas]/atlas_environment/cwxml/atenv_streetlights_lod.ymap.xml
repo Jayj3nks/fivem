@@ -1,0 +1,4901 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CMapData>
+  <name>atenv_streetlights_lod</name>
+  <parent />
+  <flags value="0" />
+  <contentFlags value="256" />
+  <streamingExtentsMin x="4714.113" y="5121.6694" z="-91.52847" />
+  <streamingExtentsMax x="7253.587" y="8687.691" z="315.0552" />
+  <entitiesExtentsMin x="5104.113" y="5511.6694" z="-1.52847" />
+  <entitiesExtentsMax x="6863.587" y="8297.691" z="125.055214" />
+  <entities />
+  <containerLods itemType="rage__fwContainerLodDef" />
+  <boxOccluders itemType="BoxOccluder" />
+  <occludeModels itemType="OccludeModel" />
+  <physicsDictionaries />
+  <instancedData>
+    <GrassInstanceList itemType="rage__fwGrassInstanceListDef" />
+  </instancedData>
+  <timeCycleModifiers itemType="CTimeCycleModifier" />
+  <carGenerators itemType="CCarGen" />
+  <LODLightsSOA>
+    <direction itemType="FloatXYZ" />
+    <falloff />
+    <falloffExponent />
+    <timeAndStateFlags />
+    <hash />
+    <coneInnerAngle />
+    <coneOuterAngleOrCapExt />
+    <coronaIntensity />
+  </LODLightsSOA>
+  <DistantLODLightsSOA>
+    <position itemType="FloatXYZ">
+      <Item>
+        <x value="6139.078" />
+        <y value="7758.509" />
+        <z value="56.850338" />
+      </Item>
+      <Item>
+        <x value="6158.884" />
+        <y value="7783.408" />
+        <z value="54.75497" />
+      </Item>
+      <Item>
+        <x value="6279.683" />
+        <y value="7714.1743" />
+        <z value="46.113174" />
+      </Item>
+      <Item>
+        <x value="6254.1665" />
+        <y value="7698.397" />
+        <z value="48.98549" />
+      </Item>
+      <Item>
+        <x value="6381.6724" />
+        <y value="7755.051" />
+        <z value="30.091324" />
+      </Item>
+      <Item>
+        <x value="6390.5493" />
+        <y value="7725.593" />
+        <z value="34.55724" />
+      </Item>
+      <Item>
+        <x value="6215.932" />
+        <y value="8161.9365" />
+        <z value="17.736576" />
+      </Item>
+      <Item>
+        <x value="6192.768" />
+        <y value="8184.524" />
+        <z value="17.531271" />
+      </Item>
+      <Item>
+        <x value="6737.025" />
+        <y value="7550.776" />
+        <z value="10.6726675" />
+      </Item>
+      <Item>
+        <x value="6745.5635" />
+        <y value="7580.987" />
+        <z value="11.242115" />
+      </Item>
+      <Item>
+        <x value="6730.064" />
+        <y value="7610.8125" />
+        <z value="13.073986" />
+      </Item>
+      <Item>
+        <x value="6700.9546" />
+        <y value="7603.557" />
+        <z value="12.777992" />
+      </Item>
+      <Item>
+        <x value="6671.982" />
+        <y value="7597.4536" />
+        <z value="18.559103" />
+      </Item>
+      <Item>
+        <x value="6789.894" />
+        <y value="7614.6846" />
+        <z value="9.147067" />
+      </Item>
+      <Item>
+        <x value="6717.4907" />
+        <y value="7650.914" />
+        <z value="9.088764" />
+      </Item>
+      <Item>
+        <x value="6740.1313" />
+        <y value="7674.862" />
+        <z value="9.475172" />
+      </Item>
+      <Item>
+        <x value="6767.9165" />
+        <y value="7686.175" />
+        <z value="9.1783085" />
+      </Item>
+      <Item>
+        <x value="6794.7236" />
+        <y value="7797.1543" />
+        <z value="9.67696" />
+      </Item>
+      <Item>
+        <x value="6768.672" />
+        <y value="7782.089" />
+        <z value="9.919968" />
+      </Item>
+      <Item>
+        <x value="6761.284" />
+        <y value="7633.2856" />
+        <z value="11.593317" />
+      </Item>
+      <Item>
+        <x value="6759.4473" />
+        <y value="7663.179" />
+        <z value="10.4509735" />
+      </Item>
+      <Item>
+        <x value="6522.8374" />
+        <y value="7881.229" />
+        <z value="10.1706505" />
+      </Item>
+      <Item>
+        <x value="6548.8984" />
+        <y value="7896.089" />
+        <z value="9.624146" />
+      </Item>
+      <Item>
+        <x value="6601.0205" />
+        <y value="7925.8096" />
+        <z value="9.514175" />
+      </Item>
+      <Item>
+        <x value="6627.0815" />
+        <y value="7940.6694" />
+        <z value="9.75931" />
+      </Item>
+      <Item>
+        <x value="6798.1055" />
+        <y value="7683.7324" />
+        <z value="9.553051" />
+      </Item>
+      <Item>
+        <x value="6825.7993" />
+        <y value="7695.2705" />
+        <z value="10.430814" />
+      </Item>
+      <Item>
+        <x value="6853.587" />
+        <y value="7706.5767" />
+        <z value="10.251713" />
+      </Item>
+      <Item>
+        <x value="6676.2983" />
+        <y value="7633.82" />
+        <z value="9.578267" />
+      </Item>
+      <Item>
+        <x value="6609.4185" />
+        <y value="7669.173" />
+        <z value="19.982058" />
+      </Item>
+      <Item>
+        <x value="6584.3564" />
+        <y value="7689.6333" />
+        <z value="20.155472" />
+      </Item>
+      <Item>
+        <x value="6579.7856" />
+        <y value="7721.458" />
+        <z value="19.62283" />
+      </Item>
+      <Item>
+        <x value="6554.47" />
+        <y value="7741.664" />
+        <z value="19.248482" />
+      </Item>
+      <Item>
+        <x value="6532.152" />
+        <y value="7780.1245" />
+        <z value="18.648426" />
+      </Item>
+      <Item>
+        <x value="6527.377" />
+        <y value="7812.1045" />
+        <z value="18.11555" />
+      </Item>
+      <Item>
+        <x value="6512.3267" />
+        <y value="7838.0566" />
+        <z value="17.676401" />
+      </Item>
+      <Item>
+        <x value="6481.678" />
+        <y value="7891.0024" />
+        <z value="16.828444" />
+      </Item>
+      <Item>
+        <x value="6441.61" />
+        <y value="7937.1987" />
+        <z value="16.100546" />
+      </Item>
+      <Item>
+        <x value="6426.3545" />
+        <y value="7963.033" />
+        <z value="15.682611" />
+      </Item>
+      <Item>
+        <x value="6394.5166" />
+        <y value="8015.4863" />
+        <z value="16.135794" />
+      </Item>
+      <Item>
+        <x value="6401.913" />
+        <y value="8041.8735" />
+        <z value="16.28988" />
+      </Item>
+      <Item>
+        <x value="6551.0825" />
+        <y value="7791.8486" />
+        <z value="18.579914" />
+      </Item>
+      <Item>
+        <x value="6476.1997" />
+        <y value="7921.898" />
+        <z value="16.364426" />
+      </Item>
+      <Item>
+        <x value="6461.1626" />
+        <y value="7947.8574" />
+        <z value="15.946875" />
+      </Item>
+      <Item>
+        <x value="6446.1255" />
+        <y value="7973.817" />
+        <z value="15.544143" />
+      </Item>
+      <Item>
+        <x value="6347.018" />
+        <y value="8018.027" />
+        <z value="19.159683" />
+      </Item>
+      <Item>
+        <x value="6363.131" />
+        <y value="7991.045" />
+        <z value="20.293978" />
+      </Item>
+      <Item>
+        <x value="6368.3843" />
+        <y value="7961.255" />
+        <z value="22.047398" />
+      </Item>
+      <Item>
+        <x value="6370.015" />
+        <y value="7908.8457" />
+        <z value="24.24259" />
+      </Item>
+      <Item>
+        <x value="6389.1743" />
+        <y value="7884.438" />
+        <z value="24.144106" />
+      </Item>
+      <Item>
+        <x value="6395.5757" />
+        <y value="7853.542" />
+        <z value="25.066229" />
+      </Item>
+      <Item>
+        <x value="6418.949" />
+        <y value="7832.3477" />
+        <z value="24.57077" />
+      </Item>
+      <Item>
+        <x value="6434.583" />
+        <y value="7785.7217" />
+        <z value="25.351957" />
+      </Item>
+      <Item>
+        <x value="6457.9565" />
+        <y value="7764.5957" />
+        <z value="25.185404" />
+      </Item>
+      <Item>
+        <x value="6464.6772" />
+        <y value="7733.815" />
+        <z value="26.193146" />
+      </Item>
+      <Item>
+        <x value="6480.7407" />
+        <y value="7706.1045" />
+        <z value="26.525818" />
+      </Item>
+      <Item>
+        <x value="6495.772" />
+        <y value="7680.1416" />
+        <z value="27.036177" />
+      </Item>
+      <Item>
+        <x value="6519.263" />
+        <y value="7659.0767" />
+        <z value="27.152397" />
+      </Item>
+      <Item>
+        <x value="6525.8354" />
+        <y value="7628.217" />
+        <z value="28.371862" />
+      </Item>
+      <Item>
+        <x value="6130.007" />
+        <y value="7639.076" />
+        <z value="61.21007" />
+      </Item>
+      <Item>
+        <x value="6131.8276" />
+        <y value="7824.5254" />
+        <z value="52.93099" />
+      </Item>
+      <Item>
+        <x value="6161.6777" />
+        <y value="7827.5176" />
+        <z value="52.96118" />
+      </Item>
+      <Item>
+        <x value="6183.027" />
+        <y value="7801.469" />
+        <z value="53.370007" />
+      </Item>
+      <Item>
+        <x value="6195.566" />
+        <y value="7760.2812" />
+        <z value="52.631554" />
+      </Item>
+      <Item>
+        <x value="6219.972" />
+        <y value="7739.9487" />
+        <z value="51.5299" />
+      </Item>
+      <Item>
+        <x value="6226.4756" />
+        <y value="7708.856" />
+        <z value="50.75591" />
+      </Item>
+      <Item>
+        <x value="6253.0693" />
+        <y value="7663.581" />
+        <z value="49.0971" />
+      </Item>
+      <Item>
+        <x value="6277.285" />
+        <y value="7642.9453" />
+        <z value="48.0913" />
+      </Item>
+      <Item>
+        <x value="6283.389" />
+        <y value="7611.8047" />
+        <z value="47.126442" />
+      </Item>
+      <Item>
+        <x value="6307.388" />
+        <y value="7591.0435" />
+        <z value="45.551865" />
+      </Item>
+      <Item>
+        <x value="6135.4624" />
+        <y value="7686.689" />
+        <z value="60.607876" />
+      </Item>
+      <Item>
+        <x value="6163.0493" />
+        <y value="7614.049" />
+        <z value="58.310944" />
+      </Item>
+      <Item>
+        <x value="6183.447" />
+        <y value="7590.414" />
+        <z value="54.572987" />
+      </Item>
+      <Item>
+        <x value="6179.3867" />
+        <y value="7558.942" />
+        <z value="51.261326" />
+      </Item>
+      <Item>
+        <x value="6174.8794" />
+        <y value="7899.863" />
+        <z value="44.05021" />
+      </Item>
+      <Item>
+        <x value="6146.0146" />
+        <y value="7886.1626" />
+        <z value="45.51712" />
+      </Item>
+      <Item>
+        <x value="6253.417" />
+        <y value="7915.4004" />
+        <z value="38.0714" />
+      </Item>
+      <Item>
+        <x value="6224.4985" />
+        <y value="7907.418" />
+        <z value="41.523636" />
+      </Item>
+      <Item>
+        <x value="6332.5605" />
+        <y value="7938.2993" />
+        <z value="27.56647" />
+      </Item>
+      <Item>
+        <x value="6306.962" />
+        <y value="7919.1787" />
+        <z value="31.83903" />
+      </Item>
+      <Item>
+        <x value="6394.208" />
+        <y value="7963.788" />
+        <z value="18.906073" />
+      </Item>
+      <Item>
+        <x value="6616.1787" />
+        <y value="7574.7773" />
+        <z value="21.029211" />
+      </Item>
+      <Item>
+        <x value="6610.76" />
+        <y value="7543.226" />
+        <z value="21.426205" />
+      </Item>
+      <Item>
+        <x value="6554.384" />
+        <y value="7569.1377" />
+        <z value="25.936808" />
+      </Item>
+      <Item>
+        <x value="6496.911" />
+        <y value="7726.443" />
+        <z value="24.484625" />
+      </Item>
+      <Item>
+        <x value="6635.6187" />
+        <y value="7691.0435" />
+        <z value="10.463756" />
+      </Item>
+      <Item>
+        <x value="6123.1846" />
+        <y value="8070.456" />
+        <z value="34.08709" />
+      </Item>
+      <Item>
+        <x value="6155.933" />
+        <y value="8145.2354" />
+        <z value="21.077938" />
+      </Item>
+      <Item>
+        <x value="6153.2114" />
+        <y value="8113.6416" />
+        <z value="26.105587" />
+      </Item>
+      <Item>
+        <x value="6272.499" />
+        <y value="7580.0444" />
+        <z value="47.203175" />
+      </Item>
+      <Item>
+        <x value="6350.7607" />
+        <y value="7598.215" />
+        <z value="43.392498" />
+      </Item>
+      <Item>
+        <x value="6227.658" />
+        <y value="7569.61" />
+        <z value="49.089474" />
+      </Item>
+      <Item>
+        <x value="6201.2817" />
+        <y value="7550.836" />
+        <z value="49.314297" />
+      </Item>
+      <Item>
+        <x value="6151.454" />
+        <y value="7551.848" />
+        <z value="54.819134" />
+      </Item>
+      <Item>
+        <x value="6122.032" />
+        <y value="7545.988" />
+        <z value="58.866776" />
+      </Item>
+      <Item>
+        <x value="6460.9014" />
+        <y value="7847.2427" />
+        <z value="19.902925" />
+      </Item>
+      <Item>
+        <x value="6440.881" />
+        <y value="7821.813" />
+        <z value="23.097422" />
+      </Item>
+      <Item>
+        <x value="6395.789" />
+        <y value="7795.2344" />
+        <z value="28.50517" />
+      </Item>
+      <Item>
+        <x value="6369.8315" />
+        <y value="7780.1943" />
+        <z value="32.167908" />
+      </Item>
+      <Item>
+        <x value="6332.9897" />
+        <y value="7771.8403" />
+        <z value="37.37207" />
+      </Item>
+      <Item>
+        <x value="6312.524" />
+        <y value="7747.481" />
+        <z value="41.524906" />
+      </Item>
+      <Item>
+        <x value="6318.508" />
+        <y value="7704.028" />
+        <z value="42.587086" />
+      </Item>
+      <Item>
+        <x value="6343.7563" />
+        <y value="7684.017" />
+        <z value="42.234035" />
+      </Item>
+      <Item>
+        <x value="6348.926" />
+        <y value="7652.309" />
+        <z value="42.24327" />
+      </Item>
+      <Item>
+        <x value="6364.0264" />
+        <y value="7626.387" />
+        <z value="42.03535" />
+      </Item>
+      <Item>
+        <x value="6205.3267" />
+        <y value="7890.835" />
+        <z value="43.178284" />
+      </Item>
+      <Item>
+        <x value="6221.542" />
+        <y value="7865.5786" />
+        <z value="43.48724" />
+      </Item>
+      <Item>
+        <x value="6247.1133" />
+        <y value="7845.9404" />
+        <z value="43.098812" />
+      </Item>
+      <Item>
+        <x value="6252.643" />
+        <y value="7814.268" />
+        <z value="43.52767" />
+      </Item>
+      <Item>
+        <x value="6278.557" />
+        <y value="7794.836" />
+        <z value="42.754765" />
+      </Item>
+      <Item>
+        <x value="6132.8853" />
+        <y value="8009.908" />
+        <z value="40.3896" />
+      </Item>
+      <Item>
+        <x value="6148.713" />
+        <y value="7984.4233" />
+        <z value="41.31657" />
+      </Item>
+      <Item>
+        <x value="6164.541" />
+        <y value="7958.9385" />
+        <z value="41.86555" />
+      </Item>
+      <Item>
+        <x value="6190.732" />
+        <y value="7939.881" />
+        <z value="42.352543" />
+      </Item>
+      <Item>
+        <x value="6391.571" />
+        <y value="7598.606" />
+        <z value="41.602253" />
+      </Item>
+      <Item>
+        <x value="6393.883" />
+        <y value="7566.957" />
+        <z value="41.76253" />
+      </Item>
+      <Item>
+        <x value="6534.8975" />
+        <y value="7591.541" />
+        <z value="29.033964" />
+      </Item>
+      <Item>
+        <x value="6458.3384" />
+        <y value="7557.8335" />
+        <z value="37.381554" />
+      </Item>
+      <Item>
+        <x value="6432.381" />
+        <y value="7542.794" />
+        <z value="39.71545" />
+      </Item>
+      <Item>
+        <x value="6512.017" />
+        <y value="7595.0586" />
+        <z value="31.41427" />
+      </Item>
+      <Item>
+        <x value="6308.972" />
+        <y value="7892.5435" />
+        <z value="33.237606" />
+      </Item>
+      <Item>
+        <x value="6323.9004" />
+        <y value="7866.5215" />
+        <z value="33.40803" />
+      </Item>
+      <Item>
+        <x value="6329.6396" />
+        <y value="7835.228" />
+        <z value="33.71984" />
+      </Item>
+      <Item>
+        <x value="6353.7573" />
+        <y value="7814.4775" />
+        <z value="32.581284" />
+      </Item>
+      <Item>
+        <x value="6585.745" />
+        <y value="7602.232" />
+        <z value="23.525818" />
+      </Item>
+      <Item>
+        <x value="6606.969" />
+        <y value="7625.823" />
+        <z value="21.079655" />
+      </Item>
+      <Item>
+        <x value="6129.8887" />
+        <y value="7726.9805" />
+        <z value="59.60176" />
+      </Item>
+      <Item>
+        <x value="6124.6055" />
+        <y value="7897.4277" />
+        <z value="45.690037" />
+      </Item>
+      <Item>
+        <x value="6278.491" />
+        <y value="7541.1943" />
+        <z value="42.563545" />
+      </Item>
+      <Item>
+        <x value="6578.386" />
+        <y value="7541.6665" />
+        <z value="23.13296" />
+      </Item>
+      <Item>
+        <x value="5972.0083" />
+        <y value="7881.666" />
+        <z value="44.854053" />
+      </Item>
+      <Item>
+        <x value="5945.098" />
+        <y value="7868.4053" />
+        <z value="43.716114" />
+      </Item>
+      <Item>
+        <x value="5918.188" />
+        <y value="7855.145" />
+        <z value="41.524704" />
+      </Item>
+      <Item>
+        <x value="5896.3584" />
+        <y value="7831.5737" />
+        <z value="38.285507" />
+      </Item>
+      <Item>
+        <x value="5449.1357" />
+        <y value="7997.2075" />
+        <z value="24.952778" />
+      </Item>
+      <Item>
+        <x value="5425.0767" />
+        <y value="7977.436" />
+        <z value="26.726482" />
+      </Item>
+      <Item>
+        <x value="5393.9316" />
+        <y value="7974.7104" />
+        <z value="26.477535" />
+      </Item>
+      <Item>
+        <x value="5368.152" />
+        <y value="7957.2427" />
+        <z value="26.329924" />
+      </Item>
+      <Item>
+        <x value="5311.2744" />
+        <y value="7938.138" />
+        <z value="24.925905" />
+      </Item>
+      <Item>
+        <x value="5282.677" />
+        <y value="7929.06" />
+        <z value="23.708712" />
+      </Item>
+      <Item>
+        <x value="5255.904" />
+        <y value="7928.348" />
+        <z value="22.938095" />
+      </Item>
+      <Item>
+        <x value="5221.6978" />
+        <y value="7917.2554" />
+        <z value="21.005287" />
+      </Item>
+      <Item>
+        <x value="5195.726" />
+        <y value="7900.074" />
+        <z value="21.664762" />
+      </Item>
+      <Item>
+        <x value="5130.1704" />
+        <y value="7888.4194" />
+        <z value="21.85674" />
+      </Item>
+      <Item>
+        <x value="5635.019" />
+        <y value="7587.836" />
+        <z value="41.208076" />
+      </Item>
+      <Item>
+        <x value="5604.0693" />
+        <y value="7583.925" />
+        <z value="46.013832" />
+      </Item>
+      <Item>
+        <x value="5223.3853" />
+        <y value="7783.902" />
+        <z value="31.206007" />
+      </Item>
+      <Item>
+        <x value="5249.35" />
+        <y value="7796.5854" />
+        <z value="33.38011" />
+      </Item>
+      <Item>
+        <x value="5279.869" />
+        <y value="7803.8364" />
+        <z value="36.04506" />
+      </Item>
+      <Item>
+        <x value="5304.284" />
+        <y value="7822.1055" />
+        <z value="37.313374" />
+      </Item>
+      <Item>
+        <x value="5361.344" />
+        <y value="7840.657" />
+        <z value="43.950317" />
+      </Item>
+      <Item>
+        <x value="5392.507" />
+        <y value="7841.8354" />
+        <z value="47.73594" />
+      </Item>
+      <Item>
+        <x value="5511.5327" />
+        <y value="7746.7075" />
+        <z value="60.82779" />
+      </Item>
+      <Item>
+        <x value="5499.664" />
+        <y value="7774.7944" />
+        <z value="59.184273" />
+      </Item>
+      <Item>
+        <x value="5468.861" />
+        <y value="7775.333" />
+        <z value="58.734135" />
+      </Item>
+      <Item>
+        <x value="5441.179" />
+        <y value="7761.711" />
+        <z value="58.51214" />
+      </Item>
+      <Item>
+        <x value="5924.2783" />
+        <y value="7569.812" />
+        <z value="45.048855" />
+      </Item>
+      <Item>
+        <x value="5896.8447" />
+        <y value="7553.0933" />
+        <z value="42.330627" />
+      </Item>
+      <Item>
+        <x value="5865.2383" />
+        <y value="7559.3687" />
+        <z value="39.5961" />
+      </Item>
+      <Item>
+        <x value="5837.7114" />
+        <y value="7542.63" />
+        <z value="37.11653" />
+      </Item>
+      <Item>
+        <x value="5780.194" />
+        <y value="7545.4023" />
+        <z value="34.65346" />
+      </Item>
+      <Item>
+        <x value="5964.4727" />
+        <y value="8222.026" />
+        <z value="15.470859" />
+      </Item>
+      <Item>
+        <x value="6113.6973" />
+        <y value="8191.702" />
+        <z value="17.03504" />
+      </Item>
+      <Item>
+        <x value="6087.0293" />
+        <y value="8210.086" />
+        <z value="16.723822" />
+      </Item>
+      <Item>
+        <x value="6057.7524" />
+        <y value="8216.539" />
+        <z value="16.28435" />
+      </Item>
+      <Item>
+        <x value="6029.044" />
+        <y value="8224.055" />
+        <z value="15.902049" />
+      </Item>
+      <Item>
+        <x value="5997.0796" />
+        <y value="8221.753" />
+        <z value="15.507398" />
+      </Item>
+      <Item>
+        <x value="5973.1577" />
+        <y value="8243.699" />
+        <z value="15.331959" />
+      </Item>
+      <Item>
+        <x value="5940.5806" />
+        <y value="8243.113" />
+        <z value="15.199407" />
+      </Item>
+      <Item>
+        <x value="5917.072" />
+        <y value="8265.046" />
+        <z value="14.839373" />
+      </Item>
+      <Item>
+        <x value="5884.924" />
+        <y value="8265.526" />
+        <z value="14.91531" />
+      </Item>
+      <Item>
+        <x value="5861.509" />
+        <y value="8287.691" />
+        <z value="14.819935" />
+      </Item>
+      <Item>
+        <x value="5776.52" />
+        <y value="7861.439" />
+        <z value="30.633543" />
+      </Item>
+      <Item>
+        <x value="5618.4917" />
+        <y value="8175.139" />
+        <z value="19.25805" />
+      </Item>
+      <Item>
+        <x value="5644.697" />
+        <y value="8156.1826" />
+        <z value="22.280577" />
+      </Item>
+      <Item>
+        <x value="6073.1733" />
+        <y value="7539.1416" />
+        <z value="69.398674" />
+      </Item>
+      <Item>
+        <x value="5560.4688" />
+        <y value="7824.3384" />
+        <z value="42.997368" />
+      </Item>
+      <Item>
+        <x value="5582.9834" />
+        <y value="7802.853" />
+        <z value="44.33901" />
+      </Item>
+      <Item>
+        <x value="5597.931" />
+        <y value="7770.1035" />
+        <z value="46.31047" />
+      </Item>
+      <Item>
+        <x value="5601.837" />
+        <y value="7738.174" />
+        <z value="47.88985" />
+      </Item>
+      <Item>
+        <x value="5586.8945" />
+        <y value="7709.436" />
+        <z value="50.125046" />
+      </Item>
+      <Item>
+        <x value="5584.1123" />
+        <y value="7679.5654" />
+        <z value="51.30472" />
+      </Item>
+      <Item>
+        <x value="5591.206" />
+        <y value="7618.645" />
+        <z value="49.270565" />
+      </Item>
+      <Item>
+        <x value="5673.6426" />
+        <y value="7760.372" />
+        <z value="33.332424" />
+      </Item>
+      <Item>
+        <x value="5691.4395" />
+        <y value="7732.375" />
+        <z value="33.94514" />
+      </Item>
+      <Item>
+        <x value="5677.7095" />
+        <y value="7701.703" />
+        <z value="34.683884" />
+      </Item>
+      <Item>
+        <x value="5691.0713" />
+        <y value="7670.913" />
+        <z value="34.998856" />
+      </Item>
+      <Item>
+        <x value="5398.0537" />
+        <y value="7889.0674" />
+        <z value="39.82234" />
+      </Item>
+      <Item>
+        <x value="5407.4033" />
+        <y value="7860.5605" />
+        <z value="46.32975" />
+      </Item>
+      <Item>
+        <x value="5412.167" />
+        <y value="7816.9824" />
+        <z value="53.028107" />
+      </Item>
+      <Item>
+        <x value="5543.553" />
+        <y value="7852.5684" />
+        <z value="42.13142" />
+      </Item>
+      <Item>
+        <x value="5513.0693" />
+        <y value="7847.81" />
+        <z value="49.28916" />
+      </Item>
+      <Item>
+        <x value="5543.898" />
+        <y value="7607.8296" />
+        <z value="58.70843" />
+      </Item>
+      <Item>
+        <x value="5576.131" />
+        <y value="7593.8804" />
+        <z value="49.7796" />
+      </Item>
+      <Item>
+        <x value="5511.95" />
+        <y value="7927.651" />
+        <z value="33.812138" />
+      </Item>
+      <Item>
+        <x value="5535.6816" />
+        <y value="7905.6055" />
+        <z value="35.960743" />
+      </Item>
+      <Item>
+        <x value="5490.271" />
+        <y value="7974.1465" />
+        <z value="27.618784" />
+      </Item>
+      <Item>
+        <x value="5455.188" />
+        <y value="8049.917" />
+        <z value="17.434881" />
+      </Item>
+      <Item>
+        <x value="5478.8145" />
+        <y value="8027.7593" />
+        <z value="20.98823" />
+      </Item>
+      <Item>
+        <x value="5571.735" />
+        <y value="7558.3364" />
+        <z value="48.883423" />
+      </Item>
+      <Item>
+        <x value="5894.664" />
+        <y value="7714.673" />
+        <z value="36.57861" />
+      </Item>
+      <Item>
+        <x value="5918.79" />
+        <y value="7693.9326" />
+        <z value="39.645992" />
+      </Item>
+      <Item>
+        <x value="5924.195" />
+        <y value="7662.442" />
+        <z value="42.148975" />
+      </Item>
+      <Item>
+        <x value="5948.668" />
+        <y value="7641.9004" />
+        <z value="44.80762" />
+      </Item>
+      <Item>
+        <x value="5947.6597" />
+        <y value="7610.367" />
+        <z value="46.714516" />
+      </Item>
+      <Item>
+        <x value="5962.2285" />
+        <y value="7582.176" />
+        <z value="48.397934" />
+      </Item>
+      <Item>
+        <x value="5856.563" />
+        <y value="7780.791" />
+        <z value="33.492573" />
+      </Item>
+      <Item>
+        <x value="5880.746" />
+        <y value="7760.117" />
+        <z value="34.34553" />
+      </Item>
+      <Item>
+        <x value="5810.5054" />
+        <y value="7881.3936" />
+        <z value="34.13891" />
+      </Item>
+      <Item>
+        <x value="5816.3984" />
+        <y value="7850.129" />
+        <z value="33.430466" />
+      </Item>
+      <Item>
+        <x value="5840.489" />
+        <y value="7829.4224" />
+        <z value="33.48066" />
+      </Item>
+      <Item>
+        <x value="5745.079" />
+        <y value="7997.027" />
+        <z value="35.244614" />
+      </Item>
+      <Item>
+        <x value="5759.8438" />
+        <y value="7970.9116" />
+        <z value="35.029713" />
+      </Item>
+      <Item>
+        <x value="5774.6084" />
+        <y value="7944.7964" />
+        <z value="34.92246" />
+      </Item>
+      <Item>
+        <x value="5789.373" />
+        <y value="7918.681" />
+        <z value="34.809147" />
+      </Item>
+      <Item>
+        <x value="5704.4604" />
+        <y value="8062.0747" />
+        <z value="33.297325" />
+      </Item>
+      <Item>
+        <x value="5722.123" />
+        <y value="8037.8164" />
+        <z value="35.453617" />
+      </Item>
+      <Item>
+        <x value="5655.6636" />
+        <y value="8114.0815" />
+        <z value="26.544233" />
+      </Item>
+      <Item>
+        <x value="5682.2495" />
+        <y value="8095.1704" />
+        <z value="29.561466" />
+      </Item>
+      <Item>
+        <x value="5645" />
+        <y value="8246.648" />
+        <z value="15.955657" />
+      </Item>
+      <Item>
+        <x value="5620.6284" />
+        <y value="8228.307" />
+        <z value="16.34171" />
+      </Item>
+      <Item>
+        <x value="5598.153" />
+        <y value="8209.899" />
+        <z value="16.384766" />
+      </Item>
+      <Item>
+        <x value="5574.597" />
+        <y value="8191.322" />
+        <z value="16.050285" />
+      </Item>
+      <Item>
+        <x value="5551.041" />
+        <y value="8172.7446" />
+        <z value="15.306805" />
+      </Item>
+      <Item>
+        <x value="5526.7734" />
+        <y value="8155.07" />
+        <z value="13.944218" />
+      </Item>
+      <Item>
+        <x value="5503.2173" />
+        <y value="8136.4927" />
+        <z value="12.697772" />
+      </Item>
+      <Item>
+        <x value="5489.379" />
+        <y value="8105.5938" />
+        <z value="12.51492" />
+      </Item>
+      <Item>
+        <x value="5440.024" />
+        <y value="8087.726" />
+        <z value="13.979929" />
+      </Item>
+      <Item>
+        <x value="5413.705" />
+        <y value="8073.326" />
+        <z value="14.903718" />
+      </Item>
+      <Item>
+        <x value="5379.062" />
+        <y value="8060.998" />
+        <z value="15.122395" />
+      </Item>
+      <Item>
+        <x value="5350.65" />
+        <y value="8051.368" />
+        <z value="15.191083" />
+      </Item>
+      <Item>
+        <x value="5322.2373" />
+        <y value="8041.7383" />
+        <z value="14.643261" />
+      </Item>
+      <Item>
+        <x value="5293.825" />
+        <y value="8032.108" />
+        <z value="14.833169" />
+      </Item>
+      <Item>
+        <x value="5237.0005" />
+        <y value="8012.8477" />
+        <z value="15.647422" />
+      </Item>
+      <Item>
+        <x value="5208.588" />
+        <y value="8003.218" />
+        <z value="15.577104" />
+      </Item>
+      <Item>
+        <x value="5180.176" />
+        <y value="7993.588" />
+        <z value="15.944024" />
+      </Item>
+      <Item>
+        <x value="5138.894" />
+        <y value="7980.2417" />
+        <z value="16.155329" />
+      </Item>
+      <Item>
+        <x value="6074.719" />
+        <y value="7624.536" />
+        <z value="63.53003" />
+      </Item>
+      <Item>
+        <x value="6103.257" />
+        <y value="7628.532" />
+        <z value="62.66744" />
+      </Item>
+      <Item>
+        <x value="6060.638" />
+        <y value="7754.43" />
+        <z value="56.371983" />
+      </Item>
+      <Item>
+        <x value="6039.2827" />
+        <y value="7730.8467" />
+        <z value="57.19489" />
+      </Item>
+      <Item>
+        <x value="6012.8906" />
+        <y value="7716.5835" />
+        <z value="57.781742" />
+      </Item>
+      <Item>
+        <x value="6008.0337" />
+        <y value="7668.558" />
+        <z value="58.72264" />
+      </Item>
+      <Item>
+        <x value="6022.018" />
+        <y value="7641.5347" />
+        <z value="60.744923" />
+      </Item>
+      <Item>
+        <x value="6022.4365" />
+        <y value="7592.665" />
+        <z value="63.53922" />
+      </Item>
+      <Item>
+        <x value="6026.844" />
+        <y value="7562.0464" />
+        <z value="66.138336" />
+      </Item>
+      <Item>
+        <x value="6103.1235" />
+        <y value="7810.097" />
+        <z value="52.699097" />
+      </Item>
+      <Item>
+        <x value="6099.6553" />
+        <y value="7765.4556" />
+        <z value="56.66777" />
+      </Item>
+      <Item>
+        <x value="6101.0396" />
+        <y value="7743.1323" />
+        <z value="57.92797" />
+      </Item>
+      <Item>
+        <x value="6065.336" />
+        <y value="7806.765" />
+        <z value="51.752094" />
+      </Item>
+      <Item>
+        <x value="6088.907" />
+        <y value="7785.196" />
+        <z value="54.49269" />
+      </Item>
+      <Item>
+        <x value="6064.7114" />
+        <y value="7832.246" />
+        <z value="50.39076" />
+      </Item>
+      <Item>
+        <x value="6042.962" />
+        <y value="7848.683" />
+        <z value="48.381393" />
+      </Item>
+      <Item>
+        <x value="5676.3667" />
+        <y value="8158.2534" />
+        <z value="23.775421" />
+      </Item>
+      <Item>
+        <x value="5695.5483" />
+        <y value="8184.519" />
+        <z value="22.647423" />
+      </Item>
+      <Item>
+        <x value="5728.6577" />
+        <y value="8183.681" />
+        <z value="22.25005" />
+      </Item>
+      <Item>
+        <x value="5755.5176" />
+        <y value="8204.132" />
+        <z value="21.25441" />
+      </Item>
+      <Item>
+        <x value="5815.688" />
+        <y value="8202.89" />
+        <z value="20.378813" />
+      </Item>
+      <Item>
+        <x value="5835.374" />
+        <y value="8188.377" />
+        <z value="20.90999" />
+      </Item>
+      <Item>
+        <x value="5864.098" />
+        <y value="8179.7173" />
+        <z value="21.365475" />
+      </Item>
+      <Item>
+        <x value="5892.748" />
+        <y value="8170.819" />
+        <z value="22.693127" />
+      </Item>
+      <Item>
+        <x value="5921.398" />
+        <y value="8161.9204" />
+        <z value="22.684097" />
+      </Item>
+      <Item>
+        <x value="5950.048" />
+        <y value="8153.022" />
+        <z value="22.981222" />
+      </Item>
+      <Item>
+        <x value="6035.9976" />
+        <y value="8126.3267" />
+        <z value="25.536825" />
+      </Item>
+      <Item>
+        <x value="6064.6475" />
+        <y value="8117.428" />
+        <z value="26.554659" />
+      </Item>
+      <Item>
+        <x value="6093.2974" />
+        <y value="8108.53" />
+        <z value="28.548203" />
+      </Item>
+      <Item>
+        <x value="5847.293" />
+        <y value="8239.556" />
+        <z value="16.937965" />
+      </Item>
+      <Item>
+        <x value="5841.1816" />
+        <y value="8210.178" />
+        <z value="19.038788" />
+      </Item>
+      <Item>
+        <x value="5503.586" />
+        <y value="8083.2827" />
+        <z value="13.559238" />
+      </Item>
+      <Item>
+        <x value="5521.429" />
+        <y value="8058.896" />
+        <z value="14.8389225" />
+      </Item>
+      <Item>
+        <x value="5539.16" />
+        <y value="8034.688" />
+        <z value="16.3405" />
+      </Item>
+      <Item>
+        <x value="5556.4614" />
+        <y value="8009.889" />
+        <z value="18.123577" />
+      </Item>
+      <Item>
+        <x value="5588.738" />
+        <y value="7959.2275" />
+        <z value="21.779028" />
+      </Item>
+      <Item>
+        <x value="5607.9644" />
+        <y value="7900.5317" />
+        <z value="25.245981" />
+      </Item>
+      <Item>
+        <x value="5678.12" />
+        <y value="7802.361" />
+        <z value="31.960346" />
+      </Item>
+      <Item>
+        <x value="5467.459" />
+        <y value="8138.8076" />
+        <z value="9.893129" />
+      </Item>
+      <Item>
+        <x value="5675.699" />
+        <y value="7586.7227" />
+        <z value="37.153618" />
+      </Item>
+      <Item>
+        <x value="5755.329" />
+        <y value="7823.051" />
+        <z value="27.92609" />
+      </Item>
+      <Item>
+        <x value="5771.3286" />
+        <y value="7797.6475" />
+        <z value="28.876682" />
+      </Item>
+      <Item>
+        <x value="5786.332" />
+        <y value="7771.6685" />
+        <z value="29.988806" />
+      </Item>
+      <Item>
+        <x value="5801.3354" />
+        <y value="7745.69" />
+        <z value="31.15921" />
+      </Item>
+      <Item>
+        <x value="5824.946" />
+        <y value="7681.374" />
+        <z value="33.47763" />
+      </Item>
+      <Item>
+        <x value="5849.7007" />
+        <y value="7661.036" />
+        <z value="35.127514" />
+      </Item>
+      <Item>
+        <x value="5855.206" />
+        <y value="7629.563" />
+        <z value="36.674946" />
+      </Item>
+      <Item>
+        <x value="5878.4316" />
+        <y value="7610.072" />
+        <z value="38.66302" />
+      </Item>
+      <Item>
+        <x value="6115.146" />
+        <y value="7894.208" />
+        <z value="46.029694" />
+      </Item>
+      <Item>
+        <x value="6086.2676" />
+        <y value="7880.6567" />
+        <z value="46.5825" />
+      </Item>
+      <Item>
+        <x value="5948.15" />
+        <y value="7922.5127" />
+        <z value="45.26004" />
+      </Item>
+      <Item>
+        <x value="5915.5947" />
+        <y value="7922.383" />
+        <z value="44.96587" />
+      </Item>
+      <Item>
+        <x value="5883.4863" />
+        <y value="7950.862" />
+        <z value="44.439976" />
+      </Item>
+      <Item>
+        <x value="5856.4443" />
+        <y value="7963.8525" />
+        <z value="43.94966" />
+      </Item>
+      <Item>
+        <x value="5829.6196" />
+        <y value="7977.2935" />
+        <z value="43.031387" />
+      </Item>
+      <Item>
+        <x value="5785.3896" />
+        <y value="7998.2725" />
+        <z value="40.452457" />
+      </Item>
+      <Item>
+        <x value="5146.6865" />
+        <y value="7815.033" />
+        <z value="26.715265" />
+      </Item>
+      <Item>
+        <x value="5122.2783" />
+        <y value="7793.3784" />
+        <z value="26.701134" />
+      </Item>
+      <Item>
+        <x value="5237.5137" />
+        <y value="7546.7964" />
+        <z value="50.83406" />
+      </Item>
+      <Item>
+        <x value="5217.4043" />
+        <y value="7631.8145" />
+        <z value="40.16886" />
+      </Item>
+      <Item>
+        <x value="5236.0244" />
+        <y value="7605.3296" />
+        <z value="43.6462" />
+      </Item>
+      <Item>
+        <x value="5206.1753" />
+        <y value="7737.129" />
+        <z value="32.185616" />
+      </Item>
+      <Item>
+        <x value="5200.666" />
+        <y value="7705.129" />
+        <z value="33.894012" />
+      </Item>
+      <Item>
+        <x value="5219.1484" />
+        <y value="7678.5474" />
+        <z value="36.208668" />
+      </Item>
+      <Item>
+        <x value="5182.491" />
+        <y value="7785.413" />
+        <z value="28.816511" />
+      </Item>
+      <Item>
+        <x value="5186.5" />
+        <y value="7823.2085" />
+        <z value="26.654299" />
+      </Item>
+      <Item>
+        <x value="5165.382" />
+        <y value="7860.2217" />
+        <z value="23.665516" />
+      </Item>
+      <Item>
+        <x value="5146.732" />
+        <y value="7940.08" />
+        <z value="17.541307" />
+      </Item>
+      <Item>
+        <x value="5165.711" />
+        <y value="7913.734" />
+        <z value="19.648554" />
+      </Item>
+      <Item>
+        <x value="5819.205" />
+        <y value="8011.8105" />
+        <z value="42.708897" />
+      </Item>
+      <Item>
+        <x value="5849.525" />
+        <y value="7736.875" />
+        <z value="33.516407" />
+      </Item>
+      <Item>
+        <x value="5822.4526" />
+        <y value="7723.9487" />
+        <z value="32.555878" />
+      </Item>
+      <Item>
+        <x value="6024.8853" />
+        <y value="7822.594" />
+        <z value="47.43481" />
+      </Item>
+      <Item>
+        <x value="5997.9585" />
+        <y value="7809.367" />
+        <z value="45.05085" />
+      </Item>
+      <Item>
+        <x value="5971.0317" />
+        <y value="7796.14" />
+        <z value="42.686966" />
+      </Item>
+      <Item>
+        <x value="5949.173" />
+        <y value="7772.5967" />
+        <z value="40.31057" />
+      </Item>
+      <Item>
+        <x value="5779.1665" />
+        <y value="7704.6826" />
+        <z value="32.17977" />
+      </Item>
+      <Item>
+        <x value="5757.6763" />
+        <y value="7680.0244" />
+        <z value="32.368237" />
+      </Item>
+      <Item>
+        <x value="5691.97" />
+        <y value="7647.677" />
+        <z value="35.4057" />
+      </Item>
+      <Item>
+        <x value="5424.708" />
+        <y value="7938.9277" />
+        <z value="34.93198" />
+      </Item>
+      <Item>
+        <x value="5399.4746" />
+        <y value="7919.7007" />
+        <z value="34.676083" />
+      </Item>
+      <Item>
+        <x value="5470.2354" />
+        <y value="7953.0215" />
+        <z value="33.368248" />
+      </Item>
+      <Item>
+        <x value="5350.623" />
+        <y value="7913.7812" />
+        <z value="32.139576" />
+      </Item>
+      <Item>
+        <x value="5324.9854" />
+        <y value="7895.706" />
+        <z value="31.273441" />
+      </Item>
+      <Item>
+        <x value="5293.6235" />
+        <y value="7895.045" />
+        <z value="29.444853" />
+      </Item>
+      <Item>
+        <x value="5272.918" />
+        <y value="7878.065" />
+        <z value="28.681496" />
+      </Item>
+      <Item>
+        <x value="5235.743" />
+        <y value="7875.7876" />
+        <z value="26.335865" />
+      </Item>
+      <Item>
+        <x value="5210.382" />
+        <y value="7857.073" />
+        <z value="25.773643" />
+      </Item>
+      <Item>
+        <x value="5464.8403" />
+        <y value="7911.2383" />
+        <z value="40.96303" />
+      </Item>
+      <Item>
+        <x value="5482.389" />
+        <y value="7885.4463" />
+        <z value="45.489502" />
+      </Item>
+      <Item>
+        <x value="5483.6934" />
+        <y value="7854.2773" />
+        <z value="49.746628" />
+      </Item>
+      <Item>
+        <x value="5421.538" />
+        <y value="8137.4023" />
+        <z value="9.28913" />
+      </Item>
+      <Item>
+        <x value="5395.5854" />
+        <y value="8122.3535" />
+        <z value="9.27088" />
+      </Item>
+      <Item>
+        <x value="5467.4966" />
+        <y value="8165.5806" />
+        <z value="9.12542" />
+      </Item>
+      <Item>
+        <x value="5455.647" />
+        <y value="7829.858" />
+        <z value="53.605644" />
+      </Item>
+      <Item>
+        <x value="5379.258" />
+        <y value="7802.7188" />
+        <z value="52.427006" />
+      </Item>
+      <Item>
+        <x value="5353.2217" />
+        <y value="7786.057" />
+        <z value="52.177277" />
+      </Item>
+      <Item>
+        <x value="5322.4155" />
+        <y value="7783.511" />
+        <z value="48.76475" />
+      </Item>
+      <Item>
+        <x value="5291.366" />
+        <y value="7773.0815" />
+        <z value="45.55618" />
+      </Item>
+      <Item>
+        <x value="5262.8066" />
+        <y value="7763.8975" />
+        <z value="40.684475" />
+      </Item>
+      <Item>
+        <x value="5236.5273" />
+        <y value="7747.6216" />
+        <z value="36.498474" />
+      </Item>
+      <Item>
+        <x value="5878.8047" />
+        <y value="7920.5757" />
+        <z value="44.548035" />
+      </Item>
+      <Item>
+        <x value="5851.755" />
+        <y value="7907.5996" />
+        <z value="43.890053" />
+      </Item>
+      <Item>
+        <x value="5300.306" />
+        <y value="7736.63" />
+        <z value="50.366386" />
+      </Item>
+      <Item>
+        <x value="5320.1284" />
+        <y value="7711.3887" />
+        <z value="54.203552" />
+      </Item>
+      <Item>
+        <x value="5319.2036" />
+        <y value="7679.224" />
+        <z value="56.191383" />
+      </Item>
+      <Item>
+        <x value="5341.5215" />
+        <y value="7655.9404" />
+        <z value="58.23428" />
+      </Item>
+      <Item>
+        <x value="5379.2695" />
+        <y value="7611.4756" />
+        <z value="62.133614" />
+      </Item>
+      <Item>
+        <x value="5384.045" />
+        <y value="7580.5703" />
+        <z value="62.94404" />
+      </Item>
+      <Item>
+        <x value="5402.9956" />
+        <y value="7551.0947" />
+        <z value="64.27275" />
+      </Item>
+      <Item>
+        <x value="5712.977" />
+        <y value="8098.073" />
+        <z value="31.547714" />
+      </Item>
+      <Item>
+        <x value="5732.9604" />
+        <y value="8123.493" />
+        <z value="32.296833" />
+      </Item>
+      <Item>
+        <x value="5764.941" />
+        <y value="8122.5884" />
+        <z value="33.12871" />
+      </Item>
+      <Item>
+        <x value="5793.6514" />
+        <y value="8123.3936" />
+        <z value="33.58142" />
+      </Item>
+      <Item>
+        <x value="5854.664" />
+        <y value="8127.116" />
+        <z value="33.67583" />
+      </Item>
+      <Item>
+        <x value="5879.1504" />
+        <y value="8105.4067" />
+        <z value="34.200302" />
+      </Item>
+      <Item>
+        <x value="5911.423" />
+        <y value="8107.4097" />
+        <z value="33.940937" />
+      </Item>
+      <Item>
+        <x value="5968.4966" />
+        <y value="8088.8955" />
+        <z value="34.649395" />
+      </Item>
+      <Item>
+        <x value="5993.1245" />
+        <y value="8067.857" />
+        <z value="35.93015" />
+      </Item>
+      <Item>
+        <x value="6025.6016" />
+        <y value="8070.4766" />
+        <z value="35.876064" />
+      </Item>
+      <Item>
+        <x value="6049.993" />
+        <y value="8048.726" />
+        <z value="36.91354" />
+      </Item>
+      <Item>
+        <x value="6106.657" />
+        <y value="8028.978" />
+        <z value="38.93431" />
+      </Item>
+      <Item>
+        <x value="5505.247" />
+        <y value="7587.1733" />
+        <z value="62.288704" />
+      </Item>
+      <Item>
+        <x value="5473.0356" />
+        <y value="7587.7754" />
+        <z value="64.68972" />
+      </Item>
+      <Item>
+        <x value="5448.577" />
+        <y value="7567.428" />
+        <z value="64.95909" />
+      </Item>
+      <Item>
+        <x value="5367.251" />
+        <y value="7537.749" />
+        <z value="63.06075" />
+      </Item>
+      <Item>
+        <x value="5519.8516" />
+        <y value="7570.482" />
+        <z value="60.23019" />
+      </Item>
+      <Item>
+        <x value="5533.315" />
+        <y value="7541.304" />
+        <z value="58.27863" />
+      </Item>
+      <Item>
+        <x value="5466.039" />
+        <y value="7673.7686" />
+        <z value="64.43116" />
+      </Item>
+      <Item>
+        <x value="5480.784" />
+        <y value="7645.8096" />
+        <z value="64.973145" />
+      </Item>
+      <Item>
+        <x value="5181.5435" />
+        <y value="7660.9937" />
+        <z value="34.583366" />
+      </Item>
+      <Item>
+        <x value="5157.355" />
+        <y value="7639.1" />
+        <z value="33.142094" />
+      </Item>
+      <Item>
+        <x value="5124.8633" />
+        <y value="7641.3125" />
+        <z value="31.09645" />
+      </Item>
+      <Item>
+        <x value="5202.216" />
+        <y value="7571.2544" />
+        <z value="49.58259" />
+      </Item>
+      <Item>
+        <x value="5180.2104" />
+        <y value="7548.444" />
+        <z value="51.51581" />
+      </Item>
+      <Item>
+        <x value="5128.626" />
+        <y value="7713.3867" />
+        <z value="28.387766" />
+      </Item>
+      <Item>
+        <x value="5122.03" />
+        <y value="7601.316" />
+        <z value="35.659283" />
+      </Item>
+      <Item>
+        <x value="6109.7793" />
+        <y value="7709.795" />
+        <z value="60.451977" />
+      </Item>
+      <Item>
+        <x value="5118.1772" />
+        <y value="7945.7695" />
+        <z value="17.76651" />
+      </Item>
+      <Item>
+        <x value="6118.0483" />
+        <y value="8246.274" />
+        <z value="9.974426" />
+      </Item>
+      <Item>
+        <x value="5742.7393" />
+        <y value="7546.4785" />
+        <z value="34.04639" />
+      </Item>
+      <Item>
+        <x value="6103.2573" />
+        <y value="7546.558" />
+        <z value="64.59514" />
+      </Item>
+      <Item>
+        <x value="5803.045" />
+        <y value="5903.9814" />
+        <z value="61.187534" />
+      </Item>
+      <Item>
+        <x value="5775.654" />
+        <y value="5912.3447" />
+        <z value="63.79108" />
+      </Item>
+      <Item>
+        <x value="5746.016" />
+        <y value="5903.774" />
+        <z value="71.36295" />
+      </Item>
+      <Item>
+        <x value="5776.843" />
+        <y value="5883.276" />
+        <z value="74.21651" />
+      </Item>
+      <Item>
+        <x value="5834.5566" />
+        <y value="5993.428" />
+        <z value="48.840466" />
+      </Item>
+      <Item>
+        <x value="5832.831" />
+        <y value="5962.2217" />
+        <z value="50.045517" />
+      </Item>
+      <Item>
+        <x value="6102.5117" />
+        <y value="6074.117" />
+        <z value="39.066242" />
+      </Item>
+      <Item>
+        <x value="5161.3647" />
+        <y value="6485.0254" />
+        <z value="90.99268" />
+      </Item>
+      <Item>
+        <x value="5336.792" />
+        <y value="6457.0264" />
+        <z value="80.38893" />
+      </Item>
+      <Item>
+        <x value="5305.3906" />
+        <y value="6450.241" />
+        <z value="83.19376" />
+      </Item>
+      <Item>
+        <x value="5277.4937" />
+        <y value="6466.1753" />
+        <z value="85.733864" />
+      </Item>
+      <Item>
+        <x value="5247.8447" />
+        <y value="6470.7495" />
+        <z value="88.06264" />
+      </Item>
+      <Item>
+        <x value="5186.7935" />
+        <y value="6468.5386" />
+        <z value="90.85926" />
+      </Item>
+      <Item>
+        <x value="5981.24" />
+        <y value="5685.6475" />
+        <z value="17.026506" />
+      </Item>
+      <Item>
+        <x value="5951.449" />
+        <y value="5689.1855" />
+        <z value="18.883045" />
+      </Item>
+      <Item>
+        <x value="5471.1304" />
+        <y value="6469.779" />
+        <z value="79.69932" />
+      </Item>
+      <Item>
+        <x value="5469.8223" />
+        <y value="6437.8545" />
+        <z value="82.7587" />
+      </Item>
+      <Item>
+        <x value="5448.797" />
+        <y value="6414.0864" />
+        <z value="85.32707" />
+      </Item>
+      <Item>
+        <x value="5446.7495" />
+        <y value="6382.468" />
+        <z value="86.25455" />
+      </Item>
+      <Item>
+        <x value="5424.185" />
+        <y value="6326.871" />
+        <z value="87.61661" />
+      </Item>
+      <Item>
+        <x value="6115.683" />
+        <y value="5860.896" />
+        <z value="17.45838" />
+      </Item>
+      <Item>
+        <x value="6108.969" />
+        <y value="5891.601" />
+        <z value="18.414291" />
+      </Item>
+      <Item>
+        <x value="5806.123" />
+        <y value="5958.2153" />
+        <z value="53.036358" />
+      </Item>
+      <Item>
+        <x value="5185.374" />
+        <y value="6502.41" />
+        <z value="90.103355" />
+      </Item>
+      <Item>
+        <x value="5942.9346" />
+        <y value="6020.847" />
+        <z value="42.210567" />
+      </Item>
+      <Item>
+        <x value="5973.7866" />
+        <y value="6020.812" />
+        <z value="41.818092" />
+      </Item>
+      <Item>
+        <x value="6001.294" />
+        <y value="6034.7837" />
+        <z value="41.489044" />
+      </Item>
+      <Item>
+        <x value="5812.2573" />
+        <y value="6493.0977" />
+        <z value="77.95937" />
+      </Item>
+      <Item>
+        <x value="5780.6426" />
+        <y value="6480.5996" />
+        <z value="79.454216" />
+      </Item>
+      <Item>
+        <x value="5756.032" />
+        <y value="6497.756" />
+        <z value="78.5767" />
+      </Item>
+      <Item>
+        <x value="5527.174" />
+        <y value="5793.879" />
+        <z value="102.86866" />
+      </Item>
+      <Item>
+        <x value="5557.554" />
+        <y value="5803.045" />
+        <z value="99.26185" />
+      </Item>
+      <Item>
+        <x value="5623.047" />
+        <y value="5799.4575" />
+        <z value="92.387566" />
+      </Item>
+      <Item>
+        <x value="5649.53" />
+        <y value="5811.1904" />
+        <z value="89.09549" />
+      </Item>
+      <Item>
+        <x value="5757.401" />
+        <y value="6333.0654" />
+        <z value="73.73021" />
+      </Item>
+      <Item>
+        <x value="5149.8687" />
+        <y value="5637.599" />
+        <z value="106.95181" />
+      </Item>
+      <Item>
+        <x value="5121.949" />
+        <y value="5656.265" />
+        <z value="105.42365" />
+      </Item>
+      <Item>
+        <x value="5360.756" />
+        <y value="6497.4756" />
+        <z value="74.79886" />
+      </Item>
+      <Item>
+        <x value="5330.0894" />
+        <y value="6494.167" />
+        <z value="75.58737" />
+      </Item>
+      <Item>
+        <x value="5301.5557" />
+        <y value="6505.9004" />
+        <z value="77.0682" />
+      </Item>
+      <Item>
+        <x value="5270.8047" />
+        <y value="6503.406" />
+        <z value="81.84996" />
+      </Item>
+      <Item>
+        <x value="6094.124" />
+        <y value="6108.2563" />
+        <z value="39.691986" />
+      </Item>
+      <Item>
+        <x value="6091.2695" />
+        <y value="6133.8555" />
+        <z value="38.52986" />
+      </Item>
+      <Item>
+        <x value="6079.4424" />
+        <y value="6154.7124" />
+        <z value="39.428036" />
+      </Item>
+      <Item>
+        <x value="6074.996" />
+        <y value="5565.814" />
+        <z value="14.276803" />
+      </Item>
+      <Item>
+        <x value="6047.2964" />
+        <y value="5554.2935" />
+        <z value="14.826902" />
+      </Item>
+      <Item>
+        <x value="6019.597" />
+        <y value="5542.7725" />
+        <z value="15.614845" />
+      </Item>
+      <Item>
+        <x value="6115.6367" />
+        <y value="6445.5586" />
+        <z value="56.355904" />
+      </Item>
+      <Item>
+        <x value="5314.7275" />
+        <y value="6347.216" />
+        <z value="88.88746" />
+      </Item>
+      <Item>
+        <x value="5285.7134" />
+        <y value="6354.8423" />
+        <z value="89.983055" />
+      </Item>
+      <Item>
+        <x value="5256.6987" />
+        <y value="6362.469" />
+        <z value="91.11693" />
+      </Item>
+      <Item>
+        <x value="5227.6846" />
+        <y value="6370.0957" />
+        <z value="91.96945" />
+      </Item>
+      <Item>
+        <x value="5320.114" />
+        <y value="6370.7666" />
+        <z value="89.02835" />
+      </Item>
+      <Item>
+        <x value="5201.543" />
+        <y value="6389.2393" />
+        <z value="92.85542" />
+      </Item>
+      <Item>
+        <x value="5170.261" />
+        <y value="6383.0405" />
+        <z value="91.99673" />
+      </Item>
+      <Item>
+        <x value="5407.5786" />
+        <y value="6308.333" />
+        <z value="87.534256" />
+      </Item>
+      <Item>
+        <x value="5382.243" />
+        <y value="6330.4443" />
+        <z value="87.92967" />
+      </Item>
+      <Item>
+        <x value="5349.426" />
+        <y value="6323.1074" />
+        <z value="87.87779" />
+      </Item>
+      <Item>
+        <x value="5372.734" />
+        <y value="6440.3975" />
+        <z value="79.51724" />
+      </Item>
+      <Item>
+        <x value="5480.3716" />
+        <y value="6033.1763" />
+        <z value="106.7954" />
+      </Item>
+      <Item>
+        <x value="5481.5244" />
+        <y value="6001.8726" />
+        <z value="106.392586" />
+      </Item>
+      <Item>
+        <x value="5474.46" />
+        <y value="5972.9106" />
+        <z value="106.770645" />
+      </Item>
+      <Item>
+        <x value="5485.486" />
+        <y value="5943.7397" />
+        <z value="106.27285" />
+      </Item>
+      <Item>
+        <x value="5479.5425" />
+        <y value="5913.126" />
+        <z value="106.35935" />
+      </Item>
+      <Item>
+        <x value="5491.7144" />
+        <y value="5884.0527" />
+        <z value="105.96214" />
+      </Item>
+      <Item>
+        <x value="5483.9775" />
+        <y value="5853.2866" />
+        <z value="105.8776" />
+      </Item>
+      <Item>
+        <x value="5495.651" />
+        <y value="5824.171" />
+        <z value="105.58464" />
+      </Item>
+      <Item>
+        <x value="5627.9873" />
+        <y value="6269.0337" />
+        <z value="92.13385" />
+      </Item>
+      <Item>
+        <x value="5607.3076" />
+        <y value="6247.296" />
+        <z value="95.73943" />
+      </Item>
+      <Item>
+        <x value="5587.3984" />
+        <y value="6224.845" />
+        <z value="99.03451" />
+      </Item>
+      <Item>
+        <x value="5574.1035" />
+        <y value="6196.2676" />
+        <z value="101.93302" />
+      </Item>
+      <Item>
+        <x value="5546.6265" />
+        <y value="6180.826" />
+        <z value="104.05036" />
+      </Item>
+      <Item>
+        <x value="5526.2407" />
+        <y value="6158.817" />
+        <z value="105.73752" />
+      </Item>
+      <Item>
+        <x value="5505.98" />
+        <y value="6134.341" />
+        <z value="106.8373" />
+      </Item>
+      <Item>
+        <x value="5507.157" />
+        <y value="6103.109" />
+        <z value="106.86963" />
+      </Item>
+      <Item>
+        <x value="5491.4795" />
+        <y value="6076.119" />
+        <z value="107.19722" />
+      </Item>
+      <Item>
+        <x value="6040.3047" />
+        <y value="6503.1504" />
+        <z value="57.66111" />
+      </Item>
+      <Item>
+        <x value="6064.8286" />
+        <y value="6484.295" />
+        <z value="57.525898" />
+      </Item>
+      <Item>
+        <x value="6077.198" />
+        <y value="6455.832" />
+        <z value="56.54969" />
+      </Item>
+      <Item>
+        <x value="5434.4785" />
+        <y value="5965.926" />
+        <z value="111.891365" />
+      </Item>
+      <Item>
+        <x value="5677.672" />
+        <y value="6265.6655" />
+        <z value="91.10939" />
+      </Item>
+      <Item>
+        <x value="5706.83" />
+        <y value="6253.9316" />
+        <z value="90.58325" />
+      </Item>
+      <Item>
+        <x value="5724.2773" />
+        <y value="6227.877" />
+        <z value="89.03067" />
+      </Item>
+      <Item>
+        <x value="5753.4355" />
+        <y value="6216.143" />
+        <z value="85.77711" />
+      </Item>
+      <Item>
+        <x value="5770.7246" />
+        <y value="6189.8945" />
+        <z value="82.894226" />
+      </Item>
+      <Item>
+        <x value="5777.6665" />
+        <y value="5665.4404" />
+        <z value="38.36216" />
+      </Item>
+      <Item>
+        <x value="5350.668" />
+        <y value="6035.395" />
+        <z value="98.379684" />
+      </Item>
+      <Item>
+        <x value="5382.4087" />
+        <y value="6015.0137" />
+        <z value="102.0395" />
+      </Item>
+      <Item>
+        <x value="5429.2046" />
+        <y value="6084.4526" />
+        <z value="108.00797" />
+      </Item>
+      <Item>
+        <x value="5801.64" />
+        <y value="5625.517" />
+        <z value="34.989372" />
+      </Item>
+      <Item>
+        <x value="5798.031" />
+        <y value="5595.735" />
+        <z value="34.77848" />
+      </Item>
+      <Item>
+        <x value="5794.422" />
+        <y value="5565.953" />
+        <z value="33.817127" />
+      </Item>
+      <Item>
+        <x value="5790.8125" />
+        <y value="5536.171" />
+        <z value="32.49269" />
+      </Item>
+      <Item>
+        <x value="5862.6084" />
+        <y value="5810.9746" />
+        <z value="31.822863" />
+      </Item>
+      <Item>
+        <x value="5852.0493" />
+        <y value="5782.894" />
+        <z value="31.448034" />
+      </Item>
+      <Item>
+        <x value="5841.49" />
+        <y value="5754.8135" />
+        <z value="32.680542" />
+      </Item>
+      <Item>
+        <x value="5841.184" />
+        <y value="5722.878" />
+        <z value="33.464886" />
+      </Item>
+      <Item>
+        <x value="5820.0664" />
+        <y value="5666.7173" />
+        <z value="34.677322" />
+      </Item>
+      <Item>
+        <x value="5910.111" />
+        <y value="5906.127" />
+        <z value="27.270243" />
+      </Item>
+      <Item>
+        <x value="5893.1826" />
+        <y value="5880.91" />
+        <z value="29.498943" />
+      </Item>
+      <Item>
+        <x value="6113.1245" />
+        <y value="5965.3994" />
+        <z value="31.888485" />
+      </Item>
+      <Item>
+        <x value="6081.867" />
+        <y value="5959.3457" />
+        <z value="31.208155" />
+      </Item>
+      <Item>
+        <x value="6055.0396" />
+        <y value="5975.89" />
+        <z value="31.758348" />
+      </Item>
+      <Item>
+        <x value="6025.1294" />
+        <y value="5967.2827" />
+        <z value="30.68861" />
+      </Item>
+      <Item>
+        <x value="6033.0156" />
+        <y value="5850.4683" />
+        <z value="15.926404" />
+      </Item>
+      <Item>
+        <x value="6039.1216" />
+        <y value="5891.6055" />
+        <z value="16.972681" />
+      </Item>
+      <Item>
+        <x value="6024.2935" />
+        <y value="5788.337" />
+        <z value="15.192218" />
+      </Item>
+      <Item>
+        <x value="6020.043" />
+        <y value="5758.6396" />
+        <z value="15.012996" />
+      </Item>
+      <Item>
+        <x value="6027.8823" />
+        <y value="5727.212" />
+        <z value="14.67891" />
+      </Item>
+      <Item>
+        <x value="6011.5415" />
+        <y value="5699.2446" />
+        <z value="15.282055" />
+      </Item>
+      <Item>
+        <x value="6005.2886" />
+        <y value="5654.537" />
+        <z value="15.467045" />
+      </Item>
+      <Item>
+        <x value="6013.9946" />
+        <y value="5631.1265" />
+        <z value="15.333101" />
+      </Item>
+      <Item>
+        <x value="5998.368" />
+        <y value="5602.9243" />
+        <z value="16.029661" />
+      </Item>
+      <Item>
+        <x value="6005.7695" />
+        <y value="5571.6914" />
+        <z value="15.941785" />
+      </Item>
+      <Item>
+        <x value="5922.2734" />
+        <y value="5664.423" />
+        <z value="20.648241" />
+      </Item>
+      <Item>
+        <x value="5932.65" />
+        <y value="5632.6895" />
+        <z value="21.086538" />
+      </Item>
+      <Item>
+        <x value="5913.755" />
+        <y value="5605.0303" />
+        <z value="21.93415" />
+      </Item>
+      <Item>
+        <x value="5924.379" />
+        <y value="5573.262" />
+        <z value="21.920164" />
+      </Item>
+      <Item>
+        <x value="5905.4844" />
+        <y value="5545.603" />
+        <z value="22.020147" />
+      </Item>
+      <Item>
+        <x value="5941.3745" />
+        <y value="5802.263" />
+        <z value="19.324972" />
+      </Item>
+      <Item>
+        <x value="5951.9224" />
+        <y value="5770.3525" />
+        <z value="19.211296" />
+      </Item>
+      <Item>
+        <x value="5933.6377" />
+        <y value="5742.753" />
+        <z value="19.644787" />
+      </Item>
+      <Item>
+        <x value="5943.296" />
+        <y value="5710.975" />
+        <z value="19.526861" />
+      </Item>
+      <Item>
+        <x value="5960.374" />
+        <y value="5924.227" />
+        <z value="25.896519" />
+      </Item>
+      <Item>
+        <x value="5966.264" />
+        <y value="5862.745" />
+        <z value="20.238836" />
+      </Item>
+      <Item>
+        <x value="5946.6846" />
+        <y value="5837.833" />
+        <z value="19.386038" />
+      </Item>
+      <Item>
+        <x value="6090.737" />
+        <y value="6371.637" />
+        <z value="41.03284" />
+      </Item>
+      <Item>
+        <x value="6109.688" />
+        <y value="6396.1826" />
+        <z value="45.358673" />
+      </Item>
+      <Item>
+        <x value="5854.101" />
+        <y value="6028.1226" />
+        <z value="49.357334" />
+      </Item>
+      <Item>
+        <x value="5883.608" />
+        <y value="6017.476" />
+        <z value="46.413532" />
+      </Item>
+      <Item>
+        <x value="5914.027" />
+        <y value="6025.1377" />
+        <z value="43.9827" />
+      </Item>
+      <Item>
+        <x value="5814.2188" />
+        <y value="6020.9893" />
+        <z value="52.23987" />
+      </Item>
+      <Item>
+        <x value="5739.635" />
+        <y value="6024.6797" />
+        <z value="59.810234" />
+      </Item>
+      <Item>
+        <x value="5770.0386" />
+        <y value="6032.4004" />
+        <z value="56.967804" />
+      </Item>
+      <Item>
+        <x value="5704.8184" />
+        <y value="6035.783" />
+        <z value="64.29943" />
+      </Item>
+      <Item>
+        <x value="5228.5845" />
+        <y value="5846.9414" />
+        <z value="96.41168" />
+      </Item>
+      <Item>
+        <x value="5214.3975" />
+        <y value="5820.5083" />
+        <z value="96.081276" />
+      </Item>
+      <Item>
+        <x value="5198.5312" />
+        <y value="5797.2764" />
+        <z value="95.83792" />
+      </Item>
+      <Item>
+        <x value="5178.122" />
+        <y value="5775.2886" />
+        <z value="95.58411" />
+      </Item>
+      <Item>
+        <x value="5147.515" />
+        <y value="5721.835" />
+        <z value="95.439835" />
+      </Item>
+      <Item>
+        <x value="5116.8945" />
+        <y value="5709.325" />
+        <z value="94.78295" />
+      </Item>
+      <Item>
+        <x value="5448.0337" />
+        <y value="6269.5083" />
+        <z value="90.058685" />
+      </Item>
+      <Item>
+        <x value="5444.089" />
+        <y value="6236.5693" />
+        <z value="92.832085" />
+      </Item>
+      <Item>
+        <x value="5417.992" />
+        <y value="6216.17" />
+        <z value="94.28103" />
+      </Item>
+      <Item>
+        <x value="5404.418" />
+        <y value="6189.4165" />
+        <z value="95.62799" />
+      </Item>
+      <Item>
+        <x value="5377.2695" />
+        <y value="6135.91" />
+        <z value="97.136604" />
+      </Item>
+      <Item>
+        <x value="5363.6953" />
+        <y value="6109.1567" />
+        <z value="97.35577" />
+      </Item>
+      <Item>
+        <x value="5350.121" />
+        <y value="6082.4033" />
+        <z value="97.5893" />
+      </Item>
+      <Item>
+        <x value="5309.1333" />
+        <y value="6002.3345" />
+        <z value="97.51521" />
+      </Item>
+      <Item>
+        <x value="5295.362" />
+        <y value="5975.682" />
+        <z value="97.384224" />
+      </Item>
+      <Item>
+        <x value="5281.5903" />
+        <y value="5949.03" />
+        <z value="97.156105" />
+      </Item>
+      <Item>
+        <x value="5254.0474" />
+        <y value="5895.7256" />
+        <z value="96.939026" />
+      </Item>
+      <Item>
+        <x value="5524.771" />
+        <y value="6350.663" />
+        <z value="79.53758" />
+      </Item>
+      <Item>
+        <x value="5518.0923" />
+        <y value="6318.411" />
+        <z value="82.54011" />
+      </Item>
+      <Item>
+        <x value="5487.911" />
+        <y value="6305.665" />
+        <z value="85.38806" />
+      </Item>
+      <Item>
+        <x value="5563.4365" />
+        <y value="6413.3896" />
+        <z value="73.17337" />
+      </Item>
+      <Item>
+        <x value="5559.7876" />
+        <y value="6380.3604" />
+        <z value="75.644745" />
+      </Item>
+      <Item>
+        <x value="5604.1187" />
+        <y value="6478.875" />
+        <z value="67.50087" />
+      </Item>
+      <Item>
+        <x value="5600.373" />
+        <y value="6445.964" />
+        <z value="69.52974" />
+      </Item>
+      <Item>
+        <x value="6100.883" />
+        <y value="5787.6807" />
+        <z value="14.497939" />
+      </Item>
+      <Item>
+        <x value="6075.831" />
+        <y value="5784.207" />
+        <z value="14.619789" />
+      </Item>
+      <Item>
+        <x value="6077.856" />
+        <y value="5752.456" />
+        <z value="14.202307" />
+      </Item>
+      <Item>
+        <x value="6099.1406" />
+        <y value="5728.9194" />
+        <z value="13.982428" />
+      </Item>
+      <Item>
+        <x value="6101.3955" />
+        <y value="5697.2666" />
+        <z value="13.837156" />
+      </Item>
+      <Item>
+        <x value="5508.0073" />
+        <y value="5575.3467" />
+        <z value="105.82237" />
+      </Item>
+      <Item>
+        <x value="5491.997" />
+        <y value="5766.1367" />
+        <z value="105.9914" />
+      </Item>
+      <Item>
+        <x value="5502.9873" />
+        <y value="5736.952" />
+        <z value="106.04581" />
+      </Item>
+      <Item>
+        <x value="5496.758" />
+        <y value="5706.325" />
+        <z value="106.74089" />
+      </Item>
+      <Item>
+        <x value="5507.997" />
+        <y value="5677.1616" />
+        <z value="106.23661" />
+      </Item>
+      <Item>
+        <x value="5513.0063" />
+        <y value="5617.371" />
+        <z value="105.72792" />
+      </Item>
+      <Item>
+        <x value="5938.568" />
+        <y value="6522.0195" />
+        <z value="53.01664" />
+      </Item>
+      <Item>
+        <x value="5956.017" />
+        <y value="6477.1553" />
+        <z value="50.760414" />
+      </Item>
+      <Item>
+        <x value="5985.4854" />
+        <y value="6462.131" />
+        <z value="49.26951" />
+      </Item>
+      <Item>
+        <x value="5993.018" />
+        <y value="6429.9224" />
+        <z value="47.206356" />
+      </Item>
+      <Item>
+        <x value="6019.2695" />
+        <y value="6418.962" />
+        <z value="44.97418" />
+      </Item>
+      <Item>
+        <x value="6026.9873" />
+        <y value="6387.0107" />
+        <z value="42.46742" />
+      </Item>
+      <Item>
+        <x value="6055.9614" />
+        <y value="6371.4883" />
+        <z value="39.42829" />
+      </Item>
+      <Item>
+        <x value="6076.9683" />
+        <y value="6323.3677" />
+        <z value="35.732174" />
+      </Item>
+      <Item>
+        <x value="6105.73" />
+        <y value="6307.7915" />
+        <z value="33.34527" />
+      </Item>
+      <Item>
+        <x value="5918.888" />
+        <y value="6482.277" />
+        <z value="54.81979" />
+      </Item>
+      <Item>
+        <x value="5912.277" />
+        <y value="6451.0557" />
+        <z value="57.96963" />
+      </Item>
+      <Item>
+        <x value="5887.184" />
+        <y value="6431.3374" />
+        <z value="61.073483" />
+      </Item>
+      <Item>
+        <x value="5880.1484" />
+        <y value="6400.3804" />
+        <z value="62.602467" />
+      </Item>
+      <Item>
+        <x value="5848.8687" />
+        <y value="6349.177" />
+        <z value="63.03015" />
+      </Item>
+      <Item>
+        <x value="5823.426" />
+        <y value="6329.6084" />
+        <z value="64.76273" />
+      </Item>
+      <Item>
+        <x value="5801.4785" />
+        <y value="6292.951" />
+        <z value="67.93406" />
+      </Item>
+      <Item>
+        <x value="5953.2876" />
+        <y value="6086.6646" />
+        <z value="46.545437" />
+      </Item>
+      <Item>
+        <x value="5951.2935" />
+        <y value="6053.839" />
+        <z value="44.97265" />
+      </Item>
+      <Item>
+        <x value="6057.774" />
+        <y value="6235.371" />
+        <z value="39.075626" />
+      </Item>
+      <Item>
+        <x value="6046.694" />
+        <y value="6205.502" />
+        <z value="42.25252" />
+      </Item>
+      <Item>
+        <x value="6021.8823" />
+        <y value="6194.095" />
+        <z value="44.429436" />
+      </Item>
+      <Item>
+        <x value="6086.55" />
+        <y value="6266.206" />
+        <z value="35.299747" />
+      </Item>
+      <Item>
+        <x value="5908.6206" />
+        <y value="5990.902" />
+        <z value="40.316856" />
+      </Item>
+      <Item>
+        <x value="5905.623" />
+        <y value="5960.2373" />
+        <z value="36.618988" />
+      </Item>
+      <Item>
+        <x value="5890.036" />
+        <y value="5936.2236" />
+        <z value="36.510223" />
+      </Item>
+      <Item>
+        <x value="5571.5845" />
+        <y value="6350.4336" />
+        <z value="78.23" />
+      </Item>
+      <Item>
+        <x value="5601.1216" />
+        <y value="6339.3384" />
+        <z value="80.80387" />
+      </Item>
+      <Item>
+        <x value="5618.453" />
+        <y value="6312.972" />
+        <z value="84.199234" />
+      </Item>
+      <Item>
+        <x value="5647.99" />
+        <y value="6301.877" />
+        <z value="87.235016" />
+      </Item>
+      <Item>
+        <x value="5357.058" />
+        <y value="6355.698" />
+        <z value="87.89631" />
+      </Item>
+      <Item>
+        <x value="5396.3047" />
+        <y value="6520.2964" />
+        <z value="71.346664" />
+      </Item>
+      <Item>
+        <x value="5400.4287" />
+        <y value="6488.4824" />
+        <z value="74.4298" />
+      </Item>
+      <Item>
+        <x value="5376.741" />
+        <y value="6465.9487" />
+        <z value="77.386444" />
+      </Item>
+      <Item>
+        <x value="5459.0796" />
+        <y value="6523.962" />
+        <z value="74.237" />
+      </Item>
+      <Item>
+        <x value="5478.761" />
+        <y value="6498.7925" />
+        <z value="76.91476" />
+      </Item>
+      <Item>
+        <x value="5515.1167" />
+        <y value="6475.732" />
+        <z value="75.484886" />
+      </Item>
+      <Item>
+        <x value="5546.682" />
+        <y value="6469.754" />
+        <z value="73.07201" />
+      </Item>
+      <Item>
+        <x value="5566.1724" />
+        <y value="6444.215" />
+        <z value="71.751076" />
+      </Item>
+      <Item>
+        <x value="5273.383" />
+        <y value="5848.3154" />
+        <z value="98.34788" />
+      </Item>
+      <Item>
+        <x value="5303.4463" />
+        <y value="5837.861" />
+        <z value="100.31581" />
+      </Item>
+      <Item>
+        <x value="5347.198" />
+        <y value="5805.842" />
+        <z value="103.1351" />
+      </Item>
+      <Item>
+        <x value="5377.198" />
+        <y value="5805.7188" />
+        <z value="103.66652" />
+      </Item>
+      <Item>
+        <x value="5407.1978" />
+        <y value="5805.595" />
+        <z value="104.33105" />
+      </Item>
+      <Item>
+        <x value="5437.1978" />
+        <y value="5805.4717" />
+        <z value="104.71777" />
+      </Item>
+      <Item>
+        <x value="5467.1973" />
+        <y value="5805.348" />
+        <z value="105.17747" />
+      </Item>
+      <Item>
+        <x value="5313.6436" />
+        <y value="5587.382" />
+        <z value="109.61616" />
+      </Item>
+      <Item>
+        <x value="5318.7544" />
+        <y value="5555.5474" />
+        <z value="109.1035" />
+      </Item>
+      <Item>
+        <x value="5313.104" />
+        <y value="5620.857" />
+        <z value="110.3844" />
+      </Item>
+      <Item>
+        <x value="5329.1753" />
+        <y value="5769.5747" />
+        <z value="105.193794" />
+      </Item>
+      <Item>
+        <x value="5321.88" />
+        <y value="5740.2607" />
+        <z value="107.484055" />
+      </Item>
+      <Item>
+        <x value="5316.3223" />
+        <y value="5710.57" />
+        <z value="109.54761" />
+      </Item>
+      <Item>
+        <x value="5321.0386" />
+        <y value="5679.794" />
+        <z value="110.895676" />
+      </Item>
+      <Item>
+        <x value="5310.49" />
+        <y value="5650.467" />
+        <z value="110.66468" />
+      </Item>
+      <Item>
+        <x value="5137.8726" />
+        <y value="5598.702" />
+        <z value="104.76748" />
+      </Item>
+      <Item>
+        <x value="5165.0117" />
+        <y value="5615.104" />
+        <z value="107.110115" />
+      </Item>
+      <Item>
+        <x value="5210.5815" />
+        <y value="5613.7603" />
+        <z value="108.01377" />
+      </Item>
+      <Item>
+        <x value="5238.3735" />
+        <y value="5628.6987" />
+        <z value="108.567276" />
+      </Item>
+      <Item>
+        <x value="5269.5605" />
+        <y value="5624.791" />
+        <z value="109.44054" />
+      </Item>
+      <Item>
+        <x value="5384.2817" />
+        <y value="5624.834" />
+        <z value="115.055214" />
+      </Item>
+      <Item>
+        <x value="5354.463" />
+        <y value="5616.9175" />
+        <z value="114.497925" />
+      </Item>
+      <Item>
+        <x value="5475.267" />
+        <y value="5611.4453" />
+        <z value="109.11962" />
+      </Item>
+      <Item>
+        <x value="5445.691" />
+        <y value="5601.6997" />
+        <z value="112.08642" />
+      </Item>
+      <Item>
+        <x value="5771.5166" />
+        <y value="5994.4834" />
+        <z value="55.90114" />
+      </Item>
+      <Item>
+        <x value="5776.972" />
+        <y value="5963.593" />
+        <z value="55.39524" />
+      </Item>
+      <Item>
+        <x value="5789.735" />
+        <y value="6156.8804" />
+        <z value="78.47969" />
+      </Item>
+      <Item>
+        <x value="5719.6357" />
+        <y value="6105.566" />
+        <z value="70.43368" />
+      </Item>
+      <Item>
+        <x value="5654.724" />
+        <y value="6015.2017" />
+        <z value="70.2002" />
+      </Item>
+      <Item>
+        <x value="5638.1714" />
+        <y value="5989.166" />
+        <z value="70.36273" />
+      </Item>
+      <Item>
+        <x value="5616.46" />
+        <y value="5968.401" />
+        <z value="74.58151" />
+      </Item>
+      <Item>
+        <x value="6110.787" />
+        <y value="6229.726" />
+        <z value="30.631973" />
+      </Item>
+      <Item>
+        <x value="5143.3984" />
+        <y value="6449.1343" />
+        <z value="91.37047" />
+      </Item>
+      <Item>
+        <x value="5149.2715" />
+        <y value="6416.7056" />
+        <z value="92.02101" />
+      </Item>
+      <Item>
+        <x value="5163.9956" />
+        <y value="5528.977" />
+        <z value="103.99781" />
+      </Item>
+      <Item>
+        <x value="5272.9526" />
+        <y value="5532.8984" />
+        <z value="105.8473" />
+      </Item>
+      <Item>
+        <x value="5478.2686" />
+        <y value="5533.0747" />
+        <z value="108.48673" />
+      </Item>
+      <Item>
+        <x value="5448.3354" />
+        <y value="5530.972" />
+        <z value="111.52027" />
+      </Item>
+      <Item>
+        <x value="5418.3706" />
+        <y value="5529.518" />
+        <z value="113.324394" />
+      </Item>
+      <Item>
+        <x value="5388.406" />
+        <y value="5528.0645" />
+        <z value="114.08416" />
+      </Item>
+      <Item>
+        <x value="5328.476" />
+        <y value="5525.157" />
+        <z value="110.56866" />
+      </Item>
+      <Item>
+        <x value="5757.719" />
+        <y value="5634.1064" />
+        <z value="45.26583" />
+      </Item>
+      <Item>
+        <x value="5725.1265" />
+        <y value="5655.4297" />
+        <z value="51.18458" />
+      </Item>
+      <Item>
+        <x value="5707.363" />
+        <y value="5629.1313" />
+        <z value="55.43471" />
+      </Item>
+      <Item>
+        <x value="5696.7974" />
+        <y value="5998.045" />
+        <z value="63.007725" />
+      </Item>
+      <Item>
+        <x value="5693.2905" />
+        <y value="5968.2505" />
+        <z value="63.64219" />
+      </Item>
+      <Item>
+        <x value="5985.7964" />
+        <y value="6395.74" />
+        <z value="47.512085" />
+      </Item>
+      <Item>
+        <x value="5973.9644" />
+        <y value="6366.2812" />
+        <z value="48.42576" />
+      </Item>
+      <Item>
+        <x value="5946.5654" />
+        <y value="6350.343" />
+        <z value="49.280598" />
+      </Item>
+      <Item>
+        <x value="5934.62" />
+        <y value="6320.982" />
+        <z value="49.94257" />
+      </Item>
+      <Item>
+        <x value="5647.812" />
+        <y value="6476.2397" />
+        <z value="68.86317" />
+      </Item>
+      <Item>
+        <x value="5678.341" />
+        <y value="6464.7764" />
+        <z value="72.20686" />
+      </Item>
+      <Item>
+        <x value="5691.22" />
+        <y value="6434.8184" />
+        <z value="76.19548" />
+      </Item>
+      <Item>
+        <x value="5721.6455" />
+        <y value="6423.247" />
+        <z value="79.23307" />
+      </Item>
+      <Item>
+        <x value="5765.157" />
+        <y value="6381.934" />
+        <z value="75.341156" />
+      </Item>
+      <Item>
+        <x value="5785.848" />
+        <y value="6362.5356" />
+        <z value="71.578186" />
+      </Item>
+      <Item>
+        <x value="5867.376" />
+        <y value="6199.015" />
+        <z value="66.17668" />
+      </Item>
+      <Item>
+        <x value="5897.083" />
+        <y value="6187.494" />
+        <z value="62.24677" />
+      </Item>
+      <Item>
+        <x value="5823.521" />
+        <y value="6252.1743" />
+        <z value="69.52096" />
+      </Item>
+      <Item>
+        <x value="5845.852" />
+        <y value="6232.141" />
+        <z value="69.72852" />
+      </Item>
+      <Item>
+        <x value="5925.1484" />
+        <y value="6149.618" />
+        <z value="56.18929" />
+      </Item>
+      <Item>
+        <x value="5954.6157" />
+        <y value="6137.8066" />
+        <z value="51.564274" />
+      </Item>
+      <Item>
+        <x value="6062.579" />
+        <y value="5896.1753" />
+        <z value="16.922861" />
+      </Item>
+      <Item>
+        <x value="6118.158" />
+        <y value="5676.17" />
+        <z value="13.662455" />
+      </Item>
+      <Item>
+        <x value="6080.9805" />
+        <y value="5671.7095" />
+        <z value="13.884133" />
+      </Item>
+      <Item>
+        <x value="6056.8887" />
+        <y value="5651.62" />
+        <z value="14.00875" />
+      </Item>
+      <Item>
+        <x value="5961.36" />
+        <y value="5538.806" />
+        <z value="18.151989" />
+      </Item>
+      <Item>
+        <x value="5195.8364" />
+        <y value="5572.034" />
+        <z value="105.34669" />
+      </Item>
+      <Item>
+        <x value="5202.9272" />
+        <y value="5542.862" />
+        <z value="104.71456" />
+      </Item>
+      <Item>
+        <x value="5961.9907" />
+        <y value="5990.9883" />
+        <z value="36.30326" />
+      </Item>
+      <Item>
+        <x value="6002.3223" />
+        <y value="5833.843" />
+        <z value="16.749521" />
+      </Item>
+      <Item>
+        <x value="5972.5596" />
+        <y value="5837.608" />
+        <z value="18.183382" />
+      </Item>
+      <Item>
+        <x value="6021.672" />
+        <y value="6303.6772" />
+        <z value="42.39567" />
+      </Item>
+      <Item>
+        <x value="5993.777" />
+        <y value="6288.5215" />
+        <z value="45.46202" />
+      </Item>
+      <Item>
+        <x value="5981.7007" />
+        <y value="6258.9253" />
+        <z value="48.71395" />
+      </Item>
+      <Item>
+        <x value="5936.7153" />
+        <y value="6223.2207" />
+        <z value="54.54819" />
+      </Item>
+      <Item>
+        <x value="5924.6113" />
+        <y value="6194.146" />
+        <z value="58.23893" />
+      </Item>
+      <Item>
+        <x value="5890.939" />
+        <y value="6143.2236" />
+        <z value="61.73156" />
+      </Item>
+      <Item>
+        <x value="5863.944" />
+        <y value="6126.9575" />
+        <z value="63.392044" />
+      </Item>
+      <Item>
+        <x value="5840.98" />
+        <y value="6109.5723" />
+        <z value="64.534584" />
+      </Item>
+      <Item>
+        <x value="5814.732" />
+        <y value="6107.8496" />
+        <z value="66.90179" />
+      </Item>
+      <Item>
+        <x value="5866.205" />
+        <y value="6334.38" />
+        <z value="57.634705" />
+      </Item>
+      <Item>
+        <x value="5882.886" />
+        <y value="6307.5205" />
+        <z value="53.88963" />
+      </Item>
+      <Item>
+        <x value="5904.656" />
+        <y value="6288.7896" />
+        <z value="52.421116" />
+      </Item>
+      <Item>
+        <x value="5926.993" />
+        <y value="6268.7573" />
+        <z value="52.117508" />
+      </Item>
+      <Item>
+        <x value="5957.215" />
+        <y value="6257.817" />
+        <z value="50.925034" />
+      </Item>
+      <Item>
+        <x value="5292.486" />
+        <y value="5796.2065" />
+        <z value="104.14671" />
+      </Item>
+      <Item>
+        <x value="5259.3613" />
+        <y value="5746.179" />
+        <z value="107.68767" />
+      </Item>
+      <Item>
+        <x value="5242.7993" />
+        <y value="5721.165" />
+        <z value="108.76966" />
+      </Item>
+      <Item>
+        <x value="5209.675" />
+        <y value="5671.137" />
+        <z value="110.057205" />
+      </Item>
+      <Item>
+        <x value="5193.113" />
+        <y value="5646.1235" />
+        <z value="109.275734" />
+      </Item>
+      <Item>
+        <x value="5736.429" />
+        <y value="6516.904" />
+        <z value="77.518394" />
+      </Item>
+      <Item>
+        <x value="6112.7344" />
+        <y value="5929.7354" />
+        <z value="26.22256" />
+      </Item>
+      <Item>
+        <x value="5122.399" />
+        <y value="6378.3823" />
+        <z value="91.843475" />
+      </Item>
+      <Item>
+        <x value="5114.113" />
+        <y value="6481.676" />
+        <z value="90.48337" />
+      </Item>
+      <Item>
+        <x value="5130.706" />
+        <y value="5530.4717" />
+        <z value="104.14148" />
+      </Item>
+      <Item>
+        <x value="5162.5083" />
+        <y value="6522.9043" />
+        <z value="89.62436" />
+      </Item>
+      <Item>
+        <x value="5359.68" />
+        <y value="5530.5923" />
+        <z value="113.215744" />
+      </Item>
+      <Item>
+        <x value="5522.5913" />
+        <y value="5523.662" />
+        <z value="105.28175" />
+      </Item>
+      <Item>
+        <x value="5921.3623" />
+        <y value="5530.322" />
+        <z value="21.27809" />
+      </Item>
+      <Item>
+        <x value="6002.55" />
+        <y value="5523.1885" />
+        <z value="16.598747" />
+      </Item>
+      <Item>
+        <x value="6148.421" />
+        <y value="5996.3403" />
+        <z value="32.328007" />
+      </Item>
+      <Item>
+        <x value="6128.227" />
+        <y value="6019.906" />
+        <z value="35.45704" />
+      </Item>
+      <Item>
+        <x value="6122.3457" />
+        <y value="6050.378" />
+        <z value="37.25663" />
+      </Item>
+      <Item>
+        <x value="6511.4663" />
+        <y value="6011.8823" />
+        <z value="9.539856" />
+      </Item>
+      <Item>
+        <x value="6481.4683" />
+        <y value="6011.476" />
+        <z value="10.071539" />
+      </Item>
+      <Item>
+        <x value="6138.3384" />
+        <y value="5839.279" />
+        <z value="17.05061" />
+      </Item>
+      <Item>
+        <x value="6599.2896" />
+        <y value="5811.417" />
+        <z value="10.836076" />
+      </Item>
+      <Item>
+        <x value="6570.542" />
+        <y value="5799.1523" />
+        <z value="11.911264" />
+      </Item>
+      <Item>
+        <x value="6539.684" />
+        <y value="5804.5425" />
+        <z value="12.531911" />
+      </Item>
+      <Item>
+        <x value="6509.896" />
+        <y value="5800.981" />
+        <z value="13.11099" />
+      </Item>
+      <Item>
+        <x value="6451.438" />
+        <y value="5784.51" />
+        <z value="14.719534" />
+      </Item>
+      <Item>
+        <x value="6671.1387" />
+        <y value="5808.8833" />
+        <z value="9.572949" />
+      </Item>
+      <Item>
+        <x value="6706.5386" />
+        <y value="5824.403" />
+        <z value="9.258221" />
+      </Item>
+      <Item>
+        <x value="6220.4893" />
+        <y value="5926.067" />
+        <z value="26.96976" />
+      </Item>
+      <Item>
+        <x value="6194.4966" />
+        <y value="5911.0854" />
+        <z value="28.20993" />
+      </Item>
+      <Item>
+        <x value="6245.4644" />
+        <y value="5849.5923" />
+        <z value="25.095852" />
+      </Item>
+      <Item>
+        <x value="6193.143" />
+        <y value="5737.3745" />
+        <z value="14.748622" />
+      </Item>
+      <Item>
+        <x value="6213.636" />
+        <y value="5750.3613" />
+        <z value="16.387098" />
+      </Item>
+      <Item>
+        <x value="6182.5273" />
+        <y value="5768.358" />
+        <z value="15.929799" />
+      </Item>
+      <Item>
+        <x value="6208.666" />
+        <y value="5783.0815" />
+        <z value="19.387857" />
+      </Item>
+      <Item>
+        <x value="6234.8047" />
+        <y value="5797.8047" />
+        <z value="21.378136" />
+      </Item>
+      <Item>
+        <x value="6257.599" />
+        <y value="5824.0312" />
+        <z value="22.01979" />
+      </Item>
+      <Item>
+        <x value="6289.6772" />
+        <y value="5828.329" />
+        <z value="19.836658" />
+      </Item>
+      <Item>
+        <x value="6212.788" />
+        <y value="6340.4185" />
+        <z value="23.37431" />
+      </Item>
+      <Item>
+        <x value="6201.5977" />
+        <y value="6311.6675" />
+        <z value="23.782446" />
+      </Item>
+      <Item>
+        <x value="6175.8545" />
+        <y value="5607.806" />
+        <z value="13.228603" />
+      </Item>
+      <Item>
+        <x value="6148.165" />
+        <y value="5596.2607" />
+        <z value="13.582337" />
+      </Item>
+      <Item>
+        <x value="6140.4775" />
+        <y value="6438.4473" />
+        <z value="55.662952" />
+      </Item>
+      <Item>
+        <x value="6721.4077" />
+        <y value="6521.6274" />
+        <z value="9.536993" />
+      </Item>
+      <Item>
+        <x value="6789.2227" />
+        <y value="6485.9556" />
+        <z value="8.9627285" />
+      </Item>
+      <Item>
+        <x value="6793.237" />
+        <y value="6464.217" />
+        <z value="8.990018" />
+      </Item>
+      <Item>
+        <x value="6797.875" />
+        <y value="6434.5776" />
+        <z value="9.077427" />
+      </Item>
+      <Item>
+        <x value="6802.5137" />
+        <y value="6404.9385" />
+        <z value="8.910459" />
+      </Item>
+      <Item>
+        <x value="6807.1523" />
+        <y value="6375.2993" />
+        <z value="9.022374" />
+      </Item>
+      <Item>
+        <x value="6811.7905" />
+        <y value="6345.66" />
+        <z value="9.026543" />
+      </Item>
+      <Item>
+        <x value="6729.445" />
+        <y value="6139.6636" />
+        <z value="10.276875" />
+      </Item>
+      <Item>
+        <x value="6819.1406" />
+        <y value="6296.122" />
+        <z value="8.870882" />
+      </Item>
+      <Item>
+        <x value="6737.463" />
+        <y value="6463.7363" />
+        <z value="9.514557" />
+      </Item>
+      <Item>
+        <x value="6767.151" />
+        <y value="6468.0493" />
+        <z value="9.260818" />
+      </Item>
+      <Item>
+        <x value="6707.277" />
+        <y value="6481.683" />
+        <z value="9.275213" />
+      </Item>
+      <Item>
+        <x value="6709.5674" />
+        <y value="6449.1426" />
+        <z value="9.109893" />
+      </Item>
+      <Item>
+        <x value="6687.2646" />
+        <y value="6425.0356" />
+        <z value="9.259741" />
+      </Item>
+      <Item>
+        <x value="6689.794" />
+        <y value="6392.492" />
+        <z value="9.28161" />
+      </Item>
+      <Item>
+        <x value="6696.366" />
+        <y value="6335.957" />
+        <z value="9.343444" />
+      </Item>
+      <Item>
+        <x value="6733.0103" />
+        <y value="6113.792" />
+        <z value="10.292681" />
+      </Item>
+      <Item>
+        <x value="6753.85" />
+        <y value="5840.7036" />
+        <z value="9.169332" />
+      </Item>
+      <Item>
+        <x value="6758.171" />
+        <y value="5811.015" />
+        <z value="9.444233" />
+      </Item>
+      <Item>
+        <x value="6761.8496" />
+        <y value="5781.228" />
+        <z value="9.524838" />
+      </Item>
+      <Item>
+        <x value="6780.119" />
+        <y value="5753.6885" />
+        <z value="9.634375" />
+      </Item>
+      <Item>
+        <x value="6771.925" />
+        <y value="5721.7856" />
+        <z value="9.29771" />
+      </Item>
+      <Item>
+        <x value="6794.736" />
+        <y value="5697.424" />
+        <z value="9.284985" />
+      </Item>
+      <Item>
+        <x value="6797.3135" />
+        <y value="5665.1797" />
+        <z value="9.115542" />
+      </Item>
+      <Item>
+        <x value="6823.553" />
+        <y value="5646.6" />
+        <z value="9.14313" />
+      </Item>
+      <Item>
+        <x value="6392.9546" />
+        <y value="6046.577" />
+        <z value="15.088941" />
+      </Item>
+      <Item>
+        <x value="6368.602" />
+        <y value="6064.097" />
+        <z value="16.292395" />
+      </Item>
+      <Item>
+        <x value="6336.9946" />
+        <y value="6071.5327" />
+        <z value="17.689058" />
+      </Item>
+      <Item>
+        <x value="6319.897" />
+        <y value="6099.137" />
+        <z value="18.978706" />
+      </Item>
+      <Item>
+        <x value="6288.2896" />
+        <y value="6106.5728" />
+        <z value="20.436007" />
+      </Item>
+      <Item>
+        <x value="6271.104" />
+        <y value="6134.055" />
+        <z value="21.305162" />
+      </Item>
+      <Item>
+        <x value="6309.866" />
+        <y value="5726.756" />
+        <z value="12.630053" />
+      </Item>
+      <Item>
+        <x value="6292.352" />
+        <y value="5702.3955" />
+        <z value="12.869408" />
+      </Item>
+      <Item>
+        <x value="6269.011" />
+        <y value="5687.9287" />
+        <z value="13.085192" />
+      </Item>
+      <Item>
+        <x value="6318.54" />
+        <y value="5935.1147" />
+        <z value="19.3328" />
+      </Item>
+      <Item>
+        <x value="6309.761" />
+        <y value="5904.8433" />
+        <z value="21.265478" />
+      </Item>
+      <Item>
+        <x value="6284.746" />
+        <y value="5888.4336" />
+        <z value="23.197062" />
+      </Item>
+      <Item>
+        <x value="6263.5815" />
+        <y value="5865.0786" />
+        <z value="24.472618" />
+      </Item>
+      <Item>
+        <x value="6728.044" />
+        <y value="6312.039" />
+        <z value="9.377283" />
+      </Item>
+      <Item>
+        <x value="6756.3145" />
+        <y value="6326.8457" />
+        <z value="9.196417" />
+      </Item>
+      <Item>
+        <x value="6787.5024" />
+        <y value="6320.08" />
+        <z value="9.12558" />
+      </Item>
+      <Item>
+        <x value="6745.8887" />
+        <y value="6273.5195" />
+        <z value="9.557434" />
+      </Item>
+      <Item>
+        <x value="6717.589" />
+        <y value="6258.981" />
+        <z value="9.659754" />
+      </Item>
+      <Item>
+        <x value="6686.435" />
+        <y value="6265.4375" />
+        <z value="9.417614" />
+      </Item>
+      <Item>
+        <x value="6832.122" />
+        <y value="6013.4116" />
+        <z value="9.421306" />
+      </Item>
+      <Item>
+        <x value="6827.8286" />
+        <y value="6043.103" />
+        <z value="9.3925085" />
+      </Item>
+      <Item>
+        <x value="6823.5347" />
+        <y value="6072.794" />
+        <z value="9.412161" />
+      </Item>
+      <Item>
+        <x value="6819.241" />
+        <y value="6102.4854" />
+        <z value="9.671571" />
+      </Item>
+      <Item>
+        <x value="6810.902" />
+        <y value="6161.9033" />
+        <z value="9.656639" />
+      </Item>
+      <Item>
+        <x value="6806.361" />
+        <y value="6191.5586" />
+        <z value="9.432405" />
+      </Item>
+      <Item>
+        <x value="6802.0674" />
+        <y value="6221.25" />
+        <z value="9.440708" />
+      </Item>
+      <Item>
+        <x value="6384.8306" />
+        <y value="5939.1045" />
+        <z value="12.417676" />
+      </Item>
+      <Item>
+        <x value="6359.413" />
+        <y value="5955.0938" />
+        <z value="14.574589" />
+      </Item>
+      <Item>
+        <x value="6668.2373" />
+        <y value="5523.2505" />
+        <z value="20.586004" />
+      </Item>
+      <Item>
+        <x value="6697.8237" />
+        <y value="5522.1436" />
+        <z value="18.673506" />
+      </Item>
+      <Item>
+        <x value="6655.0957" />
+        <y value="5556.725" />
+        <z value="20.275816" />
+      </Item>
+      <Item>
+        <x value="6646.939" />
+        <y value="5578.7227" />
+        <z value="20.004383" />
+      </Item>
+      <Item>
+        <x value="6158.0635" />
+        <y value="5957.1484" />
+        <z value="29.440384" />
+      </Item>
+      <Item>
+        <x value="6178.5225" />
+        <y value="6033.5767" />
+        <z value="26.150648" />
+      </Item>
+      <Item>
+        <x value="6183.8115" />
+        <y value="6002.1943" />
+        <z value="27.133728" />
+      </Item>
+      <Item>
+        <x value="6239.2207" />
+        <y value="6107.767" />
+        <z value="22.57822" />
+      </Item>
+      <Item>
+        <x value="6221.5977" />
+        <y value="6083.489" />
+        <z value="23.245134" />
+      </Item>
+      <Item>
+        <x value="6331.8154" />
+        <y value="6235.7383" />
+        <z value="19.661953" />
+      </Item>
+      <Item>
+        <x value="6314.598" />
+        <y value="6211.171" />
+        <z value="19.882948" />
+      </Item>
+      <Item>
+        <x value="6389.8403" />
+        <y value="6338.683" />
+        <z value="16.810371" />
+      </Item>
+      <Item>
+        <x value="6381.5635" />
+        <y value="6307.9487" />
+        <z value="17.422485" />
+      </Item>
+      <Item>
+        <x value="6356.0522" />
+        <y value="6289.129" />
+        <z value="18.236435" />
+      </Item>
+      <Item>
+        <x value="6425.1123" />
+        <y value="6400.535" />
+        <z value="17.110008" />
+      </Item>
+      <Item>
+        <x value="6412.4453" />
+        <y value="6373.3403" />
+        <z value="16.667679" />
+      </Item>
+      <Item>
+        <x value="6458.6196" />
+        <y value="6480.73" />
+        <z value="14.942856" />
+      </Item>
+      <Item>
+        <x value="6457.3955" />
+        <y value="6449.0557" />
+        <z value="15.061424" />
+      </Item>
+      <Item>
+        <x value="6485.3228" />
+        <y value="6521.5664" />
+        <z value="14.607542" />
+      </Item>
+      <Item>
+        <x value="6142.0234" />
+        <y value="5764.0474" />
+        <z value="13.92787" />
+      </Item>
+      <Item>
+        <x value="6167.6406" />
+        <y value="5727.295" />
+        <z value="13.657701" />
+      </Item>
+      <Item>
+        <x value="6177.904" />
+        <y value="5702.785" />
+        <z value="13.468607" />
+      </Item>
+      <Item>
+        <x value="6201.079" />
+        <y value="5647.4414" />
+        <z value="13.137052" />
+      </Item>
+      <Item>
+        <x value="6150.2915" />
+        <y value="5801.3135" />
+        <z value="16.244669" />
+      </Item>
+      <Item>
+        <x value="6181.7456" />
+        <y value="5829.529" />
+        <z value="22.111338" />
+      </Item>
+      <Item>
+        <x value="6217.8984" />
+        <y value="5838.7847" />
+        <z value="25.622179" />
+      </Item>
+      <Item>
+        <x value="6175.252" />
+        <y value="6367.5522" />
+        <z value="30.109062" />
+      </Item>
+      <Item>
+        <x value="6164.048" />
+        <y value="6337.443" />
+        <z value="29.88213" />
+      </Item>
+      <Item>
+        <x value="6135.5933" />
+        <y value="6322.528" />
+        <z value="31.325953" />
+      </Item>
+      <Item>
+        <x value="6283.985" />
+        <y value="6516.252" />
+        <z value="32.44903" />
+      </Item>
+      <Item>
+        <x value="6270.7266" />
+        <y value="6491.9375" />
+        <z value="32.486435" />
+      </Item>
+      <Item>
+        <x value="6252.784" />
+        <y value="6467.8945" />
+        <z value="32.334114" />
+      </Item>
+      <Item>
+        <x value="6216.9" />
+        <y value="6419.808" />
+        <z value="30.407442" />
+      </Item>
+      <Item>
+        <x value="6198.9575" />
+        <y value="6395.7646" />
+        <z value="28.910765" />
+      </Item>
+      <Item>
+        <x value="6303.064" />
+        <y value="5540.162" />
+        <z value="15.981879" />
+      </Item>
+      <Item>
+        <x value="6271.072" />
+        <y value="5621.357" />
+        <z value="13.940027" />
+      </Item>
+      <Item>
+        <x value="6294.769" />
+        <y value="5598.4536" />
+        <z value="14.633909" />
+      </Item>
+      <Item>
+        <x value="6674.875" />
+        <y value="5723.336" />
+        <z value="11.279622" />
+      </Item>
+      <Item>
+        <x value="6674.7295" />
+        <y value="5690.511" />
+        <z value="12.397806" />
+      </Item>
+      <Item>
+        <x value="6698.984" />
+        <y value="5668.393" />
+        <z value="13.15657" />
+      </Item>
+      <Item>
+        <x value="6699.9365" />
+        <y value="5635.5894" />
+        <z value="14.4898205" />
+      </Item>
+      <Item>
+        <x value="6724.2827" />
+        <y value="5615.973" />
+        <z value="14.48499" />
+      </Item>
+      <Item>
+        <x value="6763.6885" />
+        <y value="5570.5024" />
+        <z value="14.0040455" />
+      </Item>
+      <Item>
+        <x value="6771.578" />
+        <y value="5538.1074" />
+        <z value="13.512896" />
+      </Item>
+      <Item>
+        <x value="6801.1914" />
+        <y value="5523.512" />
+        <z value="12.372939" />
+      </Item>
+      <Item>
+        <x value="6639.997" />
+        <y value="5777.1685" />
+        <z value="10.661081" />
+      </Item>
+      <Item>
+        <x value="6632.0996" />
+        <y value="5828.7896" />
+        <z value="9.900309" />
+      </Item>
+      <Item>
+        <x value="6582.052" />
+        <y value="5906.129" />
+        <z value="8.76392" />
+      </Item>
+      <Item>
+        <x value="6546.2417" />
+        <y value="5989.099" />
+        <z value="9.043728" />
+      </Item>
+      <Item>
+        <x value="6558.271" />
+        <y value="5961.615" />
+        <z value="8.678637" />
+      </Item>
+      <Item>
+        <x value="6579.0024" />
+        <y value="5944.216" />
+        <z value="8.665724" />
+      </Item>
+      <Item>
+        <x value="6520.917" />
+        <y value="6116.9683" />
+        <z value="9.702492" />
+      </Item>
+      <Item>
+        <x value="6516.0376" />
+        <y value="6152.627" />
+        <z value="9.8529415" />
+      </Item>
+      <Item>
+        <x value="6524.7856" />
+        <y value="6180.0776" />
+        <z value="9.67951" />
+      </Item>
+      <Item>
+        <x value="6513.2393" />
+        <y value="6265.9" />
+        <z value="9.455012" />
+      </Item>
+      <Item>
+        <x value="6504.326" />
+        <y value="6234.5156" />
+        <z value="9.576834" />
+      </Item>
+      <Item>
+        <x value="6511.6045" />
+        <y value="6328.3013" />
+        <z value="9.1266365" />
+      </Item>
+      <Item>
+        <x value="6518.327" />
+        <y value="6296.376" />
+        <z value="9.403446" />
+      </Item>
+      <Item>
+        <x value="6531.997" />
+        <y value="6361.972" />
+        <z value="8.907345" />
+      </Item>
+      <Item>
+        <x value="6581.6694" />
+        <y value="6518.733" />
+        <z value="9.248624" />
+      </Item>
+      <Item>
+        <x value="6588.623" />
+        <y value="6483.6187" />
+        <z value="9.135408" />
+      </Item>
+      <Item>
+        <x value="6432.743" />
+        <y value="5821.4106" />
+        <z value="12.204591" />
+      </Item>
+      <Item>
+        <x value="6428.9434" />
+        <y value="5851.169" />
+        <z value="10.602261" />
+      </Item>
+      <Item>
+        <x value="6481.213" />
+        <y value="6223.382" />
+        <z value="10.639383" />
+      </Item>
+      <Item>
+        <x value="6449.977" />
+        <y value="6219.076" />
+        <z value="12.264538" />
+      </Item>
+      <Item>
+        <x value="6422.025" />
+        <y value="6233.2427" />
+        <z value="13.987753" />
+      </Item>
+      <Item>
+        <x value="6392.6895" />
+        <y value="6239.6255" />
+        <z value="16.249353" />
+      </Item>
+      <Item>
+        <x value="6591.767" />
+        <y value="6226.482" />
+        <z value="9.39061" />
+      </Item>
+      <Item>
+        <x value="6561.9395" />
+        <y value="6223.2725" />
+        <z value="9.398912" />
+      </Item>
+      <Item>
+        <x value="6648.068" />
+        <y value="6233.52" />
+        <z value="8.963636" />
+      </Item>
+      <Item>
+        <x value="6618.7217" />
+        <y value="6158.4883" />
+        <z value="9.281342" />
+      </Item>
+      <Item>
+        <x value="6587.598" />
+        <y value="6165.153" />
+        <z value="9.292314" />
+      </Item>
+      <Item>
+        <x value="6559.2905" />
+        <y value="6150.2314" />
+        <z value="9.587982" />
+      </Item>
+      <Item>
+        <x value="6562.2656" />
+        <y value="5684.5405" />
+        <z value="17.59156" />
+      </Item>
+      <Item>
+        <x value="6539.0674" />
+        <y value="5661.2305" />
+        <z value="18.12994" />
+      </Item>
+      <Item>
+        <x value="6506.3765" />
+        <y value="5662.711" />
+        <z value="18.32673" />
+      </Item>
+      <Item>
+        <x value="6483.214" />
+        <y value="5639.307" />
+        <z value="18.761124" />
+      </Item>
+      <Item>
+        <x value="6450.201" />
+        <y value="5641.628" />
+        <z value="18.859661" />
+      </Item>
+      <Item>
+        <x value="6427.1816" />
+        <y value="5617.851" />
+        <z value="19.275675" />
+      </Item>
+      <Item>
+        <x value="6394.4014" />
+        <y value="5619.5645" />
+        <z value="19.252537" />
+      </Item>
+      <Item>
+        <x value="6353.5767" />
+        <y value="5602.448" />
+        <z value="17.337612" />
+      </Item>
+      <Item>
+        <x value="6329.785" />
+        <y value="5581.122" />
+        <z value="16.061895" />
+      </Item>
+      <Item>
+        <x value="6345.3438" />
+        <y value="5776.321" />
+        <z value="11.88493" />
+      </Item>
+      <Item>
+        <x value="6330.8853" />
+        <y value="5755.9336" />
+        <z value="12.200568" />
+      </Item>
+      <Item>
+        <x value="6398.0728" />
+        <y value="5882.206" />
+        <z value="10.561959" />
+      </Item>
+      <Item>
+        <x value="6250.297" />
+        <y value="5673.965" />
+        <z value="13.266479" />
+      </Item>
+      <Item>
+        <x value="6535.349" />
+        <y value="5883.309" />
+        <z value="9.366378" />
+      </Item>
+      <Item>
+        <x value="6505.5103" />
+        <y value="5880.202" />
+        <z value="9.5703745" />
+      </Item>
+      <Item>
+        <x value="6445.9263" />
+        <y value="5873.0923" />
+        <z value="10.058797" />
+      </Item>
+      <Item>
+        <x value="6620.047" />
+        <y value="5893.7944" />
+        <z value="9.196509" />
+      </Item>
+      <Item>
+        <x value="6693.5273" />
+        <y value="5903.0117" />
+        <z value="8.836677" />
+      </Item>
+      <Item>
+        <x value="6665.578" />
+        <y value="5886.1504" />
+        <z value="9.123054" />
+      </Item>
+      <Item>
+        <x value="6739.431" />
+        <y value="5534.268" />
+        <z value="16.129307" />
+      </Item>
+      <Item>
+        <x value="6341.109" />
+        <y value="5967.817" />
+        <z value="16.1088" />
+      </Item>
+      <Item>
+        <x value="6309.39" />
+        <y value="5975.0093" />
+        <z value="17.830702" />
+      </Item>
+      <Item>
+        <x value="6284.9663" />
+        <y value="5992.43" />
+        <z value="19.355194" />
+      </Item>
+      <Item>
+        <x value="6260.5425" />
+        <y value="6009.8506" />
+        <z value="20.20396" />
+      </Item>
+      <Item>
+        <x value="6181.8735" />
+        <y value="6091.5347" />
+        <z value="26.028137" />
+      </Item>
+      <Item>
+        <x value="6158.0127" />
+        <y value="6111.186" />
+        <z value="27.792923" />
+      </Item>
+      <Item>
+        <x value="6140.335" />
+        <y value="6135.426" />
+        <z value="28.854359" />
+      </Item>
+      <Item>
+        <x value="6123.5225" />
+        <y value="6158.081" />
+        <z value="30.966787" />
+      </Item>
+      <Item>
+        <x value="6543.2827" />
+        <y value="6489.2017" />
+        <z value="10.313634" />
+      </Item>
+      <Item>
+        <x value="6512.0205" />
+        <y value="6491.3667" />
+        <z value="12.464973" />
+      </Item>
+      <Item>
+        <x value="6389.4287" />
+        <y value="6507.7695" />
+        <z value="19.325987" />
+      </Item>
+      <Item>
+        <x value="6386.443" />
+        <y value="6476.717" />
+        <z value="20.53908" />
+      </Item>
+      <Item>
+        <x value="6367.5264" />
+        <y value="6451.91" />
+        <z value="21.467024" />
+      </Item>
+      <Item>
+        <x value="6364.54" />
+        <y value="6420.8574" />
+        <z value="20.889137" />
+      </Item>
+      <Item>
+        <x value="6222.648" />
+        <y value="6151.91" />
+        <z value="23.191515" />
+      </Item>
+      <Item>
+        <x value="6197.973" />
+        <y value="6168.9736" />
+        <z value="24.183056" />
+      </Item>
+      <Item>
+        <x value="6180.791" />
+        <y value="6196.8716" />
+        <z value="24.84428" />
+      </Item>
+      <Item>
+        <x value="6505.796" />
+        <y value="5950.937" />
+        <z value="9.426701" />
+      </Item>
+      <Item>
+        <x value="6481.2173" />
+        <y value="5968.1387" />
+        <z value="10.057271" />
+      </Item>
+      <Item>
+        <x value="6457.011" />
+        <y value="5985.8726" />
+        <z value="10.891207" />
+      </Item>
+      <Item>
+        <x value="6143.6626" />
+        <y value="6224.372" />
+        <z value="27.10995" />
+      </Item>
+      <Item>
+        <x value="6244.7847" />
+        <y value="6318.1494" />
+        <z value="21.422056" />
+      </Item>
+      <Item>
+        <x value="6236.945" />
+        <y value="6286.994" />
+        <z value="21.838324" />
+      </Item>
+      <Item>
+        <x value="6209.7627" />
+        <y value="6269.427" />
+        <z value="22.92283" />
+      </Item>
+      <Item>
+        <x value="6202.0454" />
+        <y value="6238.1855" />
+        <z value="23.584188" />
+      </Item>
+      <Item>
+        <x value="6174.8633" />
+        <y value="6220.618" />
+        <z value="24.786663" />
+      </Item>
+      <Item>
+        <x value="6317.727" />
+        <y value="6395.966" />
+        <z value="21.676104" />
+      </Item>
+      <Item>
+        <x value="6290.2334" />
+        <y value="6379.5186" />
+        <z value="21.276712" />
+      </Item>
+      <Item>
+        <x value="6280.1274" />
+        <y value="6349.2075" />
+        <z value="20.573675" />
+      </Item>
+      <Item>
+        <x value="6243.4707" />
+        <y value="6366.461" />
+        <z value="23.62819" />
+      </Item>
+      <Item>
+        <x value="6212.959" />
+        <y value="6375.147" />
+        <z value="26.819542" />
+      </Item>
+      <Item>
+        <x value="6664.2627" />
+        <y value="6115.0615" />
+        <z value="9.426759" />
+      </Item>
+      <Item>
+        <x value="6635.823" />
+        <y value="6100.6123" />
+        <z value="9.171058" />
+      </Item>
+      <Item>
+        <x value="6598.68" />
+        <y value="6106.9985" />
+        <z value="9.3487015" />
+      </Item>
+      <Item>
+        <x value="6570.361" />
+        <y value="6091.8286" />
+        <z value="9.455807" />
+      </Item>
+      <Item>
+        <x value="6496.398" />
+        <y value="6099.3955" />
+        <z value="10.794799" />
+      </Item>
+      <Item>
+        <x value="6466.2427" />
+        <y value="6087.641" />
+        <z value="12.130729" />
+      </Item>
+      <Item>
+        <x value="6444.61" />
+        <y value="6114.84" />
+        <z value="13.737081" />
+      </Item>
+      <Item>
+        <x value="6413.4844" />
+        <y value="6122.7983" />
+        <z value="15.181266" />
+      </Item>
+      <Item>
+        <x value="6364.52" />
+        <y value="6157.475" />
+        <z value="17.677483" />
+      </Item>
+      <Item>
+        <x value="6347.0566" />
+        <y value="6184.7236" />
+        <z value="18.735228" />
+      </Item>
+      <Item>
+        <x value="6731.736" />
+        <y value="5922.328" />
+        <z value="8.661394" />
+      </Item>
+      <Item>
+        <x value="6695.9756" />
+        <y value="6079.5737" />
+        <z value="9.302197" />
+      </Item>
+      <Item>
+        <x value="6700.0615" />
+        <y value="6049.853" />
+        <z value="9.115468" />
+      </Item>
+      <Item>
+        <x value="6704.792" />
+        <y value="6020.221" />
+        <z value="8.813424" />
+      </Item>
+      <Item>
+        <x value="6708.878" />
+        <y value="5990.501" />
+        <z value="8.616268" />
+      </Item>
+      <Item>
+        <x value="6679.341" />
+        <y value="6198.7266" />
+        <z value="8.957678" />
+      </Item>
+      <Item>
+        <x value="6698.981" />
+        <y value="6171.112" />
+        <z value="9.138929" />
+      </Item>
+      <Item>
+        <x value="6701.6353" />
+        <y value="6141.201" />
+        <z value="9.252752" />
+      </Item>
+      <Item>
+        <x value="6735.3433" />
+        <y value="5898.445" />
+        <z value="8.76293" />
+      </Item>
+      <Item>
+        <x value="6741.326" />
+        <y value="5869.0254" />
+        <z value="8.7853985" />
+      </Item>
+      <Item>
+        <x value="6751.543" />
+        <y value="5759.8047" />
+        <z value="8.921428" />
+      </Item>
+      <Item>
+        <x value="6772.179" />
+        <y value="5671.0757" />
+        <z value="9.755742" />
+      </Item>
+      <Item>
+        <x value="6800.237" />
+        <y value="5617.507" />
+        <z value="9.529975" />
+      </Item>
+      <Item>
+        <x value="6824.2646" />
+        <y value="5597.202" />
+        <z value="9.065953" />
+      </Item>
+      <Item>
+        <x value="6833.4707" />
+        <y value="5566.9907" />
+        <z value="9.251992" />
+      </Item>
+      <Item>
+        <x value="6174.6973" />
+        <y value="5899.4146" />
+        <z value="28.051304" />
+      </Item>
+      <Item>
+        <x value="6168.938" />
+        <y value="5930.6343" />
+        <z value="28.83886" />
+      </Item>
+      <Item>
+        <x value="6200.8706" />
+        <y value="5874.4297" />
+        <z value="27.130104" />
+      </Item>
+      <Item>
+        <x value="6393.675" />
+        <y value="5576.2915" />
+        <z value="22.014013" />
+      </Item>
+      <Item>
+        <x value="6416.113" />
+        <y value="5552.901" />
+        <z value="24.042591" />
+      </Item>
+      <Item>
+        <x value="6372.912" />
+        <y value="5663.474" />
+        <z value="16.441282" />
+      </Item>
+      <Item>
+        <x value="6125.927" />
+        <y value="5927.679" />
+        <z value="25.014214" />
+      </Item>
+      <Item>
+        <x value="6138.709" />
+        <y value="5696.5317" />
+        <z value="13.562457" />
+      </Item>
+      <Item>
+        <x value="6230.01" />
+        <y value="5651.1406" />
+        <z value="13.3114195" />
+      </Item>
+      <Item>
+        <x value="6449.8047" />
+        <y value="5721.4565" />
+        <z value="16.588472" />
+      </Item>
+      <Item>
+        <x value="6415.387" />
+        <y value="5726.441" />
+        <z value="16.172733" />
+      </Item>
+      <Item>
+        <x value="6359.869" />
+        <y value="5703.6855" />
+        <z value="15.20104" />
+      </Item>
+      <Item>
+        <x value="6539.1304" />
+        <y value="5742.215" />
+        <z value="15.017905" />
+      </Item>
+      <Item>
+        <x value="6480.3203" />
+        <y value="5730.3247" />
+        <z value="16.315157" />
+      </Item>
+      <Item>
+        <x value="6616.904" />
+        <y value="5769.595" />
+        <z value="12.072022" />
+      </Item>
+      <Item>
+        <x value="6587.1777" />
+        <y value="5765.5444" />
+        <z value="13.737778" />
+      </Item>
+      <Item>
+        <x value="6607.436" />
+        <y value="6007.5537" />
+        <z value="9.177391" />
+      </Item>
+      <Item>
+        <x value="6579.0713" />
+        <y value="5992.7407" />
+        <z value="9.150685" />
+      </Item>
+      <Item>
+        <x value="6490.695" />
+        <y value="6364.707" />
+        <z value="10.538981" />
+      </Item>
+      <Item>
+        <x value="6461.0703" />
+        <y value="6352.0464" />
+        <z value="12.818029" />
+      </Item>
+      <Item>
+        <x value="6383.4683" />
+        <y value="6380.452" />
+        <z value="18.23779" />
+      </Item>
+      <Item>
+        <x value="6352.4805" />
+        <y value="6384.051" />
+        <z value="19.754854" />
+      </Item>
+      <Item>
+        <x value="6507.962" />
+        <y value="6411.459" />
+        <z value="9.447397" />
+      </Item>
+      <Item>
+        <x value="6476.5386" />
+        <y value="6412.5674" />
+        <z value="11.407754" />
+      </Item>
+      <Item>
+        <x value="6474.6025" />
+        <y value="6281.351" />
+        <z value="10.414191" />
+      </Item>
+      <Item>
+        <x value="6443.267" />
+        <y value="6278.755" />
+        <z value="11.981551" />
+      </Item>
+      <Item>
+        <x value="6415.925" />
+        <y value="6293.895" />
+        <z value="14.697608" />
+      </Item>
+      <Item>
+        <x value="6592.012" />
+        <y value="5609.4844" />
+        <z value="21.487581" />
+      </Item>
+      <Item>
+        <x value="6568.457" />
+        <y value="5586.91" />
+        <z value="23.429256" />
+      </Item>
+      <Item>
+        <x value="6535.634" />
+        <y value="5588.9443" />
+        <z value="24.712172" />
+      </Item>
+      <Item>
+        <x value="6512.484" />
+        <y value="5565.2944" />
+        <z value="24.874866" />
+      </Item>
+      <Item>
+        <x value="6451.6387" />
+        <y value="5556.6143" />
+        <z value="25.201403" />
+      </Item>
+      <Item>
+        <x value="6484.4834" />
+        <y value="6177.4487" />
+        <z value="10.908283" />
+      </Item>
+      <Item>
+        <x value="6364.746" />
+        <y value="6259.3726" />
+        <z value="18.29619" />
+      </Item>
+      <Item>
+        <x value="6577.65" />
+        <y value="5722.227" />
+        <z value="15.442383" />
+      </Item>
+      <Item>
+        <x value="6599.4917" />
+        <y value="5698.51" />
+        <z value="16.503363" />
+      </Item>
+      <Item>
+        <x value="6603.334" />
+        <y value="5656.575" />
+        <z value="18.08207" />
+      </Item>
+      <Item>
+        <x value="6625.2217" />
+        <y value="5632.975" />
+        <z value="18.722702" />
+      </Item>
+      <Item>
+        <x value="6694.8975" />
+        <y value="5734.947" />
+        <z value="9.7471075" />
+      </Item>
+      <Item>
+        <x value="6474.9824" />
+        <y value="5922.1846" />
+        <z value="9.557349" />
+      </Item>
+      <Item>
+        <x value="6445.2886" />
+        <y value="5917.9077" />
+        <z value="9.932924" />
+      </Item>
+      <Item>
+        <x value="6417.4194" />
+        <y value="5911.0776" />
+        <z value="10.536818" />
+      </Item>
+      <Item>
+        <x value="6540.2817" />
+        <y value="5941.7686" />
+        <z value="8.725401" />
+      </Item>
+      <Item>
+        <x value="6613.4062" />
+        <y value="5948.903" />
+        <z value="8.649545" />
+      </Item>
+      <Item>
+        <x value="6687.2314" />
+        <y value="5946.7407" />
+        <z value="8.47153" />
+      </Item>
+      <Item>
+        <x value="6657.42" />
+        <y value="5943.3823" />
+        <z value="8.622582" />
+      </Item>
+      <Item>
+        <x value="6123.8457" />
+        <y value="5953.402" />
+        <z value="30.283703" />
+      </Item>
+      <Item>
+        <x value="6128.9526" />
+        <y value="6291.6377" />
+        <z value="31.801447" />
+      </Item>
+      <Item>
+        <x value="6145.825" />
+        <y value="5521.6694" />
+        <z value="14.917826" />
+      </Item>
+      <Item>
+        <x value="6205.4014" />
+        <y value="6523.864" />
+        <z value="56.587585" />
+      </Item>
+      <Item>
+        <x value="6326.2847" />
+        <y value="6521.985" />
+        <z value="30.083824" />
+      </Item>
+      <Item>
+        <x value="6422.138" />
+        <y value="5526.4253" />
+        <z value="26.030952" />
+      </Item>
+      <Item>
+        <x value="6509.564" />
+        <y value="5530.134" />
+        <z value="26.278131" />
+      </Item>
+    </position>
+    <RGBI>4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180 4294956180</RGBI>
+    <numStreetLights value="971" />
+    <category value="1" />
+  </DistantLODLightsSOA>
+  <block>
+    <version value="0" />
+    <flags value="0" />
+    <name />
+    <exportedBy />
+    <owner />
+    <time />
+  </block>
+</CMapData>

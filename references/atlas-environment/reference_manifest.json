@@ -1,0 +1,136 @@
+{
+  "priority_ortho_captures": [
+    {
+      "target_id": "ENV-REF-015-017-FERRY",
+      "tile_id": "tile_015_017",
+      "name": "St. George Ferry Terminal & Richmond Terrace Plaza",
+      "lat": 40.64355,
+      "lon": -74.07385,
+      "half_extent_m": 160.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-015-017-FERRY_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    {
+      "target_id": "ENV-REF-015-017-CIVIC",
+      "tile_id": "tile_015_017",
+      "name": "Borough Hall, Richmond County Courthouse & Stuyvesant Place",
+      "lat": 40.6416,
+      "lon": -74.0769,
+      "half_extent_m": 175.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-015-017-CIVIC_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    {
+      "target_id": "ENV-REF-014-017-CURTIS",
+      "tile_id": "tile_014_017",
+      "name": "Curtis High School Approaches (Hamilton Ave / St Marks Pl) & Seam",
+      "lat": 40.6442,
+      "lon": -74.0821,
+      "half_extent_m": 160.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-014-017-CURTIS_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    {
+      "target_id": "ENV-REF-014-017-RICHMOND",
+      "tile_id": "tile_014_017",
+      "name": "Richmond Terrace Houses Frontages (Richmond Terr / Jersey St)",
+      "lat": 40.6448,
+      "lon": -74.0882,
+      "half_extent_m": 170.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-014-017-RICHMOND_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    {
+      "target_id": "ENV-REF-014-015-STAPLETON",
+      "tile_id": "tile_014_015",
+      "name": "Stapleton Houses Frontages West (Warren St / Hill St)",
+      "lat": 40.6251,
+      "lon": -74.0829,
+      "half_extent_m": 165.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-014-015-STAPLETON_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    {
+      "target_id": "ENV-REF-015-015-STAPLETON-BROAD",
+      "tile_id": "tile_015_015",
+      "name": "Stapleton Houses Broad St / Canal St / Bay St Approach & Seam",
+      "lat": 40.6261,
+      "lon": -74.0785,
+      "half_extent_m": 165.0,
+      "source_name": "NYS ITS Statewide Orthoimagery 2024 (6-inch NYC)",
+      "license": "Public domain government imagery (NYS ITS GIS)",
+      "capture_year": 2024,
+      "author": "New York State Office of Information Technology Services",
+      "local_cached_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\references\\atlas-environment\\ENV-REF-015-015-STAPLETON-BROAD_nys_ortho_2024.png",
+      "verified": true,
+      "wms_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    }
+  ],
+  "sources": [
+    {
+      "id": "NYS-ITS-ORTHO-2024",
+      "title": "NYS ITS 2024 Statewide Orthoimagery (NYC 6-inch EPSG:32118)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "date": "2024",
+      "license": "Public domain (NYS ITS)",
+      "author": "New York State Office of Information Technology Services"
+    },
+    {
+      "id": "NYC-CSCL-INKN-Q76Z",
+      "title": "NYC Street Centerline (CSCL)",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "date": "2025-2026",
+      "license": "NYC Open Data Terms of Use",
+      "author": "NYC Office of Technology and Innovation"
+    },
+    {
+      "id": "NYC-PLANIMETRICS-ROADBED-SIDEWALK-CURB",
+      "title": "NYC Planimetrics Roadbed (i36f-5ih7), Sidewalk (52n9-sdep), Curbs (5xvt-8cbk)",
+      "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+      "date": "2024-2025",
+      "license": "NYC Open Data Terms of Use",
+      "author": "NYC DoITT / OTI"
+    },
+    {
+      "id": "NYC-PARKS-FORESTRY-TREES",
+      "title": "NYC Parks Forestry Tree Points (hn5i-inap) & 2015 Street Tree Census (uvpi-gqnh)",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "date": "2025-2026",
+      "license": "NYC Open Data Terms of Use",
+      "author": "NYC Department of Parks & Recreation"
+    },
+    {
+      "id": "NYS-NYC-DEM-2017-1M",
+      "title": "NYC 2017 LiDAR TopoBathymetric 1m DEM",
+      "url": "https://elevation.its.ny.gov/arcgis/rest/services/NYC_TopoBathymetric_2017_1_meter/ImageServer",
+      "date": "2017",
+      "license": "Public domain (NYS ITS / NYC DoITT)",
+      "author": "NYS ITS GIS"
+    }
+  ]
+}

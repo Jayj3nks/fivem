@@ -1,0 +1,101 @@
+{
+  "seam_traversal_checks": [
+    {
+      "seam_id": "seam_stgeorge_curtis_richmond_terr",
+      "tiles": [
+        "tile_014_017",
+        "tile_015_017"
+      ],
+      "walk_seam_points": 28,
+      "walk_ybn_bridge_hits": 28,
+      "drive_seam_points": 45,
+      "drive_ybn_bridge_hits": 43,
+      "missing_ground_hits": 0,
+      "night_lit_coverage_pct": 97.3,
+      "day_drive_walk_pass": true
+    },
+    {
+      "seam_id": "seam_stgeorge_south_bay_st",
+      "tiles": [
+        "tile_015_016",
+        "tile_015_017"
+      ],
+      "walk_seam_points": 0,
+      "walk_ybn_bridge_hits": 0,
+      "drive_seam_points": 36,
+      "drive_ybn_bridge_hits": 36,
+      "missing_ground_hits": 0,
+      "night_lit_coverage_pct": 86.1,
+      "day_drive_walk_pass": true
+    },
+    {
+      "seam_id": "seam_curtis_south_victory_blvd",
+      "tiles": [
+        "tile_014_016",
+        "tile_014_017"
+      ],
+      "walk_seam_points": 16,
+      "walk_ybn_bridge_hits": 16,
+      "drive_seam_points": 51,
+      "drive_ybn_bridge_hits": 51,
+      "missing_ground_hits": 0,
+      "night_lit_coverage_pct": 82.1,
+      "day_drive_walk_pass": true
+    },
+    {
+      "seam_id": "seam_stapleton_broad_st_ew",
+      "tiles": [
+        "tile_014_015",
+        "tile_015_015"
+      ],
+      "walk_seam_points": 18,
+      "walk_ybn_bridge_hits": 18,
+      "drive_seam_points": 33,
+      "drive_ybn_bridge_hits": 33,
+      "missing_ground_hits": 0,
+      "night_lit_coverage_pct": 98.0,
+      "day_drive_walk_pass": true
+    },
+    {
+      "seam_id": "seam_stapleton_north_canal",
+      "tiles": [
+        "tile_015_015",
+        "tile_015_016"
+      ],
+      "walk_seam_points": 16,
+      "walk_ybn_bridge_hits": 16,
+      "drive_seam_points": 29,
+      "drive_ybn_bridge_hits": 29,
+      "missing_ground_hits": 0,
+      "night_lit_coverage_pct": 88.9,
+      "day_drive_walk_pass": true
+    }
+  ],
+  "st_george_shore_apron_col_checks": [
+    {
+      "point": "shore_abutment",
+      "world_xy": [
+        6913.0,
+        7828.5
+      ],
+      "top_col_z": 2.3
+    },
+    {
+      "point": "bent1_under_gangway",
+      "world_xy": [
+        6914.9,
+        7829.9
+      ],
+      "top_col_z": 5.22
+    },
+    {
+      "point": "bent2_under_gangway",
+      "world_xy": [
+        6918.65,
+        7832.73
+      ],
+      "top_col_z": 5.22
+    }
+  ],
+  "live_fivem_client_runtime_status": "PENDING_SINGLE_PC_LIVE_CLIENT"
+}

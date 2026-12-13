@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CMapTypes>
+  <archetypes>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="260" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.1" y="-0.18" z="-0.25" />
+      <bbMax x="1.1" y="0.18" z="9.2" />
+      <bsCentre x="0.0" y="0.0" z="4.475" />
+      <bsRadius value="4.854691" />
+      <hdTextureDist value="140" />
+      <name>atenv_upole_std</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_upole_std</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_upole_std</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.36" y="-0.048" z="-0.22" />
+      <bbMax x="0.36" y="0.03" z="2.75" />
+      <bsCentre x="0.0" y="-0.009000001" z="1.265" />
+      <bsRadius value="1.528511" />
+      <hdTextureDist value="140" />
+      <name>atenv_sign_stop</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_sign_stop</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_sign_stop</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.3" y="-0.048" z="-0.22" />
+      <bbMax x="0.3" y="0.03" z="2.75" />
+      <bsCentre x="0.0" y="-0.009000001" z="1.265" />
+      <bsRadius value="1.5155019" />
+      <hdTextureDist value="140" />
+      <name>atenv_sign_speed25</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_sign_speed25</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_sign_speed25</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.48" y="-0.48" z="-0.22" />
+      <bbMax x="0.48" y="0.48" z="3.29" />
+      <bsCentre x="0.0" y="0.0" z="1.535" />
+      <bsRadius value="1.881708" />
+      <hdTextureDist value="140" />
+      <name>atenv_sign_street</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_sign_street</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_sign_street</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="450" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-9.0" y="-7.5" z="-3.8" />
+      <bbMax x="5.62" y="7.5" z="2.92" />
+      <bsCentre x="-1.69" y="0.0" z="-0.43999994" />
+      <bsRadius value="10.998896" />
+      <hdTextureDist value="140" />
+      <name>atenv_sg_shore_apron</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_sg_shore_apron</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_sg_shore_apron</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="450" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-505.15" y="-505.15" z="3.1960945" />
+      <bbMax x="307.22363" y="196.04" z="56.551067" />
+      <bsCentre x="-98.96318" y="-154.555" z="29.87358" />
+      <bsRadius value="537.23016" />
+      <hdTextureDist value="140" />
+      <name>atenv_seams_t015_017</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_seams_t015_017</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_seams_t015_017</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="300" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-494.8668" y="-486.68494" z="11.322398" />
+      <bbMax x="210.0968" y="147.40298" z="63.782974" />
+      <bsCentre x="-142.385" y="-169.64098" z="37.552685" />
+      <bsRadius value="474.814" />
+      <hdTextureDist value="140" />
+      <name>atenv_wires_t015_017</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_wires_t015_017</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="450" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-505.15" y="-505.15" z="-10.192991" />
+      <bbMax x="504.04" y="250.17424" z="45.51794" />
+      <bsCentre x="-0.5549927" y="-127.48788" z="17.662476" />
+      <bsRadius value="630.88885" />
+      <hdTextureDist value="140" />
+      <name>atenv_seams_t014_017</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_seams_t014_017</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_seams_t014_017</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="300" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-478.8575" y="-501.94843" z="-2.196933" />
+      <bbMax x="502.86807" y="231.82227" z="59.330654" />
+      <bsCentre x="12.00528" y="-135.06308" z="28.56686" />
+      <bsRadius value="613.59393" />
+      <hdTextureDist value="140" />
+      <name>atenv_wires_t014_017</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_wires_t014_017</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="450" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-505.15" y="-505.15" z="-63.31811" />
+      <bbMax x="502.28265" y="505.15" z="36.24316" />
+      <bsCentre x="-1.43367" y="0.0" z="-13.537476" />
+      <bsRadius value="715.1117" />
+      <hdTextureDist value="140" />
+      <name>atenv_seams_t014_015</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_seams_t014_015</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_seams_t014_015</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="300" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-501.20084" y="-500.93793" z="-56.237938" />
+      <bbMax x="499.24808" y="502.74768" z="45.38716" />
+      <bsCentre x="-0.9763794" y="0.9048767" z="-5.4253883" />
+      <bsRadius value="710.38904" />
+      <hdTextureDist value="140" />
+      <name>atenv_wires_t014_015</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_wires_t014_015</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="450" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-505.15" y="-505.15" z="-0.67736214" />
+      <bbMax x="306.04" y="505.15" z="59.42607" />
+      <bsCentre x="-99.55499" y="0.0" z="29.374355" />
+      <bsRadius value="648.52673" />
+      <hdTextureDist value="140" />
+      <name>atenv_seams_t015_015</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <physicsDictionary>atenv_seams_t015_015</physicsDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_seams_t015_015</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="300" />
+      <flags value="0" />
+      <specialAttribute value="0" />
+      <bbMin x="-497.90604" y="-500.3511" z="6.967821" />
+      <bbMax x="266.8275" y="501.3481" z="32.441273" />
+      <bsCentre x="-115.53926" y="0.49850464" z="19.704548" />
+      <bsRadius value="630.25146" />
+      <hdTextureDist value="140" />
+      <name>atenv_wires_t015_015</name>
+      <textureDictionary>atenv_shared_env</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atenv_wires_t015_015</assetName>
+    </Item>
+  </archetypes>
+  <name>atenv_environment</name>
+</CMapTypes>

@@ -1,0 +1,153 @@
+{
+  "audit_id": "st_george_ferry_complex_handoff_v1",
+  "tile_id": "tile_015_017",
+  "target_bin": "5141706",
+  "terminal_exterior_vs_mlo_mismatch": {
+    "milo_ymap_position": [
+      6852.91,
+      7825.75,
+      2.3
+    ],
+    "milo_ymap_quat": [
+      -0.0,
+      -0.0,
+      -0.446198,
+      0.894934
+    ],
+    "milo_yaw_deg_ccw_gta": 53.0,
+    "exterior_ymap_position": [
+      6852.91,
+      7825.75,
+      2.3
+    ],
+    "exterior_ymap_quat": [
+      0.0,
+      0.0,
+      0.446198,
+      0.894934
+    ],
+    "exterior_yaw_deg_ccw_gta": -53.0,
+    "yaw_discrepancy_deg": 106.0,
+    "exterior_col_bbox_min": [
+      6743.714,
+      7749.685,
+      1.9
+    ],
+    "exterior_col_bbox_max": [
+      6943.878,
+      7903.077,
+      20.688
+    ],
+    "finding": "si_mlo_st_george_terminal_milo_.ymap has qz=-0.446198 (+53 deg GTA conj) whereas si_mlo_st_george_terminal_exterior.ymap has qz=+0.446198 (-53 deg GTA conj), rotating shell and exterior 106 deg apart under GTA entity rotation."
+  },
+  "floating_gangway_defect": {
+    "resource": "si_ferry_gangways",
+    "ymap_position": [
+      6920.891,
+      7834.404,
+      5.55
+    ],
+    "heading_deg_ccw": 37.0,
+    "col_bbox_min": [
+      6910.773,
+      7826.106,
+      5.25
+    ],
+    "col_bbox_max": [
+      6931.009,
+      7842.701,
+      6.9
+    ],
+    "shore_end_world": [
+      6911.946,
+      7827.663,
+      5.55
+    ],
+    "vessel_end_world": [
+      6929.836,
+      7841.144,
+      5.55
+    ],
+    "dem_under_shore_end_m": -1.363,
+    "dem_under_midpoint_m": 0.0,
+    "dem_under_vessel_end_m": 0.0,
+    "vertical_clearance_above_water_or_pier_m": 6.613,
+    "stale_build_script_z_350_present": true,
+    "finding": "Gangway spans 20.0 m at deck Z=5.55 m (col bottom 5.25 m) in mid-air with zero shore-side pier/bent/abutment beneath shoreline approach; build_ferry_and_gangways_polymorph.py still references local z=3.50 (world 5.80 m, +0.25 m step above terminal Boarding Hall Z=5.55 m)."
+  },
+  "upper_deck_attachment_mismatch": {
+    "terminal_boarding_hall_z_m": 5.55,
+    "terminal_slip3_anchor_z_m": 5.65,
+    "gangway_deck_z_m": 5.55,
+    "ollis_boarding_deck_z_m": 5.55,
+    "ollis_upper_deck_z_m": 9.25,
+    "upper_deck_vertical_delta_m": 3.7,
+    "ollis_ext1_bow_deck_min": [
+      6938.261,
+      7844.742,
+      5.55
+    ],
+    "ollis_ext1_bow_deck_max": [
+      6955.463,
+      7863.209,
+      9.235
+    ],
+    "ollis_upper_bow_world_min": [
+      6932.317,
+      7840.461,
+      8.504
+    ],
+    "ollis_upper_bow_world_max": [
+      6956.495,
+      7864.248,
+      9.906
+    ],
+    "gangway_to_ollis_ext1_bow_gap_m": 17.621,
+    "gangway_to_ollis_hull_col_gap_m": 3.154,
+    "finding": "Lower/main gangway ends at (6929.84, 7841.14, 5.55) with a 17.62 m Euclidean gap to si_ollis_ferry_ext bow saloon deck (x_min=6938.26, 3.15 m to hull col) and no upper-level apron/bridge connecting Terminal Boarding Hall (Z=5.55 m) or upper gallows frame to Ollis upper passenger deck (Z=9.25 m, delta +3.70 m)."
+  },
+  "shore_side_deliverable_scope": {
+    "zone_name": "atenv_sg_shore_pier_apron",
+    "owner_worktree": "atlas-environment",
+    "purpose": "Shore-side bulkhead apron, structural support bents beneath gangway landward approach (X<=6921.5), and fender pilings stopping cleanly clear of vessel hull (min X=6923.25).",
+    "shore_end_world": [
+      6911.946,
+      7827.663,
+      5.55
+    ],
+    "abutment_center_world": [
+      6914.5,
+      7829.6,
+      2.3
+    ],
+    "heading_deg_ccw": 37.0,
+    "top_z_m": 5.25,
+    "base_z_m": -1.5,
+    "max_world_x_boundary": 6921.5,
+    "min_clearance_to_ollis_col_m": 1.75,
+    "constraints_honored": [
+      "No edits to si_mlo_st_george_terminal or si_ollis_ferry or si_ferry_gangways",
+      "No movable gangway geometry baked into vessel hull"
+    ]
+  },
+  "owner_coordination_requests": [
+    {
+      "id": "REQ-SG-001",
+      "target_resource": "si_mlo_st_george_terminal",
+      "owner": "atlas-stgeorge",
+      "action": "Align _milo_.ymap and _exterior.ymap entity quaternion sign (`qz=+0.446198` vs `-0.446198`) and unify Slip 3 boarding gate exterior portal cutout to match shell/room local Z=3.25..8.75."
+    },
+    {
+      "id": "REQ-SG-002",
+      "target_resource": "si_ferry_gangways",
+      "owner": "atlas-stgeorge / maritime-owner",
+      "action": "Update build_ferry_and_gangways_polymorph.py local Z reference from 3.50 (5.80 m) to 3.25 (5.55 m), align Slip 3 articulated gallows apron to Ollis bow boarding Z=5.55 m and optional upper saloon Z=9.25 m without baking movable gangway into vessel."
+    },
+    {
+      "id": "REQ-SG-003",
+      "target_resource": "si_ollis_ferry",
+      "owner": "atlas-stgeorge / maritime-owner",
+      "action": "Confirm berth stationing offset (-9.1 m closer along -37/+37 axis or extend independent shore-mounted articulated gangway resource si_ferry_gangways) so pedestrian collision spans continuously from shore gate to vessel main/upper apron."
+    }
+  ]
+}
