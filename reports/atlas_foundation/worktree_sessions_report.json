@@ -1,0 +1,92 @@
+﻿[
+    {
+        "Num":  "09",
+        "Worktree":  "atlas-integration",
+        "Wave":  1,
+        "ConversationId":  "12f4e7b8-2a63-4664-b25b-b24723a45310",
+        "RunState":  "RUN_STATE_RUNNING",
+        "SessionStatus":  "ACTIVE_LAUNCHED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\09-atlas-integration"
+    },
+    {
+        "Num":  "01",
+        "Worktree":  "atlas-stgeorge",
+        "Wave":  1,
+        "ConversationId":  "400788fc-fc3f-4529-8c3a-486af75e999f",
+        "RunState":  "RUN_STATE_RUNNING",
+        "SessionStatus":  "ACTIVE_LAUNCHED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References"
+    },
+    {
+        "Num":  "02",
+        "Worktree":  "atlas-curtis",
+        "Wave":  1,
+        "ConversationId":  "605ab37b-f789-4b3e-9b8f-a154050e65e8",
+        "RunState":  "RUN_STATE_RUNNING",
+        "SessionStatus":  "ACTIVE_LAUNCHED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References"
+    },
+    {
+        "Num":  "03",
+        "Worktree":  "atlas-stapleton",
+        "Wave":  1,
+        "ConversationId":  "6b7c4241-80e6-4179-b0ac-71aedb6ebe10",
+        "RunState":  "RUN_STATE_RUNNING",
+        "SessionStatus":  "ACTIVE_LAUNCHED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References"
+    },
+    {
+        "Num":  "08",
+        "Worktree":  "atlas-environment",
+        "Wave":  1,
+        "ConversationId":  "62b92319-399a-4aa4-b851-9d6c413317dd",
+        "RunState":  "RUN_STATE_RUNNING",
+        "SessionStatus":  "ACTIVE_LAUNCHED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\08-atlas-environment"
+    },
+    {
+        "Num":  "04",
+        "Worktree":  "atlas-richmond",
+        "Wave":  2,
+        "ConversationId":  "ff70bd4e-ce01-4bf3-94f8-31abc2a46316",
+        "RunState":  "RUN_STATE_IDLE",
+        "SessionStatus":  "WAITING_QUEUED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond\\References"
+    },
+    {
+        "Num":  "05",
+        "Worktree":  "atlas-mariners",
+        "Wave":  2,
+        "ConversationId":  "7696cf8e-e7e1-4107-87c1-7048dfd8871a",
+        "RunState":  "RUN_STATE_IDLE",
+        "SessionStatus":  "WAITING_QUEUED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-mariners",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\05-atlas-mariners\\References"
+    },
+    {
+        "Num":  "06",
+        "Worktree":  "atlas-southbeach",
+        "Wave":  2,
+        "ConversationId":  "597c734e-469d-44ba-80d7-41ef8f59a5b0",
+        "RunState":  "RUN_STATE_IDLE",
+        "SessionStatus":  "WAITING_QUEUED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\06-atlas-southbeach\\References"
+    },
+    {
+        "Num":  "07",
+        "Worktree":  "atlas-todthill",
+        "Wave":  2,
+        "ConversationId":  "c1d7d43d-4a04-4a40-af44-6e86bcfcc1f3",
+        "RunState":  "RUN_STATE_IDLE",
+        "SessionStatus":  "WAITING_QUEUED",
+        "WorktreePath":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill",
+        "ReferencePath":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill\\References"
+    }
+]

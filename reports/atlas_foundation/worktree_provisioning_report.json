@@ -1,0 +1,102 @@
+﻿[
+    {
+        "Num":  "00",
+        "Worktree":  "atlas-foundation",
+        "Branch":  "atlas-foundation",
+        "Prefix":  "atf_",
+        "Wave":  "0 (Foundation)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-foundation",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\00-atlas-foundation"
+    },
+    {
+        "Num":  "01",
+        "Worktree":  "atlas-stgeorge",
+        "Branch":  "atlas-stgeorge",
+        "Prefix":  "atsg_",
+        "Wave":  "1 (Immediate)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge"
+    },
+    {
+        "Num":  "02",
+        "Worktree":  "atlas-curtis",
+        "Branch":  "atlas-curtis",
+        "Prefix":  "atcu_",
+        "Wave":  "1 (Immediate)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis"
+    },
+    {
+        "Num":  "03",
+        "Worktree":  "atlas-stapleton",
+        "Branch":  "atlas-stapleton",
+        "Prefix":  "atst_",
+        "Wave":  "1 (Immediate)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stapleton",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton"
+    },
+    {
+        "Num":  "04",
+        "Worktree":  "atlas-richmond",
+        "Branch":  "atlas-richmond",
+        "Prefix":  "atrm_",
+        "Wave":  "2 (Queued)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-richmond",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\04-atlas-richmond"
+    },
+    {
+        "Num":  "05",
+        "Worktree":  "atlas-mariners",
+        "Branch":  "atlas-mariners",
+        "Prefix":  "atmh_",
+        "Wave":  "2 (Queued)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-mariners",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\05-atlas-mariners"
+    },
+    {
+        "Num":  "06",
+        "Worktree":  "atlas-southbeach",
+        "Branch":  "atlas-southbeach",
+        "Prefix":  "atsb_",
+        "Wave":  "2 (Queued)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\06-atlas-southbeach"
+    },
+    {
+        "Num":  "07",
+        "Worktree":  "atlas-todthill",
+        "Branch":  "atlas-todthill",
+        "Prefix":  "atth_",
+        "Wave":  "2 (Queued)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-todthill",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\07-atlas-todthill"
+    },
+    {
+        "Num":  "08",
+        "Worktree":  "atlas-environment",
+        "Branch":  "atlas-environment",
+        "Prefix":  "atenv_",
+        "Wave":  "1 (Immediate)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\08-atlas-environment"
+    },
+    {
+        "Num":  "09",
+        "Worktree":  "atlas-integration",
+        "Branch":  "atlas-integration",
+        "Prefix":  "atint_",
+        "Wave":  "1 (Immediate)",
+        "Status":  "ALREADY_EXISTS",
+        "Path":  "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-integration",
+        "ArchiveRef":  "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\09-atlas-integration"
+    }
+]
