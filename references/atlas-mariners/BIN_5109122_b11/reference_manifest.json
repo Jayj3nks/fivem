@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-mariners",
+  "target_id": "res_mariners_harbor_houses_b11",
+  "nyc_bin": "5109122",
+  "bbl": "5012450001",
+  "building_number": 11,
+  "addresses": [
+    "173 BRABANT STREET"
+  ],
+  "facility_classification": "mixed_residential_trade_shops",
+  "cluster_type": "MH-6A",
+  "wgs84_latlon": [
+    40.632389,
+    -74.1640503
+  ],
+  "generated_utc": "2026-12-13T18:29:06Z",
+  "google_maps_interactive_review": "https://www.google.com/maps/@?api=1&map_action=map&center=40.632389,-74.164050&zoom=19&basemap=satellite",
+  "nys_its_aerial_ortho_2024": {
+    "status": "ok_cached",
+    "capture_year": "2024",
+    "license": "Public Domain (NYS ITS Geospatial Services)",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-mariners\\references\\atlas-mariners\\BIN_5109122_b11\\current\\aerial_ortho\\BIN_5109122_nyc_ortho_2024.png",
+    "sha256": "384aa4307bbbbea549596071b589a0af1760876592ce0ad4fec885b76411070d",
+    "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=286073.18,51681.35,286169.18,51777.35&bboxSR=32118&imageSR=32118&size=512,512&format=png&f=image"
+  },
+  "licensed_public_imagery": [
+    {
+      "id": "wikimedia_mariners_harbor_houses_jeh",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mariners_Harbor_Houses_jeh.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Mariners_Harbor_Houses_jeh.jpg",
+      "author": "Jim.henderson (Wikimedia Commons)",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)",
+      "capture_date": "2020-03-09",
+      "camera_wgs84": [
+        40.63142,
+        -74.1652
+      ],
+      "covered_bldg_nums": [
+        13,
+        14,
+        15,
+        12,
+        11
+      ],
+      "viewpoints": [
+        "elevation_front",
+        "elevation_side",
+        "street_context",
+        "architectural_details",
+        "materials",
+        "neighboring_buildings"
+      ],
+      "confidence": "HIGH (geotagged CC BY 4.0 ground photo on Grandview Ave looking NE at B13 & B14)",
+      "observed_details": "6-story red-brown brick masonry, 4-bay end facade, continuous brick piers without projecting floor belts, stone/granite entrance surround on W face of B13, galvanized steel rooftop perimeter safety railing, central rooftop elevator penthouse bulkhead."
+    },
+    {
+      "id": "wikimedia_mariners_harbor_from_bb_jeh",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mariners_Harbor_from_BB_jeh.JPG",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mariners_Harbor_from_BB_jeh.JPG",
+      "author": "Jim.henderson (Wikimedia Commons)",
+      "license": "CC0 1.0 Public Domain",
+      "capture_date": "2010-04-04",
+      "camera_wgs84": [
+        40.63667,
+        -74.14442
+      ],
+      "covered_bldg_nums": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "viewpoints": [
+        "oblique_aerial"
+      ],
+      "confidence": "LOW_DISTANT (distant North Shore skyline oblique from Bayonne Bridge)",
+      "observed_details": "Neighborhood coastal/elevated skyline context."
+    }
+  ],
+  "archive_readonly_leads": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\05-atlas-mariners\\References\\04 Mariners Harbor Houses\\01.jpg",
+      "bytes": 121723,
+      "sha256": "a70a46bad8f691970700cc4e743317df71461502157b38f1e0ce8d6c9e9014f5",
+      "source_url": "https://www.usdoh.org/gallery/2653_ny_110_mariners-harbor-houses_cur.jpg",
+      "license_note": "External reference lead from Atlas-Worktrees Photo sources.csv; visual inspection only (not redistributed)."
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\05-atlas-mariners\\References\\04 Mariners Harbor Houses\\02.jpg",
+      "bytes": 151178,
+      "sha256": "463a21eadf0fdac9dbbfcf5600ec2f5238bacf065d34509b462b620de904c991",
+      "source_url": "https://www.usdoh.org/gallery/2653_ny_110_mariners-harbor-houses_bld.jpg",
+      "license_note": "External reference lead from Atlas-Worktrees Photo sources.csv; visual inspection only (not redistributed)."
+    },
+    {
+      "filename": "mariners-harbor.pdf",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\05-atlas-mariners\\References\\04 Mariners Harbor Houses\\mariners-harbor.pdf",
+      "bytes": 601109,
+      "sha256": "db0c4e1e4bca38095af629af383912cdb1d32ffa22004b116ad917e8ca063026",
+      "source_url": "NYCHA Official Site Map PDF (August 2021)",
+      "license_note": "NYCHA Official Public Agency Document (mariners-harbor.pdf, Aug 2021)"
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (wikimedia_mariners_harbor_houses_jeh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), 2020-03-09)",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYS ITS 2024 6-inch Aerial Ortho, Public Domain)",
+    "oblique_aerial": "COVERED (wikimedia_mariners_harbor_from_bb_jeh, CC0 1.0 Public Domain, 2010-04-04)",
+    "street_context": "COVERED (wikimedia_mariners_harbor_houses_jeh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), 2020-03-09)",
+    "architectural_details": "COVERED (wikimedia_mariners_harbor_houses_jeh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), 2020-03-09)",
+    "materials": "COVERED (wikimedia_mariners_harbor_houses_jeh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), 2020-03-09)",
+    "neighboring_buildings": "COVERED (wikimedia_mariners_harbor_houses_jeh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), 2020-03-09)"
+  },
+  "missing_viewpoints": [
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right"
+  ]
+}

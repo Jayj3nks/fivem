@@ -1,0 +1,470 @@
+{
+  "generated_utc": "2026-12-13T18:30:03Z",
+  "worktree_id": "atlas-mariners",
+  "resource_name": "atlas_mariners",
+  "buildings_count": 22,
+  "placements": [
+    {
+      "building_number": 1,
+      "nyc_bin": "5110007",
+      "bbl": "5012450001",
+      "address": "311 GRANDVIEW AVENUE / 80 ROXBURY STREET",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -947.249,
+        6605.897,
+        10.267
+      ],
+      "yaw_deg_ccw": 88.26,
+      "tile_id": "tile_007_016"
+    },
+    {
+      "building_number": 2,
+      "nyc_bin": "5110016",
+      "bbl": "5012450001",
+      "address": "74 ROXBURY STREET / 62 ROXBURY STREET",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -905.933,
+        6607.254,
+        10.893
+      ],
+      "yaw_deg_ccw": 88.24,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 3,
+      "nyc_bin": "5110014",
+      "bbl": "5012450001",
+      "address": "56 ROXBURY STREET / 50 ROXBURY STREET",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -864.574,
+        6608.665,
+        11.079
+      ],
+      "yaw_deg_ccw": 88.47,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 4,
+      "nyc_bin": "5110012",
+      "bbl": "5012450001",
+      "address": "46 ROXBURY STREET / 40 ROXBURY STREET",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -823.256,
+        6610.017,
+        11.372
+      ],
+      "yaw_deg_ccw": 88.3,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 5,
+      "nyc_bin": "5109114",
+      "bbl": "5012450001",
+      "address": "20 ROXBURY STREET",
+      "cluster_id": "MH-6A",
+      "mlo_type": "atmh_t6a_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "world_pos": [
+        -769.16,
+        6588.282,
+        11.418
+      ],
+      "yaw_deg_ccw": -129.75,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 6,
+      "nyc_bin": "5110121",
+      "bbl": "5012450001",
+      "address": "14 ROXBURY STREET",
+      "cluster_id": "MH-6C-DAYCARE",
+      "mlo_type": "atmh_b06_daycare_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.35,
+      "world_pos": [
+        -713.799,
+        6615.412,
+        11.766
+      ],
+      "yaw_deg_ccw": 50.24,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 7,
+      "nyc_bin": "5109118",
+      "bbl": "5012450001",
+      "address": "178 LOCKMAN AVENUE",
+      "cluster_id": "MH-6A",
+      "mlo_type": "atmh_t6a_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "world_pos": [
+        -729.216,
+        6555.111,
+        11.332
+      ],
+      "yaw_deg_ccw": 50.67,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 8,
+      "nyc_bin": "5109119",
+      "bbl": "5012450001",
+      "address": "208 LOCKMAN AVENUE",
+      "cluster_id": "MH-6A",
+      "mlo_type": "atmh_b08_mgmt_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "world_pos": [
+        -709.418,
+        6488.651,
+        10.363
+      ],
+      "yaw_deg_ccw": -91.6,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 9,
+      "nyc_bin": "5109120",
+      "bbl": "5012450001",
+      "address": "139 BRABANT STREET",
+      "cluster_id": "MH-6D-BOILER",
+      "mlo_type": "atmh_b09_boiler_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.1,
+      "world_pos": [
+        -758.213,
+        6496.259,
+        10.904
+      ],
+      "yaw_deg_ccw": 50.34,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 10,
+      "nyc_bin": "5109121",
+      "bbl": "5012450001",
+      "address": "153 BRABANT STREET",
+      "cluster_id": "MH-6A",
+      "mlo_type": "atmh_b10_comm_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "world_pos": [
+        -819.039,
+        6545.632,
+        10.728
+      ],
+      "yaw_deg_ccw": -129.47,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 11,
+      "nyc_bin": "5109122",
+      "bbl": "5012450001",
+      "address": "173 BRABANT STREET",
+      "cluster_id": "MH-6A",
+      "mlo_type": "atmh_t6a_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "world_pos": [
+        -878.822,
+        6529.351,
+        10.346
+      ],
+      "yaw_deg_ccw": 50.5,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 12,
+      "nyc_bin": "5109123",
+      "bbl": "5012450001",
+      "address": "331 GRANDVIEW AVENUE / 179 BRABANT STREET",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -928.175,
+        6541.814,
+        9.694
+      ],
+      "yaw_deg_ccw": 88.15,
+      "tile_id": "tile_008_016"
+    },
+    {
+      "building_number": 13,
+      "nyc_bin": "5109989",
+      "bbl": "5012480200",
+      "address": "361 GRANDVIEW AVENUE",
+      "cluster_id": "MH-6B",
+      "mlo_type": "atmh_t6b_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "world_pos": [
+        -952.255,
+        6464.863,
+        8.378
+      ],
+      "yaw_deg_ccw": 87.62,
+      "tile_id": "tile_007_015"
+    },
+    {
+      "building_number": 14,
+      "nyc_bin": "5109128",
+      "bbl": "5012480200",
+      "address": "168 BRABANT STREET",
+      "cluster_id": "MH-6B",
+      "mlo_type": "atmh_t6b_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "world_pos": [
+        -900.664,
+        6457.032,
+        9.125
+      ],
+      "yaw_deg_ccw": 50.49,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 15,
+      "nyc_bin": "5109127",
+      "bbl": "5012480200",
+      "address": "150 BRABANT STREET",
+      "cluster_id": "MH-6B",
+      "mlo_type": "atmh_t6b_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "world_pos": [
+        -867.392,
+        6429.061,
+        9.234
+      ],
+      "yaw_deg_ccw": 50.35,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 16,
+      "nyc_bin": "5109126",
+      "bbl": "5012480200",
+      "address": "142 BRABANT STREET",
+      "cluster_id": "MH-6B",
+      "mlo_type": "atmh_t6b_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "world_pos": [
+        -822.921,
+        6414.407,
+        8.704
+      ],
+      "yaw_deg_ccw": 50.33,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 17,
+      "nyc_bin": "5109125",
+      "bbl": "5012480200",
+      "address": "124 BRABANT STREET",
+      "cluster_id": "MH-6B",
+      "mlo_type": "atmh_t6b_apt_mlo",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "world_pos": [
+        -763.197,
+        6420.005,
+        9.493
+      ],
+      "yaw_deg_ccw": 50.49,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 18,
+      "nyc_bin": "5109124",
+      "bbl": "5012480200",
+      "address": "110 BRABANT STREET / 240 LOCKMAN AVENUE",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -711.705,
+        6409.505,
+        9.189
+      ],
+      "yaw_deg_ccw": 88.35,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 19,
+      "nyc_bin": "5109129",
+      "bbl": "5012480200",
+      "address": "161 CONTINENTAL PLACE / 264 LOCKMAN AVENUE",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -713.976,
+        6328.447,
+        7.416
+      ],
+      "yaw_deg_ccw": 88.75,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 20,
+      "nyc_bin": "5109130",
+      "bbl": "5012480200",
+      "address": "177 CONTINENTAL PLACE / 169 CONTINENTAL PLACE",
+      "cluster_id": "MH-3A",
+      "mlo_type": "atmh_t3a_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "world_pos": [
+        -753.352,
+        6329.539,
+        6.965
+      ],
+      "yaw_deg_ccw": 88.77,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 21,
+      "nyc_bin": "5109131",
+      "bbl": "5012480200",
+      "address": "189 CONTINENTAL PLACE / 183 CONTINENTAL PLACE",
+      "cluster_id": "MH-3B",
+      "mlo_type": "atmh_t3b_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.15,
+      "world_pos": [
+        -792.562,
+        6339.347,
+        6.712
+      ],
+      "yaw_deg_ccw": 88.19,
+      "tile_id": "tile_008_015"
+    },
+    {
+      "building_number": 22,
+      "nyc_bin": "5109132",
+      "bbl": "5012480200",
+      "address": "201 CONTINENTAL PLACE / 195 CONTINENTAL PLACE",
+      "cluster_id": "MH-3B",
+      "mlo_type": "atmh_t3b_mlo",
+      "stories": 3,
+      "nominal_height_m": 10.15,
+      "world_pos": [
+        -831.973,
+        6340.455,
+        7.025
+      ],
+      "yaw_deg_ccw": 88.69,
+      "tile_id": "tile_008_015"
+    }
+  ],
+  "stream_footprint": {
+    "total_kb": 1097.8,
+    "total_mb": 1.072,
+    "max_single_file_kb": 789.79,
+    "file_count": 42
+  },
+  "validation_17_checks": "17/17",
+  "rage_binaries_checked": 42,
+  "rage_all_passed": true,
+  "asset_reuse_metrics": {
+    "total_buildings_placed": 22,
+    "unique_exterior_prototype_sets": 6,
+    "exterior_prototype_instance_counts": {
+      "MH-3A": 8,
+      "MH-6A": 5,
+      "MH-6B": 5,
+      "MH-3B": 2,
+      "MH-6C-DAYCARE": 1,
+      "MH-6D-BOILER": 1
+    },
+    "unique_exterior_drawables": 20,
+    "placed_exterior_drawable_instances": 68,
+    "exterior_drawable_reduction_pct": 72.7,
+    "unique_mlo_archetypes": 8,
+    "mlo_archetype_instance_counts": {
+      "atmh_t3a_mlo": 8,
+      "atmh_t6a_apt_mlo": 3,
+      "atmh_b06_daycare_mlo": 1,
+      "atmh_b08_mgmt_mlo": 1,
+      "atmh_b09_boiler_mlo": 1,
+      "atmh_b10_comm_mlo": 1,
+      "atmh_t6b_apt_mlo": 5,
+      "atmh_t3b_mlo": 2
+    },
+    "placed_mlo_instances": 22,
+    "mlo_archetype_reduction_pct": 63.6,
+    "shared_ytd_count": 1,
+    "shared_ytd_kb": 789.79,
+    "ymaps_consolidated_count": 2,
+    "ymaps_budget_ceiling": 20,
+    "total_stream_payload_kb": 1097.8,
+    "max_single_file_kb": 789.79,
+    "under_16mb_limit": true
+  },
+  "worst_case_courtyard_performance": {
+    "fivem_xy": [
+      -887.5,
+      6462.36
+    ],
+    "hd_count": 22,
+    "lod1_count": 0,
+    "slod1_count": 0,
+    "active_ext_tris": 27402,
+    "worst_case_with_1_active_mlo_tris": 27946,
+    "unique_material_buckets_per_building": "5-8 shared shaders (all referencing single atmh_shared_arch.ytd)",
+    "live_fivem_client_fps_status": "PENDING_LIVE_PLAYTEST (single-PC offline build; runtime telemetry requires interactive FiveM client profiling via cl_drawPerf 1 + profiler record 500)",
+    "offline_streaming_and_mlo_stress_checks": {
+      "zero_mlo_limbo_room_overlaps": true,
+      "all_44_doorway_walkthrough_raycasts_clear": true,
+      "zero_negative_scale_transforms": true,
+      "min_courtyard_building_clearance_m": 19.661,
+      "max_roadbed_overlap_m2": 0.0,
+      "max_sidewalk_overlap_m2": 0.0
+    }
+  },
+  "renders": {
+    "MH-3A_hd": true,
+    "MH-3A_lod2": true,
+    "MH-3B_hd": true,
+    "MH-3B_lod2": true,
+    "MH-6A_hd": true,
+    "MH-6A_lod2": true,
+    "MH-6B_hd": true,
+    "MH-6B_lod2": true,
+    "MH-6C-DAYCARE_hd": true,
+    "MH-6C-DAYCARE_lod2": true,
+    "MH-6D-BOILER_hd": true,
+    "MH-6D-BOILER_lod2": true,
+    "atmh_b06_daycare_mlo_shell": true,
+    "atmh_b08_mgmt_mlo_shell": true,
+    "atmh_b09_boiler_mlo_shell": true,
+    "atmh_b10_comm_mlo_shell": true,
+    "atmh_t3a_mlo_shell": true,
+    "atmh_t3b_mlo_shell": true,
+    "atmh_t6a_apt_mlo_shell": true,
+    "atmh_t6b_apt_mlo_shell": true
+  },
+  "site_overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-mariners\\reports\\atlas-mariners\\mariners_22_site_overlay.png"
+}

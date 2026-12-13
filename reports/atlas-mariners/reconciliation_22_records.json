@@ -1,0 +1,1564 @@
+{
+  "generated_utc": "2026-12-13T18:29:06Z",
+  "development": "Mariners Harbor Houses (NYCHA TDS #077, AMP NY005000770)",
+  "total_csv_records": 22,
+  "unique_bins": 22,
+  "total_pdf_table_rows": 38,
+  "total_residential_stairhalls": 32,
+  "excluded_non_nycha_park_record": {
+    "page": 3,
+    "bldg": null,
+    "stairhall": "800",
+    "address": "211 CONTINENTAL PLACE",
+    "res": false,
+    "block": "1248",
+    "lot": "200",
+    "bin_pdf": "",
+    "gpkg_matched_bin": "5154091",
+    "facility": "PLAYGROUND (MANAGED BY NYC DEPARTMENT OF PARKS & RECREATION)",
+    "note": "Grandview Playground comfort/park structure inside NYC Parks green zone; excluded from 22 NYCHA residential buildings."
+  },
+  "full_gpkg_park_buildings_on_bbl": [
+    {
+      "nyc_bin": "5154091",
+      "bbl": "5012480200",
+      "address": "",
+      "height_m": 4.719,
+      "footprint_area_m2": 40.78,
+      "epsg32118_e_m": 286036.104,
+      "epsg32118_n_m": 51570.625,
+      "fivem_x": -963.896,
+      "fivem_y": 6370.625,
+      "fivem_z": 6.769
+    }
+  ],
+  "pure_apartment_blocks_count": 12,
+  "community_or_mgmt_facility_buildings_count": 5,
+  "utility_or_shop_facility_buildings_count": 5,
+  "v32_placeholder_replaced_bins": [
+    "5109129",
+    "5109130",
+    "5109131",
+    "5109132"
+  ],
+  "records": [
+    {
+      "building_number": 1,
+      "nyc_bin": "5110007",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "311 GRANDVIEW AVENUE / 80 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "311 GRANDVIEW AVENUE",
+        "80 ROXBURY STREET"
+      ],
+      "pdf_residential_addresses": [
+        "311 GRANDVIEW AVENUE",
+        "80 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "001",
+        "002"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.807,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.29,
+          535.7
+        ],
+        [
+          11.92,
+          19.9
+        ],
+        [
+          10.29,
+          19.9
+        ],
+        [
+          12.24,
+          18.3
+        ],
+        [
+          10.29,
+          18.3
+        ]
+      ],
+      "dem_ground_z_m": 10.267,
+      "dem_min_max_corner_z_m": [
+        9.625,
+        11.037
+      ],
+      "ground_slope_pct": 3.098,
+      "footprint_area_m2": 535.72,
+      "avail_width_m": 45.6,
+      "avail_depth_m": 20.77,
+      "canonical_yaw_deg_ccw": 88.26,
+      "fivem_anchor_xyz": [
+        -947.249,
+        6605.897,
+        10.267
+      ],
+      "tile_id": "tile_007_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories"
+      ]
+    },
+    {
+      "building_number": 2,
+      "nyc_bin": "5110016",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "74 ROXBURY STREET / 62 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "74 ROXBURY STREET",
+        "62 ROXBURY STREET"
+      ],
+      "pdf_residential_addresses": [
+        "74 ROXBURY STREET",
+        "62 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "003",
+        "004"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.883,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.59,
+          533.7
+        ],
+        [
+          12.57,
+          20.9
+        ],
+        [
+          10.59,
+          20.9
+        ],
+        [
+          12.66,
+          18.0
+        ],
+        [
+          10.59,
+          18.0
+        ]
+      ],
+      "dem_ground_z_m": 10.893,
+      "dem_min_max_corner_z_m": [
+        10.143,
+        11.441
+      ],
+      "ground_slope_pct": 2.852,
+      "footprint_area_m2": 533.73,
+      "avail_width_m": 45.53,
+      "avail_depth_m": 20.82,
+      "canonical_yaw_deg_ccw": 88.24,
+      "fivem_anchor_xyz": [
+        -905.933,
+        6607.254,
+        10.893
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories"
+      ]
+    },
+    {
+      "building_number": 3,
+      "nyc_bin": "5110014",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "56 ROXBURY STREET / 50 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "56 ROXBURY STREET",
+        "50 ROXBURY STREET"
+      ],
+      "pdf_residential_addresses": [
+        "56 ROXBURY STREET",
+        "50 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "005",
+        "006"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.883,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.08,
+          532.2
+        ],
+        [
+          12.3,
+          19.1
+        ],
+        [
+          10.08,
+          19.1
+        ],
+        [
+          12.27,
+          17.3
+        ],
+        [
+          10.08,
+          17.3
+        ]
+      ],
+      "dem_ground_z_m": 11.079,
+      "dem_min_max_corner_z_m": [
+        10.24,
+        11.557
+      ],
+      "ground_slope_pct": 2.889,
+      "footprint_area_m2": 532.21,
+      "avail_width_m": 45.57,
+      "avail_depth_m": 20.79,
+      "canonical_yaw_deg_ccw": 88.47,
+      "fivem_anchor_xyz": [
+        -864.574,
+        6608.665,
+        11.079
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories"
+      ]
+    },
+    {
+      "building_number": 4,
+      "nyc_bin": "5110012",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "46 ROXBURY STREET / 40 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "46 ROXBURY STREET",
+        "40 ROXBURY STREET"
+      ],
+      "pdf_residential_addresses": [
+        "46 ROXBURY STREET",
+        "40 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "007",
+        "008"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.751,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.44,
+          537.9
+        ],
+        [
+          12.75,
+          18.1
+        ],
+        [
+          10.44,
+          18.1
+        ],
+        [
+          12.45,
+          17.8
+        ],
+        [
+          10.44,
+          17.8
+        ]
+      ],
+      "dem_ground_z_m": 11.372,
+      "dem_min_max_corner_z_m": [
+        10.45,
+        11.739
+      ],
+      "ground_slope_pct": 2.838,
+      "footprint_area_m2": 537.88,
+      "avail_width_m": 45.42,
+      "avail_depth_m": 20.73,
+      "canonical_yaw_deg_ccw": 88.3,
+      "fivem_anchor_xyz": [
+        -823.256,
+        6610.017,
+        11.372
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories"
+      ]
+    },
+    {
+      "building_number": 5,
+      "nyc_bin": "5109114",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "20 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "20 ROXBURY STREET",
+        "22 ROXBURY STREET"
+      ],
+      "pdf_residential_addresses": [
+        "20 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [
+        "22 ROXBURY STREET"
+      ],
+      "stairhalls": [
+        "009"
+      ],
+      "facility_classification": "mixed_residential_community_ops",
+      "facility_descriptions": [
+        "COMMUNITY OPERATIONS SPACE"
+      ],
+      "is_community_or_mgmt_facility": true,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6A",
+      "mlo_archetype": "atmh_t6a_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 18.852,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.01,
+          424.9
+        ],
+        [
+          23.74,
+          29.9
+        ],
+        [
+          19.01,
+          29.9
+        ]
+      ],
+      "dem_ground_z_m": 11.418,
+      "dem_min_max_corner_z_m": [
+        11.307,
+        11.897
+      ],
+      "ground_slope_pct": 1.41,
+      "footprint_area_m2": 424.96,
+      "avail_width_m": 41.85,
+      "avail_depth_m": 12.52,
+      "canonical_yaw_deg_ccw": -129.75,
+      "fivem_anchor_xyz": [
+        -769.16,
+        6588.282,
+        11.418
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "NYCHA PDF Page 2 lists shared-BIN non-residential address(es) ['22 ROXBURY STREET'] omitted from Buildings.csv"
+      ]
+    },
+    {
+      "building_number": 6,
+      "nyc_bin": "5110121",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "14 ROXBURY STREET",
+      "pdf_all_addresses": [
+        "14 ROXBURY STREET",
+        "166 LOCKMAN AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "14 ROXBURY STREET"
+      ],
+      "pdf_non_residential_addresses": [
+        "166 LOCKMAN AVENUE"
+      ],
+      "stairhalls": [
+        "010"
+      ],
+      "facility_classification": "mixed_residential_daycare",
+      "facility_descriptions": [
+        "DAY CARE CENTER"
+      ],
+      "is_community_or_mgmt_facility": true,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6C-DAYCARE",
+      "mlo_archetype": "atmh_b06_daycare_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 19.076,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.51,
+          418.4
+        ],
+        [
+          3.55,
+          367.7
+        ],
+        [
+          23.72,
+          30.6
+        ],
+        [
+          19.51,
+          30.6
+        ]
+      ],
+      "dem_ground_z_m": 11.766,
+      "dem_min_max_corner_z_m": [
+        11.491,
+        11.87
+      ],
+      "ground_slope_pct": 0.875,
+      "footprint_area_m2": 786.15,
+      "avail_width_m": 43.35,
+      "avail_depth_m": 28.58,
+      "canonical_yaw_deg_ccw": 50.24,
+      "fivem_anchor_xyz": [
+        -713.799,
+        6615.412,
+        11.766
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "NYCHA PDF Page 2 lists shared-BIN non-residential address(es) ['166 LOCKMAN AVENUE'] omitted from Buildings.csv"
+      ]
+    },
+    {
+      "building_number": 7,
+      "nyc_bin": "5109118",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "178 LOCKMAN AVENUE",
+      "pdf_all_addresses": [
+        "178 LOCKMAN AVENUE",
+        "186 LOCKMAN AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "178 LOCKMAN AVENUE"
+      ],
+      "pdf_non_residential_addresses": [
+        "186 LOCKMAN AVENUE"
+      ],
+      "stairhalls": [
+        "011"
+      ],
+      "facility_classification": "mixed_residential_maintenance",
+      "facility_descriptions": [
+        "JANITORIAL SHOP STOREROOM",
+        "DEVELOPMENT MAINTENANCE OFFICE / MAINTENANCE SHOP STOREROOM / MAIN STORE ROOM FOR SUPPLIES"
+      ],
+      "is_community_or_mgmt_facility": true,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6A",
+      "mlo_archetype": "atmh_t6a_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 19.363,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.57,
+          422.3
+        ],
+        [
+          24.17,
+          32.5
+        ],
+        [
+          19.57,
+          32.5
+        ]
+      ],
+      "dem_ground_z_m": 11.332,
+      "dem_min_max_corner_z_m": [
+        11.02,
+        11.634
+      ],
+      "ground_slope_pct": 1.466,
+      "footprint_area_m2": 422.29,
+      "avail_width_m": 41.84,
+      "avail_depth_m": 12.48,
+      "canonical_yaw_deg_ccw": 50.67,
+      "fivem_anchor_xyz": [
+        -729.216,
+        6555.111,
+        11.332
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "NYCHA PDF Page 2 lists shared-BIN non-residential address(es) ['186 LOCKMAN AVENUE'] omitted from Buildings.csv"
+      ]
+    },
+    {
+      "building_number": 8,
+      "nyc_bin": "5109119",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "208 LOCKMAN AVENUE",
+      "pdf_all_addresses": [
+        "200 LOCKMAN AVENUE",
+        "208 LOCKMAN AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "208 LOCKMAN AVENUE"
+      ],
+      "pdf_non_residential_addresses": [
+        "200 LOCKMAN AVENUE"
+      ],
+      "stairhalls": [
+        "012"
+      ],
+      "facility_classification": "mixed_residential_mgmt_office",
+      "facility_descriptions": [
+        "DEVELOPMENT MANAGEMENT OFFICE",
+        "EXTERMINATOR SHOP STORAGE ROOM / CARPENTERS SHOP STORAGE ROOM"
+      ],
+      "is_community_or_mgmt_facility": true,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6A",
+      "mlo_archetype": "atmh_b08_mgmt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 18.87,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          18.97,
+          424.5
+        ],
+        [
+          23.65,
+          28.1
+        ],
+        [
+          18.97,
+          28.1
+        ]
+      ],
+      "dem_ground_z_m": 10.363,
+      "dem_min_max_corner_z_m": [
+        10.072,
+        10.693
+      ],
+      "ground_slope_pct": 1.492,
+      "footprint_area_m2": 424.56,
+      "avail_width_m": 41.62,
+      "avail_depth_m": 12.6,
+      "canonical_yaw_deg_ccw": -91.6,
+      "fivem_anchor_xyz": [
+        -709.418,
+        6488.651,
+        10.363
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "NYCHA PDF Page 2 lists shared-BIN non-residential address(es) ['200 LOCKMAN AVENUE'] omitted from Buildings.csv"
+      ]
+    },
+    {
+      "building_number": 9,
+      "nyc_bin": "5109120",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "139 BRABANT STREET",
+      "pdf_all_addresses": [
+        "139 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "139 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "013"
+      ],
+      "facility_classification": "mixed_residential_boiler_plant",
+      "facility_descriptions": [
+        "BOILER"
+      ],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": true,
+      "cluster_type": "MH-6D-BOILER",
+      "mlo_archetype": "atmh_b09_boiler_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 18.628,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.2,
+          425.5
+        ],
+        [
+          3.99,
+          223.0
+        ],
+        [
+          23.46,
+          28.7
+        ],
+        [
+          19.2,
+          28.7
+        ]
+      ],
+      "dem_ground_z_m": 10.904,
+      "dem_min_max_corner_z_m": [
+        10.253,
+        11.042
+      ],
+      "ground_slope_pct": 1.888,
+      "footprint_area_m2": 648.51,
+      "avail_width_m": 41.78,
+      "avail_depth_m": 25.96,
+      "canonical_yaw_deg_ccw": 50.34,
+      "fivem_anchor_xyz": [
+        -758.213,
+        6496.259,
+        10.904
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 10,
+      "nyc_bin": "5109121",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "153 BRABANT STREET",
+      "pdf_all_addresses": [
+        "153 BRABANT STREET",
+        "157 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "153 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [
+        "157 BRABANT STREET"
+      ],
+      "stairhalls": [
+        "014"
+      ],
+      "facility_classification": "mixed_residential_community_center",
+      "facility_descriptions": [
+        "COMMUNITY CENTER"
+      ],
+      "is_community_or_mgmt_facility": true,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6A",
+      "mlo_archetype": "atmh_b10_comm_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 18.794,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.26,
+          423.4
+        ],
+        [
+          23.58,
+          31.4
+        ],
+        [
+          19.26,
+          31.4
+        ]
+      ],
+      "dem_ground_z_m": 10.728,
+      "dem_min_max_corner_z_m": [
+        10.336,
+        11.183
+      ],
+      "ground_slope_pct": 2.034,
+      "footprint_area_m2": 423.39,
+      "avail_width_m": 41.68,
+      "avail_depth_m": 12.53,
+      "canonical_yaw_deg_ccw": -129.47,
+      "fivem_anchor_xyz": [
+        -819.039,
+        6545.632,
+        10.728
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "NYCHA PDF Page 2 lists shared-BIN non-residential address(es) ['157 BRABANT STREET'] omitted from Buildings.csv"
+      ]
+    },
+    {
+      "building_number": 11,
+      "nyc_bin": "5109122",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "173 BRABANT STREET",
+      "pdf_all_addresses": [
+        "173 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "173 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "015"
+      ],
+      "facility_classification": "mixed_residential_trade_shops",
+      "facility_descriptions": [
+        "PAINTS SHOP STOREROOM / BRICKLAYERS SHOP STORE ROOM / PLASTERERS SHOP STORE ROOM / PAINTS SHOP STORE ROOM SHOP A AND B / ELEVATOR MECHANIC / CARETAKER X SHOP"
+      ],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": true,
+      "cluster_type": "MH-6A",
+      "mlo_archetype": "atmh_t6a_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 19.011,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          19.36,
+          422.0
+        ],
+        [
+          23.75,
+          31.2
+        ],
+        [
+          19.36,
+          31.2
+        ]
+      ],
+      "dem_ground_z_m": 10.346,
+      "dem_min_max_corner_z_m": [
+        9.865,
+        10.615
+      ],
+      "ground_slope_pct": 1.799,
+      "footprint_area_m2": 422.02,
+      "avail_width_m": 41.72,
+      "avail_depth_m": 12.5,
+      "canonical_yaw_deg_ccw": 50.5,
+      "fivem_anchor_xyz": [
+        -878.822,
+        6529.351,
+        10.346
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 12,
+      "nyc_bin": "5109123",
+      "bbl": "5012450001",
+      "pdf_block_lot": "1245/1",
+      "csv_addresses": "331 GRANDVIEW AVENUE / 179 BRABANT STREET",
+      "pdf_all_addresses": [
+        "331 GRANDVIEW AVENUE",
+        "179 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "331 GRANDVIEW AVENUE",
+        "179 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "016",
+        "017"
+      ],
+      "facility_classification": "mixed_residential_utility_shop",
+      "facility_descriptions": [
+        "ELECTRICIAN SHOP STOREROOM"
+      ],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": true,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.817,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.63,
+          537.0
+        ],
+        [
+          12.74,
+          21.8
+        ],
+        [
+          10.63,
+          21.8
+        ],
+        [
+          12.43,
+          20.7
+        ],
+        [
+          10.63,
+          20.7
+        ]
+      ],
+      "dem_ground_z_m": 9.694,
+      "dem_min_max_corner_z_m": [
+        8.885,
+        10.336
+      ],
+      "ground_slope_pct": 3.189,
+      "footprint_area_m2": 536.97,
+      "avail_width_m": 45.49,
+      "avail_depth_m": 20.79,
+      "canonical_yaw_deg_ccw": 88.15,
+      "fivem_anchor_xyz": [
+        -928.175,
+        6541.814,
+        9.694
+      ],
+      "tile_id": "tile_008_016",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories"
+      ]
+    },
+    {
+      "building_number": 13,
+      "nyc_bin": "5109989",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "361 GRANDVIEW AVENUE",
+      "pdf_all_addresses": [
+        "361 GRANDVIEW AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "361 GRANDVIEW AVENUE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "018"
+      ],
+      "facility_classification": "mixed_residential_utility_shop",
+      "facility_descriptions": [
+        "PLUMBERS SHOP STORAGE ROOM"
+      ],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": true,
+      "cluster_type": "MH-6B",
+      "mlo_archetype": "atmh_t6b_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 16.839,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          18.11,
+          426.1
+        ],
+        [
+          22.71,
+          29.2
+        ],
+        [
+          18.11,
+          29.2
+        ]
+      ],
+      "dem_ground_z_m": 8.378,
+      "dem_min_max_corner_z_m": [
+        6.982,
+        8.982
+      ],
+      "ground_slope_pct": 4.792,
+      "footprint_area_m2": 426.08,
+      "avail_width_m": 41.73,
+      "avail_depth_m": 12.63,
+      "canonical_yaw_deg_ccw": 87.62,
+      "fivem_anchor_xyz": [
+        -952.255,
+        6464.863,
+        8.378
+      ],
+      "tile_id": "tile_007_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 14,
+      "nyc_bin": "5109128",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "168 BRABANT STREET",
+      "pdf_all_addresses": [
+        "168 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "168 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "019"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6B",
+      "mlo_archetype": "atmh_t6b_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 17.375,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          17.44,
+          425.7
+        ],
+        [
+          21.99,
+          20.1
+        ],
+        [
+          17.44,
+          20.1
+        ]
+      ],
+      "dem_ground_z_m": 9.125,
+      "dem_min_max_corner_z_m": [
+        7.532,
+        9.504
+      ],
+      "ground_slope_pct": 4.712,
+      "footprint_area_m2": 425.65,
+      "avail_width_m": 41.84,
+      "avail_depth_m": 12.56,
+      "canonical_yaw_deg_ccw": 50.49,
+      "fivem_anchor_xyz": [
+        -900.664,
+        6457.032,
+        9.125
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 15,
+      "nyc_bin": "5109127",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "150 BRABANT STREET",
+      "pdf_all_addresses": [
+        "150 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "150 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "020"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6B",
+      "mlo_archetype": "atmh_t6b_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 16.766,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          18.28,
+          423.9
+        ],
+        [
+          22.76,
+          31.7
+        ],
+        [
+          18.28,
+          31.7
+        ]
+      ],
+      "dem_ground_z_m": 9.234,
+      "dem_min_max_corner_z_m": [
+        7.611,
+        9.38
+      ],
+      "ground_slope_pct": 4.246,
+      "footprint_area_m2": 423.87,
+      "avail_width_m": 41.66,
+      "avail_depth_m": 12.58,
+      "canonical_yaw_deg_ccw": 50.35,
+      "fivem_anchor_xyz": [
+        -867.392,
+        6429.061,
+        9.234
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 16,
+      "nyc_bin": "5109126",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "142 BRABANT STREET",
+      "pdf_all_addresses": [
+        "142 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "142 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "021"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-6B",
+      "mlo_archetype": "atmh_t6b_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 16.675,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          18.0,
+          424.0
+        ],
+        [
+          22.56,
+          30.8
+        ],
+        [
+          18.0,
+          30.8
+        ]
+      ],
+      "dem_ground_z_m": 8.704,
+      "dem_min_max_corner_z_m": [
+        7.333,
+        9.338
+      ],
+      "ground_slope_pct": 4.806,
+      "footprint_area_m2": 424.03,
+      "avail_width_m": 41.71,
+      "avail_depth_m": 12.54,
+      "canonical_yaw_deg_ccw": 50.33,
+      "fivem_anchor_xyz": [
+        -822.921,
+        6414.407,
+        8.704
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 17,
+      "nyc_bin": "5109125",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "124 BRABANT STREET",
+      "pdf_all_addresses": [
+        "124 BRABANT STREET"
+      ],
+      "pdf_residential_addresses": [
+        "124 BRABANT STREET"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "022"
+      ],
+      "facility_classification": "mixed_residential_utility_shop",
+      "facility_descriptions": [
+        "PLUMBERS SHOP STORAGE ROOM"
+      ],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": true,
+      "cluster_type": "MH-6B",
+      "mlo_archetype": "atmh_t6b_apt_mlo",
+      "verified_stories": 6,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 16.492,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          17.34,
+          424.4
+        ],
+        [
+          22.21,
+          27.3
+        ],
+        [
+          17.34,
+          27.3
+        ]
+      ],
+      "dem_ground_z_m": 9.493,
+      "dem_min_max_corner_z_m": [
+        8.045,
+        9.92
+      ],
+      "ground_slope_pct": 4.484,
+      "footprint_area_m2": 424.41,
+      "avail_width_m": 41.81,
+      "avail_depth_m": 12.51,
+      "canonical_yaw_deg_ccw": 50.49,
+      "fivem_anchor_xyz": [
+        -763.197,
+        6420.005,
+        9.493
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": []
+    },
+    {
+      "building_number": 18,
+      "nyc_bin": "5109124",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "110 BRABANT STREET / 240 LOCKMAN AVENUE",
+      "pdf_all_addresses": [
+        "110 BRABANT STREET",
+        "240 LOCKMAN AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "110 BRABANT STREET",
+        "240 LOCKMAN AVENUE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "023",
+        "024"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 12.192,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.11,
+          531.2
+        ],
+        [
+          12.97,
+          19.2
+        ],
+        [
+          10.11,
+          19.2
+        ],
+        [
+          12.8,
+          16.6
+        ],
+        [
+          10.11,
+          16.6
+        ]
+      ],
+      "dem_ground_z_m": 9.189,
+      "dem_min_max_corner_z_m": [
+        8.423,
+        9.927
+      ],
+      "ground_slope_pct": 3.3,
+      "footprint_area_m2": 531.21,
+      "avail_width_m": 45.58,
+      "avail_depth_m": 20.85,
+      "canonical_yaw_deg_ccw": 88.35,
+      "fivem_anchor_xyz": [
+        -711.705,
+        6409.505,
+        9.189
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories",
+        "NYC OTI height_roof=40.0ft (12.19m) captures rooftop stair bulkhead; main parapet roof is 10.11m above grade (3D LoD2)"
+      ]
+    },
+    {
+      "building_number": 19,
+      "nyc_bin": "5109129",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "161 CONTINENTAL PLACE / 264 LOCKMAN AVENUE",
+      "pdf_all_addresses": [
+        "161 CONTINENTAL PLACE",
+        "264 LOCKMAN AVENUE"
+      ],
+      "pdf_residential_addresses": [
+        "161 CONTINENTAL PLACE",
+        "264 LOCKMAN AVENUE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "025",
+        "026"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.612,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.05,
+          536.1
+        ],
+        [
+          12.47,
+          17.8
+        ],
+        [
+          10.05,
+          17.8
+        ],
+        [
+          12.29,
+          17.6
+        ],
+        [
+          10.05,
+          17.6
+        ]
+      ],
+      "dem_ground_z_m": 7.416,
+      "dem_min_max_corner_z_m": [
+        6.735,
+        8.13
+      ],
+      "ground_slope_pct": 3.063,
+      "footprint_area_m2": 536.05,
+      "avail_width_m": 45.54,
+      "avail_depth_m": 20.8,
+      "canonical_yaw_deg_ccw": 88.75,
+      "fivem_anchor_xyz": [
+        -713.976,
+        6328.447,
+        7.416
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 21,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 4198397715,
+          "fivem_xyz": [
+            -714.008,
+            6328.453,
+            18.727
+          ]
+        }
+      ],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories",
+        "Overlaps V3.2 placeholder in si_v3_t008_015_bldgs.ymap (si_v3_ref_hw1_06_build04cm) + baked tile_008_015 ground YBN box; flagged in replaced_bins"
+      ]
+    },
+    {
+      "building_number": 20,
+      "nyc_bin": "5109130",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "177 CONTINENTAL PLACE / 169 CONTINENTAL PLACE",
+      "pdf_all_addresses": [
+        "177 CONTINENTAL PLACE",
+        "169 CONTINENTAL PLACE"
+      ],
+      "pdf_residential_addresses": [
+        "177 CONTINENTAL PLACE",
+        "169 CONTINENTAL PLACE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "027",
+        "028"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3A",
+      "mlo_archetype": "atmh_t3a_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.606,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.0,
+          535.6
+        ],
+        [
+          12.31,
+          19.1
+        ],
+        [
+          10.0,
+          19.1
+        ],
+        [
+          12.27,
+          17.2
+        ],
+        [
+          10.0,
+          17.2
+        ]
+      ],
+      "dem_ground_z_m": 6.965,
+      "dem_min_max_corner_z_m": [
+        6.099,
+        7.581
+      ],
+      "ground_slope_pct": 3.247,
+      "footprint_area_m2": 535.62,
+      "avail_width_m": 45.65,
+      "avail_depth_m": 20.82,
+      "canonical_yaw_deg_ccw": 88.77,
+      "fivem_anchor_xyz": [
+        -753.352,
+        6329.539,
+        6.965
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 22,
+          "archetype": "si_v3_ref_dt1_23_build2",
+          "guid": 2513545880,
+          "fivem_xyz": [
+            -753.112,
+            6329.489,
+            19.619
+          ]
+        }
+      ],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories",
+        "Overlaps V3.2 placeholder in si_v3_t008_015_bldgs.ymap (si_v3_ref_dt1_23_build2) + baked tile_008_015 ground YBN box; flagged in replaced_bins"
+      ]
+    },
+    {
+      "building_number": 21,
+      "nyc_bin": "5109131",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "189 CONTINENTAL PLACE / 183 CONTINENTAL PLACE",
+      "pdf_all_addresses": [
+        "189 CONTINENTAL PLACE",
+        "183 CONTINENTAL PLACE"
+      ],
+      "pdf_residential_addresses": [
+        "189 CONTINENTAL PLACE",
+        "183 CONTINENTAL PLACE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "029",
+        "030"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3B",
+      "mlo_archetype": "atmh_t3b_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.728,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.25,
+          567.9
+        ],
+        [
+          12.59,
+          18.0
+        ],
+        [
+          10.25,
+          18.0
+        ],
+        [
+          12.26,
+          17.5
+        ],
+        [
+          10.25,
+          17.5
+        ]
+      ],
+      "dem_ground_z_m": 6.712,
+      "dem_min_max_corner_z_m": [
+        5.821,
+        7.339
+      ],
+      "ground_slope_pct": 3.053,
+      "footprint_area_m2": 567.88,
+      "avail_width_m": 49.74,
+      "avail_depth_m": 20.99,
+      "canonical_yaw_deg_ccw": 88.19,
+      "fivem_anchor_xyz": [
+        -792.562,
+        6339.347,
+        6.712
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 17,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 3604409978,
+          "fivem_xyz": [
+            -792.595,
+            6339.353,
+            17.944
+          ]
+        }
+      ],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories",
+        "Overlaps V3.2 placeholder in si_v3_t008_015_bldgs.ymap (si_v3_ref_hw1_06_build04cm) + baked tile_008_015 ground YBN box; flagged in replaced_bins"
+      ]
+    },
+    {
+      "building_number": 22,
+      "nyc_bin": "5109132",
+      "bbl": "5012480200",
+      "pdf_block_lot": "1248/200",
+      "csv_addresses": "201 CONTINENTAL PLACE / 195 CONTINENTAL PLACE",
+      "pdf_all_addresses": [
+        "201 CONTINENTAL PLACE",
+        "195 CONTINENTAL PLACE"
+      ],
+      "pdf_residential_addresses": [
+        "201 CONTINENTAL PLACE",
+        "195 CONTINENTAL PLACE"
+      ],
+      "pdf_non_residential_addresses": [],
+      "stairhalls": [
+        "031",
+        "032"
+      ],
+      "facility_classification": "apartment_block",
+      "facility_descriptions": [],
+      "is_community_or_mgmt_facility": false,
+      "has_utility_or_shop_facility": false,
+      "cluster_type": "MH-3B",
+      "mlo_archetype": "atmh_t3b_mlo",
+      "verified_stories": 3,
+      "gpkg_floor_count_raw": 6,
+      "oti_height_roof_m": 9.868,
+      "lod2_roof_surfaces_rel_m_area": [
+        [
+          10.04,
+          562.2
+        ],
+        [
+          12.09,
+          18.3
+        ],
+        [
+          10.04,
+          18.3
+        ],
+        [
+          12.19,
+          17.8
+        ],
+        [
+          10.04,
+          17.8
+        ]
+      ],
+      "dem_ground_z_m": 7.025,
+      "dem_min_max_corner_z_m": [
+        6.22,
+        7.611
+      ],
+      "ground_slope_pct": 2.799,
+      "footprint_area_m2": 562.21,
+      "avail_width_m": 49.7,
+      "avail_depth_m": 21.1,
+      "canonical_yaw_deg_ccw": 88.69,
+      "fivem_anchor_xyz": [
+        -831.973,
+        6340.455,
+        7.025
+      ],
+      "tile_id": "tile_008_015",
+      "v32_placeholders": [
+        {
+          "ymap": "si_v3_t008_015_bldgs.ymap",
+          "ymap_path": "C:\\Users\\Shadow\\staten-island-fivem\\server\\server-data\\resources\\[clean]\\si_clean_north_shore\\stream\\si_v3_t008_015_bldgs.ymap",
+          "entity_index": 18,
+          "archetype": "si_v3_ref_hw1_06_build04cm",
+          "guid": 1260388299,
+          "fivem_xyz": [
+            -832.006,
+            6340.461,
+            18.342
+          ]
+        }
+      ],
+      "reconciliation_notes": [
+        "PLUTO/GPKG floor_count=6 (tax-lot superblock max) corrected to verified 3 stories",
+        "Overlaps V3.2 placeholder in si_v3_t008_015_bldgs.ymap (si_v3_ref_hw1_06_build04cm) + baked tile_008_015 ground YBN box; flagged in replaced_bins"
+      ]
+    }
+  ]
+}

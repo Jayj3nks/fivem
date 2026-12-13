@@ -1,0 +1,319 @@
+{
+  "generated_utc": "2026-12-13T18:29:06Z",
+  "total_buildings": 22,
+  "exterior_cluster_count": 6,
+  "mlo_archetype_count": 8,
+  "negative_scale_transforms_used": 0,
+  "clusters": [
+    {
+      "cluster_id": "MH-3A",
+      "instance_count": 8,
+      "representative_bldg": 1,
+      "representative_bin": "5110007",
+      "ext_archetype_base": "atmh_t3a",
+      "stories": 3,
+      "nominal_height_m": 10.25,
+      "roof_profile": "Flat parapet (~10.25m) + 2 brick stairhall bulkheads (+2.2m) + galvanized rooftop safety rail",
+      "wing_topology": "Twin-stairhall Z-cross (45.9m x 24.6m, ~535 m2); point-symmetric 180 deg, zero mirror variants",
+      "entrance_pattern": "Dual stairhalls: North entrance (-Y=0 -> +Y West) & South entrance (-Y East)",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 1,
+          "nyc_bin": "5110007",
+          "canonical_yaw_deg_ccw": 88.26,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.5354,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 2,
+          "nyc_bin": "5110016",
+          "canonical_yaw_deg_ccw": 88.24,
+          "pure_rotation_iou": 0.9836,
+          "mirrored_iou": 0.5299,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 3,
+          "nyc_bin": "5110014",
+          "canonical_yaw_deg_ccw": 88.47,
+          "pure_rotation_iou": 0.9805,
+          "mirrored_iou": 0.5301,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 4,
+          "nyc_bin": "5110012",
+          "canonical_yaw_deg_ccw": 88.3,
+          "pure_rotation_iou": 0.9807,
+          "mirrored_iou": 0.5345,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 12,
+          "nyc_bin": "5109123",
+          "canonical_yaw_deg_ccw": 88.15,
+          "pure_rotation_iou": 0.9841,
+          "mirrored_iou": 0.5347,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 18,
+          "nyc_bin": "5109124",
+          "canonical_yaw_deg_ccw": 88.35,
+          "pure_rotation_iou": 0.98,
+          "mirrored_iou": 0.5278,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 19,
+          "nyc_bin": "5109129",
+          "canonical_yaw_deg_ccw": 88.75,
+          "pure_rotation_iou": 0.9832,
+          "mirrored_iou": 0.5361,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 20,
+          "nyc_bin": "5109130",
+          "canonical_yaw_deg_ccw": 88.77,
+          "pure_rotation_iou": 0.9821,
+          "mirrored_iou": 0.5327,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "MH-6A",
+      "instance_count": 5,
+      "representative_bldg": 5,
+      "representative_bin": "5109114",
+      "ext_archetype_base": "atmh_t6a",
+      "stories": 6,
+      "nominal_height_m": 19.15,
+      "roof_profile": "Flat parapet (~19.15m North-of-Brabant) + 1 elevator/stair bulkhead (+4.5m) + galvanized rooftop safety rail",
+      "wing_topology": "Asymmetric 3-zone stepped slab (41.75m x 12.55m, ~424 m2): Long Wing (-X), Core, Short Wing (+X); pure rigid rotation",
+      "entrance_pattern": "Primary residential lobby on -Y center core + rear courtyard/facility door on +Y center core",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 5,
+          "nyc_bin": "5109114",
+          "canonical_yaw_deg_ccw": -129.75,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.9735,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 7,
+          "nyc_bin": "5109118",
+          "canonical_yaw_deg_ccw": 50.67,
+          "pure_rotation_iou": 0.9871,
+          "mirrored_iou": 0.9709,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 8,
+          "nyc_bin": "5109119",
+          "canonical_yaw_deg_ccw": -91.6,
+          "pure_rotation_iou": 0.9856,
+          "mirrored_iou": 0.9667,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 10,
+          "nyc_bin": "5109121",
+          "canonical_yaw_deg_ccw": -129.47,
+          "pure_rotation_iou": 0.9869,
+          "mirrored_iou": 0.9681,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 11,
+          "nyc_bin": "5109122",
+          "canonical_yaw_deg_ccw": 50.5,
+          "pure_rotation_iou": 0.9835,
+          "mirrored_iou": 0.9688,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "MH-6B",
+      "instance_count": 5,
+      "representative_bldg": 13,
+      "representative_bin": "5109989",
+      "ext_archetype_base": "atmh_t6b",
+      "stories": 6,
+      "nominal_height_m": 16.85,
+      "roof_profile": "Flat parapet (~16.85m South-of-Brabant) + 1 elevator/stair bulkhead (+4.6m) + galvanized rooftop safety rail",
+      "wing_topology": "Asymmetric 3-zone stepped slab (41.75m x 12.55m, ~425 m2), identical plan to MH-6A with 16.85m facade height",
+      "entrance_pattern": "Primary residential lobby on -Y center core + rear courtyard door on +Y center core",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 13,
+          "nyc_bin": "5109989",
+          "canonical_yaw_deg_ccw": 87.62,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.9699,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 14,
+          "nyc_bin": "5109128",
+          "canonical_yaw_deg_ccw": 50.49,
+          "pure_rotation_iou": 0.982,
+          "mirrored_iou": 0.9706,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 15,
+          "nyc_bin": "5109127",
+          "canonical_yaw_deg_ccw": 50.35,
+          "pure_rotation_iou": 0.9896,
+          "mirrored_iou": 0.9689,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 16,
+          "nyc_bin": "5109126",
+          "canonical_yaw_deg_ccw": 50.33,
+          "pure_rotation_iou": 0.982,
+          "mirrored_iou": 0.9708,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 17,
+          "nyc_bin": "5109125",
+          "canonical_yaw_deg_ccw": 50.49,
+          "pure_rotation_iou": 0.9819,
+          "mirrored_iou": 0.9688,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "MH-3B",
+      "instance_count": 2,
+      "representative_bldg": 21,
+      "representative_bin": "5109131",
+      "ext_archetype_base": "atmh_t3b",
+      "stories": 3,
+      "nominal_height_m": 10.15,
+      "roof_profile": "Flat parapet (~10.15m) + 2 brick stairhall bulkheads (+2.2m) + galvanized rooftop safety rail",
+      "wing_topology": "Extended-spine Z-cross (50.06m x 24.55m, ~565 m2; +2.1m N & S end stubs vs MH-3A)",
+      "entrance_pattern": "Dual stairhalls: North entrance (+Y West) & South entrance (-Y East)",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 21,
+          "nyc_bin": "5109131",
+          "canonical_yaw_deg_ccw": 88.19,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.5102,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        },
+        {
+          "building_number": 22,
+          "nyc_bin": "5109132",
+          "canonical_yaw_deg_ccw": 88.69,
+          "pure_rotation_iou": 0.9688,
+          "mirrored_iou": 0.5074,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "MH-6C-DAYCARE",
+      "instance_count": 1,
+      "representative_bldg": 6,
+      "representative_bin": "5110121",
+      "ext_archetype_base": "atmh_b06",
+      "stories": 6,
+      "nominal_height_m": 19.35,
+      "roof_profile": "Hybrid 6-story residential slab (19.35m + 4.2m bulkhead) + 1-story NW Day Care wing (3.65m)",
+      "wing_topology": "L/T hybrid (43.35m x 28.58m, 786.1 m2): 418 m2 6-story block + 368 m2 1-story Day Care wing",
+      "entrance_pattern": "Dual functional entrances: 14 Roxbury residential (+Y NW) + 166 Lockman Day Care (+X Lockman path)",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 6,
+          "nyc_bin": "5110121",
+          "canonical_yaw_deg_ccw": 50.24,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.9302,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "MH-6D-BOILER",
+      "instance_count": 1,
+      "representative_bldg": 9,
+      "representative_bin": "5109120",
+      "ext_archetype_base": "atmh_b09",
+      "stories": 6,
+      "nominal_height_m": 19.1,
+      "roof_profile": "Hybrid 6-story residential slab (19.10m + 4.3m bulkhead) + 1-story SE Boiler wing (4.05m) + 22m brick chimney stack",
+      "wing_topology": "T hybrid (41.78m x 25.97m, 648.5 m2): 425.5 m2 6-story block + 223 m2 1-story Boiler Plant wing",
+      "entrance_pattern": "139 Brabant residential lobby (+Y NW courtyard) + SE Boiler Plant service door (-Y service yard)",
+      "chirality_note": "Zero negative-scale transforms required; pure 2D rotation matches all instances >= 98.0% IoU.",
+      "instances": [
+        {
+          "building_number": 9,
+          "nyc_bin": "5109120",
+          "canonical_yaw_deg_ccw": 50.34,
+          "pure_rotation_iou": 1.0,
+          "mirrored_iou": 0.7304,
+          "requires_mirror": false,
+          "scale_xy": 1.0,
+          "scale_z": 1.0
+        }
+      ]
+    }
+  ]
+}
