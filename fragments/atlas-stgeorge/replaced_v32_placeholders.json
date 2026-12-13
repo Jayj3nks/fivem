@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "snapshot": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "generated_utc": "2026-12-13T17:55:32Z",
+  "ferry_terminal_boundary": {
+    "ferry_found": true,
+    "ferry_bin": "5141706",
+    "min_distance_m": 206.05,
+    "per_bin_distance_m": {
+      "5000064": 206.05,
+      "5000090": 309.25,
+      "5151735": 415.84,
+      "5151736": 468.72,
+      "5000085": 276.86,
+      "5000063": 224.95
+    },
+    "ferry_untouched": true
+  },
+  "replaced_v32_entities": [
+    {
+      "nyc_bin": "5000064",
+      "target_id": "SG-01",
+      "address": "18 RICHMOND TERRACE",
+      "v32_source_ymap": "si_v3_t015_017_bldgs.ymap",
+      "v32_entity_index": 1,
+      "v32_archetype": "si_v3_ref_hw1_07_wtrbuild01",
+      "v32_guid": "2276856999",
+      "replacement_archetype_hd": "atsg_18_richmond_ext_hd",
+      "replacement_mlo": "atsg_18_richmond_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    },
+    {
+      "nyc_bin": "5000090",
+      "target_id": "SG-02",
+      "address": "100 RICHMOND TERRACE",
+      "v32_source_ymap": "si_v3_t015_017_bldgs.ymap",
+      "v32_entity_index": 41,
+      "v32_archetype": "si_v3_ref_ch1_02_house_001",
+      "v32_guid": "536108141",
+      "replacement_archetype_hd": "atsg_100_richmond_ext_hd",
+      "replacement_mlo": "atsg_100_richmond_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    },
+    {
+      "nyc_bin": "5151735",
+      "target_id": "SG-03A",
+      "address": "26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE)",
+      "v32_source_ymap": "si_v3_t015_016_bldgs.ymap",
+      "v32_entity_index": 0,
+      "v32_archetype": "si_v3_ref_bh1_07_bank",
+      "v32_guid": "3591216095",
+      "replacement_archetype_hd": "atsg_26_central_ext_hd",
+      "replacement_mlo": "atsg_26_central_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    },
+    {
+      "nyc_bin": "5151736",
+      "target_id": "SG-03B",
+      "address": "54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT)",
+      "v32_source_ymap": "si_v3_t015_016_bldgs.ymap",
+      "v32_entity_index": 1,
+      "v32_archetype": "si_v3_ref_kt1_11_apt_02",
+      "v32_guid": "3906907075",
+      "replacement_archetype_hd": "atsg_54_central_garage_ext_hd",
+      "replacement_mlo": "atsg_54_central_garage_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    },
+    {
+      "nyc_bin": "5000085",
+      "target_id": "SG-04",
+      "address": "130 STUYVESANT PLACE",
+      "v32_source_ymap": "si_v3_t015_017_bldgs.ymap",
+      "v32_entity_index": 3,
+      "v32_archetype": "si_v3_ref_bh1_07_bank",
+      "v32_guid": "372103357",
+      "replacement_archetype_hd": "atsg_130_stuyvesant_ext_hd",
+      "replacement_mlo": "atsg_130_stuyvesant_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    },
+    {
+      "nyc_bin": "5000063",
+      "target_id": "SG-05",
+      "address": "10 RICHMOND TERRACE",
+      "v32_source_ymap": "si_v3_t015_017_bldgs.ymap",
+      "v32_entity_index": 4,
+      "v32_archetype": "si_v3_ref_bh1_35_library_main",
+      "v32_guid": "1077796122",
+      "replacement_archetype_hd": "atsg_10_borough_hall_ext_hd",
+      "replacement_mlo": "atsg_10_borough_hall_mlo",
+      "exclusion_mode": "reversible_ymap_mask",
+      "active_after_stage_pass": true
+    }
+  ],
+  "rollback_instructions": "To revert any building to its V3.2 placeholder, stop ensure atlas_stgeorge or re-enable its matching v32_guid entry in integration config."
+}

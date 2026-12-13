@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "branch": "atlas-stgeorge",
+  "asset_prefix": "atsg_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:55:33Z",
+  "replaced_bins": [
+    "5000063",
+    "5000064",
+    "5000085",
+    "5000090",
+    "5151735",
+    "5151736"
+  ],
+  "resources": [
+    {
+      "resource_name": "atlas_stgeorge",
+      "resource_path": "resources/[atlas]/atlas_stgeorge",
+      "enabled": true,
+      "bins": [
+        "5000064",
+        "5000090",
+        "5151735",
+        "5151736",
+        "5000085",
+        "5000063"
+      ],
+      "archetypes": [
+        "atsg_100_richmond_ext_hd",
+        "atsg_100_richmond_ext_lod1",
+        "atsg_100_richmond_ext_lod2",
+        "atsg_100_richmond_int_shell",
+        "atsg_100_richmond_mlo",
+        "atsg_10_borough_hall_ext_hd",
+        "atsg_10_borough_hall_ext_lod1",
+        "atsg_10_borough_hall_ext_lod2",
+        "atsg_10_borough_hall_int_shell",
+        "atsg_10_borough_hall_mlo",
+        "atsg_130_stuyvesant_ext_hd",
+        "atsg_130_stuyvesant_ext_lod1",
+        "atsg_130_stuyvesant_ext_lod2",
+        "atsg_130_stuyvesant_int_shell",
+        "atsg_130_stuyvesant_mlo",
+        "atsg_18_richmond_ext_hd",
+        "atsg_18_richmond_ext_lod1",
+        "atsg_18_richmond_ext_lod2",
+        "atsg_18_richmond_int_shell",
+        "atsg_18_richmond_mlo",
+        "atsg_26_central_ext_hd",
+        "atsg_26_central_ext_lod1",
+        "atsg_26_central_ext_lod2",
+        "atsg_26_central_int_shell",
+        "atsg_26_central_mlo",
+        "atsg_54_central_garage_ext_hd",
+        "atsg_54_central_garage_ext_lod1",
+        "atsg_54_central_garage_ext_lod2",
+        "atsg_54_central_garage_int_shell",
+        "atsg_54_central_garage_mlo"
+      ],
+      "replaces_v32_guids": [
+        "2276856999",
+        "536108141",
+        "3591216095",
+        "3906907075",
+        "372103357",
+        "1077796122"
+      ]
+    }
+  ]
+}

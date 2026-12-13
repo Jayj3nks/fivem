@@ -1,0 +1,40 @@
+{
+  "note": "Reference doorlock metadata for restricted civic rooms; zero gameplay scripts added by atlas-stgeorge.",
+  "doors": [
+    {
+      "id": "atsg_18_judges_chambers",
+      "bin": "5000064",
+      "label": "18 Richmond Terr - Judges Chambers (Shell Access)",
+      "room_from": "rm_courtroom",
+      "access": "judicial"
+    },
+    {
+      "id": "atsg_100_probation_restricted",
+      "bin": "5000090",
+      "label": "100 Richmond Terr - Restricted Chambers Stair",
+      "room_from": "rm_stair_annex",
+      "access": "court_staff"
+    },
+    {
+      "id": "atsg_26_judicial_elevator_bank",
+      "bin": "5151735",
+      "label": "26 Central Ave - Judicial Chambers Elevator Core",
+      "room_from": "rm_supreme_courtroom",
+      "access": "judicial"
+    },
+    {
+      "id": "atsg_130_agency_sec",
+      "bin": "5000085",
+      "label": "130 Stuyvesant Pl - Upper Floor Restricted Core",
+      "room_from": "rm_records_hearing",
+      "access": "city_staff"
+    },
+    {
+      "id": "atsg_10_borough_president_suite",
+      "bin": "5000063",
+      "label": "10 Richmond Terr - Borough President Mezzanine",
+      "room_from": "rm_vaulted_stair_gallery",
+      "access": "civic_staff"
+    }
+  ]
+}

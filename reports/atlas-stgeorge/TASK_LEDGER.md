@@ -10,7 +10,7 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 | 3 | SG-03A | `5151735` | 26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 4/4 walk | asset_record_5151735_26_central_courthouse.md | facade_comp_5151735_26_central_courthouse.png | 2882df1 | Done (checkpoint-3) |
 | 4 | SG-03B | `5151736` | 54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT) | `OFFLINE_CHECKED` | 16/17 (C4 slope) + 2/2 walk | asset_record_5151736_54_central_municipal_garage.md | facade_comp_5151736_54_central_municipal_garage.png | 2882df1 | Done (checkpoint-3) |
 | 5 | SG-04 | `5000085` | 130 STUYVESANT PLACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG sidewalk) + 4/4 walk | asset_record_5000085_130_stuyvesant_judicial.md | facade_comp_5000085_130_stuyvesant_judicial.png | 04526f1 | Done (checkpoint-4) |
-| 6 | SG-05 | `5000063` | 10 RICHMOND TERRACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG) + 5/5 walk | asset_record_5000063_10_richmond_borough_hall.md | facade_comp_5000063_10_richmond_borough_hall.png | checkpoint-5 | Assemble unified resource, V3.2 exclusion, day/night ferry skyline & fragment gate |
+| 6 | SG-05 | `5000063` | 10 RICHMOND TERRACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG) + 5/5 walk | asset_record_5000063_10_richmond_borough_hall.md | facade_comp_5000063_10_richmond_borough_hall.png | 32b9e29 | Done (unified district assembled & offline-verified; runtime live client playtest pending) |
 
 ## Action Log
 - `2026-12-13T17:35:28Z`: Preflight verified worktree `atlas-stgeorge` at `d8a28250f5b88a40953dd2c7f7f1841cee819b65`; `tests/test_atlas_foundation.py` (`5 passed`).
@@ -25,3 +25,4 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 - `2026-12-13T17:51:31Z`: Completed Building #4 BIN 5000085 (130 Stuyvesant Place): 15/17 checks + 4/4 walkability raycasts.
 - `2026-12-13T17:53:07Z`: Completed Building #5 BIN 5000063 (10 Richmond Terrace Borough Hall): 15/17 checks + 5/5 walkability raycasts.
 - `2026-12-13T17:54:02Z`: Completed Building #5 BIN 5000063 (10 Richmond Terrace Borough Hall): 15/17 checks + 5/5 walkability raycasts.
+- Unified FiveM resource assembled under `resources/[atlas]/atlas_stgeorge/` (`56` stream files, `0.943 MB`, `55/55` RSC7 `rage-cli` OK), reversible V3.2 exclusions written to `fragments/atlas-stgeorge/replaced_v32_placeholders.json`, fragment registered (`conflicts=0`, `valid=True`), Ferry Terminal (`BIN 5141706`) untouched (`206.05 m` min clearance), and day/night ferry skyline views + `HANDOFF.md` generated. Live FiveM client playtest remains pending under single-PC rule.
