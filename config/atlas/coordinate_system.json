@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "status": "LOCKED_CANONICAL",
+  "project": "Project Atlas — Staten Island FiveM",
+  "preserves_existing_map": true,
+  "existing_map_reference": "C:/Users/Shadow/staten-island-fivem/config/staten_island_fivem.yaml",
+  "crs": {
+    "geographic": "EPSG:4326",
+    "nyc_native_feet": "EPSG:2263",
+    "working_metric": "EPSG:32118",
+    "web_mercator_tiles": "EPSG:3857",
+    "vertical_datum": "NAVD88",
+    "vertical_units": "meters"
+  },
+  "units": {
+    "us_survey_foot_to_m": 0.3048006096012192,
+    "intl_foot_to_m": 0.3048,
+    "map_scale": 1.0,
+    "map_rotation_deg": 0.0
+  },
+  "world_origin": {
+    "epsg32118_e_m": 287000.0,
+    "epsg32118_n_m": 45200.0,
+    "navd88_z_m": 0.0,
+    "epsg2263_e_ftus": 941599.1666666666,
+    "epsg2263_n_ftus": 148293.66666666666,
+    "wgs84_lat": 40.5736348723,
+    "wgs84_lon": -74.1536295247
+  },
+  "tile_grid": {
+    "grid_origin_e_m": 278000.0,
+    "grid_origin_n_m": 35600.0,
+    "tile_size_m": 1008.0,
+    "total_active_tiles": 190
+  },
+  "axis_conventions": {
+    "fivem_gta5": {
+      "handedness": "right-handed",
+      "x": "+East (meters)",
+      "y": "+North (meters)",
+      "z": "+Up (NAVD88 meters, 0.0 = sea level)",
+      "entity_yaw_ccw_deg_quaternion": "(0, 0, -sin(yaw/2), cos(yaw/2))  [CEntityDef conjugate convention]"
+    },
+    "blender_local": {
+      "handedness": "right-handed",
+      "x": "+East (or building-local +X along front facade when oriented)",
+      "y": "+North (or building-local +Y into building depth when oriented)",
+      "z": "+Up (meters, Z=0 at building ground/foundation datum)",
+      "precision_rule": "Model every building in local meters centered on (0,0,0) and place in YMAP at world (X,Y,Z) to guarantee <0.1mm float32 precision."
+    },
+    "gltf_yup": {
+      "handedness": "right-handed",
+      "mapping_to_gta": "(gx, gy, gz) = (+gltf_x, -gltf_z, +gltf_y), det = +1.0"
+    },
+    "ue_cm_legacy": {
+      "handedness": "left-handed",
+      "ue_origin_e_m": 290096.0,
+      "ue_origin_n_m": 49712.0,
+      "mapping_to_metric": "E = ue_origin_e + ux/100, N = ue_origin_n - uy/100, Z = uz/100"
+    }
+  },
+  "floating_point_precision": {
+    "max_world_coord_m": 9072.0,
+    "float32_ulp_at_max_coord_mm": 0.9765625,
+    "float32_ulp_at_50m_local_mm": 0.0038147,
+    "policy": "GIS calculations and DB storage use float64; exported drawable meshes MUST be building-local centered around (0,0,0) with world offset stored in CEntityDef.position."
+  },
+  "five_m_world_limits": {
+    "expand_limits_min": [-16384.0, -16384.0, -500.0],
+    "expand_limits_max": [16384.0, 16384.0, 4000.0],
+    "ynd_native_grid_min": -8192.0,
+    "ynd_native_grid_max": 8192.0
+  }
+}

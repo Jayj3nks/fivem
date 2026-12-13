@@ -1,0 +1,55 @@
+# Project Atlas — Staten Island FiveM Phase 0 Foundation Configuration
+# Authoritative read-only reference for all 10 worktrees
+
+foundation:
+  snapshot_id: "ATLAS-SNAPSHOT-2026-12-13-V1"
+  version: "1.0.0"
+  baseline_tag: "atlas-foundation-baseline"
+  baseline_sha: "756547efe711a248b56e27eb6918700944525297"
+
+coordinate_system:
+  working_crs: "EPSG:32118"
+  nyc_native_crs: "EPSG:2263"
+  geographic_crs: "EPSG:4326"
+  vertical_datum: "NAVD88"
+  us_survey_foot_to_m: 0.3048006096012192
+  fivem_origin_e_m: 287000.0
+  fivem_origin_n_m: 45200.0
+  fivem_origin_z_m: 0.0
+  scale: 1.0
+  rotation_deg: 0.0
+  tile_grid_origin_e_m: 278000.0
+  tile_grid_origin_n_m: 35600.0
+  tile_size_m: 1008.0
+
+shared_readonly_caches:
+  gis_cache_root: "C:/Users/Shadow/atlas-gis-cache"
+  atlas_worktrees_extracted: "C:/Users/Shadow/atlas-gis-cache/Atlas-Worktrees"
+  full_building_gpkg: "C:/Users/Shadow/atlas-gis-cache/db/staten_island_buildings.gpkg"
+  commissioned_gpkg_tracked: "config/atlas/commissioned_targets.gpkg"
+  legacy_staten_island_raw: "C:/Users/Shadow/Desktop/Staten_Island/datasets/raw"
+  legacy_staten_island_tiles: "C:/Users/Shadow/Desktop/Staten_Island/generated/tiles"
+  cc0_textures_dir: "C:/Users/Shadow/Desktop/Staten_Island/assets/cc0/textures"
+  existing_atlas_fivem: "C:/Users/Shadow/staten-island-fivem"
+
+toolchain:
+  python_venv: "C:/Users/Shadow/staten-island-fivem/.venv/Scripts/python.exe"
+  rage_cli: "C:/Users/Shadow/staten-island-fivem/tools/rage.exe"
+  texconv: "C:/Users/Shadow/staten-island-fivem/tools/texconv.exe"
+  pymateria_version: "0.2.1"
+  szio_version: "1.4.0"
+  rage_cli_version: "0.30.0"
+  blender_installed_locally: false
+  blender_script_path: "atlas_foundation/blender_pipeline/bpy_building_builder.py"
+
+performance_budgets:
+  max_single_stream_file_mb: 16.0
+  target_single_building_stream_mb: 2.0
+  max_verts_per_geometry: 55000
+  target_fps_min: 60
+  target_1pct_low_fps_min: 45
+  max_mapdata_store_utilization_pct: 98.5
+  default_texture_res_px: 512
+  hero_texture_max_px: 2048
+  hero_4k_allowed: "landmark_hero_only_with_justification"
+  shared_ytd_required: true

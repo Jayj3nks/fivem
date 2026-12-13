@@ -57,3 +57,11 @@ desktop.ini
 /.turbo/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+
+# Project Atlas Phase 0+ local build outputs, worktree assignments & scratch renders
+/build/
+.atlas-assignment/
+**/_rage_*/
+*.gpkg-shm
+*.gpkg-wal

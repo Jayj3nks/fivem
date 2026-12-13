@@ -1,0 +1,550 @@
+{
+  "status": "VALIDATED_PRESERVE_EXISTING_ORIGIN",
+  "existing_transform_verdict": "CORRECT_AND_PRESERVED",
+  "roundtrip_precision": {
+    "max_horiz_err_mm": 1e-06,
+    "max_vert_err_mm": 0.0,
+    "max_blender_local_rt_mm": 0.0,
+    "max_gta_quat_yaw_err_deg": 0.0
+  },
+  "us_survey_foot_vs_intl_foot_audit": {
+    "origin_epsg2263_ftus": [
+      941599.167,
+      148293.667
+    ],
+    "error_if_intl_foot_used_e_m": 0.574,
+    "error_if_intl_foot_used_n_m": 0.0904,
+    "error_if_intl_foot_used_2d_m": 0.5811
+  },
+  "summary_discrepancies": {
+    "compiled_fivem_v32_ybn_vs_lidar_dem": {
+      "count": 12,
+      "median_m": 0.025,
+      "mean_m": 0.1052,
+      "p95_m": 0.3734,
+      "max_m": 0.44
+    },
+    "nyc_3d_lod2_ground_vs_lidar_dem": {
+      "count": 10,
+      "median_m": 0.5005,
+      "mean_m": 0.9683,
+      "p95_m": 2.5002,
+      "max_m": 2.637
+    },
+    "nyc_footprint_ground_vs_lidar_dem": {
+      "count": 12,
+      "median_m": 0.2355,
+      "mean_m": 0.7835,
+      "p95_m": 2.13,
+      "max_m": 2.141
+    },
+    "nyc_spot_elev_within_25m_vs_lidar_dem": {
+      "count": 1,
+      "median_m": 2.21,
+      "mean_m": 2.21,
+      "p95_m": 2.21,
+      "max_m": 2.21
+    },
+    "pluto_lot_centroid_vs_bldg_centroid_note": {
+      "count": 4,
+      "median_m": 36.712,
+      "mean_m": 46.4325,
+      "p95_m": 96.241,
+      "max_m": 104.605
+    }
+  },
+  "control_points": [
+    {
+      "id": "cp01_st_george_ferry",
+      "name": "St. George Ferry Terminal",
+      "district": "St. George",
+      "tile_id": "tile_015_017",
+      "bin": "5141706",
+      "bbl": "5000020001",
+      "address": "1 RICHMOND TERRACE",
+      "wgs84_lat_lon": [
+        40.6441574,
+        -74.0727612
+      ],
+      "epsg2263_ftus": [
+        964057.819,
+        173968.665
+      ],
+      "epsg32118_m": [
+        293845.411,
+        53025.755
+      ],
+      "fivem_xyz_m": [
+        6845.411,
+        7825.755,
+        1.794
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": 24.579,
+      "dem_navd88_z_m": 1.794,
+      "bldg_footprint_ground_z_m": 0.61,
+      "nyc_3d_lod2_ground_z_m": 0.213,
+      "nyc_3d_lod2_roof_z_m": 18.059,
+      "spot_elev_z_m": 12.016,
+      "spot_elev_dist_m": 38.17,
+      "compiled_fivem_v32_ybn_z_m": 1.354,
+      "delta_bldg_minus_dem_m": -1.185,
+      "delta_3d_minus_dem_m": -1.581,
+      "delta_ybn_minus_dem_m": -0.44,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp02_borough_hall",
+      "name": "Staten Island Borough Hall (10 Richmond Terr)",
+      "district": "St. George",
+      "tile_id": "tile_015_017",
+      "bin": "5000063",
+      "bbl": "5000070001",
+      "address": "10 RICHMOND TERRACE",
+      "wgs84_lat_lon": [
+        40.6424163,
+        -74.0760467
+      ],
+      "epsg2263_ftus": [
+        963145.49,
+        173335.132
+      ],
+      "epsg32118_m": [
+        293567.332,
+        52832.654
+      ],
+      "fivem_xyz_m": [
+        6567.332,
+        7632.654,
+        19.033
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": 7.701,
+      "dem_navd88_z_m": 19.033,
+      "bldg_footprint_ground_z_m": 17.374,
+      "nyc_3d_lod2_ground_z_m": 16.7,
+      "nyc_3d_lod2_roof_z_m": 54.155,
+      "spot_elev_z_m": 17.497,
+      "spot_elev_dist_m": 30.17,
+      "compiled_fivem_v32_ybn_z_m": 19.005,
+      "delta_bldg_minus_dem_m": -1.659,
+      "delta_3d_minus_dem_m": -2.333,
+      "delta_ybn_minus_dem_m": -0.028,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp03_curtis_high",
+      "name": "Curtis High School (105 Hamilton Ave)",
+      "district": "Curtis / New Brighton",
+      "tile_id": "tile_014_017",
+      "bin": "5000336",
+      "bbl": "5000210053",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.6445163,
+        -74.0816265
+      ],
+      "epsg2263_ftus": [
+        961597.691,
+        174101.603
+      ],
+      "epsg32118_m": [
+        293095.563,
+        53066.275
+      ],
+      "fivem_xyz_m": [
+        6095.563,
+        7866.275,
+        43.03
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 43.03,
+      "bldg_footprint_ground_z_m": 41.758,
+      "nyc_3d_lod2_ground_z_m": 42.836,
+      "nyc_3d_lod2_roof_z_m": 53.788,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 42.738,
+      "delta_bldg_minus_dem_m": -1.273,
+      "delta_3d_minus_dem_m": -0.194,
+      "delta_ybn_minus_dem_m": -0.292,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp04_stapleton_corridor",
+      "name": "Stapleton Waterfront / Bay St Corridor",
+      "district": "Stapleton",
+      "tile_id": "tile_015_015",
+      "bin": "5013201",
+      "bbl": "5004920001",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.6272886,
+        -74.0757345
+      ],
+      "epsg2263_ftus": [
+        963227.378,
+        167823.618
+      ],
+      "epsg32118_m": [
+        293592.292,
+        51152.741
+      ],
+      "fivem_xyz_m": [
+        6592.292,
+        5952.741,
+        2.314
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 2.314,
+      "bldg_footprint_ground_z_m": 2.438,
+      "nyc_3d_lod2_ground_z_m": 2.168,
+      "nyc_3d_lod2_roof_z_m": 7.449,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 2.308,
+      "delta_bldg_minus_dem_m": 0.125,
+      "delta_3d_minus_dem_m": -0.146,
+      "delta_ybn_minus_dem_m": -0.006,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp05_clove_lakes",
+      "name": "Clove Lakes / Clove Rd Residential",
+      "district": "North Shore / Clove Lakes",
+      "tile_id": "tile_012_014",
+      "bin": "5167150",
+      "bbl": "5003270015",
+      "address": "1000 CLOVE ROAD",
+      "wgs84_lat_lon": [
+        40.6197475,
+        -74.1095096
+      ],
+      "epsg2263_ftus": [
+        953848.541,
+        165086.098
+      ],
+      "epsg32118_m": [
+        290733.617,
+        50318.343
+      ],
+      "fivem_xyz_m": [
+        3733.617,
+        5118.343,
+        50.247
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": 48.845,
+      "dem_navd88_z_m": 50.247,
+      "bldg_footprint_ground_z_m": 49.987,
+      "nyc_3d_lod2_ground_z_m": null,
+      "nyc_3d_lod2_roof_z_m": null,
+      "spot_elev_z_m": 41.106,
+      "spot_elev_dist_m": 29.46,
+      "compiled_fivem_v32_ybn_z_m": 49.928,
+      "delta_bldg_minus_dem_m": -0.26,
+      "delta_3d_minus_dem_m": null,
+      "delta_ybn_minus_dem_m": -0.319,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp06_silver_lake",
+      "name": "Silver Lake Park / Victory Blvd",
+      "district": "Silver Lake",
+      "tile_id": "tile_013_015",
+      "bin": "5167181",
+      "bbl": "5002390100",
+      "address": "VICTORY BOULEVARD",
+      "wgs84_lat_lon": [
+        40.6280597,
+        -74.0950173
+      ],
+      "epsg2263_ftus": [
+        957875.102,
+        168109.781
+      ],
+      "epsg32118_m": [
+        291960.915,
+        51239.964
+      ],
+      "fivem_xyz_m": [
+        4960.915,
+        6039.964,
+        68.573
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": 104.605,
+      "dem_navd88_z_m": 68.573,
+      "bldg_footprint_ground_z_m": 70.714,
+      "nyc_3d_lod2_ground_z_m": null,
+      "nyc_3d_lod2_roof_z_m": null,
+      "spot_elev_z_m": 70.783,
+      "spot_elev_dist_m": 11.46,
+      "compiled_fivem_v32_ybn_z_m": 68.681,
+      "delta_bldg_minus_dem_m": 2.141,
+      "delta_3d_minus_dem_m": null,
+      "delta_ybn_minus_dem_m": 0.108,
+      "delta_spot_minus_dem_m": 2.21
+    },
+    {
+      "id": "cp07_mariners_harbor",
+      "name": "Mariners Harbor / Richmond Terrace",
+      "district": "Mariners Harbor",
+      "tile_id": "tile_008_016",
+      "bin": "5027752",
+      "bbl": "5012270018",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.63486,
+        -74.1600291
+      ],
+      "epsg2263_ftus": [
+        939833.675,
+        170613.56
+      ],
+      "epsg32118_m": [
+        286461.877,
+        52003.117
+      ],
+      "fivem_xyz_m": [
+        -538.123,
+        6803.117,
+        13.661
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 13.661,
+      "bldg_footprint_ground_z_m": 13.716,
+      "nyc_3d_lod2_ground_z_m": 13.264,
+      "nyc_3d_lod2_roof_z_m": 22.877,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 13.629,
+      "delta_bldg_minus_dem_m": 0.055,
+      "delta_3d_minus_dem_m": -0.397,
+      "delta_ybn_minus_dem_m": -0.033,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp08_todt_hill_summit",
+      "name": "Todt Hill High Elevation Ridge",
+      "district": "Todt Hill",
+      "tile_id": "tile_012_012",
+      "bin": "5113189",
+      "bbl": "5008820095",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.6032294,
+        -74.1111385
+      ],
+      "epsg2263_ftus": [
+        953388.71,
+        159068.698
+      ],
+      "epsg32118_m": [
+        290593.46,
+        48484.236
+      ],
+      "fivem_xyz_m": [
+        3593.46,
+        3284.236,
+        120.608
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 120.608,
+      "bldg_footprint_ground_z_m": 120.396,
+      "nyc_3d_lod2_ground_z_m": 119.002,
+      "nyc_3d_lod2_roof_z_m": 126.498,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 120.62,
+      "delta_bldg_minus_dem_m": -0.211,
+      "delta_3d_minus_dem_m": -1.606,
+      "delta_ybn_minus_dem_m": 0.012,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp09_south_beach",
+      "name": "South Beach / Father Capodanno Blvd",
+      "district": "South Beach",
+      "tile_id": "tile_016_011",
+      "bin": "5162377",
+      "bbl": "5035250200",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.5888615,
+        -74.066755
+      ],
+      "epsg2263_ftus": [
+        965709.268,
+        153821.598
+      ],
+      "epsg32118_m": [
+        294348.774,
+        46884.917
+      ],
+      "fivem_xyz_m": [
+        7348.774,
+        1684.917,
+        2.247
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 2.247,
+      "bldg_footprint_ground_z_m": 2.438,
+      "nyc_3d_lod2_ground_z_m": 4.884,
+      "nyc_3d_lod2_roof_z_m": 8.717,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 2.246,
+      "delta_bldg_minus_dem_m": 0.191,
+      "delta_3d_minus_dem_m": 2.637,
+      "delta_ybn_minus_dem_m": -0.001,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp10_richmond_town",
+      "name": "Historic Richmond Town / Arthur Kill Rd",
+      "district": "Richmond",
+      "tile_id": "tile_009_009",
+      "bin": "5114334",
+      "bbl": "5022940030",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.5729721,
+        -74.1461346
+      ],
+      "epsg2263_ftus": [
+        943652.489,
+        148059.5
+      ],
+      "epsg32118_m": [
+        287625.854,
+        45128.626
+      ],
+      "fivem_xyz_m": [
+        625.854,
+        -71.374,
+        5.486
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 5.486,
+      "bldg_footprint_ground_z_m": 5.486,
+      "nyc_3d_lod2_ground_z_m": 4.882,
+      "nyc_3d_lod2_roof_z_m": 16.066,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 5.486,
+      "delta_bldg_minus_dem_m": 0.001,
+      "delta_3d_minus_dem_m": -0.604,
+      "delta_ybn_minus_dem_m": 0.0,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp11_staten_island_mall",
+      "name": "Staten Island Mall (2655 Richmond Ave)",
+      "district": "Mid-Island",
+      "tile_id": "tile_007_010",
+      "bin": "5039658",
+      "bbl": "5024000180",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.5819107,
+        -74.1662633
+      ],
+      "epsg2263_ftus": [
+        938066.73,
+        151326.022
+      ],
+      "epsg32118_m": [
+        285923.311,
+        46124.264
+      ],
+      "fivem_xyz_m": [
+        -1076.689,
+        924.264,
+        11.29
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 1e-06,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 11.29,
+      "bldg_footprint_ground_z_m": 13.411,
+      "nyc_3d_lod2_ground_z_m": 11.174,
+      "nyc_3d_lod2_roof_z_m": 26.003,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 11.288,
+      "delta_bldg_minus_dem_m": 2.121,
+      "delta_3d_minus_dem_m": -0.116,
+      "delta_ybn_minus_dem_m": -0.002,
+      "delta_spot_minus_dem_m": null
+    },
+    {
+      "id": "cp12_tottenville_south",
+      "name": "Tottenville / Amboy Rd South Tip",
+      "district": "South Shore West",
+      "tile_id": "tile_001_002",
+      "bin": "5145495",
+      "bbl": "5078990019",
+      "address": "",
+      "wgs84_lat_lon": [
+        40.5094801,
+        -74.2438874
+      ],
+      "epsg2263_ftus": [
+        916431.52,
+        124988.393
+      ],
+      "epsg32118_m": [
+        279328.886,
+        38096.538
+      ],
+      "fivem_xyz_m": [
+        -7671.114,
+        -7103.462,
+        23.289
+      ],
+      "crs_4326_vs_2263_horiz_err_mm": 0.0,
+      "roundtrip_horiz_err_mm": 0.0,
+      "roundtrip_vert_err_mm": 0.0,
+      "pluto_lot_vs_bldg_centroid_m": null,
+      "dem_navd88_z_m": 23.289,
+      "bldg_footprint_ground_z_m": 23.47,
+      "nyc_3d_lod2_ground_z_m": 23.22,
+      "nyc_3d_lod2_roof_z_m": 27.149,
+      "spot_elev_z_m": null,
+      "spot_elev_dist_m": null,
+      "compiled_fivem_v32_ybn_z_m": 23.311,
+      "delta_bldg_minus_dem_m": 0.18,
+      "delta_3d_minus_dem_m": -0.069,
+      "delta_ybn_minus_dem_m": 0.022,
+      "delta_spot_minus_dem_m": null
+    }
+  ]
+}

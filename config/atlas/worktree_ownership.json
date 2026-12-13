@@ -1,0 +1,736 @@
+{
+  "registry_version": "1.1.0",
+  "crs": "EPSG:32118",
+  "integrity": {
+    "zone_count": 7,
+    "total_worktrees": 10,
+    "overlap_count": 0,
+    "overlaps": [],
+    "uncovered_island_bbox_area_m2": 0.0,
+    "unique_prefixes_valid": true,
+    "commissioned_footprints_checked": 71,
+    "commissioned_mismatches": [],
+    "valid": true
+  },
+  "street_corridors_owner": "atlas-environment",
+  "seam_anchors": [
+    {
+      "anchor_id": "seam_stgeorge_curtis_richmond_terr",
+      "between": [
+        "atlas-stgeorge",
+        "atlas-curtis",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        293250.0,
+        53120.0
+      ],
+      "description": "Richmond Terrace / Hamilton Ave transition between St. George Family Court & Curtis High School",
+      "fivem_xy_m": [
+        6250.0,
+        7920.0
+      ],
+      "wgs84_latlon": [
+        40.645001,
+        -74.079801
+      ]
+    },
+    {
+      "anchor_id": "seam_curtis_richmond_jersey_st",
+      "between": [
+        "atlas-curtis",
+        "atlas-richmond",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        292850.0,
+        53180.0
+      ],
+      "description": "Hamilton Ave / Westervelt Ave corridor separating Curtis Campus from Richmond Terrace Houses",
+      "fivem_xy_m": [
+        5850.0,
+        7980.0
+      ],
+      "wgs84_latlon": [
+        40.645538,
+        -74.084531
+      ]
+    },
+    {
+      "anchor_id": "seam_stgeorge_stapleton_victory_blvd",
+      "between": [
+        "atlas-stgeorge",
+        "atlas-stapleton",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        293450.0,
+        51500.0
+      ],
+      "description": "Victory Blvd / Bay St corridor separating St. George civic core from Stapleton",
+      "fivem_xy_m": [
+        6450.0,
+        6300.0
+      ],
+      "wgs84_latlon": [
+        40.630415,
+        -74.07742
+      ]
+    },
+    {
+      "anchor_id": "seam_stapleton_southbeach_bay_st",
+      "between": [
+        "atlas-stapleton",
+        "atlas-southbeach",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        294200.0,
+        50000.0
+      ],
+      "description": "Rosebank / Shore Acres boundary separating Stapleton from New Lane Area (70 New Lane)",
+      "fivem_xy_m": [
+        7200.0,
+        4800.0
+      ],
+      "wgs84_latlon": [
+        40.616912,
+        -74.068541
+      ]
+    },
+    {
+      "anchor_id": "seam_todthill_southbeach_richmond_rd",
+      "between": [
+        "atlas-todthill",
+        "atlas-southbeach",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        291400.0,
+        47400.0
+      ],
+      "description": "Richmond Rd / Dongan Hills boundary between Todt Hill ridge and Berry Houses",
+      "fivem_xy_m": [
+        4400.0,
+        2200.0
+      ],
+      "wgs84_latlon": [
+        40.593474,
+        -74.101594
+      ]
+    },
+    {
+      "anchor_id": "seam_todthill_richmond_victory_blvd",
+      "between": [
+        "atlas-todthill",
+        "atlas-richmond",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        290600.0,
+        50700.0
+      ],
+      "description": "Victory Blvd / Clove Rd boundary between Clove Lakes/Todt Hill and West Brighton",
+      "fivem_xy_m": [
+        3600.0,
+        5500.0
+      ],
+      "wgs84_latlon": [
+        40.623183,
+        -74.111094
+      ]
+    },
+    {
+      "anchor_id": "seam_mariners_central_forest_ave",
+      "between": [
+        "atlas-mariners",
+        "atlas-richmond",
+        "atlas-todthill",
+        "atlas-environment"
+      ],
+      "epsg32118_m": [
+        288600.0,
+        50700.0
+      ],
+      "description": "Willowbrook / Port Richmond West meridian separating Mariners Harbor from central North Shore",
+      "fivem_xy_m": [
+        1600.0,
+        5500.0
+      ],
+      "wgs84_latlon": [
+        40.623158,
+        -74.134731
+      ]
+    }
+  ],
+  "shared_protected_files_no_concurrent_edits": [
+    "server.cfg",
+    "server-data/server.cfg.sanitized",
+    "config/atlas/coordinate_system.json",
+    "config/atlas/worktree_ownership.json",
+    "config/atlas/source_manifest.json",
+    "config/atlas/commissioned_targets_registry.json",
+    "resources/[atlas]/shared/*.ytd",
+    "resources/[atlas]/shared/*.ytyp",
+    "resources/[atlas]/shared/*.ymap"
+  ],
+  "worktrees": [
+    {
+      "worktree_num": "00",
+      "worktree_id": "atlas-foundation",
+      "branch": "atlas-foundation",
+      "role": "foundation",
+      "owns_buildings": false,
+      "owns_environment": false,
+      "asset_prefix": "atf_",
+      "resource_dir": "resources/[atlas]/atlas_pilot_stapleton",
+      "fragment_dir": "fragments/atlas-foundation",
+      "build_dir": "build/atlas-foundation",
+      "reports_dir": "reports/atlas-foundation",
+      "prompt_archive_folder": "00-atlas-foundation",
+      "description": "Phase 0 geospatial/architectural foundation, canonical CRS, spatial GeoPackage DB, Blender/Sollumz/FiveM pipeline, MLO framework, validator, and disposable Stapleton pilot.",
+      "polygon_epsg32118": null,
+      "area_km2": 0.0,
+      "geojson_wgs84": null
+    },
+    {
+      "worktree_num": "01",
+      "worktree_id": "atlas-stgeorge",
+      "branch": "atlas-stgeorge",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atsg_",
+      "resource_dir": "resources/[atlas]/atlas_stgeorge",
+      "fragment_dir": "fragments/atlas-stgeorge",
+      "build_dir": "build/atlas-stgeorge",
+      "reports_dir": "reports/atlas-stgeorge",
+      "prompt_archive_folder": "01-atlas-stgeorge",
+      "description": "St. George civic district: 18 Richmond Terr (Supreme Courthouse), 100 Richmond Terr (Family Court), 26 Central Ave (Courthouse), 130 Stuyvesant Pl (Costantino Judicial Center), 10 Richmond Terr (Borough Hall). Ferry terminal untouched.",
+      "polygon_epsg32118": [
+        [
+          293250.0,
+          51500.0
+        ],
+        [
+          297000.0,
+          51500.0
+        ],
+        [
+          297000.0,
+          55000.0
+        ],
+        [
+          293250.0,
+          55000.0
+        ],
+        [
+          293250.0,
+          51500.0
+        ]
+      ],
+      "area_km2": 13.125,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.07978386777827,
+              40.63041299773834
+            ],
+            [
+              -74.0354595046588,
+              40.63043521138925
+            ],
+            [
+              -74.03547625898139,
+              40.661953335120465
+            ],
+            [
+              -74.07982156497899,
+              40.66193111105223
+            ],
+            [
+              -74.07978386777827,
+              40.63041299773834
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "02",
+      "worktree_id": "atlas-curtis",
+      "branch": "atlas-curtis",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atcu_",
+      "resource_dir": "resources/[atlas]/atlas_curtis",
+      "fragment_dir": "fragments/atlas-curtis",
+      "build_dir": "build/atlas-curtis",
+      "reports_dir": "reports/atlas-curtis",
+      "prompt_archive_folder": "02-atlas-curtis",
+      "description": "Curtis High School connected campus (105 Hamilton Ave / 105 St Marks Pl; BBL 5000220001; BINs 5106483, 5165063, 5166146) and surrounding Hamilton Ave hillside frontage.",
+      "polygon_epsg32118": [
+        [
+          292850.0,
+          51500.0
+        ],
+        [
+          293250.0,
+          51500.0
+        ],
+        [
+          293250.0,
+          55000.0
+        ],
+        [
+          292850.0,
+          55000.0
+        ],
+        [
+          292850.0,
+          51500.0
+        ]
+      ],
+      "area_km2": 1.4,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.0845117978319,
+              40.63040961974517
+            ],
+            [
+              -74.07978386777827,
+              40.63041299773834
+            ],
+            [
+              -74.07982156497899,
+              40.66193111105223
+            ],
+            [
+              -74.08455172893675,
+              40.66192773147491
+            ],
+            [
+              -74.0845117978319,
+              40.63040961974517
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "03",
+      "worktree_id": "atlas-stapleton",
+      "branch": "atlas-stapleton",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atst_",
+      "resource_dir": "resources/[atlas]/atlas_stapleton",
+      "fragment_dir": "fragments/atlas-stapleton",
+      "build_dir": "build/atlas-stapleton",
+      "reports_dir": "reports/atlas-stapleton",
+      "prompt_archive_folder": "03-atlas-stapleton",
+      "description": "Stapleton Houses (6 residential buildings: BINs 5157567, 5108859, 5108861, 5108862, 5108863, 5113114), Stapleton waterfront, Clifton, Park Hill.",
+      "polygon_epsg32118": [
+        [
+          292600.0,
+          50000.0
+        ],
+        [
+          297000.0,
+          50000.0
+        ],
+        [
+          297000.0,
+          51500.0
+        ],
+        [
+          292850.0,
+          51500.0
+        ],
+        [
+          292850.0,
+          50700.0
+        ],
+        [
+          292600.0,
+          50700.0
+        ],
+        [
+          292600.0,
+          50000.0
+        ]
+      ],
+      "area_km2": 6.4,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.08744905411655,
+              40.61689961489833
+            ],
+            [
+              -74.03545232907825,
+              40.61692741092892
+            ],
+            [
+              -74.0354595046588,
+              40.63043521138925
+            ],
+            [
+              -74.0845117978319,
+              40.63040961974517
+            ],
+            [
+              -74.08450267601734,
+              40.62320546462842
+            ],
+            [
+              -74.08745731310862,
+              40.62320325489228
+            ],
+            [
+              -74.08744905411655,
+              40.61689961489833
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "04",
+      "worktree_id": "atlas-richmond",
+      "branch": "atlas-richmond",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atrm_",
+      "resource_dir": "resources/[atlas]/atlas_richmond",
+      "fragment_dir": "fragments/atlas-richmond",
+      "build_dir": "build/atlas-richmond",
+      "reports_dir": "reports/atlas-richmond",
+      "prompt_archive_folder": "04-atlas-richmond",
+      "description": "Richmond Terrace Houses (6 buildings: 456/476 Richmond Terr & 61\u2013151 Jersey St) and Cassidy-Lafayette Houses (4 records: 105\u2013145 Cassidy Pl), plus New Brighton / West New Brighton / Silver Lake north corridor.",
+      "polygon_epsg32118": [
+        [
+          288600.0,
+          50700.0
+        ],
+        [
+          292850.0,
+          50700.0
+        ],
+        [
+          292850.0,
+          55000.0
+        ],
+        [
+          288600.0,
+          55000.0
+        ],
+        [
+          288600.0,
+          50700.0
+        ]
+      ],
+      "area_km2": 18.275,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.13473147493345,
+              40.62315757184163
+            ],
+            [
+              -74.08450267601734,
+              40.62320546462842
+            ],
+            [
+              -74.08455172893675,
+              40.66192773147491
+            ],
+            [
+              -74.1348096850703,
+              40.661879811092575
+            ],
+            [
+              -74.13473147493345,
+              40.62315757184163
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "05",
+      "worktree_id": "atlas-mariners",
+      "branch": "atlas-mariners",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atmh_",
+      "resource_dir": "resources/[atlas]/atlas_mariners",
+      "fragment_dir": "fragments/atlas-mariners",
+      "build_dir": "build/atlas-mariners",
+      "reports_dir": "reports/atlas-mariners",
+      "prompt_archive_folder": "05-atlas-mariners",
+      "description": "Mariners Harbor Houses (22 residential buildings), Mariners Harbor, Arlington, Graniteville, Willowbrook, Staten Island Mall / West Shore & South Shore West.",
+      "polygon_epsg32118": [
+        [
+          277000.0,
+          35000.0
+        ],
+        [
+          288600.0,
+          35000.0
+        ],
+        [
+          288600.0,
+          55000.0
+        ],
+        [
+          277000.0,
+          55000.0
+        ],
+        [
+          277000.0,
+          35000.0
+        ]
+      ],
+      "area_km2": 232.0,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.27125143160492,
+              40.48153326622625
+            ],
+            [
+              -74.13444668590716,
+              40.481775167929804
+            ],
+            [
+              -74.1348096850703,
+              40.661879811092575
+            ],
+            [
+              -74.27198379302597,
+              40.661637260173904
+            ],
+            [
+              -74.27125143160492,
+              40.48153326622625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "06",
+      "worktree_id": "atlas-southbeach",
+      "branch": "atlas-southbeach",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atsb_",
+      "resource_dir": "resources/[atlas]/atlas_southbeach",
+      "fragment_dir": "fragments/atlas-southbeach",
+      "build_dir": "build/atlas-southbeach",
+      "reports_dir": "reports/atlas-southbeach",
+      "prompt_archive_folder": "06-atlas-southbeach",
+      "description": "Three sequential East Shore sites: South Beach Houses (8), Berry Houses (8, Dongan Hills), and New Lane Area (1, 70 New Lane, Shore Acres), plus Arrochar, Midland Beach, New Dorp Beach, Great Kills East.",
+      "polygon_epsg32118": [
+        [
+          290800.0,
+          35000.0
+        ],
+        [
+          297000.0,
+          35000.0
+        ],
+        [
+          297000.0,
+          50000.0
+        ],
+        [
+          292600.0,
+          50000.0
+        ],
+        [
+          292600.0,
+          47400.0
+        ],
+        [
+          290800.0,
+          47400.0
+        ],
+        [
+          290800.0,
+          35000.0
+        ]
+      ],
+      "area_km2": 88.32,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.10850086395148,
+              40.481802641384064
+            ],
+            [
+              -74.0353807326758,
+              40.48184849516197
+            ],
+            [
+              -74.03545232907825,
+              40.61692741092892
+            ],
+            [
+              -74.08744905411655,
+              40.61689961489833
+            ],
+            [
+              -74.08741839151232,
+              40.59348605966015
+            ],
+            [
+              -74.10868230489588,
+              40.593467915957625
+            ],
+            [
+              -74.10850086395148,
+              40.481802641384064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "07",
+      "worktree_id": "atlas-todthill",
+      "branch": "atlas-todthill",
+      "role": "neighborhood_architecture",
+      "owns_buildings": true,
+      "owns_environment": false,
+      "asset_prefix": "atth_",
+      "resource_dir": "resources/[atlas]/atlas_todthill",
+      "fragment_dir": "fragments/atlas-todthill",
+      "build_dir": "build/atlas-todthill",
+      "reports_dir": "reports/atlas-todthill",
+      "prompt_archive_folder": "07-atlas-todthill",
+      "description": "Todt Hill Houses (7 hillside buildings along Manor Rd / Westwood Ave / La Guardia Ave), Todt Hill ridge, Clove Lakes, Castleton Corners, Westerleigh, Greenbelt, Historic Richmond Town.",
+      "polygon_epsg32118": [
+        [
+          288600.0,
+          35000.0
+        ],
+        [
+          290800.0,
+          35000.0
+        ],
+        [
+          290800.0,
+          47400.0
+        ],
+        [
+          292600.0,
+          47400.0
+        ],
+        [
+          292600.0,
+          50700.0
+        ],
+        [
+          288600.0,
+          50700.0
+        ],
+        [
+          288600.0,
+          35000.0
+        ]
+      ],
+      "area_km2": 40.48,
+      "geojson_wgs84": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.13444668590716,
+              40.481775167929804
+            ],
+            [
+              -74.10850086395148,
+              40.481802641384064
+            ],
+            [
+              -74.10868230489588,
+              40.593467915957625
+            ],
+            [
+              -74.08741839151232,
+              40.59348605966015
+            ],
+            [
+              -74.08745731310862,
+              40.62320325489228
+            ],
+            [
+              -74.13473147493345,
+              40.62315757184163
+            ],
+            [
+              -74.13444668590716,
+              40.481775167929804
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "worktree_num": "08",
+      "worktree_id": "atlas-environment",
+      "branch": "atlas-environment",
+      "role": "environment_infrastructure",
+      "owns_buildings": false,
+      "owns_environment": true,
+      "asset_prefix": "atenv_",
+      "resource_dir": "resources/[atlas]/atlas_environment",
+      "fragment_dir": "fragments/atlas-environment",
+      "build_dir": "build/atlas-environment",
+      "reports_dir": "reports/atlas-environment",
+      "prompt_archive_folder": "08-atlas-environment",
+      "description": "Island-wide non-building street corridors & environment: terrain seams, public roads/sidewalks/curbs, parks, water, GIS-cleared trees, streetlights, traffic signals, utilities, shore-side ferry approaches.",
+      "polygon_epsg32118": null,
+      "area_km2": 0.0,
+      "geojson_wgs84": null
+    },
+    {
+      "worktree_num": "09",
+      "worktree_id": "atlas-integration",
+      "branch": "atlas-integration",
+      "role": "integration_qa",
+      "owns_buildings": false,
+      "owns_environment": false,
+      "asset_prefix": "atint_",
+      "resource_dir": "resources/[atlas]/atlas_integration",
+      "fragment_dir": "fragments/atlas-integration",
+      "build_dir": "build/atlas-integration",
+      "reports_dir": "reports/atlas-integration",
+      "prompt_archive_folder": "09-atlas-integration",
+      "description": "Combined staging harness, fragment integrator, central resource registration, aggregate acceptance QA, benchmarks, and rollback automation.",
+      "polygon_epsg32118": null,
+      "area_km2": 0.0,
+      "geojson_wgs84": null
+    }
+  ]
+}
