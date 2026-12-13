@@ -1,0 +1,6245 @@
+{
+  "site_key": "berry",
+  "resource_name": "atlas_berry_houses",
+  "pack_name": "atsb_br_houses",
+  "prefix": "atsb_br_",
+  "is_pilot": false,
+  "buildings": [
+    {
+      "nyc_bin": "5116737",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b01_bin5116737",
+      "building_name": "Berry Houses \u2014 Building 1",
+      "development_name": "Berry Houses",
+      "address": "1754 RICHMOND ROAD / 1742 RICHMOND ROAD",
+      "tile_id": "tile_013_011",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291318.08126536146 46723.27269591093, 291312.90616452025 46717.06379453979, 291307.6933636202 46710.80969316354, 291305.2921631286 46712.81119349303, 291302.20856262295 46709.11169264199, 291299.3629621466 46705.697491966705, 291296.59676154645 46708.003092299965, 291289.08625990205 46714.26309326932, 291287.67335957696 46715.44069347605, 291286.18265924125 46716.683193723264, 291284.311958861 46718.24239396115, 291283.8018587748 46717.63029380946, 291283.2189586477 46716.93109367941, 291276.0769575422 46708.362291730344, 291274.25655716023 46709.87959207005, 291274.00435703155 46710.0897920146, 291273.75795696897 46710.2951920382, 291271.40795664024 46707.47579143261, 291270.8991565596 46706.86529137684, 291267.83765608445 46703.19229051318, 291266.95095587336 46703.93139063359, 291266.7046558327 46704.13669072084, 291266.58665579086 46704.235090722075, 291266.50265574834 46704.30509071347, 291266.4212557699 46704.37289069493, 291266.336255705 46704.44379067557, 291266.2553556743 46704.51119074884, 291266.17555565335 46704.577690716724, 291265.98215560353 46704.73889076984, 291255.7948540001 46692.5167880633, 291255.32005394535 46691.94698788653, 291255.20415392244 46691.80798792564, 291255.04965388554 46691.622587909296, 291254.69295381877 46691.19468778026, 291254.4983537961 46691.3568877448, 291249.20755260385 46695.76678845694, 291244.99085171724 46699.28138911634, 291241.4287509289 46702.250389599016, 291241.48525094026 46702.31818956207, 291260.75085398526 46725.43219470387, 291269.09415581 46718.47809352704, 291269.8419559734 46719.37539379917, 291277.27245714056 46728.290095696866, 291282.18525826564 46724.195195101755, 291286.36785917013 46720.70899446494, 291292.4121601937 46727.96069608038, 291295.0279607296 46725.78039578272, 291301.0747620535 46720.74039496249, 291309.29176341044 46730.59879717079, 291311.0065638009 46729.16949687799, 291311.074163806 46729.11319688271, 291311.09736376366 46729.093896892904, 291311.11916380085 46729.0755968556, 291311.1588638297 46729.04259692351, 291311.79986391566 46728.50829681073, 291317.3405651564 46723.89009600797, 291318.08126536146 46723.27269591093)))",
+      "fivem_x": 4276.696,
+      "fivem_y": 1513.605,
+      "fivem_z": 12.463,
+      "height_m": 19.605,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 15.642,
+      "nearest_neighbor_dist_m": 19.434,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 12.036,
+      "v32_min_corner_z_m": 10.767,
+      "found_drop_m": 2.846,
+      "lod2_tiers": [
+        {
+          "area_m2": 306.25,
+          "rel_h_m": 4.363,
+          "is_low_wing": true
+        },
+        {
+          "area_m2": 405.63,
+          "rel_h_m": 18.115,
+          "is_low_wing": false
+        },
+        {
+          "area_m2": 406.08,
+          "rel_h_m": 20.248,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 5,
+      "frame": {
+        "origin_x": 4276.696,
+        "origin_y": 1513.605,
+        "origin_z": 12.463,
+        "yaw_ccw_deg": 17.987
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b01_ext",
+        "ext_lod1": "atsb_br_b01_ext_lod1",
+        "ext_lod2": "atsb_br_b01_ext_lod2",
+        "shell": "atsb_br_b01_shell",
+        "ext_col": "atsb_br_b01_ext_col",
+        "mlo_col": "atsb_br_b01_mlo_col",
+        "mlo_arch": "atsb_br_b01_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 4156,
+        "shell_tris": 174,
+        "ext_col_tris": 1966,
+        "mlo_col_tris": 142
+      },
+      "ext_bbox_min": [
+        -37.1027717590332,
+        -15.074322700500488,
+        -2.8459999561309814
+      ],
+      "ext_bbox_max": [
+        42.40085983276367,
+        16.225778579711914,
+        25.12299919128418
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -36.351,
+          -2.941,
+          -13.831,
+          15.507
+        ],
+        "wall_frame_uv": {
+          "ox": -19.66,
+          "oy": -9.364,
+          "ux": 0.846181,
+          "uy": 0.532895,
+          "nx": 0.532895,
+          "ny": -0.846181,
+          "ix": -0.532895,
+          "iy": 0.846181,
+          "u_bounds": [
+            -9.177,
+            20.073
+          ],
+          "v_bounds": [
+            0.5,
+            16.75
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -19.66,
+          "center_y": -9.364,
+          "y_face": -9.364,
+          "a_xy": [
+            -20.591,
+            -9.95
+          ],
+          "b_xy": [
+            -18.729,
+            -8.778
+          ],
+          "ux": 0.846181,
+          "uy": 0.532895,
+          "nx": 0.532895,
+          "ny": -0.846181,
+          "ix": -0.532895,
+          "iy": 0.846181,
+          "u_center": 0.0,
+          "v_lobby_face": 0.5,
+          "edge_idx": 27,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -4.12,
+              4.12,
+              0.5,
+              6.837
+            ],
+            "corners_xy": [
+              [
+                -23.413,
+                -11.136
+              ],
+              [
+                -16.44,
+                -6.745
+              ],
+              [
+                -19.817,
+                -1.383
+              ],
+              [
+                -26.79,
+                -5.774
+              ]
+            ],
+            "x_min": -26.79,
+            "x_max": -16.44,
+            "y_min": -11.136,
+            "y_max": -1.383,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.177,
+              20.073,
+              6.997,
+              9.137
+            ],
+            "corners_xy": [
+              [
+                -31.154,
+                -8.333
+              ],
+              [
+                -6.403,
+                7.254
+              ],
+              [
+                -7.544,
+                9.065
+              ],
+              [
+                -32.294,
+                -6.523
+              ]
+            ],
+            "x_min": -32.294,
+            "x_max": -6.403,
+            "y_min": -8.333,
+            "y_max": 9.065,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              4.28,
+              20.073,
+              0.5,
+              6.837
+            ],
+            "corners_xy": [
+              [
+                -16.305,
+                -6.66
+              ],
+              [
+                -2.941,
+                1.756
+              ],
+              [
+                -6.318,
+                7.118
+              ],
+              [
+                -19.682,
+                -1.298
+              ]
+            ],
+            "x_min": -19.682,
+            "x_max": -2.941,
+            "y_min": -6.66,
+            "y_max": 7.118,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.177,
+              6.538,
+              9.297,
+              16.75
+            ],
+            "corners_xy": [
+              [
+                -32.38,
+                -6.387
+              ],
+              [
+                -19.082,
+                1.987
+              ],
+              [
+                -23.054,
+                8.294
+              ],
+              [
+                -36.351,
+                -0.081
+              ]
+            ],
+            "x_min": -36.351,
+            "x_max": -19.082,
+            "y_min": -6.387,
+            "y_max": 8.294,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              6.698,
+              20.073,
+              9.297,
+              16.75
+            ],
+            "corners_xy": [
+              [
+                -18.947,
+                2.072
+              ],
+              [
+                -7.629,
+                9.2
+              ],
+              [
+                -11.601,
+                15.507
+              ],
+              [
+                -22.918,
+                8.379
+              ]
+            ],
+            "x_min": -22.918,
+            "x_max": -7.629,
+            "y_min": 2.072,
+            "y_max": 15.507,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_mgmt_office",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.177,
+              -4.28,
+              0.5,
+              6.837
+            ],
+            "corners_xy": [
+              [
+                -27.692,
+                -13.831
+              ],
+              [
+                -23.548,
+                -11.222
+              ],
+              [
+                -26.925,
+                -5.859
+              ],
+              [
+                -31.069,
+                -8.469
+              ]
+            ],
+            "x_min": -31.069,
+            "x_max": -23.548,
+            "y_min": -13.831,
+            "y_max": -5.859,
+            "z_min": 0.0,
+            "z_max": 3.018,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -20.697,
+                -9.781,
+                0.0
+              ],
+              [
+                -18.836,
+                -8.608,
+                0.0
+              ],
+              [
+                -18.836,
+                -8.608,
+                2.35
+              ],
+              [
+                -20.697,
+                -9.781,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -24.277,
+                -4.097,
+                0.0
+              ],
+              [
+                -22.415,
+                -2.925,
+                0.0
+              ],
+              [
+                -22.415,
+                -2.925,
+                2.3
+              ],
+              [
+                -24.277,
+                -4.097,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                -13.647,
+                2.597,
+                0.0
+              ],
+              [
+                -12.505,
+                3.316,
+                0.0
+              ],
+              [
+                -12.505,
+                3.316,
+                2.25
+              ],
+              [
+                -13.647,
+                2.597,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -26.225,
+                -2.606,
+                0.0
+              ],
+              [
+                -25.083,
+                -1.887,
+                0.0
+              ],
+              [
+                -25.083,
+                -1.887,
+                2.25
+              ],
+              [
+                -26.225,
+                -2.606,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -20.619,
+                4.578,
+                0.0
+              ],
+              [
+                -21.338,
+                5.72,
+                0.0
+              ],
+              [
+                -21.338,
+                5.72,
+                2.25
+              ],
+              [
+                -20.619,
+                4.578,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -29.577,
+                -7.435,
+                0.0
+              ],
+              [
+                -28.434,
+                -6.715,
+                0.0
+              ],
+              [
+                -28.434,
+                -6.715,
+                2.25
+              ],
+              [
+                -29.577,
+                -7.435,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -19.177,
+            -1.63
+          ],
+          "p10": [
+            -17.908,
+            -0.831
+          ],
+          "p11": [
+            -16.354,
+            -3.297
+          ],
+          "p01": [
+            -17.624,
+            -4.096
+          ],
+          "z_start": 0.0,
+          "z_end": 1.55,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_mgmt_office"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 79.398,
+          "exterior_depth_m": 30.694,
+          "exterior_height_m": 19.605,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 29.25,
+          "interior_usable_depth_m": 16.25,
+          "floor_to_floor_m": 3.268,
+          "ceiling_height_m": 3.018,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.868,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 1.15,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.268
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109572",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b02_bin5109572",
+      "building_name": "Berry Houses \u2014 Building 2",
+      "development_name": "Berry Houses",
+      "address": "1726 RICHMOND ROAD / 1718 RICHMOND ROAD",
+      "tile_id": "tile_013_011",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291358.99867204827 46769.83340636687, 291347.1723701403 46755.62660314343, 291346.37026991224 46756.29430327296, 291342.3994690776 46759.59980379025, 291339.81396847265 46761.75210417746, 291339.4042684213 46762.09320425186, 291338.7935682926 46762.601504347855, 291337.19156787713 46763.93510454627, 291338.1792680309 46765.12170475314, 291340.21396840486 46767.56580532313, 291342.8835688444 46770.77290600488, 291344.34936903033 46772.53370644377, 291342.95446873497 46773.69480662001, 291339.2218679628 46776.80200717777, 291336.8698674303 46778.760007397024, 291338.89926777646 46781.19790798143, 291343.0419684039 46786.17450905812, 291343.940168559 46787.2535093088, 291343.15356835054 46787.90830941725, 291339.854567629 46790.65450991325, 291336.80946701 46793.1893103223, 291334.1201663411 46795.42801070016, 291333.6009662792 46795.86021067903, 291334.8085664876 46797.31081100965, 291338.82286710496 46802.13331207605, 291340.7699674621 46804.472312605074, 291339.5159671345 46805.51621280335, 291337.3148666251 46807.348513053315, 291335.1215661565 46809.17421334575, 291333.4722658002 46810.547213610684, 291336.34406630293 46813.99711436992, 291341.89516719355 46820.66551584944, 291343.603567577 46819.243415600955, 291346.03736804833 46817.21751524579, 291348.521268642 46815.14971498962, 291350.6273691157 46813.39661470299, 291350.0226689604 46812.67021451715, 291346.69766847475 46808.67591364994, 291347.4151685871 46808.07861351205, 291355.32317039394 46801.495812474444, 291348.4808692245 46793.27621062625, 291345.1027687339 46789.21810978724, 291347.7827692909 46786.98720940591, 291354.27647071343 46781.58160845297, 291350.43267011957 46776.964007445255, 291350.55587016296 46776.86150742013, 291358.99867204827 46769.83340636687)))",
+      "fivem_x": 4345.325,
+      "fivem_y": 1587.727,
+      "fivem_z": 15.206,
+      "height_m": 19.175,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 16.288,
+      "nearest_neighbor_dist_m": 12.401,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 15.166,
+      "v32_min_corner_z_m": 10.916,
+      "found_drop_m": 5.44,
+      "lod2_tiers": [
+        {
+          "area_m2": 380.6,
+          "rel_h_m": 14.759,
+          "is_low_wing": false
+        },
+        {
+          "area_m2": 375.89,
+          "rel_h_m": 15.856,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 3,
+      "frame": {
+        "origin_x": 4345.325,
+        "origin_y": 1587.727,
+        "origin_z": 15.206,
+        "yaw_ccw_deg": -83.583
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b02_ext",
+        "ext_lod1": "atsb_br_b02_ext_lod1",
+        "ext_lod2": "atsb_br_b02_ext_lod2",
+        "shell": "atsb_br_b02_shell",
+        "ext_col": "atsb_br_b02_ext_col",
+        "mlo_col": "atsb_br_b02_mlo_col",
+        "mlo_arch": "atsb_br_b02_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3632,
+        "shell_tris": 154,
+        "ext_col_tris": 1650,
+        "mlo_col_tris": 122
+      },
+      "ext_bbox_min": [
+        -33.16511154174805,
+        -10.791475296020508,
+        -5.440000057220459
+      ],
+      "ext_bbox_max": [
+        32.155677795410156,
+        11.638075828552246,
+        19.41200065612793
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -21.299,
+          -0.553,
+          -10.056,
+          10.838
+        ],
+        "wall_frame_uv": {
+          "ox": -12.871,
+          "oy": -7.115,
+          "ux": 0.692252,
+          "uy": -0.721656,
+          "nx": -0.721656,
+          "ny": -0.692252,
+          "ix": 0.721656,
+          "iy": 0.692252,
+          "u_bounds": [
+            -12.696,
+            4.554
+          ],
+          "v_bounds": [
+            0.5,
+            12.7
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -15.57,
+          "center_y": -4.302,
+          "y_face": -4.302,
+          "a_xy": [
+            -16.332,
+            -3.508
+          ],
+          "b_xy": [
+            -14.809,
+            -5.095
+          ],
+          "ux": 0.692252,
+          "uy": -0.721656,
+          "nx": -0.721656,
+          "ny": -0.692252,
+          "ix": 0.721656,
+          "iy": 0.692252,
+          "u_center": -3.899,
+          "v_lobby_face": 0.5,
+          "edge_idx": 22,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -6.751,
+              -1.046,
+              0.5,
+              4.974
+            ],
+            "corners_xy": [
+              [
+                -17.184,
+                -1.897
+              ],
+              [
+                -13.234,
+                -6.014
+              ],
+              [
+                -10.006,
+                -2.917
+              ],
+              [
+                -13.955,
+                1.2
+              ]
+            ],
+            "x_min": -17.184,
+            "x_max": -10.006,
+            "y_min": -6.014,
+            "y_max": 1.2,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -12.696,
+              4.554,
+              5.134,
+              7.274
+            ],
+            "corners_xy": [
+              [
+                -17.955,
+                5.601
+              ],
+              [
+                -6.013,
+                -6.848
+              ],
+              [
+                -4.469,
+                -5.366
+              ],
+              [
+                -16.41,
+                7.082
+              ]
+            ],
+            "x_min": -17.955,
+            "x_max": -4.469,
+            "y_min": -6.848,
+            "y_max": 7.082,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              -0.886,
+              4.554,
+              0.5,
+              4.974
+            ],
+            "corners_xy": [
+              [
+                -13.123,
+                -6.13
+              ],
+              [
+                -9.358,
+                -10.056
+              ],
+              [
+                -6.129,
+                -6.959
+              ],
+              [
+                -9.895,
+                -3.033
+              ]
+            ],
+            "x_min": -13.123,
+            "x_max": -6.129,
+            "y_min": -10.056,
+            "y_max": -3.033,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -12.696,
+              -3.461,
+              7.434,
+              12.7
+            ],
+            "corners_xy": [
+              [
+                -16.295,
+                7.193
+              ],
+              [
+                -9.902,
+                0.528
+              ],
+              [
+                -6.102,
+                4.174
+              ],
+              [
+                -12.495,
+                10.838
+              ]
+            ],
+            "x_min": -16.295,
+            "x_max": -6.102,
+            "y_min": 0.528,
+            "y_max": 10.838,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              -3.3009999999999997,
+              4.554,
+              7.434,
+              12.7
+            ],
+            "corners_xy": [
+              [
+                -9.791,
+                0.413
+              ],
+              [
+                -4.354,
+                -5.256
+              ],
+              [
+                -0.553,
+                -1.61
+              ],
+              [
+                -5.991,
+                4.058
+              ]
+            ],
+            "x_min": -9.791,
+            "x_max": -0.553,
+            "y_min": -5.256,
+            "y_max": 4.058,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_apt_1b_studio",
+            "floor_number": 1,
+            "uv_bounds": [
+              -12.696,
+              -6.9110000000000005,
+              0.5,
+              4.974
+            ],
+            "corners_xy": [
+              [
+                -21.299,
+                2.393
+              ],
+              [
+                -17.294,
+                -1.782
+              ],
+              [
+                -14.066,
+                1.315
+              ],
+              [
+                -18.07,
+                5.49
+              ]
+            ],
+            "x_min": -21.299,
+            "x_max": -14.066,
+            "y_min": -1.782,
+            "y_max": 5.49,
+            "z_min": 0.0,
+            "z_max": 2.946,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -16.187,
+                -3.369,
+                0.0
+              ],
+              [
+                -14.664,
+                -4.957,
+                0.0
+              ],
+              [
+                -14.664,
+                -4.957,
+                2.35
+              ],
+              [
+                -16.187,
+                -3.369,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -12.684,
+                -0.009,
+                0.0
+              ],
+              [
+                -11.161,
+                -1.597,
+                0.0
+              ],
+              [
+                -11.161,
+                -1.597,
+                2.3
+              ],
+              [
+                -12.684,
+                -0.009,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                -8.449,
+                -4.424,
+                0.0
+              ],
+              [
+                -7.515,
+                -5.398,
+                0.0
+              ],
+              [
+                -7.515,
+                -5.398,
+                2.25
+              ],
+              [
+                -8.449,
+                -4.424,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -13.596,
+                4.264,
+                0.0
+              ],
+              [
+                -12.661,
+                3.289,
+                0.0
+              ],
+              [
+                -12.661,
+                3.289,
+                2.25
+              ],
+              [
+                -13.596,
+                4.264,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -8.463,
+                1.799,
+                0.0
+              ],
+              [
+                -7.488,
+                2.733,
+                0.0
+              ],
+              [
+                -7.488,
+                2.733,
+                2.25
+              ],
+              [
+                -8.463,
+                1.799,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -16.45,
+                3.916,
+                0.0
+              ],
+              [
+                -15.515,
+                2.942,
+                0.0
+              ],
+              [
+                -15.515,
+                2.942,
+                2.25
+              ],
+              [
+                -16.45,
+                3.916,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -10.119,
+            -3.594
+          ],
+          "p10": [
+            -9.08,
+            -4.676
+          ],
+          "p11": [
+            -11.184,
+            -6.694
+          ],
+          "p01": [
+            -12.222,
+            -5.612
+          ],
+          "z_start": 0.0,
+          "z_end": 1.55,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_apt_1b_studio"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 65.221,
+          "exterior_depth_m": 22.33,
+          "exterior_height_m": 19.175,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 17.25,
+          "interior_usable_depth_m": 12.2,
+          "floor_to_floor_m": 3.196,
+          "ceiling_height_m": 2.946,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.796,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 1.096,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.196
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109567",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b03_bin5109567",
+      "building_name": "Berry Houses \u2014 Building 3",
+      "development_name": "Berry Houses",
+      "address": "30 DONGAN HILLS AVENUE / 34 DONGAN HILLS AVENUE",
+      "tile_id": "tile_013_011",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291408.75978187844 46767.410907309204, 291405.98978142283 46763.2344063909, 291396.3819793821 46769.606607397305, 291397.10777952004 46770.70090764512, 291399.93347994104 46774.96140851996, 291394.9844788377 46778.24370907749, 291390.6272778708 46781.13350943821, 291396.3983788059 46789.83501139366, 291398.7510791036 46793.3823121889, 291399.4507792096 46794.43731236035, 291396.58537862124 46796.3378126062, 291389.6046770793 46800.967613422115, 291390.82537730364 46802.808213819066, 291393.2006776333 46806.38951455978, 291383.9185756584 46812.54581552731, 291385.97607593954 46815.648116183875, 291391.38817677845 46823.80811787886, 291394.0128772025 46827.765618771875, 291401.3401787702 46822.90591802843, 291405.2490796577 46820.31341760053, 291403.7098793711 46817.992717155554, 291401.37267904327 46814.46871643201, 291398.9770786753 46810.85681560923, 291405.095679956 46806.798814982714, 291406.6513803314 46805.76701482341, 291400.4433793644 46796.40681283204, 291407.9499810034 46791.42821203022, 291411.75498181395 46788.90461167231, 291408.4247813295 46783.88351060087, 291406.10248094937 46780.381909748765, 291405.754280941 46779.85690965049, 291405.63108091796 46779.67120958721, 291413.1444824974 46774.6881088703, 291413.45128255733 46774.48460883519, 291408.75978187844 46767.410907309204)))",
+      "fivem_x": 4399.284,
+      "fivem_y": 1595.83,
+      "fivem_z": 11.669,
+      "height_m": 17.21,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 10.101,
+      "nearest_neighbor_dist_m": 11.789,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 11.629,
+      "v32_min_corner_z_m": 9.144,
+      "found_drop_m": 3.675,
+      "lod2_tiers": [
+        {
+          "area_m2": 767.76,
+          "rel_h_m": 16.332,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 4,
+      "frame": {
+        "origin_x": 4399.284,
+        "origin_y": 1595.83,
+        "origin_z": 11.669,
+        "yaw_ccw_deg": -78.297
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b03_ext",
+        "ext_lod1": "atsb_br_b03_ext_lod1",
+        "ext_lod2": "atsb_br_b03_ext_lod2",
+        "shell": "atsb_br_b03_shell",
+        "ext_col": "atsb_br_b03_ext_col",
+        "mlo_col": "atsb_br_b03_mlo_col",
+        "mlo_arch": "atsb_br_b03_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3474,
+        "shell_tris": 178,
+        "ext_col_tris": 1536,
+        "mlo_col_tris": 146
+      },
+      "ext_bbox_min": [
+        -32.390262603759766,
+        -11.704816818237305,
+        -3.674999952316284
+      ],
+      "ext_bbox_max": [
+        33.32726287841797,
+        10.85667896270752,
+        21.106000900268555
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -31.708,
+          -10.511,
+          -11.042,
+          10.187
+        ],
+        "wall_frame_uv": {
+          "ox": -25.552,
+          "oy": -5.534,
+          "ux": 0.703925,
+          "uy": -0.710274,
+          "nx": -0.710274,
+          "ny": -0.703925,
+          "ix": 0.710274,
+          "iy": 0.703925,
+          "u_bounds": [
+            -9.25,
+            8.25
+          ],
+          "v_bounds": [
+            0.5,
+            13.0
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -25.552,
+          "center_y": -5.534,
+          "y_face": -5.534,
+          "a_xy": [
+            -26.326,
+            -4.753
+          ],
+          "b_xy": [
+            -24.777,
+            -6.315
+          ],
+          "ux": 0.703925,
+          "uy": -0.710274,
+          "nx": -0.710274,
+          "ny": -0.703925,
+          "ix": 0.710274,
+          "iy": 0.703925,
+          "u_center": 0.0,
+          "v_lobby_face": 0.5,
+          "edge_idx": 18,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -2.7199999999999998,
+              2.7199999999999998,
+              0.5,
+              5.112
+            ],
+            "corners_xy": [
+              [
+                -27.111,
+                -3.25
+              ],
+              [
+                -23.282,
+                -7.114
+              ],
+              [
+                -20.006,
+                -3.868
+              ],
+              [
+                -23.836,
+                -0.004
+              ]
+            ],
+            "x_min": -27.111,
+            "x_max": -20.006,
+            "y_min": -7.114,
+            "y_max": -0.004,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.25,
+              8.25,
+              5.272,
+              7.412
+            ],
+            "corners_xy": [
+              [
+                -28.319,
+                4.747
+              ],
+              [
+                -16.0,
+                -7.683
+              ],
+              [
+                -14.48,
+                -6.176
+              ],
+              [
+                -26.799,
+                6.254
+              ]
+            ],
+            "x_min": -28.319,
+            "x_max": -14.48,
+            "y_min": -7.683,
+            "y_max": 6.254,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              2.88,
+              8.25,
+              0.5,
+              5.112
+            ],
+            "corners_xy": [
+              [
+                -23.169,
+                -7.228
+              ],
+              [
+                -19.389,
+                -11.042
+              ],
+              [
+                -16.113,
+                -7.795
+              ],
+              [
+                -19.894,
+                -3.981
+              ]
+            ],
+            "x_min": -23.169,
+            "x_max": -16.113,
+            "y_min": -11.042,
+            "y_max": -3.981,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.25,
+              0.12000000000000001,
+              7.572,
+              13.0
+            ],
+            "corners_xy": [
+              [
+                -26.685,
+                6.366
+              ],
+              [
+                -20.089,
+                -0.289
+              ],
+              [
+                -16.234,
+                3.532
+              ],
+              [
+                -22.83,
+                10.187
+              ]
+            ],
+            "x_min": -26.685,
+            "x_max": -16.234,
+            "y_min": -0.289,
+            "y_max": 10.187,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              0.28,
+              8.25,
+              7.572,
+              13.0
+            ],
+            "corners_xy": [
+              [
+                -19.977,
+                -0.403
+              ],
+              [
+                -14.366,
+                -6.064
+              ],
+              [
+                -10.511,
+                -2.243
+              ],
+              [
+                -16.121,
+                3.418
+              ]
+            ],
+            "x_min": -19.977,
+            "x_max": -10.511,
+            "y_min": -6.064,
+            "y_max": 3.418,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_community_room",
+            "floor_number": 1,
+            "uv_bounds": [
+              -9.25,
+              -2.88,
+              0.5,
+              5.112
+            ],
+            "corners_xy": [
+              [
+                -31.708,
+                1.388
+              ],
+              [
+                -27.224,
+                -3.136
+              ],
+              [
+                -23.948,
+                0.11
+              ],
+              [
+                -28.432,
+                4.634
+              ]
+            ],
+            "x_min": -31.708,
+            "x_max": -23.948,
+            "y_min": -3.136,
+            "y_max": 4.634,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -26.184,
+                -4.612,
+                0.0
+              ],
+              [
+                -24.635,
+                -6.175,
+                0.0
+              ],
+              [
+                -24.635,
+                -6.175,
+                2.35
+              ],
+              [
+                -26.184,
+                -4.612,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -22.638,
+                -1.098,
+                0.0
+              ],
+              [
+                -21.09,
+                -2.661,
+                0.0
+              ],
+              [
+                -21.09,
+                -2.661,
+                2.3
+              ],
+              [
+                -22.638,
+                -1.098,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                -18.45,
+                -5.324,
+                0.0
+              ],
+              [
+                -17.5,
+                -6.283,
+                0.0
+              ],
+              [
+                -17.5,
+                -6.283,
+                2.25
+              ],
+              [
+                -18.45,
+                -5.324,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -23.891,
+                3.433,
+                0.0
+              ],
+              [
+                -22.941,
+                2.474,
+                0.0
+              ],
+              [
+                -22.941,
+                2.474,
+                2.25
+              ],
+              [
+                -23.891,
+                3.433,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -18.613,
+                1.061,
+                0.0
+              ],
+              [
+                -17.654,
+                2.011,
+                0.0
+              ],
+              [
+                -17.654,
+                2.011,
+                2.25
+              ],
+              [
+                -18.613,
+                1.061,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -26.58,
+                2.88,
+                0.0
+              ],
+              [
+                -25.63,
+                1.921,
+                0.0
+              ],
+              [
+                -25.63,
+                1.921,
+                2.25
+              ],
+              [
+                -26.58,
+                2.88,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -20.108,
+            -4.546
+          ],
+          "p10": [
+            -19.052,
+            -5.611
+          ],
+          "p11": [
+            -21.089,
+            -7.63
+          ],
+          "p01": [
+            -22.145,
+            -6.565
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_community_room"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 65.619,
+          "exterior_depth_m": 22.463,
+          "exterior_height_m": 17.21,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 17.5,
+          "interior_usable_depth_m": 12.5,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109568",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b04_bin5109568",
+      "building_name": "Berry Houses \u2014 Building 4",
+      "development_name": "Berry Houses",
+      "address": "40 DONGAN HILLS AVENUE / 50 DONGAN HILLS AVENUE",
+      "tile_id": "tile_013_011",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291493.46449870453 46761.12830851758, 291484.2076972368 46747.677405596754, 291482.09649683995 46749.130405825534, 291480.95029664994 46747.46480543821, 291472.3212953067 46734.92640275118, 291458.62199230015 46744.35410422531, 291456.3306918831 46743.72720398192, 291455.10929166793 46744.56770420747, 291449.98219083174 46737.1176025333, 291447.661590364 46738.71460282675, 291445.63869005244 46735.77520214226, 291439.8990888111 46739.72510278111, 291428.81988643407 46747.3497039165, 291433.06238706387 46753.51430524628, 291435.9398874708 46757.695506171876, 291440.9583885798 46754.241805683516, 291445.1451894786 46751.36050521074, 291447.74438988406 46755.13740599562, 291452.5301906105 46762.09160752233, 291462.03689271177 46755.54920651364, 291467.324193477 46763.23210818377, 291476.5111954643 46756.909707259096, 291483.9299966531 46767.68980951735, 291488.65999767696 46764.43470902695, 291493.46449870453 46761.12830851758)))",
+      "fivem_x": 4461.897,
+      "fivem_y": 1550.423,
+      "fivem_z": 8.536,
+      "height_m": 16.407,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 9.82,
+      "nearest_neighbor_dist_m": 27.812,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 8.496,
+      "v32_min_corner_z_m": 8.141,
+      "found_drop_m": 1.85,
+      "lod2_tiers": [
+        {
+          "area_m2": 154.54,
+          "rel_h_m": 3.786,
+          "is_low_wing": true
+        },
+        {
+          "area_m2": 855.4,
+          "rel_h_m": 16.251,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 4,
+      "frame": {
+        "origin_x": 4461.897,
+        "origin_y": 1550.423,
+        "origin_z": 8.536,
+        "yaw_ccw_deg": 10.109
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b04_ext",
+        "ext_lod1": "atsb_br_b04_ext_lod1",
+        "ext_lod2": "atsb_br_b04_ext_lod2",
+        "shell": "atsb_br_b04_shell",
+        "ext_col": "atsb_br_b04_ext_col",
+        "mlo_col": "atsb_br_b04_mlo_col",
+        "mlo_arch": "atsb_br_b04_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3484,
+        "shell_tris": 146,
+        "ext_col_tris": 1432,
+        "mlo_col_tris": 114
+      },
+      "ext_bbox_min": [
+        -33.152156829833984,
+        -17.135337829589844,
+        -1.850000023841858
+      ],
+      "ext_bbox_max": [
+        33.005619049072266,
+        13.180904388427734,
+        21.14900016784668
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -6.172,
+          21.227,
+          -16.365,
+          11.036
+        ],
+        "wall_frame_uv": {
+          "ox": 1.627,
+          "oy": -11.243,
+          "ux": 0.711483,
+          "uy": -0.702703,
+          "nx": -0.702703,
+          "ny": -0.711483,
+          "ix": 0.702703,
+          "iy": 0.711483,
+          "u_bounds": [
+            -11.455,
+            7.795
+          ],
+          "v_bounds": [
+            0.5,
+            20.0
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": 1.627,
+          "center_y": -11.243,
+          "y_face": -11.243,
+          "a_xy": [
+            0.844,
+            -10.47
+          ],
+          "b_xy": [
+            2.409,
+            -12.016
+          ],
+          "ux": 0.711483,
+          "uy": -0.702703,
+          "nx": -0.702703,
+          "ny": -0.711483,
+          "ix": 0.702703,
+          "iy": 0.711483,
+          "u_center": 0.0,
+          "v_lobby_face": 0.5,
+          "edge_idx": 19,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -3.0,
+              3.0,
+              0.5,
+              8.332
+            ],
+            "corners_xy": [
+              [
+                -0.157,
+                -8.779
+              ],
+              [
+                4.112,
+                -12.995
+              ],
+              [
+                9.616,
+                -7.423
+              ],
+              [
+                5.347,
+                -3.207
+              ]
+            ],
+            "x_min": -0.157,
+            "x_max": 9.616,
+            "y_min": -12.995,
+            "y_max": -3.207,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -11.455,
+              7.795,
+              8.492,
+              10.632
+            ],
+            "corners_xy": [
+              [
+                -0.556,
+                2.849
+              ],
+              [
+                13.14,
+                -10.678
+              ],
+              [
+                14.644,
+                -9.156
+              ],
+              [
+                0.948,
+                4.371
+              ]
+            ],
+            "x_min": -0.556,
+            "x_max": 14.644,
+            "y_min": -10.678,
+            "y_max": 4.371,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              3.16,
+              7.795,
+              0.5,
+              8.332
+            ],
+            "corners_xy": [
+              [
+                4.226,
+                -13.108
+              ],
+              [
+                7.524,
+                -16.365
+              ],
+              [
+                13.027,
+                -10.792
+              ],
+              [
+                9.73,
+                -7.535
+              ]
+            ],
+            "x_min": 4.226,
+            "x_max": 13.027,
+            "y_min": -16.365,
+            "y_max": -7.535,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -11.455,
+              -1.1400000000000001,
+              10.792,
+              20.0
+            ],
+            "corners_xy": [
+              [
+                1.06,
+                4.485
+              ],
+              [
+                8.399,
+                -2.763
+              ],
+              [
+                14.87,
+                3.788
+              ],
+              [
+                7.531,
+                11.036
+              ]
+            ],
+            "x_min": 1.06,
+            "x_max": 14.87,
+            "y_min": -2.763,
+            "y_max": 11.036,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              -0.9800000000000001,
+              7.795,
+              10.792,
+              20.0
+            ],
+            "corners_xy": [
+              [
+                8.513,
+                -2.876
+              ],
+              [
+                14.756,
+                -9.042
+              ],
+              [
+                21.227,
+                -2.491
+              ],
+              [
+                14.983,
+                3.676
+              ]
+            ],
+            "x_min": 8.513,
+            "x_max": 21.227,
+            "y_min": -9.042,
+            "y_max": 3.676,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_daycare_center",
+            "floor_number": 1,
+            "uv_bounds": [
+              -11.455,
+              -3.16,
+              0.5,
+              8.332
+            ],
+            "corners_xy": [
+              [
+                -6.172,
+                -2.838
+              ],
+              [
+                -0.27,
+                -8.666
+              ],
+              [
+                5.233,
+                -3.094
+              ],
+              [
+                -0.669,
+                2.735
+              ]
+            ],
+            "x_min": -6.172,
+            "x_max": 5.233,
+            "y_min": -8.666,
+            "y_max": 2.735,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                0.984,
+                -10.328,
+                0.0
+              ],
+              [
+                2.55,
+                -11.873,
+                0.0
+              ],
+              [
+                2.55,
+                -11.873,
+                2.35
+              ],
+              [
+                0.984,
+                -10.328,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                6.755,
+                -4.485,
+                0.0
+              ],
+              [
+                8.32,
+                -6.031,
+                0.0
+              ],
+              [
+                8.32,
+                -6.031,
+                2.3
+              ],
+              [
+                6.755,
+                -4.485,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                10.926,
+                -8.604,
+                0.0
+              ],
+              [
+                11.887,
+                -9.553,
+                0.0
+              ],
+              [
+                11.887,
+                -9.553,
+                2.25
+              ],
+              [
+                10.926,
+                -8.604,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                4.222,
+                1.25,
+                0.0
+              ],
+              [
+                5.182,
+                0.301,
+                0.0
+              ],
+              [
+                5.182,
+                0.301,
+                2.25
+              ],
+              [
+                4.222,
+                1.25,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                11.189,
+                -0.053,
+                0.0
+              ],
+              [
+                12.137,
+                0.908,
+                0.0
+              ],
+              [
+                12.137,
+                0.908,
+                2.25
+              ],
+              [
+                11.189,
+                -0.053,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                1.887,
+                0.323,
+                0.0
+              ],
+              [
+                2.847,
+                -0.625,
+                0.0
+              ],
+              [
+                2.847,
+                -0.625,
+                2.25
+              ],
+              [
+                1.887,
+                0.323,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            9.521,
+            -8.102
+          ],
+          "p10": [
+            10.588,
+            -9.156
+          ],
+          "p11": [
+            8.573,
+            -11.197
+          ],
+          "p01": [
+            7.506,
+            -10.143
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_daycare_center"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 66.059,
+          "exterior_depth_m": 30.217,
+          "exterior_height_m": 16.407,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 19.25,
+          "interior_usable_depth_m": 19.5,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109569",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b05_bin5109569",
+      "building_name": "Berry Houses \u2014 Building 5",
+      "development_name": "Berry Houses",
+      "address": "209 JEFFERSON STREET / 219 JEFFERSON STREET",
+      "tile_id": "tile_013_010",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291440.07259141613 46650.30778507132, 291430.75078990957 46639.786982830396, 291428.74748951476 46641.561983068845, 291421.80258789123 46647.71538406283, 291426.067688598 46652.52908519436, 291417.74368681863 46659.90448638267, 291428.2786885188 46671.79458903909, 291419.4599865457 46679.608190276704, 291423.7930872174 46684.4987913715, 291415.3653853738 46691.96599259077, 291421.07938634546 46698.414994024904, 291427.85308744886 46706.05989573706, 291432.79718849104 46701.67929503109, 291438.2352897352 46696.86099420675, 291431.0173885223 46688.7145924908, 291430.76618850656 46688.43109237854, 291431.1277886107 46688.110692306174, 291437.9146900564 46682.09729134311, 291435.5457897024 46679.423690743875, 291430.5776888812 46673.81648946673, 291437.0900903581 46668.046388557406, 291440.730591159 46664.820788047815, 291433.23748996085 46656.36388610161, 291437.17279077374 46652.87708553806, 291440.07259141613 46650.30778507132)))",
+      "fivem_x": 4428.732,
+      "fivem_y": 1473.286,
+      "fivem_z": 5.515,
+      "height_m": 17.273,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 11.561,
+      "nearest_neighbor_dist_m": 30.772,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 5.475,
+      "v32_min_corner_z_m": 5.505,
+      "found_drop_m": 1.85,
+      "lod2_tiers": [
+        {
+          "area_m2": 822.18,
+          "rel_h_m": 18.276,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 3,
+      "frame": {
+        "origin_x": 4428.732,
+        "origin_y": 1473.286,
+        "origin_z": 5.515,
+        "yaw_ccw_deg": -85.758
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b05_ext",
+        "ext_lod1": "atsb_br_b05_ext_lod1",
+        "ext_lod2": "atsb_br_b05_ext_lod2",
+        "shell": "atsb_br_b05_shell",
+        "ext_col": "atsb_br_b05_ext_col",
+        "mlo_col": "atsb_br_b05_mlo_col",
+        "mlo_arch": "atsb_br_b05_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3119,
+        "shell_tris": 154,
+        "ext_col_tris": 1153,
+        "mlo_col_tris": 122
+      },
+      "ext_bbox_min": [
+        -32.79855728149414,
+        -11.997703552246094,
+        -1.850000023841858
+      ],
+      "ext_bbox_max": [
+        33.60602951049805,
+        11.389029502868652,
+        23.222999572753906
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -0.013,
+          21.857,
+          -11.239,
+          10.728
+        ],
+        "wall_frame_uv": {
+          "ox": 6.993,
+          "oy": -6.255,
+          "ux": 0.697366,
+          "uy": -0.716715,
+          "nx": -0.716715,
+          "ny": -0.697366,
+          "ix": 0.716715,
+          "iy": 0.697366,
+          "u_bounds": [
+            -10.56,
+            7.44
+          ],
+          "v_bounds": [
+            0.5,
+            13.5
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": 6.993,
+          "center_y": -6.255,
+          "y_face": -6.255,
+          "a_xy": [
+            6.226,
+            -5.467
+          ],
+          "b_xy": [
+            7.76,
+            -7.044
+          ],
+          "ux": 0.697366,
+          "uy": -0.716715,
+          "nx": -0.716715,
+          "ny": -0.697366,
+          "ix": 0.716715,
+          "iy": 0.697366,
+          "u_center": 0.0,
+          "v_lobby_face": 0.5,
+          "edge_idx": 18,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -2.8,
+              2.8,
+              0.5,
+              5.342
+            ],
+            "corners_xy": [
+              [
+                5.399,
+                -3.9
+              ],
+              [
+                9.304,
+                -7.913
+              ],
+              [
+                12.774,
+                -4.537
+              ],
+              [
+                8.869,
+                -0.523
+              ]
+            ],
+            "x_min": 5.399,
+            "x_max": 12.774,
+            "y_min": -7.913,
+            "y_max": -0.523,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -10.56,
+              7.44,
+              5.502,
+              7.642
+            ],
+            "corners_xy": [
+              [
+                3.572,
+                5.15
+              ],
+              [
+                16.125,
+                -7.751
+              ],
+              [
+                17.658,
+                -6.258
+              ],
+              [
+                5.106,
+                6.643
+              ]
+            ],
+            "x_min": 3.572,
+            "x_max": 17.658,
+            "y_min": -7.751,
+            "y_max": 6.643,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              2.96,
+              7.44,
+              0.5,
+              5.342
+            ],
+            "corners_xy": [
+              [
+                9.415,
+                -8.028
+              ],
+              [
+                12.54,
+                -11.239
+              ],
+              [
+                16.01,
+                -7.862
+              ],
+              [
+                12.886,
+                -4.651
+              ]
+            ],
+            "x_min": 9.415,
+            "x_max": 16.01,
+            "y_min": -11.239,
+            "y_max": -4.651,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -10.56,
+              -0.9199999999999999,
+              7.8020000000000005,
+              13.5
+            ],
+            "corners_xy": [
+              [
+                5.221,
+                6.754
+              ],
+              [
+                11.943,
+                -0.155
+              ],
+              [
+                16.027,
+                3.819
+              ],
+              [
+                9.304,
+                10.728
+              ]
+            ],
+            "x_min": 5.221,
+            "x_max": 16.027,
+            "y_min": -0.155,
+            "y_max": 10.728,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              -0.76,
+              7.44,
+              7.8020000000000005,
+              13.5
+            ],
+            "corners_xy": [
+              [
+                12.055,
+                -0.27
+              ],
+              [
+                17.773,
+                -6.147
+              ],
+              [
+                21.857,
+                -2.173
+              ],
+              [
+                16.139,
+                3.704
+              ]
+            ],
+            "x_min": 12.055,
+            "x_max": 21.857,
+            "y_min": -6.147,
+            "y_max": 3.704,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_apt_1b_studio",
+            "floor_number": 1,
+            "uv_bounds": [
+              -10.56,
+              -2.96,
+              0.5,
+              5.342
+            ],
+            "corners_xy": [
+              [
+                -0.013,
+                1.662
+              ],
+              [
+                5.287,
+                -3.785
+              ],
+              [
+                8.757,
+                -0.408
+              ],
+              [
+                3.457,
+                5.039
+              ]
+            ],
+            "x_min": -0.013,
+            "x_max": 8.757,
+            "y_min": -3.785,
+            "y_max": 5.039,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                6.369,
+                -5.327,
+                0.0
+              ],
+              [
+                7.903,
+                -6.904,
+                0.0
+              ],
+              [
+                7.903,
+                -6.904,
+                2.35
+              ],
+              [
+                6.369,
+                -5.327,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                10.112,
+                -1.686,
+                0.0
+              ],
+              [
+                11.646,
+                -3.262,
+                0.0
+              ],
+              [
+                11.646,
+                -3.262,
+                2.3
+              ],
+              [
+                10.112,
+                -1.686,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                14.007,
+                -5.689,
+                0.0
+              ],
+              [
+                14.948,
+                -6.656,
+                0.0
+              ],
+              [
+                14.948,
+                -6.656,
+                2.25
+              ],
+              [
+                14.007,
+                -5.689,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                8.082,
+                3.699,
+                0.0
+              ],
+              [
+                9.023,
+                2.731,
+                0.0
+              ],
+              [
+                9.023,
+                2.731,
+                2.25
+              ],
+              [
+                8.082,
+                3.699,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                13.528,
+                1.276,
+                0.0
+              ],
+              [
+                14.496,
+                2.217,
+                0.0
+              ],
+              [
+                14.496,
+                2.217,
+                2.25
+              ],
+              [
+                13.528,
+                1.276,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                5.722,
+                2.826,
+                0.0
+              ],
+              [
+                6.663,
+                1.858,
+                0.0
+              ],
+              [
+                6.663,
+                1.858,
+                2.25
+              ],
+              [
+                5.722,
+                2.826,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            12.666,
+            -5.214
+          ],
+          "p10": [
+            13.712,
+            -6.289
+          ],
+          "p11": [
+            11.656,
+            -8.289
+          ],
+          "p01": [
+            10.61,
+            -7.214
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_apt_1b_studio"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 66.306,
+          "exterior_depth_m": 23.288,
+          "exterior_height_m": 17.273,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 18.0,
+          "interior_usable_depth_m": 13.0,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109570",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b06_bin5109570",
+      "building_name": "Berry Houses \u2014 Building 6",
+      "development_name": "Berry Houses",
+      "address": "235 JEFFERSON STREET / 239 JEFFERSON STREET",
+      "tile_id": "tile_013_010",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291411.6052882198 46570.34216847586, 291401.9856865744 46559.81706610186, 291392.8803845911 46568.138967499195, 291397.35008532525 46573.029468639244, 291389.0096834535 46580.65226983862, 291394.4550843431 46586.610271251666, 291397.60308486986 46590.05457195064, 291399.40908519743 46592.03057238688, 291395.5456843124 46595.56167304418, 291390.5123831444 46600.161873747515, 291392.448683481 46602.280474302745, 291394.9489839395 46605.01617491942, 291390.7625829926 46608.842375476976, 291386.6958820908 46612.559276138134, 291392.3019829705 46618.69317749766, 291399.4212841974 46626.482579187, 291409.54608637816 46617.22887770486, 291402.03448518785 46609.01017583742, 291409.08428672643 46602.56697475684, 291401.7740855696 46594.56867297509, 291411.99208781606 46585.2297715144, 291404.4022865888 46576.92546955344, 291411.6052882198 46570.34216847586)))",
+      "fivem_x": 4400.02,
+      "fivem_y": 1393.453,
+      "fivem_z": 6.527,
+      "height_m": 16.368,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 11.104,
+      "nearest_neighbor_dist_m": 30.772,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 6.302,
+      "v32_min_corner_z_m": 6.201,
+      "found_drop_m": 1.85,
+      "lod2_tiers": [
+        {
+          "area_m2": 830.14,
+          "rel_h_m": 16.242,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 4,
+      "frame": {
+        "origin_x": 4400.02,
+        "origin_y": 1393.453,
+        "origin_z": 6.527,
+        "yaw_ccw_deg": -85.852
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b06_ext",
+        "ext_lod1": "atsb_br_b06_ext_lod1",
+        "ext_lod2": "atsb_br_b06_ext_lod2",
+        "shell": "atsb_br_b06_shell",
+        "ext_col": "atsb_br_b06_ext_col",
+        "mlo_col": "atsb_br_b06_mlo_col",
+        "mlo_arch": "atsb_br_b06_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3163,
+        "shell_tris": 174,
+        "ext_col_tris": 1003,
+        "mlo_col_tris": 142
+      },
+      "ext_bbox_min": [
+        -33.036258697509766,
+        -11.95717716217041,
+        -1.850000023841858
+      ],
+      "ext_bbox_max": [
+        33.73990249633789,
+        11.395809173583984,
+        20.969999313354492
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -24.708,
+          -3.761,
+          -11.297,
+          9.036
+        ],
+        "wall_frame_uv": {
+          "ox": -13.959,
+          "oy": -6.171,
+          "ux": 0.726263,
+          "uy": 0.687417,
+          "nx": 0.687417,
+          "ny": -0.726263,
+          "ix": -0.687417,
+          "iy": 0.726263,
+          "u_bounds": [
+            -7.985,
+            14.515
+          ],
+          "v_bounds": [
+            0.5,
+            7.2
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -11.788,
+          "center_y": -4.115,
+          "y_face": -4.115,
+          "a_xy": [
+            -12.587,
+            -4.871
+          ],
+          "b_xy": [
+            -10.989,
+            -3.359
+          ],
+          "ux": 0.726263,
+          "uy": 0.687417,
+          "nx": 0.687417,
+          "ny": -0.726263,
+          "ix": -0.687417,
+          "iy": 0.726263,
+          "u_center": 2.99,
+          "v_lobby_face": 0.5,
+          "edge_idx": 10,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              0.595,
+              5.385,
+              0.5,
+              7.2
+            ],
+            "corners_xy": [
+              [
+                -13.871,
+                -5.399
+              ],
+              [
+                -10.392,
+                -2.106
+              ],
+              [
+                -14.998,
+                2.76
+              ],
+              [
+                -18.476,
+                -0.533
+              ]
+            ],
+            "x_min": -18.476,
+            "x_max": -10.392,
+            "y_min": -5.399,
+            "y_max": 2.76,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -3.005,
+              0.435,
+              0.5,
+              2.62
+            ],
+            "corners_xy": [
+              [
+                -16.485,
+                -7.873
+              ],
+              [
+                -13.987,
+                -5.509
+              ],
+              [
+                -15.444,
+                -3.969
+              ],
+              [
+                -17.943,
+                -6.334
+              ]
+            ],
+            "x_min": -17.943,
+            "x_max": -13.987,
+            "y_min": -7.873,
+            "y_max": -3.969,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              5.545,
+              14.515,
+              0.5,
+              7.2
+            ],
+            "corners_xy": [
+              [
+                -10.276,
+                -1.996
+              ],
+              [
+                -3.761,
+                4.17
+              ],
+              [
+                -8.367,
+                9.036
+              ],
+              [
+                -14.881,
+                2.87
+              ]
+            ],
+            "x_min": -14.881,
+            "x_max": -3.761,
+            "y_min": -1.996,
+            "y_max": 9.036,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -5.7,
+              -3.165,
+              0.5,
+              7.2
+            ],
+            "corners_xy": [
+              [
+                -18.443,
+                -9.726
+              ],
+              [
+                -16.602,
+                -7.983
+              ],
+              [
+                -21.207,
+                -3.117
+              ],
+              [
+                -23.048,
+                -4.86
+              ]
+            ],
+            "x_min": -23.048,
+            "x_max": -16.602,
+            "y_min": -9.726,
+            "y_max": -3.117,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              -7.985,
+              -5.86,
+              0.5,
+              7.2
+            ],
+            "corners_xy": [
+              [
+                -20.102,
+                -11.297
+              ],
+              [
+                -18.559,
+                -9.836
+              ],
+              [
+                -23.164,
+                -4.97
+              ],
+              [
+                -24.708,
+                -6.431
+              ]
+            ],
+            "x_min": -24.708,
+            "x_max": -18.559,
+            "y_min": -11.297,
+            "y_max": -4.97,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_apt_1b_studio",
+            "floor_number": 1,
+            "uv_bounds": [
+              -3.005,
+              0.435,
+              2.7800000000000002,
+              7.2
+            ],
+            "corners_xy": [
+              [
+                -18.053,
+                -6.217
+              ],
+              [
+                -15.554,
+                -3.853
+              ],
+              [
+                -18.593,
+                -0.643
+              ],
+              [
+                -21.091,
+                -3.007
+              ]
+            ],
+            "x_min": -21.091,
+            "x_max": -15.554,
+            "y_min": -6.217,
+            "y_max": -0.643,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -12.724,
+                -4.726,
+                0.0
+              ],
+              [
+                -11.126,
+                -3.214,
+                0.0
+              ],
+              [
+                -11.126,
+                -3.214,
+                2.35
+              ],
+              [
+                -12.724,
+                -4.726,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -14.169,
+                -5.199,
+                0.0
+              ],
+              [
+                -15.235,
+                -4.074,
+                0.0
+              ],
+              [
+                -15.235,
+                -4.074,
+                2.3
+              ],
+              [
+                -14.169,
+                -5.199,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_lobby_to_stairs",
+            "room_from": 1,
+            "room_to": 3,
+            "corners": [
+              [
+                -12.173,
+                -0.108,
+                0.0
+              ],
+              [
+                -13.101,
+                0.872,
+                0.0
+              ],
+              [
+                -13.101,
+                0.872,
+                2.25
+              ],
+              [
+                -12.173,
+                -0.108,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_apt1a",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -16.818,
+                -7.638,
+                0.0
+              ],
+              [
+                -17.746,
+                -6.657,
+                0.0
+              ],
+              [
+                -17.746,
+                -6.657,
+                2.25
+              ],
+              [
+                -16.818,
+                -7.638,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_apt1a_living_to_bed",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -20.34,
+                -7.838,
+                0.0
+              ],
+              [
+                -21.268,
+                -6.858,
+                0.0
+              ],
+              [
+                -21.268,
+                -6.858,
+                2.25
+              ],
+              [
+                -20.34,
+                -7.838,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -17.239,
+                -5.557,
+                0.0
+              ],
+              [
+                -16.258,
+                -4.629,
+                0.0
+              ],
+              [
+                -16.258,
+                -4.629,
+                2.25
+              ],
+              [
+                -17.239,
+                -5.557,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -14.322,
+            2.643
+          ],
+          "p10": [
+            -13.232,
+            3.674
+          ],
+          "p11": [
+            -11.261,
+            1.591
+          ],
+          "p01": [
+            -12.35,
+            0.56
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_apt_1b_studio"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 66.676,
+          "exterior_depth_m": 23.253,
+          "exterior_height_m": 16.368,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 22.5,
+          "interior_usable_depth_m": 6.7,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.2,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.3,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109574",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b07_bin5109574",
+      "building_name": "Berry Houses \u2014 Building 7",
+      "development_name": "Berry Houses",
+      "address": "51 SEAVER AVENUE / 45 SEAVER AVENUE",
+      "tile_id": "tile_013_010",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291359.0077770567 46598.44087250867, 291346.22447495273 46584.52976943935, 291343.6145743343 46586.92806979424, 291336.15247266367 46593.785270881584, 291341.7274735944 46599.852172343715, 291343.6352738715 46601.928272813435, 291341.8301735326 46603.58707307882, 291336.3038722568 46608.66537386288, 291341.93297317566 46614.790875260886, 291343.67447349627 46616.68607567468, 291341.98167309683 46618.241675942816, 291333.611571196 46625.933177241786, 291341.14867244585 46634.13517908286, 291334.0023708787 46640.70218008477, 291343.509072434 46651.04748245879, 291343.5675724233 46650.99368238581, 291352.48097446235 46642.80298110578, 291348.22617376706 46638.17278001202, 291356.6316756471 46630.44877873597, 291345.893973847 46618.763776114276, 291354.6492758581 46610.71827485437, 291350.5278751218 46606.233373864365, 291359.0077770567 46598.44087250867)))",
+      "fivem_x": 4345.545,
+      "fivem_y": 1417.48,
+      "fivem_z": 7.32,
+      "height_m": 16.219,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 11.949,
+      "nearest_neighbor_dist_m": 27.471,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 7.28,
+      "v32_min_corner_z_m": 6.171,
+      "found_drop_m": 2.299,
+      "lod2_tiers": [
+        {
+          "area_m2": 824.11,
+          "rel_h_m": 16.177,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 4,
+      "frame": {
+        "origin_x": 4345.545,
+        "origin_y": 1417.48,
+        "origin_z": 7.32,
+        "yaw_ccw_deg": -85.754
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b07_ext",
+        "ext_lod1": "atsb_br_b07_ext_lod1",
+        "ext_lod2": "atsb_br_b07_ext_lod2",
+        "shell": "atsb_br_b07_shell",
+        "ext_col": "atsb_br_b07_ext_col",
+        "mlo_col": "atsb_br_b07_mlo_col",
+        "mlo_arch": "atsb_br_b07_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3076,
+        "shell_tris": 162,
+        "ext_col_tris": 1032,
+        "mlo_col_tris": 130
+      },
+      "ext_bbox_min": [
+        -33.67599868774414,
+        -11.32404899597168,
+        -2.2990000247955322
+      ],
+      "ext_bbox_max": [
+        32.959938049316406,
+        12.066319465637207,
+        21.076000213623047
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -32.846,
+          -15.747,
+          -9.126,
+          8.052
+        ],
+        "wall_frame_uv": {
+          "ox": -28.82,
+          "oy": -4.668,
+          "ux": 0.684202,
+          "uy": -0.729292,
+          "nx": -0.729292,
+          "ny": -0.684202,
+          "ix": 0.729292,
+          "iy": 0.684202,
+          "u_bounds": [
+            -6.418,
+            6.582
+          ],
+          "v_bounds": [
+            0.5,
+            11.75
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -28.82,
+          "center_y": -4.668,
+          "y_face": -4.668,
+          "a_xy": [
+            -29.572,
+            -3.866
+          ],
+          "b_xy": [
+            -28.067,
+            -5.471
+          ],
+          "ux": 0.684202,
+          "uy": -0.729292,
+          "nx": -0.729292,
+          "ny": -0.684202,
+          "ix": 0.729292,
+          "iy": 0.684202,
+          "u_center": 0.0,
+          "v_lobby_face": 0.5,
+          "edge_idx": 8,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              -1.8379999999999999,
+              2.102,
+              0.5,
+              4.537
+            ],
+            "corners_xy": [
+              [
+                -29.712,
+                -2.986
+              ],
+              [
+                -27.017,
+                -5.859
+              ],
+              [
+                -24.073,
+                -3.097
+              ],
+              [
+                -26.768,
+                -0.224
+              ]
+            ],
+            "x_min": -29.712,
+            "x_max": -24.073,
+            "y_min": -5.859,
+            "y_max": -0.224,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -6.418,
+              6.582,
+              4.697,
+              6.837
+            ],
+            "corners_xy": [
+              [
+                -29.785,
+                3.226
+              ],
+              [
+                -20.891,
+                -6.255
+              ],
+              [
+                -19.33,
+                -4.791
+              ],
+              [
+                -28.225,
+                4.69
+              ]
+            ],
+            "x_min": -29.785,
+            "x_max": -19.33,
+            "y_min": -6.255,
+            "y_max": 4.69,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              2.262,
+              6.582,
+              0.5,
+              4.537
+            ],
+            "corners_xy": [
+              [
+                -26.907,
+                -5.976
+              ],
+              [
+                -23.952,
+                -9.126
+              ],
+              [
+                -21.007,
+                -6.364
+              ],
+              [
+                -23.963,
+                -3.214
+              ]
+            ],
+            "x_min": -26.907,
+            "x_max": -21.007,
+            "y_min": -9.126,
+            "y_max": -3.214,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -6.418,
+              0.522,
+              6.997,
+              11.75
+            ],
+            "corners_xy": [
+              [
+                -28.108,
+                4.8
+              ],
+              [
+                -23.36,
+                -0.262
+              ],
+              [
+                -19.893,
+                2.99
+              ],
+              [
+                -24.642,
+                8.052
+              ]
+            ],
+            "x_min": -28.108,
+            "x_max": -19.893,
+            "y_min": -0.262,
+            "y_max": 8.052,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              0.6819999999999999,
+              6.582,
+              6.997,
+              11.75
+            ],
+            "corners_xy": [
+              [
+                -23.25,
+                -0.378
+              ],
+              [
+                -19.213,
+                -4.681
+              ],
+              [
+                -15.747,
+                -1.429
+              ],
+              [
+                -19.784,
+                2.874
+              ]
+            ],
+            "x_min": -23.25,
+            "x_max": -15.747,
+            "y_min": -4.681,
+            "y_max": 2.874,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_resident_association",
+            "floor_number": 1,
+            "uv_bounds": [
+              -6.418,
+              -1.998,
+              0.5,
+              4.537
+            ],
+            "corners_xy": [
+              [
+                -32.846,
+                0.354
+              ],
+              [
+                -29.822,
+                -2.869
+              ],
+              [
+                -26.878,
+                -0.107
+              ],
+              [
+                -29.902,
+                3.117
+              ]
+            ],
+            "x_min": -32.846,
+            "x_max": -26.878,
+            "y_min": -2.869,
+            "y_max": 3.117,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -29.426,
+                -3.729,
+                0.0
+              ],
+              [
+                -27.921,
+                -5.334,
+                0.0
+              ],
+              [
+                -27.921,
+                -5.334,
+                2.35
+              ],
+              [
+                -29.426,
+                -3.729,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -26.205,
+                -0.707,
+                0.0
+              ],
+              [
+                -24.7,
+                -2.312,
+                0.0
+              ],
+              [
+                -24.7,
+                -2.312,
+                2.3
+              ],
+              [
+                -26.205,
+                -0.707,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_corridor_to_stairs",
+            "room_from": 2,
+            "room_to": 3,
+            "corners": [
+              [
+                -22.916,
+                -4.213,
+                0.0
+              ],
+              [
+                -21.992,
+                -5.197,
+                0.0
+              ],
+              [
+                -21.992,
+                -5.197,
+                2.25
+              ],
+              [
+                -22.916,
+                -4.213,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_rear_left",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -26.227,
+                2.677,
+                0.0
+              ],
+              [
+                -25.303,
+                1.693,
+                0.0
+              ],
+              [
+                -25.303,
+                1.693,
+                2.25
+              ],
+              [
+                -26.227,
+                2.677,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_rear_left_to_right",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -22.093,
+                0.817,
+                0.0
+              ],
+              [
+                -21.109,
+                1.74,
+                0.0
+              ],
+              [
+                -21.109,
+                1.74,
+                2.25
+              ],
+              [
+                -22.093,
+                0.817,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -28.766,
+                2.023,
+                0.0
+              ],
+              [
+                -27.842,
+                1.038,
+                0.0
+              ],
+              [
+                -27.842,
+                1.038,
+                2.25
+              ],
+              [
+                -28.766,
+                2.023,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -24.193,
+            -3.772
+          ],
+          "p10": [
+            -23.167,
+            -4.866
+          ],
+          "p11": [
+            -25.163,
+            -6.739
+          ],
+          "p01": [
+            -26.189,
+            -5.645
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 29.13
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_resident_association"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 66.536,
+          "exterior_depth_m": 23.291,
+          "exterior_height_m": 16.219,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 13.0,
+          "interior_usable_depth_m": 11.25,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.3,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 29.13,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.4,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    },
+    {
+      "nyc_bin": "5109573",
+      "bbl": "5035320500",
+      "building_uid": "comm_res_berry_houses_b08_bin5109573",
+      "building_name": "Berry Houses \u2014 Building 8",
+      "development_name": "Berry Houses",
+      "address": "29 SEAVER AVENUE / 21 SEAVER AVENUE",
+      "tile_id": "tile_013_010",
+      "assigned_worktree": "atlas-southbeach",
+      "footprint_wkt": "MULTIPOLYGON (((291312.6844655426 46679.09948705909, 291323.15106788964 46669.773385588254, 291314.9114665605 46660.52628352122, 291310.2812655454 46664.651984122065, 291306.51276470406 46668.00988472842, 291300.7463637325 46661.53828327828, 291297.5884632456 46657.99418241996, 291288.7984612218 46665.826383784304, 291286.9518610053 46663.753883281504, 291283.97806044435 46660.41648260766, 291282.9599602888 46659.27388234281, 291280.98805988743 46661.03088256539, 291277.96815922647 46663.72178306816, 291274.5285584032 46666.78658349233, 291265.8828570292 46657.083681414195, 291265.280156889 46657.620781473546, 291263.0619563673 46659.597181745754, 291260.8411559166 46661.57598213423, 291258.1496553137 46663.974182525875, 291257.77615520253 46664.30698253685, 291257.3702551139 46664.66868266563, 291257.1556551059 46664.85988263757, 291267.9522568189 46676.97668536391, 291268.002956877 46677.03368540922, 291270.3719573962 46674.9228850318, 291276.297358331 46681.572786449804, 291280.5761592736 46677.76018583447, 291285.8444605083 46673.065985103014, 291290.2042614148 46669.18118445239, 291291.0346615976 46668.441284320135, 291299.8137630656 46678.29408655455, 291301.7957635193 46676.52798630202, 291302.2292636261 46676.14168616727, 291308.3255645743 46682.98348769645, 291312.6844655426 46679.09948705909)))",
+      "fivem_x": 4290.272,
+      "fivem_y": 1469.423,
+      "fivem_z": 11.765,
+      "height_m": 17.77,
+      "floor_count": 6,
+      "nearest_curb_dist_m": 11.483,
+      "nearest_neighbor_dist_m": 19.434,
+      "ramp_outward_reach_m": 4.9,
+      "v32_door_terrain_z_m": 11.725,
+      "v32_min_corner_z_m": 8.766,
+      "found_drop_m": 4.149,
+      "lod2_tiers": [
+        {
+          "area_m2": 415.19,
+          "rel_h_m": 13.848,
+          "is_low_wing": false
+        },
+        {
+          "area_m2": 404.21,
+          "rel_h_m": 16.172,
+          "is_low_wing": false
+        }
+      ],
+      "bulkhead_count": 4,
+      "frame": {
+        "origin_x": 4290.272,
+        "origin_y": 1469.423,
+        "origin_z": 11.765,
+        "yaw_ccw_deg": 2.522
+      },
+      "assets": {
+        "ext_hd": "atsb_br_b08_ext",
+        "ext_lod1": "atsb_br_b08_ext_lod1",
+        "ext_lod2": "atsb_br_b08_ext_lod2",
+        "shell": "atsb_br_b08_shell",
+        "ext_col": "atsb_br_b08_ext_col",
+        "mlo_col": "atsb_br_b08_mlo_col",
+        "mlo_arch": "atsb_br_b08_mlo",
+        "ytd": "atsb_br_shared"
+      },
+      "poly_counts": {
+        "ext_hd_tris": 3428,
+        "shell_tris": 174,
+        "ext_col_tris": 1490,
+        "mlo_col_tris": 142
+      },
+      "ext_bbox_min": [
+        -33.33444595336914,
+        -11.789302825927734,
+        -4.14900016784668
+      ],
+      "ext_bbox_max": [
+        32.91224670410156,
+        12.802553176879883,
+        20.900999069213867
+      ],
+      "mlo_plan": {
+        "inscribed_interior_bounds_local": [
+          -30.356,
+          -8.068,
+          -10.612,
+          11.997
+        ],
+        "wall_frame_uv": {
+          "ox": -20.376,
+          "oy": -6.598,
+          "ux": 0.69747,
+          "uy": 0.716614,
+          "nx": 0.716614,
+          "ny": -0.69747,
+          "ix": -0.716614,
+          "iy": 0.69747,
+          "u_bounds": [
+            -6.089,
+            18.161
+          ],
+          "v_bounds": [
+            0.5,
+            8.0
+          ]
+        },
+        "exterior_doorway_local": {
+          "center_x": -16.834,
+          "center_y": -2.958,
+          "y_face": -2.958,
+          "a_xy": [
+            -17.601,
+            -3.746
+          ],
+          "b_xy": [
+            -16.067,
+            -2.17
+          ],
+          "ux": 0.69747,
+          "uy": 0.716614,
+          "nx": 0.716614,
+          "ny": -0.69747,
+          "ix": -0.716614,
+          "iy": 0.69747,
+          "u_center": 5.079,
+          "v_lobby_face": 0.5,
+          "edge_idx": 20,
+          "width_m": 2.2,
+          "height_m": 2.35,
+          "portal_index": 0
+        },
+        "rooms": [
+          {
+            "room_index": 1,
+            "name": "rm_lobby_entry",
+            "floor_number": 1,
+            "uv_bounds": [
+              2.491,
+              7.666,
+              0.5,
+              8.0
+            ],
+            "corners_xy": [
+              [
+                -18.997,
+                -4.464
+              ],
+              [
+                -15.388,
+                -0.755
+              ],
+              [
+                -20.762,
+                4.476
+              ],
+              [
+                -24.372,
+                0.767
+              ]
+            ],
+            "x_min": -24.372,
+            "x_max": -15.388,
+            "y_min": -4.464,
+            "y_max": 4.476,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "brick_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 2,
+            "name": "rm_corridor_main",
+            "floor_number": 1,
+            "uv_bounds": [
+              -1.109,
+              2.331,
+              0.5,
+              2.62
+            ],
+            "corners_xy": [
+              [
+                -21.508,
+                -7.044
+              ],
+              [
+                -19.109,
+                -4.578
+              ],
+              [
+                -20.628,
+                -3.1
+              ],
+              [
+                -23.027,
+                -5.565
+              ]
+            ],
+            "x_min": -23.027,
+            "x_max": -19.109,
+            "y_min": -7.044,
+            "y_max": -3.1,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "floor_tile",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 3,
+            "name": "rm_stairwell_core",
+            "floor_number": 1,
+            "uv_bounds": [
+              7.8260000000000005,
+              18.161,
+              0.5,
+              8.0
+            ],
+            "corners_xy": [
+              [
+                -15.276,
+                -0.641
+              ],
+              [
+                -8.068,
+                6.766
+              ],
+              [
+                -13.442,
+                11.997
+              ],
+              [
+                -20.651,
+                4.59
+              ]
+            ],
+            "x_min": -20.651,
+            "x_max": -8.068,
+            "y_min": -0.641,
+            "y_max": 11.997,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "concrete_trim",
+            "wall_material": "concrete_trim",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 4,
+            "name": "rm_apt_1a_living",
+            "floor_number": 1,
+            "uv_bounds": [
+              -3.804,
+              -1.2690000000000001,
+              0.5,
+              8.0
+            ],
+            "corners_xy": [
+              [
+                -23.388,
+                -8.975
+              ],
+              [
+                -21.62,
+                -7.158
+              ],
+              [
+                -26.994,
+                -1.927
+              ],
+              [
+                -28.762,
+                -3.744
+              ]
+            ],
+            "x_min": -28.762,
+            "x_max": -21.62,
+            "y_min": -8.975,
+            "y_max": -1.927,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 5,
+            "name": "rm_apt_1a_bedroom",
+            "floor_number": 1,
+            "uv_bounds": [
+              -6.089,
+              -3.964,
+              0.5,
+              8.0
+            ],
+            "corners_xy": [
+              [
+                -24.982,
+                -10.612
+              ],
+              [
+                -23.499,
+                -9.09
+              ],
+              [
+                -28.874,
+                -3.859
+              ],
+              [
+                -30.356,
+                -5.381
+              ]
+            ],
+            "x_min": -30.356,
+            "x_max": -23.499,
+            "y_min": -10.612,
+            "y_max": -3.859,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          },
+          {
+            "room_index": 6,
+            "name": "rm_apt_1b_studio",
+            "floor_number": 1,
+            "uv_bounds": [
+              -1.109,
+              2.331,
+              2.7800000000000002,
+              8.0
+            ],
+            "corners_xy": [
+              [
+                -23.142,
+                -5.453
+              ],
+              [
+                -20.743,
+                -2.988
+              ],
+              [
+                -24.483,
+                0.653
+              ],
+              [
+                -26.883,
+                -1.813
+              ]
+            ],
+            "x_min": -26.883,
+            "x_max": -20.743,
+            "y_min": -5.453,
+            "y_max": 0.653,
+            "z_min": 0.0,
+            "z_max": 2.8,
+            "timecycle": "int_cleanapt",
+            "floor_material": "wood_floor",
+            "wall_material": "plaster_int",
+            "ceiling_material": "ceiling_int",
+            "is_playable": true,
+            "provenance": "fictionalized_playable"
+          }
+        ],
+        "portals": [
+          {
+            "portal_index": 0,
+            "name": "p_ext_to_lobby",
+            "room_from": 0,
+            "room_to": 1,
+            "corners": [
+              [
+                -17.744,
+                -3.607,
+                0.0
+              ],
+              [
+                -16.21,
+                -2.03,
+                0.0
+              ],
+              [
+                -16.21,
+                -2.03,
+                2.35
+              ],
+              [
+                -17.744,
+                -3.607,
+                2.35
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 1,
+            "name": "p_lobby_to_corridor",
+            "room_from": 1,
+            "room_to": 2,
+            "corners": [
+              [
+                -19.304,
+                -4.277,
+                0.0
+              ],
+              [
+                -20.415,
+                -3.196,
+                0.0
+              ],
+              [
+                -20.415,
+                -3.196,
+                2.3
+              ],
+              [
+                -19.304,
+                -4.277,
+                2.3
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": false,
+            "door_archetype": ""
+          },
+          {
+            "portal_index": 2,
+            "name": "p_lobby_to_stairs",
+            "room_from": 1,
+            "room_to": 3,
+            "corners": [
+              [
+                -17.536,
+                1.447,
+                0.0
+              ],
+              [
+                -18.503,
+                2.388,
+                0.0
+              ],
+              [
+                -18.503,
+                2.388,
+                2.25
+              ],
+              [
+                -17.536,
+                1.447,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 3,
+            "name": "p_corridor_to_apt1a",
+            "room_from": 2,
+            "room_to": 4,
+            "corners": [
+              [
+                -21.851,
+                -6.822,
+                0.0
+              ],
+              [
+                -22.818,
+                -5.88,
+                0.0
+              ],
+              [
+                -22.818,
+                -5.88,
+                2.25
+              ],
+              [
+                -21.851,
+                -6.822,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 4,
+            "name": "p_apt1a_living_to_bed",
+            "room_from": 4,
+            "room_to": 5,
+            "corners": [
+              [
+                -25.647,
+                -6.888,
+                0.0
+              ],
+              [
+                -26.615,
+                -5.946,
+                0.0
+              ],
+              [
+                -26.615,
+                -5.946,
+                2.25
+              ],
+              [
+                -25.647,
+                -6.888,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          },
+          {
+            "portal_index": 5,
+            "name": "p_corridor_to_facility",
+            "room_from": 2,
+            "room_to": 6,
+            "corners": [
+              [
+                -22.356,
+                -4.76,
+                0.0
+              ],
+              [
+                -21.414,
+                -3.793,
+                0.0
+              ],
+              [
+                -21.414,
+                -3.793,
+                2.25
+              ],
+              [
+                -22.356,
+                -4.76,
+                2.25
+              ]
+            ],
+            "flags": 0,
+            "mirror_priority": 0,
+            "opacity": 0.0,
+            "audio_occlusion": 0,
+            "has_door": true,
+            "door_archetype": "v_ilev_fh_frontdoor"
+          }
+        ],
+        "stair_ramp": {
+          "room_index": 3,
+          "p00": [
+            -20.082,
+            4.386
+          ],
+          "p10": [
+            -19.036,
+            5.461
+          ],
+          "p11": [
+            -16.981,
+            3.46
+          ],
+          "p01": [
+            -18.027,
+            2.386
+          ],
+          "z_start": 0.0,
+          "z_end": 1.525,
+          "slope_deg": 28.0
+        },
+        "floor_tracking": [
+          {
+            "floor": 1,
+            "status": "playable",
+            "rooms": [
+              "rm_lobby_entry",
+              "rm_corridor_main",
+              "rm_stairwell_core",
+              "rm_apt_1a_living",
+              "rm_apt_1a_bedroom",
+              "rm_apt_1b_studio"
+            ]
+          },
+          {
+            "floor": 2,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 3,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 4,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 5,
+            "status": "shell",
+            "rooms": []
+          },
+          {
+            "floor": 6,
+            "status": "shell",
+            "rooms": []
+          }
+        ],
+        "provenance_breakdown": {
+          "verified_measured": [
+            "exterior_footprint_polygon",
+            "ground_elevation_m",
+            "roof_elevation_m",
+            "height_m",
+            "floor_count",
+            "lod2_roof_tiers"
+          ],
+          "inferred": [
+            "exterior_wall_thickness_0.35m",
+            "interior_wall_thickness_0.16m",
+            "slab_thickness_0.25m",
+            "window_bay_rhythm"
+          ],
+          "fictionalized_playable": [
+            "ground_floor_lobby_corridor_stair_facility_apt_layout",
+            "portal_graph",
+            "timecycle_int_cleanapt"
+          ]
+        },
+        "clearance_report": {
+          "valid": true,
+          "exterior_width_m": 66.148,
+          "exterior_depth_m": 24.493,
+          "exterior_height_m": 17.77,
+          "exterior_wall_thickness_m": 0.35,
+          "interior_wall_thickness_m": 0.16,
+          "slab_thickness_m": 0.25,
+          "interior_usable_width_m": 24.25,
+          "interior_usable_depth_m": 7.5,
+          "floor_to_floor_m": 3.05,
+          "ceiling_height_m": 2.8,
+          "corridor_width_m": 2.2,
+          "stair_width_m": 1.5,
+          "stair_slope_deg": 28.0,
+          "stair_headroom_m": 2.65,
+          "door_width_m": 2.2,
+          "door_height_m": 2.35,
+          "player_clearance_m": 1.3,
+          "camera_clearance_m": 0.95,
+          "furniture_clearance_m": 1.05,
+          "fits_inside_exterior_shell": true,
+          "exterior_door_aligned_to_portal": true,
+          "violations": [],
+          "floor_to_floor_height_m": 3.05
+        }
+      }
+    }
+  ],
+  "pack_paths": {
+    "ytyp_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\resources\\[atlas]\\atlas_berry_houses\\stream\\atsb_br_houses.ytyp",
+    "ext_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\resources\\[atlas]\\atlas_berry_houses\\stream\\atsb_br_houses_ext.ymap",
+    "milo_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\resources\\[atlas]\\atlas_berry_houses\\stream\\atsb_br_houses_milo_.ymap"
+  },
+  "v32_exclusions": [
+    {
+      "nyc_bin": "5109570",
+      "building_name": "Berry Houses \u2014 Building 6",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_010_bldgs.ymap",
+      "entity_index": 10,
+      "guid": 2059012605,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4400.06,
+        1393.457,
+        17.532
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109574",
+      "building_name": "Berry Houses \u2014 Building 7",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_010_bldgs.ymap",
+      "entity_index": 11,
+      "guid": 4101268568,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4345.505,
+        1417.476,
+        17.552
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109569",
+      "building_name": "Berry Houses \u2014 Building 5",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_010_bldgs.ymap",
+      "entity_index": 12,
+      "guid": 116371766,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4428.772,
+        1473.29,
+        16.811
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109573",
+      "building_name": "Berry Houses \u2014 Building 8",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_010_bldgs.ymap",
+      "entity_index": 13,
+      "guid": 1845236629,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4290.275,
+        1469.383,
+        20.371
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109573",
+      "building_name": "Berry Houses \u2014 Building 8",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_010_bldgs.ymap",
+      "entity_index": 14,
+      "guid": 2282646298,
+      "archetype_name": "si_v3_ref_dt1_23_build2",
+      "position_fivem": [
+        4290.258,
+        1469.671,
+        22.11
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_010_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5116737",
+      "building_name": "Berry Houses \u2014 Building 1",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_011_bldgs.ymap",
+      "entity_index": 8,
+      "guid": 2858114201,
+      "archetype_name": "si_v3_ref_ss1_13_build01",
+      "position_fivem": [
+        4276.696,
+        1513.605,
+        23.431
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109568",
+      "building_name": "Berry Houses \u2014 Building 4",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_011_bldgs.ymap",
+      "entity_index": 10,
+      "guid": 2516010081,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4461.906,
+        1550.379,
+        19.79
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109567",
+      "building_name": "Berry Houses \u2014 Building 3",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_011_bldgs.ymap",
+      "entity_index": 14,
+      "guid": 139733291,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4399.246,
+        1595.821,
+        21.191
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    },
+    {
+      "nyc_bin": "5109572",
+      "building_name": "Berry Houses \u2014 Building 2",
+      "source_resource": "si_clean_east_shore",
+      "source_ymap": "si_v3_t013_011_bldgs.ymap",
+      "entity_index": 15,
+      "guid": 2287314901,
+      "archetype_name": "si_v3_ref_hw1_06_build04cm",
+      "position_fivem": [
+        4345.363,
+        1587.733,
+        22.386
+      ],
+      "companion_gnd_ybn_bbox_note": "col_si_v3_t013_011_q*_gnd.ybn contains proxy collider overlapping BBL 5035320500",
+      "reversible_action": "exclude_entity_from_ymap_and_clip_proxy_box_on_integration"
+    }
+  ],
+  "replaced_bins": [
+    "5116737",
+    "5109572",
+    "5109567",
+    "5109568",
+    "5109569",
+    "5109570",
+    "5109574",
+    "5109573"
+  ],
+  "validation": {
+    "resource_name": "atlas_berry_houses",
+    "buildings_count": 8,
+    "checks_passed": 17,
+    "checks_total": 17,
+    "all_passed": true,
+    "rage_cli_errors": [],
+    "checks": {
+      "01_duplicate_building_placements": {
+        "passed": true,
+        "detail": "Unique world placements per BIN",
+        "metrics": {}
+      },
+      "02_overlapping_buildings": {
+        "passed": true,
+        "detail": "Zero inter-building footprint overlaps",
+        "metrics": {}
+      },
+      "03_floating_buildings": {
+        "passed": true,
+        "detail": "All BIN foundations penetrate below min V3.2 ground",
+        "metrics": {}
+      },
+      "04_buried_buildings": {
+        "passed": true,
+        "detail": "All BIN ground-floor slabs clear V3.2 door terrain",
+        "metrics": {}
+      },
+      "05_road_intersections": {
+        "passed": true,
+        "detail": "Zero buildings extrude outside authoritative OTI footprints",
+        "metrics": {}
+      },
+      "06_blocked_sidewalks": {
+        "passed": true,
+        "detail": "Exterior ramps maintain >= 1.5m neighbor/curb clearance",
+        "metrics": {}
+      },
+      "07_misaligned_entrances": {
+        "passed": true,
+        "detail": "Oriented Portal 0 raycasts pass cleanly into MLO lobby across all BINs",
+        "metrics": {}
+      },
+      "08_missing_collision": {
+        "passed": true,
+        "detail": "All native BVH .ybn & RSC7 assets present and valid",
+        "metrics": {}
+      },
+      "09_incorrect_rotations": {
+        "passed": true,
+        "detail": "All EXT/MILO entity quaternions match GIS orientation (<0.6 deg)",
+        "metrics": {}
+      },
+      "10_incorrect_scale": {
+        "passed": true,
+        "detail": "All entities strictly 1.000:1.000 metric",
+        "metrics": {}
+      },
+      "11_missing_textures": {
+        "passed": true,
+        "detail": "All shader samplers resolve cleanly inside atsb_br_shared.ytd",
+        "metrics": {}
+      },
+      "12_duplicate_or_unprefixed_assets": {
+        "passed": true,
+        "detail": "All stream files carry prefix 'atsb_br_'",
+        "metrics": {}
+      },
+      "13_broken_lod_relationships": {
+        "passed": true,
+        "detail": "All BIN LOD hierarchies valid (SLOD1 -> LOD -> HD)",
+        "metrics": {}
+      },
+      "14_missing_resource_dependencies": {
+        "passed": true,
+        "detail": "fxmanifest.lua and _manifest.ymf complete",
+        "metrics": {}
+      },
+      "15_invalid_room_or_portal_refs": {
+        "passed": true,
+        "detail": "All MLO archetypes, limbo(0), Portal 0, and attached_objects valid",
+        "metrics": {}
+      },
+      "16_invalid_streaming_extents": {
+        "passed": true,
+        "detail": "All YMAP streaming extents enclose entity extents",
+        "metrics": {}
+      },
+      "17_worktree_boundary_crossing": {
+        "passed": true,
+        "detail": "100% assigned to worktree atlas-southbeach",
+        "metrics": {}
+      }
+    }
+  },
+  "connectivity_and_reload": {
+    "walk_continuity_passed": true,
+    "streaming_reload_deterministic": true,
+    "ox_doorlock_synced": true,
+    "max_ox_door_err_m": 0.0005,
+    "building_walks": [
+      {
+        "nyc_bin": "5116737",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": -0.845,
+            "walk_z_local": -0.845
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": -0.762,
+            "walk_z_local": -0.762
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": -0.519,
+            "v32_z_local": -0.699,
+            "walk_z_local": -0.519
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": -0.225,
+            "v32_z_local": -0.576,
+            "walk_z_local": -0.225
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.457,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.345,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.235,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.134,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": -0.0,
+            "v32_z_local": 0.011,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": -0.0,
+            "v32_z_local": 0.305,
+            "walk_z_local": -0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109572",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": 0.047,
+            "walk_z_local": 0.047
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": 0.063,
+            "walk_z_local": 0.063
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": 0.031,
+            "v32_z_local": 0.081,
+            "walk_z_local": 0.081
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": 0.007,
+            "v32_z_local": -0.049,
+            "walk_z_local": 0.007
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.019,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.082,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.096,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.027,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": -0.0,
+            "v32_z_local": 0.0,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.16,
+            "walk_z_local": -0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109567",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": 0.276,
+            "walk_z_local": 0.276
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": 0.239,
+            "walk_z_local": 0.239
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": 0.13,
+            "v32_z_local": 0.168,
+            "walk_z_local": 0.168
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": 0.049,
+            "v32_z_local": 0.072,
+            "walk_z_local": 0.049
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.017,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.084,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.105,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.118,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.136,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.139,
+            "walk_z_local": 0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109568",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": -0.065,
+            "walk_z_local": -0.065
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": -0.04,
+            "walk_z_local": -0.04
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": -0.055,
+            "v32_z_local": -0.015,
+            "walk_z_local": -0.015
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": -0.029,
+            "v32_z_local": -0.028,
+            "walk_z_local": -0.029
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.038,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.044,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.049,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.053,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.054,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.054,
+            "walk_z_local": 0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109569",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": -0.134,
+            "walk_z_local": -0.134
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": -0.107,
+            "walk_z_local": -0.107
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": -0.112,
+            "v32_z_local": -0.079,
+            "walk_z_local": -0.079
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": -0.053,
+            "v32_z_local": -0.058,
+            "walk_z_local": -0.053
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.044,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.033,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.003,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": 0.028,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": 0.071,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": 0.186,
+            "walk_z_local": 0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109570",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": -0.256,
+            "walk_z_local": -0.256
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": -0.248,
+            "walk_z_local": -0.248
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": -0.26,
+            "v32_z_local": -0.26,
+            "walk_z_local": -0.26
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": -0.116,
+            "v32_z_local": -0.243,
+            "walk_z_local": -0.116
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.229,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.207,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.178,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.151,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.113,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.061,
+            "walk_z_local": 0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109574",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": 0.266,
+            "walk_z_local": 0.266
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": 0.176,
+            "walk_z_local": 0.176
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": 0.04,
+            "v32_z_local": 0.056,
+            "walk_z_local": 0.056
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": 0.011,
+            "v32_z_local": -0.031,
+            "walk_z_local": 0.011
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.038,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.044,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.064,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.093,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.135,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.207,
+            "walk_z_local": 0.0
+          }
+        ]
+      },
+      {
+        "nyc_bin": "5109573",
+        "walk_ok": true,
+        "missing_support_steps": 0,
+        "stair_ramp_hit": true,
+        "profile": [
+          {
+            "s_out_m": 7.5,
+            "mesh_z_local": null,
+            "v32_z_local": -0.264,
+            "walk_z_local": -0.264
+          },
+          {
+            "s_out_m": 6.0,
+            "mesh_z_local": null,
+            "v32_z_local": -0.264,
+            "walk_z_local": -0.264
+          },
+          {
+            "s_out_m": 4.5,
+            "mesh_z_local": -0.183,
+            "v32_z_local": -0.126,
+            "walk_z_local": -0.126
+          },
+          {
+            "s_out_m": 3.0,
+            "mesh_z_local": -0.083,
+            "v32_z_local": 0.008,
+            "walk_z_local": -0.083
+          },
+          {
+            "s_out_m": 1.8,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.028,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.9,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.064,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": 0.25,
+            "mesh_z_local": -0.01,
+            "v32_z_local": -0.09,
+            "walk_z_local": -0.01
+          },
+          {
+            "s_out_m": -0.35,
+            "mesh_z_local": -0.0,
+            "v32_z_local": -0.092,
+            "walk_z_local": -0.0
+          },
+          {
+            "s_out_m": -1.2,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.085,
+            "walk_z_local": 0.0
+          },
+          {
+            "s_out_m": -2.5,
+            "mesh_z_local": 0.0,
+            "v32_z_local": -0.069,
+            "walk_z_local": 0.0
+          }
+        ]
+      }
+    ],
+    "stream_file_count": 53
+  },
+  "site_overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-southbeach\\reports\\atlas-southbeach\\overlays\\berry_site_overlay.png",
+  "runtime_status": "OFFLINE_CHECKED"
+}

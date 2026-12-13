@@ -1,0 +1,682 @@
+[
+  {
+    "name": "atsb_br_b01_mlo_p_ext_to_lobby",
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4260.735,
+      "y": 1498.756,
+      "z": 12.463
+    },
+    "heading": 17.99,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b01_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4263.346,
+      "y": 1512.379,
+      "z": 12.463
+    },
+    "heading": 17.99,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b01_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4252.99,
+      "y": 1503.546,
+      "z": 12.463
+    },
+    "heading": 17.99,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b01_mlo_p_rear_left_to_right",
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4255.153,
+      "y": 1512.024,
+      "z": 12.463
+    },
+    "heading": 17.99,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b01_mlo_p_corridor_to_facility",
+    "nyc_bin": "5116737",
+    "building_name": "Berry Houses \u2014 Building 1",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4251.293,
+      "y": 1497.919,
+      "z": 12.463
+    },
+    "heading": 17.99,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b02_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4339.464,
+      "y": 1602.591,
+      "z": 15.206
+    },
+    "heading": -83.58,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b02_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4339.553,
+      "y": 1595.11,
+      "z": 15.206
+    },
+    "heading": -83.58,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b02_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4347.611,
+      "y": 1601.195,
+      "z": 15.206
+    },
+    "heading": -83.58,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b02_mlo_p_rear_left_to_right",
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4346.685,
+      "y": 1595.906,
+      "z": 15.206
+    },
+    "heading": -83.58,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b02_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109572",
+    "building_name": "Berry Houses \u2014 Building 2",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4346.946,
+      "y": 1603.993,
+      "z": 15.206
+    },
+    "heading": -83.58,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b03_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4388.849,
+      "y": 1619.617,
+      "z": 11.669
+    },
+    "heading": -78.3,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b03_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4389.955,
+      "y": 1612.254,
+      "z": 11.669
+    },
+    "heading": -78.3,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b03_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4397.426,
+      "y": 1619.358,
+      "z": 11.669
+    },
+    "heading": -78.3,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b03_mlo_p_rear_left_to_right",
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4397.11,
+      "y": 1613.898,
+      "z": 11.669
+    },
+    "heading": -78.3,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b03_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109567",
+    "building_name": "Berry Houses \u2014 Building 3",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4396.339,
+      "y": 1621.879,
+      "z": 11.669
+    },
+    "heading": -78.3,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b04_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4465.585,
+      "y": 1539.805,
+      "z": 8.536
+    },
+    "heading": 10.11,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b04_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4474.72,
+      "y": 1543.488,
+      "z": 8.536
+    },
+    "heading": 10.11,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b04_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4466.39,
+      "y": 1552.012,
+      "z": 8.536
+    },
+    "heading": 10.11,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b04_mlo_p_rear_left_to_right",
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4473.304,
+      "y": 1552.891,
+      "z": 8.536
+    },
+    "heading": 10.11,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b04_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109568",
+    "building_name": "Berry Houses \u2014 Building 4",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4464.254,
+      "y": 1550.69,
+      "z": 8.536
+    },
+    "heading": 10.11,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b05_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4423.161,
+      "y": 1465.717,
+      "z": 5.515
+    },
+    "heading": -85.76,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b05_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4423.647,
+      "y": 1458.392,
+      "z": 5.515
+    },
+    "heading": -85.76,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b05_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4432.571,
+      "y": 1464.995,
+      "z": 5.515
+    },
+    "heading": -85.76,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b05_mlo_p_rear_left_to_right",
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4431.51,
+      "y": 1459.442,
+      "z": 5.515
+    },
+    "heading": -85.76,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b05_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109569",
+    "building_name": "Berry Houses \u2014 Building 5",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4431.526,
+      "y": 1467.284,
+      "z": 5.515
+    },
+    "heading": -85.76,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b06_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4395.198,
+      "y": 1405.06,
+      "z": 6.527
+    },
+    "heading": -85.85,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b06_mlo_p_lobby_to_stairs",
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4399.487,
+      "y": 1406.085,
+      "z": 6.527
+    },
+    "heading": -85.85,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 1,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b06_mlo_p_corridor_to_apt1a",
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4391.641,
+      "y": 1410.173,
+      "z": 6.527
+    },
+    "heading": -85.85,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b06_mlo_p_apt1a_living_to_bed",
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4391.186,
+      "y": 1413.671,
+      "z": 6.527
+    },
+    "heading": -85.85,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b06_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109570",
+    "building_name": "Berry Houses \u2014 Building 6",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4393.729,
+      "y": 1409.789,
+      "z": 6.527
+    },
+    "heading": -85.85,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b07_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4338.903,
+      "y": 1445.739,
+      "z": 7.32
+    },
+    "heading": -85.75,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b07_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4339.19,
+      "y": 1439.524,
+      "z": 7.32
+    },
+    "heading": -85.75,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b07_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4345.816,
+      "y": 1443.336,
+      "z": 7.32
+    },
+    "heading": -85.75,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b07_mlo_p_rear_left_to_right",
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4345.221,
+      "y": 1439.116,
+      "z": 7.32
+    },
+    "heading": -85.75,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b07_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109574",
+    "building_name": "Berry Houses \u2014 Building 7",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4344.976,
+      "y": 1445.82,
+      "z": 7.32
+    },
+    "heading": -85.75,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  },
+  {
+    "name": "atsb_br_b08_mlo_p_ext_to_lobby",
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4273.435,
+      "y": 1465.86,
+      "z": 11.765
+    },
+    "heading": 2.52,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_br_b08_mlo_p_lobby_to_stairs",
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4272.186,
+      "y": 1470.546,
+      "z": 11.765
+    },
+    "heading": 2.52,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 1,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_br_b08_mlo_p_corridor_to_apt1a",
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4268.239,
+      "y": 1462.095,
+      "z": 11.765
+    },
+    "heading": 2.52,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_br_b08_mlo_p_apt1a_living_to_bed",
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4264.449,
+      "y": 1461.862,
+      "z": 11.765
+    },
+    "heading": 2.52,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_br_b08_mlo_p_corridor_to_facility",
+    "nyc_bin": "5109573",
+    "building_name": "Berry Houses \u2014 Building 8",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 4268.596,
+      "y": 1464.188,
+      "z": 11.765
+    },
+    "heading": 2.52,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  }
+]
