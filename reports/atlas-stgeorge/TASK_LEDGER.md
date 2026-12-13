@@ -5,8 +5,8 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 
 | Order | Target ID | NYC BIN | Building | Status | Stage 17-Check | Asset Record | Facade Comp | Commit | Next Action |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | SG-01 | `5000064` | 18 RICHMOND TERRACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG sidewalk overlap) + 7/7 walk | asset_record_5000064_18_richmond_courthouse.md | facade_comp_5000064_18_richmond_courthouse.png | checkpoint-1 | Build 100 Richmond Terrace (5000090) |
-| 2 | SG-02 | `5000090` | 100 RICHMOND TERRACE | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
+| 1 | SG-01 | `5000064` | 18 RICHMOND TERRACE | `OFFLINE_CHECKED` | 15/17 (C4 slope / C6 GPKG sidewalk overlap) + 7/7 walk | asset_record_5000064_18_richmond_courthouse.md | facade_comp_5000064_18_richmond_courthouse.png | 340579c | Done (checkpoint-1) |
+| 2 | SG-02 | `5000090` | 100 RICHMOND TERRACE | `OFFLINE_CHECKED` | 17/17 + 5/5 walk | asset_record_5000090_100_richmond_family_court.md | facade_comp_5000090_100_richmond_family_court.png | checkpoint-2 | Build 26 Central Ave & 54 Central Garage (5151735 + 5151736) |
 | 3 | SG-03A | `5151735` | 26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE) | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
 | 4 | SG-03B | `5151736` | 54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT) | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
 | 5 | SG-04 | `5000085` | 130 STUYVESANT PLACE | `MEASURED` | pending | pending | pending | - | Build exterior+MLO & run 17-check gate |
@@ -17,3 +17,5 @@ Hardware Rule: Single-PC rule prohibits concurrent live FiveM client launches; l
 - `2026-12-13T17:35:28Z`: Measured all 6 St. George BINs (`commissioned_targets.gpkg`, 1m DEM, V3.2 ground `.ybn`, NYC 3D LoD2), disambiguated historic `18` vs contemporary `26 Central` courthouse, dated Family Court `LP-2057` (`2001-01-30`) + post-2001 annex, acquired licensed Commons/NYC.gov views, and scaffolded `references/atlas-stgeorge/`.
 - `2026-12-13T17:43:52Z`: Completed Vertical Slice #1 BIN 5000064 (18 Richmond Terrace): 14/17 validator checks + 7/7 multi-grade walkability raycasts.
 - `2026-12-13T17:45:05Z`: Completed Vertical Slice #1 BIN 5000064 (18 Richmond Terrace): 15/17 validator checks + 7/7 multi-grade walkability raycasts.
+- `2026-12-13T17:46:41Z`: Completed Building #2 BIN 5000090 (100 Richmond Terrace Family Court): 17/17 validator checks + 5/5 walkability raycasts.
+- `2026-12-13T17:47:19Z`: Completed Building #2 BIN 5000090 (100 Richmond Terrace Family Court): 17/17 validator checks + 5/5 walkability raycasts.
