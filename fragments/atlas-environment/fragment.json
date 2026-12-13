@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-environment",
+  "branch": "atlas-environment",
+  "asset_prefix": "atenv_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:44:24Z",
+  "replaced_bins": [],
+  "resources": [
+    {
+      "resource_name": "atlas_environment",
+      "resource_path": "resources/[atlas]/atlas_environment",
+      "enabled": true,
+      "tiles": [
+        "tile_015_017",
+        "tile_014_017",
+        "tile_014_015",
+        "tile_015_015"
+      ],
+      "ymaps": [
+        "atenv_t015_017_env",
+        "atenv_t014_017_env",
+        "atenv_t014_015_env",
+        "atenv_t015_015_env",
+        "atenv_streetlights_lod"
+      ],
+      "ymap_slots_used": 5,
+      "archetypes": [
+        "atenv_upole_std",
+        "atenv_sign_stop",
+        "atenv_sign_speed25",
+        "atenv_sign_street",
+        "atenv_sg_shore_apron",
+        "atenv_seams_t015_017",
+        "atenv_wires_t015_017",
+        "atenv_seams_t014_017",
+        "atenv_wires_t014_017",
+        "atenv_seams_t014_015",
+        "atenv_wires_t014_015",
+        "atenv_seams_t015_015",
+        "atenv_wires_t015_015"
+      ],
+      "exclusion_geojson": "fragments/atlas-environment/exclusion_polygons.geojson",
+      "replacement_record": "fragments/atlas-environment/replacement_record.json"
+    }
+  ]
+}

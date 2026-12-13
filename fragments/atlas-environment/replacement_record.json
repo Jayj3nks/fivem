@@ -1,0 +1,47 @@
+{
+  "worktree": "atlas-environment",
+  "asset_prefix": "atenv_",
+  "ymap_slots_used": 5,
+  "replacements": [
+    {
+      "tile_id": "tile_015_017",
+      "new_ymap": "resources/[atlas]/atlas_environment/stream/atenv_t015_017_env.ymap",
+      "supersedes_prop_ymaps": [
+        "resources/[clean]/si_clean_north_shore/stream/si_v3_t015_017_props_0.ymap",
+        "resources/[world]/si_district_north_shore/stream/si_t015_017_props_0.ymap"
+      ],
+      "reversible": true,
+      "originals_deleted": false
+    },
+    {
+      "tile_id": "tile_014_017",
+      "new_ymap": "resources/[atlas]/atlas_environment/stream/atenv_t014_017_env.ymap",
+      "supersedes_prop_ymaps": [
+        "resources/[clean]/si_clean_north_shore/stream/si_v3_t014_017_props_0.ymap",
+        "resources/[world]/si_district_north_shore/stream/si_t014_017_props_0.ymap"
+      ],
+      "reversible": true,
+      "originals_deleted": false
+    },
+    {
+      "tile_id": "tile_014_015",
+      "new_ymap": "resources/[atlas]/atlas_environment/stream/atenv_t014_015_env.ymap",
+      "supersedes_prop_ymaps": [
+        "resources/[clean]/si_clean_north_shore/stream/si_v3_t014_015_props_0.ymap",
+        "resources/[world]/si_district_north_shore/stream/si_t014_015_props_0.ymap"
+      ],
+      "reversible": true,
+      "originals_deleted": false
+    },
+    {
+      "tile_id": "tile_015_015",
+      "new_ymap": "resources/[atlas]/atlas_environment/stream/atenv_t015_015_env.ymap",
+      "supersedes_prop_ymaps": [
+        "resources/[clean]/si_clean_north_shore/stream/si_v3_t015_015_props_0.ymap",
+        "resources/[world]/si_district_north_shore/stream/si_t015_015_props_0.ymap"
+      ],
+      "reversible": true,
+      "originals_deleted": false
+    }
+  ]
+}

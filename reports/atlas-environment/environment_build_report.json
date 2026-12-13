@@ -1,0 +1,85 @@
+{
+  "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\resources\\[atlas]\\atlas_environment",
+  "ytd_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\resources\\[atlas]\\atlas_environment\\stream\\atenv_shared_env.ytd",
+  "ytd_size_mb": 0.195,
+  "ymap_slots_used": 5,
+  "ymap_names": [
+    "atenv_t015_017_env",
+    "atenv_t014_017_env",
+    "atenv_t014_015_env",
+    "atenv_t015_015_env",
+    "atenv_streetlights_lod"
+  ],
+  "custom_archetypes_count": 13,
+  "custom_archetypes": [
+    "atenv_upole_std",
+    "atenv_sign_stop",
+    "atenv_sign_speed25",
+    "atenv_sign_street",
+    "atenv_sg_shore_apron",
+    "atenv_seams_t015_017",
+    "atenv_wires_t015_017",
+    "atenv_seams_t014_017",
+    "atenv_wires_t014_017",
+    "atenv_seams_t014_015",
+    "atenv_wires_t014_015",
+    "atenv_seams_t015_015",
+    "atenv_wires_t015_015"
+  ],
+  "night_lod_lights_count": 971,
+  "manifest_ymf": {
+    "manifest_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\resources\\[atlas]\\atlas_environment\\stream\\_manifest.ymf",
+    "exists": true,
+    "returncode": 0,
+    "ok": true,
+    "stdout": "",
+    "stderr": "Wrote C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\resources\\[atlas]\\atlas_environment\\stream\\_manifest.ymf (588 bytes, PSO): 5 map(s), 0 interior type file(s), 0 interior(s)\nwarning: 21 archetype(s) are declared by no .ytyp here nor in the game, so no dependency is listed for them: hash_9B911D9F, hash_A94FF190, hash_6C8DF115, hash_FE2E2BD6, hash_2B778668, hash_C09CB0B8, hash_33986EAE, hash_336E5E2A and 13 more; pass --exe / GTAV_PATH so the game's own archetypes resolve"
+  },
+  "fragment": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-environment\\fragments\\atlas-environment\\fragment.json",
+  "tiles": {
+    "tile_015_017": {
+      "ymap": "atenv_t015_017_env",
+      "entities_total": 523,
+      "trees": 238,
+      "utility_poles_connected": 108,
+      "wire_spans": 103,
+      "streetlights": 130,
+      "signs_and_signals": 22,
+      "street_furniture": 22,
+      "ada_curb_ramps": 47
+    },
+    "tile_014_017": {
+      "ymap": "atenv_t014_017_env",
+      "entities_total": 826,
+      "trees": 288,
+      "utility_poles_connected": 209,
+      "wire_spans": 204,
+      "streetlights": 249,
+      "signs_and_signals": 31,
+      "street_furniture": 47,
+      "ada_curb_ramps": 55
+    },
+    "tile_014_015": {
+      "ymap": "atenv_t014_015_env",
+      "entities_total": 1445,
+      "trees": 750,
+      "utility_poles_connected": 268,
+      "wire_spans": 259,
+      "streetlights": 309,
+      "signs_and_signals": 46,
+      "street_furniture": 70,
+      "ada_curb_ramps": 55
+    },
+    "tile_015_015": {
+      "ymap": "atenv_t015_015_env",
+      "entities_total": 1068,
+      "trees": 401,
+      "utility_poles_connected": 261,
+      "wire_spans": 257,
+      "streetlights": 283,
+      "signs_and_signals": 56,
+      "street_furniture": 65,
+      "ada_curb_ramps": 55
+    }
+  }
+}

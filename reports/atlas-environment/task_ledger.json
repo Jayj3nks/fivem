@@ -1,0 +1,50 @@
+[
+  {
+    "unit_id": "ENV-01-FERRY-AUDIT",
+    "status": "OFFLINE_CHECKED",
+    "scope": "St. George Ferry Terminal / Gangway / Ollis Ferry inspection + atenv_sg_shore_apron",
+    "outputs": [
+      "reports/atlas-environment/ferry_terminal_handoff.json",
+      "reports/atlas-environment/ferry_terminal_handoff.md",
+      "reports/atlas-environment/renders/ferry_terminal_mismatch_overlay.png",
+      "resources/[atlas]/atlas_environment/stream/atenv_sg_shore_apron.ydr"
+    ]
+  },
+  {
+    "unit_id": "ENV-02-REFERENCE-AND-BACKLOG",
+    "status": "OFFLINE_CHECKED",
+    "scope": "190-tile Staten Island backlog & NYC Open Data + NYS 2024 6-inch ortho reference index",
+    "outputs": [
+      "reports/atlas-environment/tile_backlog.json",
+      "reports/atlas-environment/tile_backlog.md",
+      "reports/atlas-environment/island_reference_index.json",
+      "references/atlas-environment/reference_manifest.json"
+    ]
+  },
+  {
+    "unit_id": "ENV-03-PRIORITY-ROUTE-REBUILD",
+    "status": "OFFLINE_CHECKED",
+    "scope": "tile_015_017 (Ferry->Civic), tile_014_017 (Curtis HS & Richmond Terr Houses), tile_014_015 & tile_015_015 (Stapleton Houses frontages)",
+    "outputs": [
+      "resources/[atlas]/atlas_environment/fxmanifest.lua",
+      "resources/[atlas]/atlas_environment/stream/atenv_shared_env.ytd",
+      "resources/[atlas]/atlas_environment/stream/atenv_environment.ytyp",
+      "resources/[atlas]/atlas_environment/stream/atenv_t*_env.ymap",
+      "fragments/atlas-environment/fragment.json",
+      "fragments/atlas-environment/exclusion_polygons.geojson",
+      "fragments/atlas-environment/replacement_record.json"
+    ]
+  },
+  {
+    "unit_id": "ENV-04-SEAM-CORRIDORS",
+    "status": "MEASURED",
+    "scope": "Wave-2 adjacent corridor tiles (tile_015_016, tile_014_016, tile_013_017, tile_013_016) measured at border seams",
+    "next_action": "Rebuild Wave-2 tiles once district building placements finalize"
+  },
+  {
+    "unit_id": "ENV-05-LIVE-RUNTIME-CHECK",
+    "status": "PENDING",
+    "scope": "In-game walk/drive validation at day & night under single-PC FiveM test rule",
+    "next_action": "Run isolated server test with fragments/atlas-environment integrated alongside district worktrees"
+  }
+]
