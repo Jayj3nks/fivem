@@ -57,6 +57,18 @@ desktop.ini
 /.turbo/
 __pycache__/
 *.py[cod]
+
+# Project Atlas Phase 0 local build outputs, worktree assignment metadata & temp caches
+/build/
+/.pytest_cache/
+/.atlas-assignment/
+reports/atlas_foundation/renders/**/_rage_*/
+.pytest_cache/
+
+# Project Atlas per-worktree build scratch & local assignment links (outside Git)
+/build/
+.atlas-assignment/
+reports/**/_rage_*/
 .pytest_cache/
 
 # Project Atlas Phase 0+ local build outputs, worktree assignments & scratch renders

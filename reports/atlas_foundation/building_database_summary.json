@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-13T16:58:02Z",
+  "elapsed_s": 125.01,
+  "full_gpkg_path": "C:\\Users\\Shadow\\atlas-gis-cache\\db\\staten_island_buildings.gpkg",
+  "full_gpkg_size_mb": 115.02,
+  "commissioned_gpkg_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\config\\atlas\\commissioned_targets.gpkg",
+  "commissioned_gpkg_size_kb": 324.0,
+  "total_buildings_indexed": 114054,
+  "commissioned_footprints_indexed": 71,
+  "multi_roof_height_buildings": 22631,
+  "irregular_courtyard_or_wing_buildings": 5030,
+  "out_of_bounds_ynd_8192m_flagged": 563,
+  "counts_by_worktree": {
+    "atlas-curtis": 1132,
+    "atlas-mariners": 58299,
+    "atlas-richmond": 12217,
+    "atlas-southbeach": 18476,
+    "atlas-stapleton": 2842,
+    "atlas-stgeorge": 859,
+    "atlas-todthill": 20229
+  },
+  "counts_by_architectural_category": {
+    "attached_rowhouse_or_duplex": 67232,
+    "detached_residential": 31493,
+    "residential_general": 6010,
+    "commercial_mixed": 3712,
+    "multifamily_apartment": 2837,
+    "industrial_garage": 1246,
+    "civic_institutional": 807,
+    "civic_school_educational": 353,
+    "commercial_or_institutional": 293,
+    "nycha_brick_apartment": 61,
+    "civic_courthouse": 5,
+    "civic_school_campus": 3,
+    "nycha_senior_highrise_apt": 1,
+    "civic_borough_hall": 1
+  }
+}

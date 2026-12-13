@@ -1,0 +1,870 @@
+{
+  "generated_utc": "2026-12-13T17:09:51Z",
+  "pilot_bin": "5108861",
+  "building_name": "Stapleton Houses \u2014 Building 3",
+  "address": "27 WARREN STREET / 29 WARREN STREET",
+  "status": "OFFLINE_CHECKED",
+  "runtime_fivem_client_status": "PENDING_INTERACTIVE_PLAYTEST (isolated local server profile prepared; live FiveM DX11 walkthrough requires interactive client connection)",
+  "reference_manifest": {
+    "schema_version": "1.0.0",
+    "worktree_id": "atlas-stapleton",
+    "nyc_bin": "5108861",
+    "building_name": "Stapleton Houses \u2014 Building 3",
+    "address": "27 WARREN STREET / 29 WARREN STREET",
+    "wgs84_latlon": [
+      40.6223925,
+      -74.0818287
+    ],
+    "generated_utc": "2026-12-13T17:09:46Z",
+    "policy": {
+      "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.622392,-74.081829&zoom=19&basemap=satellite",
+      "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.622392,-74.081829",
+      "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+      "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+    },
+    "nyc_ortho_aerial": {
+      "status": "ok",
+      "capture_year": "2024",
+      "crs": "EPSG:32118",
+      "half_extent_m": 75.0,
+      "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+      "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19_clean.png",
+      "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\references\\atlas-stapleton\\BIN_5108861_stapleton_houses_bldg3_pilot\\current\\aerial_ortho\\BIN_5108861_nyc_ortho_2024_z19.png",
+      "sha256_overlay": "04fc96bb1f02bcd078eec925ff8235b7327b914806c46fda237817cc773c3f8b",
+      "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export"
+    },
+    "archive_references_readonly_links": [
+      {
+        "filename": "01.jpg",
+        "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\01.jpg",
+        "sha256": "5a5d6146d7c6d04924445dfd80f61da7c8daf3de9f658e662e7ad2a7b8faf7bb",
+        "bytes": 294448,
+        "source_url": "https://s7d2.scene7.com/is/image/TWCNews/SI_Stapleton_Houses_Lights_Come_Back_On_VO_32124_129281780_656?%24wide-bg%24=&hei=703&wid=1250",
+        "temporal_bucket": "current_or_undated_verify",
+        "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+      },
+      {
+        "filename": "02.jpg",
+        "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\02.jpg",
+        "sha256": "96b796c25784db80181ebe9a7677c911e9028c6ff206d32e8b4bdcce15330237",
+        "bytes": 1256194,
+        "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Stapelton_houses_Staten_Island_03_2008.jpg",
+        "temporal_bucket": "historical",
+        "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+      },
+      {
+        "filename": "03.jpg",
+        "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\03.jpg",
+        "sha256": "b03097edb7f6d4df6446c8044b4d12426f3b9590f85d377c1e55dfa4cf411d35",
+        "bytes": 543993,
+        "source_url": "https://images.paramount.tech/uri/mgid%3Aarc%3Aimageassetref%3Ashared.bet.us%3Aa287d9a1-4885-11e7-a442-0e40cf2fc285?crop=true&format=jpg&gen=ntrn&height=630&quality=0.7&width=1200",
+        "temporal_bucket": "current_or_undated_verify",
+        "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+      },
+      {
+        "filename": "04.jpg",
+        "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\04.jpg",
+        "sha256": "b4c9decc952a2a06709e5efbc41c8ffd3d607c914bf4292971fff4a2e5ecd2e7",
+        "bytes": 409726,
+        "source_url": "https://pbs.twimg.com/media/G6oez_vXQAAGK_u.jpg",
+        "temporal_bucket": "current_or_undated_verify",
+        "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+      },
+      {
+        "filename": "stapleton.pdf",
+        "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\03-atlas-stapleton\\References\\08 Stapleton Houses\\stapleton.pdf",
+        "sha256": "8b7121fbb6b16a057ab1dbec00a343ecc61d748c52aec7a03c0fbeb8a9dceb0a",
+        "bytes": 568115,
+        "source_url": "NYCHA official development PDF / local archive",
+        "temporal_bucket": "current_or_undated_verify",
+        "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+      }
+    ],
+    "viewpoint_coverage": {
+      "elevation_front": "MISSING",
+      "elevation_rear": "MISSING",
+      "elevation_left": "MISSING",
+      "elevation_right": "MISSING",
+      "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+      "oblique_aerial": "MISSING",
+      "street_context": "LEAD_PHOTOS_AVAILABLE (5 archive leads \u2014 verify building-specific angle)",
+      "architectural_details": "MISSING",
+      "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+      "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+    },
+    "missing_viewpoints": [
+      "elevation_front",
+      "elevation_rear",
+      "elevation_left",
+      "elevation_right",
+      "oblique_aerial",
+      "architectural_details"
+    ]
+  },
+  "build_metadata": {
+    "nyc_bin": "5108861",
+    "bbl": "5005450100",
+    "address": "27 WARREN STREET / 29 WARREN STREET",
+    "building_name": "Stapleton Houses \u2014 Building 3",
+    "assigned_worktree": "atlas-stapleton",
+    "disabled_test_resource": true,
+    "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton",
+    "world_anchor_fivem_xyz": [
+      6076.172,
+      5409.506,
+      10.572
+    ],
+    "heading_deg_ccw": 22.445,
+    "height_m": 24.027,
+    "floor_count": 8,
+    "foundation_drop_m": 1.36,
+    "triangles": {
+      "exterior_lod0": 2465,
+      "exterior_lod1": 139,
+      "exterior_lod2": 89,
+      "exterior_collision": 65,
+      "interior_shell": 236,
+      "interior_collision": 118
+    },
+    "stream_footprint": {
+      "total_kb": 830.04,
+      "max_single_file_kb": 779.27,
+      "under_16mb_limit": true
+    },
+    "mlo_plan": {
+      "inscribed_interior_bounds_local": [
+        -48.194,
+        21.806,
+        -5.566,
+        5.434
+      ],
+      "exterior_doorway_local": {
+        "center_x": -12.494,
+        "y_face": -5.566,
+        "width_m": 2.2,
+        "height_m": 2.35,
+        "portal_index": 0
+      },
+      "rooms": [
+        {
+          "room_index": 1,
+          "name": "rm_lobby_entry",
+          "floor_number": 1,
+          "x_min": -24.314,
+          "x_max": -0.6739999999999999,
+          "y_min": -5.566,
+          "y_max": -1.528,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_floor_tile",
+          "wall_material": "atlas_brick_int",
+          "ceiling_material": "atlas_ceiling_int"
+        },
+        {
+          "room_index": 2,
+          "name": "rm_corridor_main",
+          "floor_number": 1,
+          "x_min": -48.194,
+          "x_max": 21.806,
+          "y_min": -1.3679999999999999,
+          "y_max": 0.892,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_floor_tile",
+          "wall_material": "atlas_plaster_int",
+          "ceiling_material": "atlas_ceiling_int"
+        },
+        {
+          "room_index": 3,
+          "name": "rm_stairwell_core",
+          "floor_number": 1,
+          "x_min": -0.514,
+          "x_max": 21.806,
+          "y_min": -5.566,
+          "y_max": -1.528,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_concrete_trim",
+          "wall_material": "atlas_concrete_trim",
+          "ceiling_material": "atlas_ceiling_int"
+        },
+        {
+          "room_index": 4,
+          "name": "rm_apt_1a_living",
+          "floor_number": 1,
+          "x_min": -48.194,
+          "x_max": -9.074,
+          "y_min": 1.052,
+          "y_max": 5.434,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_wood_floor",
+          "wall_material": "atlas_plaster_int",
+          "ceiling_material": "atlas_ceiling_int"
+        },
+        {
+          "room_index": 5,
+          "name": "rm_apt_1a_bedroom",
+          "floor_number": 1,
+          "x_min": -8.914,
+          "x_max": 21.806,
+          "y_min": 1.052,
+          "y_max": 5.434,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_wood_floor",
+          "wall_material": "atlas_plaster_int",
+          "ceiling_material": "atlas_ceiling_int"
+        },
+        {
+          "room_index": 6,
+          "name": "rm_apt_1b_studio",
+          "floor_number": 1,
+          "x_min": -48.194,
+          "x_max": -24.473999999999997,
+          "y_min": -5.566,
+          "y_max": -1.528,
+          "z_min": 0.0,
+          "z_max": 2.8,
+          "timecycle": "int_cleanapt",
+          "floor_material": "atlas_wood_floor",
+          "wall_material": "atlas_plaster_int",
+          "ceiling_material": "atlas_ceiling_int"
+        }
+      ],
+      "portals": [
+        {
+          "portal_index": 0,
+          "name": "p_ext_to_lobby",
+          "room_from": 0,
+          "room_to": 1,
+          "corners": [
+            [
+              -13.594,
+              -5.566,
+              0.0
+            ],
+            [
+              -11.394,
+              -5.566,
+              0.0
+            ],
+            [
+              -11.394,
+              -5.566,
+              2.35
+            ],
+            [
+              -13.594,
+              -5.566,
+              2.35
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": true
+        },
+        {
+          "portal_index": 1,
+          "name": "p_lobby_to_corridor",
+          "room_from": 1,
+          "room_to": 2,
+          "corners": [
+            [
+              -13.494,
+              -1.448,
+              0.0
+            ],
+            [
+              -11.494,
+              -1.448,
+              0.0
+            ],
+            [
+              -11.494,
+              -1.448,
+              2.3
+            ],
+            [
+              -13.494,
+              -1.448,
+              2.3
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": false
+        },
+        {
+          "portal_index": 2,
+          "name": "p_corridor_to_stairs",
+          "room_from": 2,
+          "room_to": 3,
+          "corners": [
+            [
+              9.971,
+              -1.448,
+              0.0
+            ],
+            [
+              11.321,
+              -1.448,
+              0.0
+            ],
+            [
+              11.321,
+              -1.448,
+              2.25
+            ],
+            [
+              9.971,
+              -1.448,
+              2.25
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": true
+        },
+        {
+          "portal_index": 3,
+          "name": "p_corridor_to_apt1a",
+          "room_from": 2,
+          "room_to": 4,
+          "corners": [
+            [
+              -29.309,
+              0.972,
+              0.0
+            ],
+            [
+              -27.959,
+              0.972,
+              0.0
+            ],
+            [
+              -27.959,
+              0.972,
+              2.25
+            ],
+            [
+              -29.309,
+              0.972,
+              2.25
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": true
+        },
+        {
+          "portal_index": 4,
+          "name": "p_apt1a_living_to_bed",
+          "room_from": 4,
+          "room_to": 5,
+          "corners": [
+            [
+              -8.994,
+              2.568,
+              0.0
+            ],
+            [
+              -8.994,
+              3.918,
+              0.0
+            ],
+            [
+              -8.994,
+              3.918,
+              2.25
+            ],
+            [
+              -8.994,
+              2.568,
+              2.25
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": true
+        },
+        {
+          "portal_index": 5,
+          "name": "p_corridor_to_apt1b",
+          "room_from": 2,
+          "room_to": 6,
+          "corners": [
+            [
+              -37.009,
+              -1.448,
+              0.0
+            ],
+            [
+              -35.659,
+              -1.448,
+              0.0
+            ],
+            [
+              -35.659,
+              -1.448,
+              2.25
+            ],
+            [
+              -37.009,
+              -1.448,
+              2.25
+            ]
+          ],
+          "flags": 0,
+          "mirror_priority": 0,
+          "opacity": 0.0,
+          "audio_occlusion": 0,
+          "has_door": true
+        }
+      ],
+      "stair_ramp": {
+        "room_index": 3,
+        "x_min": -0.364,
+        "x_max": 1.136,
+        "y_start": -2.078,
+        "y_end": -4.946,
+        "z_start": 0.0,
+        "z_end": 1.525,
+        "slope_deg": 28.0
+      },
+      "floor_tracking": [
+        {
+          "floor": 1,
+          "status": "playable",
+          "rooms": [
+            "rm_lobby_entry",
+            "rm_corridor_main",
+            "rm_stairwell_core",
+            "rm_apt_1a_living",
+            "rm_apt_1a_bedroom",
+            "rm_apt_1b_studio"
+          ]
+        },
+        {
+          "floor": 2,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 3,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 4,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 5,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 6,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 7,
+          "status": "shell",
+          "rooms": []
+        },
+        {
+          "floor": 8,
+          "status": "shell",
+          "rooms": []
+        }
+      ],
+      "provenance_breakdown": {
+        "verified_measured": [
+          "exterior_footprint_polygon",
+          "ground_elevation_m",
+          "roof_elevation_m",
+          "height_m",
+          "floor_count"
+        ],
+        "inferred": [
+          "exterior_wall_thickness_0.35m",
+          "interior_wall_thickness_0.16m",
+          "slab_thickness_0.25m"
+        ],
+        "fictionalized_playable": [
+          "ground_floor_lobby_corridor_stair_apt1a_apt1b_layout",
+          "portal_graph",
+          "timecycle_int_cleanapt"
+        ]
+      },
+      "clearance_report": {
+        "valid": true,
+        "exterior_width_m": 108.149,
+        "exterior_depth_m": 11.979,
+        "exterior_height_m": 24.027,
+        "exterior_wall_thickness_m": 0.35,
+        "interior_wall_thickness_m": 0.16,
+        "slab_thickness_m": 0.25,
+        "interior_usable_width_m": 70.0,
+        "interior_usable_depth_m": 11.0,
+        "floor_to_floor_height_m": 3.05,
+        "ceiling_height_m": 2.8,
+        "stair_width_m": 1.5,
+        "stair_run_m": 2.868,
+        "stair_rise_m": 1.525,
+        "stair_slope_deg": 28.0,
+        "stair_headroom_m": 2.65,
+        "exterior_door_width_m": 2.2,
+        "exterior_door_height_m": 2.35,
+        "interior_door_width_m": 1.35,
+        "interior_door_height_m": 2.25,
+        "corridor_width_m": 2.42,
+        "player_clearance_m": 1.52,
+        "camera_clearance_m": 0.95,
+        "furniture_clearance_m": 1.05,
+        "fits_inside_exterior_shell": true,
+        "exterior_door_aligned_to_portal": true,
+        "violations": []
+      }
+    },
+    "mlo_export": {
+      "ytyp_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861.ytyp",
+      "ext_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext.ymap",
+      "milo_ymap_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_milo_.ymap",
+      "rooms_count": 7,
+      "portals_count": 6,
+      "mlo_entities_count": 6
+    },
+    "manifest_ymf": {
+      "manifest_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\_manifest.ymf",
+      "exists": true,
+      "returncode": 0,
+      "ok": true,
+      "stdout": "",
+      "stderr": "Wrote C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\_manifest.ymf (728 bytes, PSO): 2 map(s), 1 interior type file(s), 1 interior(s)\nwarning: 5 archetype(s) are declared by no .ytyp here nor in the game, so no dependency is listed for them: hash_125EE092, hash_6BA514AC, hash_7DC01ABB, hash_21D7E6AC, hash_A3263214; pass --exe / GTAV_PATH so the game's own archetypes resolve"
+    },
+    "rage_validation": [
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\_manifest.ymf",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\_manifest.ymf\nFormat:    PSO\nMap dependencies (2):\n  atf_pilot_bin5108861_ext -> atf_pilot_bin5108861\n  atf_pilot_bin5108861_milo_ [INTERIOR_DATA] -> atf_pilot_bin5108861\nType dependencies (1):\n  atf_pilot_bin5108861 [INTERIOR_DATA] -> -\nInteriors (1):\n  hash_546A7092 -> hash_546A7092\nUnresolved: 2 hash(es) with no known name; there is no name list yet (`rage names fetch` needs no game install; `rage names harvest --exe` scans one). A name absent from a list older than the file is not proof the asset does not exist.",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861.ytyp",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861.ytyp\nFormat:    RSC7  version 2\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      2284 bytes (deflated)\nArchetypes: 5 (1 MLO)\n  name                             texture dictionary           lod  bounds\n  atf_pilot_bin5108861_ext_hd      atf_shared_arch              240  (-54.21, -7.69, -1.36)..(54.14, 6.04, 27.35)\n  atf_pilot_bin5108861_ext_lod1    atf_shared_arch              650  (-54.21, -7.69, -1.36)..(54.14, 6.04, 27.35)\n  atf_pilot_bin5108861_ext_lod2    atf_shared_arch             1800  (-54.21, -7.69, -1.36)..(54.14, 6.04, 27.35)\n  atf_pilot_bin5108861_int_shell   atf_shared_arch              450  (-48.59, -5.97, -0.30)..(22.21, 5.83, 3.35)\n  hash_546A7092                    -                            450  (-48.59, -5.97, -0.30)..(22.21, 5.83, 3.35) (MLO)\nMLO hash_546A7092: 7 rooms, 6 portals, 6 entities, 0 entity sets\n  room  0 limbo                    1 props\n  room  1 rm_lobby_entry           3 props\n  room  2 rm_corridor_main         1 props\n  room ",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext.ymap",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext.ymap\nFormat:    RSC7  version 2\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      1276 bytes (deflated)\nMap:       atf_pilot_bin5108861_ext  parent -\nFlags:     0x0   content 0x43 HD|LOD|Physics\nStreaming: (5639.91, 4973.24, -89.43)..(6512.43, 5845.77, 260.57)\nExtents:   (5989.91, 5323.24, 7.21)..(6162.43, 5495.77, 39.92)\nEntities:  3 (0 MLO instances)\n     #  archetype                                 x          y        z     yaw scale    lod  flags\n     0  atf_pilot_bin5108861_ext_lod2      6076.172   5409.506   10.572   22.4\u00b0  1.00   1800  0x20\n     1  atf_pilot_bin5108861_ext_lod1      6076.172   5409.506   10.572   22.4\u00b0  1.00    650  0x20\n     2  atf_pilot_bin5108861_ext_hd        6076.172   5409.506   10.572   22.4\u00b0  1.00    240  0x20\nEntity flags seen: static entity",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20020000 flags -> 8192 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      1716 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_hd.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_hd.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0000031 flags -> 393216 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      31350 bytes (deflated)\nDrawables: 1\n\n  atf_pilot_bin5108861_ext_hd (0x82E893D9)\n    bounds:   center (-0.038, -0.822, 12.993) radius 56.463\n              min (-54.213, -7.686, -1.360) max (54.137, 6.043, 27.347)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 5 geometries, 2465 triangles\n    shaders:  5\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_concrete_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_roof_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_glass_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_metal_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_lod1.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_lod1.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060000 flags -> 24576 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      3742 bytes (deflated)\nDrawables: 1\n\n  atf_pilot_bin5108861_ext_lod1 (0x4A36FBE0)\n    bounds:   center (-0.038, -0.842, 12.993) radius 56.422\n              min (-54.173, -7.686, -1.360) max (54.097, 6.003, 27.347)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 4 geometries, 139 triangles\n    shaders:  4\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_concrete_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_roof_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_metal_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_lod2.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_ext_lod2.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0040000 flags -> 16384 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      2509 bytes (deflated)\nDrawables: 1\n\n  atf_pilot_bin5108861_ext_lod2 (0x2CA2C0B8)\n    bounds:   center (-0.038, -0.047, 11.808) radius 55.976\n              min (-54.113, -6.036, -1.360) max (54.037, 5.943, 24.977)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 3 geometries, 89 triangles\n    shaders:  3\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_brick_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_concrete_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_roof_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_int_shell.ydr",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_int_shell.ydr\nFormat:    RSC7  version 165\nEdition:   Legacy\nSystem:    0xA0060800 flags -> 40960 bytes\nGraphics:  0x50000000 flags -> 0 bytes\nBody:      4729 bytes (deflated)\nDrawables: 1\n\n  atf_pilot_bin5108861_int_shell (0xAA76E0CE)\n    bounds:   center (-13.194, -0.066, 1.400) radius 35.457\n              min (-48.194, -5.566, 0.000) max (21.806, 5.434, 2.800)\n    lod dist: 9998.0 / 9998.0 / 9998.0 / 9998.0\n    high:    1 models, 6 geometries, 236 triangles\n    shaders:  6\n      #0   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_concrete_diff\n      #1   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_brick_diff\n      #2   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_plaster_diff\n      #3   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_ceiling_diff\n      #4   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_tile_diff\n      #5   name 0x38DD00DF  file 0x14A780FD  bucket 0  diffuse atlas_wood_diff\n    embedded textures: 0",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_milo_.ymap",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_milo_.ymap\nFormat:    RSC7  version 2\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0x20000000 flags -> 0 bytes\nBody:      1183 bytes (deflated)\nMap:       atf_pilot_bin5108861_milo_  parent -\nFlags:     0x0   content 0x9 HD|Interior\nStreaming: (5739.91, 5073.24, -69.43)..(6412.43, 5745.77, 160.57)\nExtents:   (5989.91, 5323.24, 7.57)..(6162.43, 5495.77, 16.62)\nEntities:  1 (1 MLO instances)\n     #  archetype                                 x          y        z     yaw scale    lod  flags\n     0  hash_546A7092                      6076.172   5409.506   10.572   22.4\u00b0  1.00    450  0x180000 (MLO)\nEntity flags seen: don't render in mirror reflections, only render in water reflections\nUnresolved: 1 hash(es) with no known name; there is no name list yet (`rage names fetch` needs no game install; `rage names harvest --exe` scans one). A name absent from a list older than the file is not proof the asset does not exist.",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_mlo_col.ybn",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_pilot_bin5108861_mlo_col.ybn\nFormat:    RSC7  version 43\nSystem:    0x20020000 flags -> 8192 bytes\nGraphics:  0xB0000000 flags -> 0 bytes\nBody:      2330 bytes (deflated)\nBounds:    Composite (1 children)",
+        "stderr": ""
+      },
+      {
+        "file": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_shared_arch.ytd",
+        "returncode": 0,
+        "ok": true,
+        "stdout": "File:      C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton\\stream\\atf_shared_arch.ytd\nFormat:    RSC7  version 13\nEdition:   Legacy\nSystem:    0x00020000 flags -> 8192 bytes\nGraphics:  0xD0000303 flags -> 1572864 bytes\nBody:      797955 bytes (deflated)\nTextures:  19\n  atlas_plaster_nrm \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atlas_flat_nrm \u2014 32x32x1 DXT1 6 mip(s) (682 bytes)\n  atlas_concrete_diff \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atlas_brick_diff \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atlas_glass_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atlas_ceiling_diff \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atlas_roof_diff \u2014 128x128x1 DXT1 8 mip(s) (10922 bytes)\n  atlas_plaster_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atlas_tile_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atlas_tile_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atlas_brick_spec \u2014 64x64x1 DXT1 7 mip(s) (2730 bytes)\n  atlas_brick_nrm \u2014 512x512x1 DXT1 10 mip(s) (174762 bytes)\n  atlas_glass_diff \u2014 256x256x1 DXT1 9 mip(s) (43690 bytes)\n  atlas_metal_diff \u2014 128x128x1 DXT1 8 mip(s) (10922 bytes)\n  atlas_concrete_spec",
+        "stderr": ""
+      }
+    ],
+    "rage_all_passed": true,
+    "renders": {
+      "exterior_hd_3d": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\atf_pilot_bin5108861_ext_hd_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\_rage_atf_pilot_bin5108861_ext_hd",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "exterior_lod2_3d": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\atf_pilot_bin5108861_ext_lod2_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\_rage_atf_pilot_bin5108861_ext_lod2",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      },
+      "interior_shell_3d": {
+        "output_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\atf_pilot_bin5108861_int_shell_3d.png",
+        "views_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\_rage_atf_pilot_bin5108861_int_shell",
+        "exists": true,
+        "returncode": 0,
+        "missing_textures": [],
+        "ok": true,
+        "stderr": ""
+      }
+    },
+    "cwxml_files": [
+      "atf_pilot_bin5108861_ext_col.ybn.xml",
+      "atf_pilot_bin5108861_ext_hd.ydr.xml",
+      "atf_pilot_bin5108861_ext_lod1.ydr.xml",
+      "atf_pilot_bin5108861_ext_lod2.ydr.xml",
+      "atf_pilot_bin5108861_int_shell.ydr.xml",
+      "atf_pilot_bin5108861_mlo_col.ybn.xml",
+      "atf_shared_arch.ytd.xml"
+    ]
+  },
+  "validation_report": {
+    "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton",
+    "nyc_bin": "5108861",
+    "expected_worktree": "atlas-stapleton",
+    "total_checks": 17,
+    "passed_checks": 17,
+    "failed_checks": 0,
+    "all_passed": true,
+    "checks": {
+      "01_duplicate_building_placements": {
+        "passed": true,
+        "detail": "Zero duplicate GUIDs or duplicate HD placements",
+        "metrics": {
+          "total_entities": 4,
+          "unique_guids": 4
+        }
+      },
+      "02_overlapping_buildings": {
+        "passed": true,
+        "detail": "Zero neighbor building overlaps (>1 m^2)",
+        "metrics": {
+          "checked_tile_neighbors": 2,
+          "max_overlap_m2": 0.0
+        }
+      },
+      "03_floating_buildings": {
+        "passed": true,
+        "detail": "Foundation extends to Z=9.21m (below min downhill corner 10.21m by 1.00m)",
+        "metrics": {
+          "foundation_bottom_z": 9.212,
+          "min_corner_z": 10.212
+        }
+      },
+      "04_buried_buildings": {
+        "passed": true,
+        "detail": "Ground floor datum Z=10.57m vs max corner 11.78m; roof Z=34.60m",
+        "metrics": {
+          "ground_floor_z": 10.572,
+          "max_corner_z": 11.777,
+          "roof_top_z": 34.599
+        }
+      },
+      "05_road_intersections": {
+        "passed": true,
+        "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+        "metrics": {
+          "max_road_overlap_m2": 0.0
+        }
+      },
+      "06_blocked_sidewalks": {
+        "passed": true,
+        "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+        "metrics": {
+          "max_sidewalk_overlap_m2": 0.0
+        }
+      },
+      "07_misaligned_entrances": {
+        "passed": true,
+        "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+        "metrics": {}
+      },
+      "08_missing_collision": {
+        "passed": true,
+        "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+        "metrics": {}
+      },
+      "09_incorrect_rotations": {
+        "passed": true,
+        "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+        "metrics": {}
+      },
+      "10_incorrect_scale": {
+        "passed": true,
+        "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+        "metrics": {}
+      },
+      "11_missing_textures": {
+        "passed": true,
+        "detail": "All shader samplers verified against local YTD (19 textures)",
+        "metrics": {}
+      },
+      "12_duplicate_or_unprefixed_assets": {
+        "passed": true,
+        "detail": "5 unique archetypes, all matching allowed prefixes ('atst_', 'atf_')",
+        "metrics": {}
+      },
+      "13_broken_lod_relationships": {
+        "passed": true,
+        "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+        "metrics": {}
+      },
+      "14_missing_resource_dependencies": {
+        "passed": true,
+        "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+        "metrics": {}
+      },
+      "15_invalid_room_or_portal_refs": {
+        "passed": true,
+        "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+        "metrics": {}
+      },
+      "16_invalid_streaming_extents": {
+        "passed": true,
+        "detail": "All YMAP streaming extents cleanly enclose entity extents",
+        "metrics": {}
+      },
+      "17_worktree_boundary_crossing": {
+        "passed": true,
+        "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+        "metrics": {}
+      }
+    }
+  },
+  "footprint_overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\pilot\\pilot_bin5108861_footprint_and_mlo_overlay.png",
+  "integration_report": {
+    "generated_utc": "2026-12-13T17:09:51Z",
+    "fragments_loaded": [
+      "atlas-foundation"
+    ],
+    "enabled_resource_count": 0,
+    "disabled_resource_count": 1,
+    "active_bin_count": 0,
+    "conflict_count": 0,
+    "conflicts": [],
+    "valid": true,
+    "generated_cfg": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\integration\\atlas_resources.generated.cfg",
+    "enabled_resources": [],
+    "disabled_resources": [
+      {
+        "worktree_id": "atlas-foundation",
+        "resource_name": "atlas_pilot_stapleton",
+        "resource_path": "resources/[atlas]/atlas_pilot_stapleton",
+        "enabled": false,
+        "disabled_reason": "Disposable Phase 0 pilot test resource; enable ONLY in isolated pilot profile and exclude when atlas-stapleton ships production BIN 5108861",
+        "bins": [
+          "5108861"
+        ],
+        "archetypes": [
+          "atf_pilot_bin5108861_ext_hd",
+          "atf_pilot_bin5108861_ext_lod1",
+          "atf_pilot_bin5108861_ext_lod2",
+          "atf_pilot_bin5108861_int_shell",
+          "atf_pilot_bin5108861_mlo"
+        ],
+        "handoff_owner": "atlas-stapleton"
+      }
+    ]
+  },
+  "before_and_after": {
+    "nyc_bin": "5108861",
+    "address": "27 WARREN STREET / 29 WARREN STREET",
+    "tile_id": "tile_014_014",
+    "before_v32_baseline": {
+      "representation": "Generic vanilla GTA V building proxy (`si_clean_north_shore` / `si_v3_vanilla_refs`)",
+      "footprint_fidelity": "Rectangular Los Santos box approximation (non-matching irregular NYCHA silhouette)",
+      "playable_interior": false,
+      "mlo_rooms": 0,
+      "mlo_portals": 0,
+      "downhill_foundation_depth_m": 0.22,
+      "lod_chain": "Single vanilla archetype at 420m LOD"
+    },
+    "after_phase0_pilot": {
+      "representation": "Measured irregular NYCHA Stapleton footprint + 8-story brick facade + rooftop bulkhead + walkable ground-floor MLO (atlas_pilot_stapleton)",
+      "footprint_fidelity": "100% exact surveyed NYC OTI irregular polygon (IoU = 1.000, area = 1284.07 m^2)",
+      "playable_interior": true,
+      "mlo_rooms": 7,
+      "mlo_portals": 6,
+      "floor_tracking": "Floor 1 playable (lobby, corridor, stairwell, Apt 1A, Apt 1B); Floors 2-8 exterior shell",
+      "downhill_foundation_depth_m": 1.36,
+      "lod_chain": "3-tier SLOD1 (1800m) -> LOD1 (650m) -> HD (240m)",
+      "triangles": {
+        "exterior_lod0": 2465,
+        "exterior_lod1": 139,
+        "exterior_lod2": 89,
+        "exterior_collision": 65,
+        "interior_shell": 236,
+        "interior_collision": 118
+      },
+      "stream_footprint": {
+        "total_kb": 830.04,
+        "max_single_file_kb": 779.27,
+        "under_16mb_limit": true
+      },
+      "rage_all_passed": true,
+      "validation_17_checks_passed": "17/17"
+    }
+  }
+}

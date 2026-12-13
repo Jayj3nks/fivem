@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-foundation",
+  "branch": "atlas-foundation",
+  "asset_prefix": "atf_",
+  "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
+  "updated_utc": "2026-12-13T17:09:51Z",
+  "replaced_bins": [],
+  "resources": [
+    {
+      "resource_name": "atlas_pilot_stapleton",
+      "resource_path": "resources/[atlas]/atlas_pilot_stapleton",
+      "enabled": false,
+      "disabled_reason": "Disposable Phase 0 pilot test resource; enable ONLY in isolated pilot profile and exclude when atlas-stapleton ships production BIN 5108861",
+      "bins": [
+        "5108861"
+      ],
+      "archetypes": [
+        "atf_pilot_bin5108861_ext_hd",
+        "atf_pilot_bin5108861_ext_lod1",
+        "atf_pilot_bin5108861_ext_lod2",
+        "atf_pilot_bin5108861_int_shell",
+        "atf_pilot_bin5108861_mlo"
+      ],
+      "handoff_owner": "atlas-stapleton"
+    }
+  ]
+}

@@ -71,10 +71,10 @@ foreach ($wt in $worktrees) {
         } else {
             git worktree add --no-checkout -b $name $wtPath $baseSha | Out-Null
         }
-        # Apply sparse checkout matching foundation so each worktree stays compact (~3 MB)
+        # Apply sparse checkout matching foundation so each worktree stays compact (~3-6 MB)
         git -C $wtPath sparse-checkout init --cone | Out-Null
         if ($sparsePaths.Count -gt 0) {
-            git -C $wtPath sparse-checkout set $sparsePaths atlas_foundation config/atlas fragments references reports resources/[atlas] | Out-Null
+            git -C $wtPath sparse-checkout set --skip-checks $sparsePaths atlas_foundation config/atlas fragments references reports "resources/[atlas]" | Out-Null
         }
         git -C $wtPath checkout $name | Out-Null
         $status = "CREATED"

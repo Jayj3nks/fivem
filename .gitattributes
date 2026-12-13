@@ -15,3 +15,13 @@
 *.webp binary
 *.ogg binary
 *.wav binary
+*.gpkg binary
+*.glb binary
+*.ydr binary
+*.ybn binary
+*.ytd binary
+*.ytyp binary
+*.ymap binary
+*.ymf binary
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text

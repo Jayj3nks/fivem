@@ -1,0 +1,113 @@
+{
+  "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_pilot_stapleton",
+  "nyc_bin": "5108861",
+  "expected_worktree": "atlas-stapleton",
+  "total_checks": 17,
+  "passed_checks": 17,
+  "failed_checks": 0,
+  "all_passed": true,
+  "checks": {
+    "01_duplicate_building_placements": {
+      "passed": true,
+      "detail": "Zero duplicate GUIDs or duplicate HD placements",
+      "metrics": {
+        "total_entities": 4,
+        "unique_guids": 4
+      }
+    },
+    "02_overlapping_buildings": {
+      "passed": true,
+      "detail": "Zero neighbor building overlaps (>1 m^2)",
+      "metrics": {
+        "checked_tile_neighbors": 2,
+        "max_overlap_m2": 0.0
+      }
+    },
+    "03_floating_buildings": {
+      "passed": true,
+      "detail": "Foundation extends to Z=9.21m (below min downhill corner 10.21m by 1.00m)",
+      "metrics": {
+        "foundation_bottom_z": 9.212,
+        "min_corner_z": 10.212
+      }
+    },
+    "04_buried_buildings": {
+      "passed": true,
+      "detail": "Ground floor datum Z=10.57m vs max corner 11.78m; roof Z=34.60m",
+      "metrics": {
+        "ground_floor_z": 10.572,
+        "max_corner_z": 11.777,
+        "roof_top_z": 34.599
+      }
+    },
+    "05_road_intersections": {
+      "passed": true,
+      "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+      "metrics": {
+        "max_road_overlap_m2": 0.0
+      }
+    },
+    "06_blocked_sidewalks": {
+      "passed": true,
+      "detail": "Max sidewalk intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+      "metrics": {
+        "max_sidewalk_overlap_m2": 0.0
+      }
+    },
+    "07_misaligned_entrances": {
+      "passed": true,
+      "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+      "metrics": {}
+    },
+    "08_missing_collision": {
+      "passed": true,
+      "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+      "metrics": {}
+    },
+    "09_incorrect_rotations": {
+      "passed": true,
+      "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+      "metrics": {}
+    },
+    "10_incorrect_scale": {
+      "passed": true,
+      "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+      "metrics": {}
+    },
+    "11_missing_textures": {
+      "passed": true,
+      "detail": "All shader samplers verified against local YTD (19 textures)",
+      "metrics": {}
+    },
+    "12_duplicate_or_unprefixed_assets": {
+      "passed": true,
+      "detail": "5 unique archetypes, all matching allowed prefixes ('atst_', 'atf_')",
+      "metrics": {}
+    },
+    "13_broken_lod_relationships": {
+      "passed": true,
+      "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+      "metrics": {}
+    },
+    "14_missing_resource_dependencies": {
+      "passed": true,
+      "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+      "metrics": {}
+    },
+    "15_invalid_room_or_portal_refs": {
+      "passed": true,
+      "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+      "metrics": {}
+    },
+    "16_invalid_streaming_extents": {
+      "passed": true,
+      "detail": "All YMAP streaming extents cleanly enclose entity extents",
+      "metrics": {}
+    },
+    "17_worktree_boundary_crossing": {
+      "passed": true,
+      "detail": "Geometry stays strictly inside 'atlas-stapleton' ownership polygon",
+      "metrics": {}
+    }
+  }
+}

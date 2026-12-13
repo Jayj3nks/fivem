@@ -1,0 +1,415 @@
+{
+  "working_crs": "EPSG:32118",
+  "nyc_native_crs": "EPSG:2263",
+  "vertical_datum": "NAVD88 (meters)",
+  "fivem_origin_epsg32118_m": [
+    287000.0,
+    45200.0,
+    0.0
+  ],
+  "scale": 1.0,
+  "rotation_deg": 0.0,
+  "control_points_tested": 12,
+  "all_tiles_matched": false,
+  "max_roundtrip_error_mm": 3e-06,
+  "max_float32_world_error_mm": 0.4768,
+  "pluto_2263_vs_wgs84_median_m": 0.0043,
+  "pluto_2263_vs_wgs84_max_m": 0.0063,
+  "dem_vs_planimetric_spot_median_abs_m": 0.152,
+  "dem_vs_planimetric_spot_max_abs_m": 7.6491,
+  "control_points": [
+    {
+      "cp_id": "CP01_ST_GEORGE_FERRY",
+      "name": "St. George Staten Island Ferry Terminal",
+      "neighborhood": "St. George (North Shore)",
+      "wgs84_lat": 40.6437,
+      "wgs84_lon": -74.0736,
+      "epsg2263_ftus": [
+        963824.899,
+        173802.226
+      ],
+      "epsg32118_m": [
+        293774.4169,
+        52975.0245
+      ],
+      "fivem_xyz_m": [
+        6774.4169,
+        7775.0245,
+        3.2
+      ],
+      "tile_id": "tile_015_017",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.1283,
+      "dem_navd88_z_m": 3.2,
+      "nearest_planimetric_spot_z_m": 10.851,
+      "nearest_spot_dist_m": 0.6,
+      "dem_vs_spot_exact_delta_m": -7.6491,
+      "pluto_2263_vs_wgs84_check": {
+        "bbl": "5000020001",
+        "address": "1 RICHMOND TERRACE",
+        "pluto_xcoord_2263_ftus": 964106.0,
+        "pluto_ycoord_2263_ftus": 173904.0,
+        "pluto_wgs84_to_32118_m": [
+          293860.0951,
+          53006.0462
+        ],
+        "pluto_2263_to_32118_m": [
+          293860.0965,
+          53006.0452
+        ],
+        "crs_2263_vs_wgs84_delta_m": 0.0017,
+        "dist_from_cp_m": 91.12
+      }
+    },
+    {
+      "cp_id": "CP02_BOROUGH_HALL",
+      "name": "Staten Island Borough Hall (10 Richmond Terrace)",
+      "neighborhood": "St. George (North Shore)",
+      "wgs84_lat": 40.64234,
+      "wgs84_lon": -74.07625,
+      "epsg2263_ftus": [
+        963089.054,
+        173307.37
+      ],
+      "epsg32118_m": [
+        293550.1306,
+        52824.1921
+      ],
+      "fivem_xyz_m": [
+        6550.1306,
+        7624.1921,
+        22.305
+      ],
+      "tile_id": "tile_015_017",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.2973,
+      "dem_navd88_z_m": 22.305,
+      "nearest_planimetric_spot_z_m": 21.997,
+      "nearest_spot_dist_m": 14.75,
+      "dem_vs_spot_exact_delta_m": -0.0588,
+      "pluto_2263_vs_wgs84_check": {
+        "bbl": "5000070001",
+        "address": "10 RICHMOND TERRACE",
+        "pluto_xcoord_2263_ftus": 963170.0,
+        "pluto_ycoord_2263_ftus": 173329.0,
+        "pluto_wgs84_to_32118_m": [
+          293574.8024,
+          52830.7891
+        ],
+        "pluto_2263_to_32118_m": [
+          293574.8031,
+          52830.7849
+        ],
+        "crs_2263_vs_wgs84_delta_m": 0.0043,
+        "dist_from_cp_m": 25.54
+      }
+    },
+    {
+      "cp_id": "CP03_CURTIS_HS",
+      "name": "Curtis High School (105 Hamilton Ave)",
+      "neighborhood": "St. George / New Brighton",
+      "wgs84_lat": 40.6448,
+      "wgs84_lon": -74.0815,
+      "epsg2263_ftus": [
+        961632.905,
+        174204.927
+      ],
+      "epsg32118_m": [
+        293106.2956,
+        53097.7679
+      ],
+      "fivem_xyz_m": [
+        6106.2956,
+        7897.7679,
+        39.765
+      ],
+      "tile_id": "tile_014_017",
+      "tile_match": false,
+      "roundtrip_error_mm": 2e-06,
+      "float32_world_precision_mm": 0.2227,
+      "dem_navd88_z_m": 39.765,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP04_STAPLETON_WATERFRONT",
+      "name": "Stapleton SIR Station / Bay St Corridor",
+      "neighborhood": "Stapleton (East/North Shore)",
+      "wgs84_lat": 40.62791,
+      "wgs84_lon": -74.07516,
+      "epsg2263_ftus": [
+        963387.04,
+        168049.873
+      ],
+      "epsg32118_m": [
+        293640.9571,
+        51221.7037
+      ],
+      "fivem_xyz_m": [
+        6640.9571,
+        6021.7037,
+        2.587
+      ],
+      "tile_id": "tile_015_015",
+      "tile_match": true,
+      "roundtrip_error_mm": 1e-06,
+      "float32_world_precision_mm": 0.1549,
+      "dem_navd88_z_m": 2.587,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP05_CLOVE_LAKES",
+      "name": "Clove Lakes Park & Clove Rd (Atlas PoC Anchor)",
+      "neighborhood": "West Brighton / Clove Lakes",
+      "wgs84_lat": 40.6188,
+      "wgs84_lon": -74.1111,
+      "epsg2263_ftus": [
+        953406.587,
+        164741.468
+      ],
+      "epsg32118_m": [
+        290598.9091,
+        50213.2998
+      ],
+      "fivem_xyz_m": [
+        3598.9091,
+        5013.2998,
+        56.494
+      ],
+      "tile_id": "tile_012_014",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.1175,
+      "dem_navd88_z_m": 56.494,
+      "nearest_planimetric_spot_z_m": 59.88,
+      "nearest_spot_dist_m": 24.94,
+      "dem_vs_spot_exact_delta_m": 0.152,
+      "pluto_2263_vs_wgs84_check": {
+        "bbl": "5003270015",
+        "address": "1000 CLOVE ROAD",
+        "pluto_xcoord_2263_ftus": 953759.0,
+        "pluto_ycoord_2263_ftus": 165219.0,
+        "pluto_wgs84_to_32118_m": [
+          290706.3284,
+          50358.8469
+        ],
+        "pluto_2263_to_32118_m": [
+          290706.3246,
+          50358.8519
+        ],
+        "crs_2263_vs_wgs84_delta_m": 0.0063,
+        "dist_from_cp_m": 180.9
+      }
+    },
+    {
+      "cp_id": "CP06_MARINERS_HARBOR",
+      "name": "Mariners Harbor Houses / Brabant St",
+      "neighborhood": "Mariners Harbor (Northwest Shore)",
+      "wgs84_lat": 40.6317,
+      "wgs84_lon": -74.1614,
+      "epsg2263_ftus": [
+        939451.051,
+        169462.992
+      ],
+      "epsg32118_m": [
+        286345.2531,
+        51652.4234
+      ],
+      "fivem_xyz_m": [
+        -654.7469,
+        6452.4234,
+        10.016
+      ],
+      "tile_id": "tile_008_015",
+      "tile_match": true,
+      "roundtrip_error_mm": 1e-06,
+      "float32_world_precision_mm": 0.0729,
+      "dem_navd88_z_m": 10.016,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP07_TODT_HILL_SUMMIT",
+      "name": "Todt Hill Highest Point (Ocean Terrace / Todt Hill Rd)",
+      "neighborhood": "Todt Hill (Mid-Island Ridge)",
+      "wgs84_lat": 40.6019,
+      "wgs84_lon": -74.1113,
+      "epsg2263_ftus": [
+        953343.241,
+        158584.434
+      ],
+      "epsg32118_m": [
+        290579.6009,
+        48336.6321
+      ],
+      "fivem_xyz_m": [
+        3579.6009,
+        3136.6321,
+        118.409
+      ],
+      "tile_id": "tile_012_012",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.098,
+      "dem_navd88_z_m": 118.409,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP08_SOUTH_BEACH",
+      "name": "South Beach & FDR Boardwalk",
+      "neighborhood": "South Beach (East Shore)",
+      "wgs84_lat": 40.5886,
+      "wgs84_lon": -74.0668,
+      "epsg2263_ftus": [
+        965696.692,
+        153726.345
+      ],
+      "epsg32118_m": [
+        294344.9405,
+        46855.8836
+      ],
+      "fivem_xyz_m": [
+        7344.9405,
+        1655.8836,
+        2.139
+      ],
+      "tile_id": "tile_016_011",
+      "tile_match": true,
+      "roundtrip_error_mm": 3e-06,
+      "float32_world_precision_mm": 0.0908,
+      "dem_navd88_z_m": 2.139,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP09_VERRAZZANO_FORT_WADSWORTH",
+      "name": "Verrazzano-Narrows Bridge / Fort Wadsworth Approach",
+      "neighborhood": "Fort Wadsworth (East Shore)",
+      "wgs84_lat": 40.6066,
+      "wgs84_lon": -74.0558,
+      "epsg2263_ftus": [
+        968756.055,
+        160282.065
+      ],
+      "epsg32118_m": [
+        295277.436,
+        48854.0711
+      ],
+      "fivem_xyz_m": [
+        8277.436,
+        3654.0711,
+        0.839
+      ],
+      "tile_id": "tile_017_013",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.4768,
+      "dem_navd88_z_m": 0.839,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP10_HISTORIC_RICHMOND_TOWN",
+      "name": "Historic Richmond Town (441 Clarke Ave)",
+      "neighborhood": "Richmond Town (Central Island)",
+      "wgs84_lat": 40.5711,
+      "wgs84_lon": -74.1456,
+      "epsg2263_ftus": [
+        943799.872,
+        147377.202
+      ],
+      "epsg32118_m": [
+        287670.7765,
+        44920.6609
+      ],
+      "fivem_xyz_m": [
+        670.7765,
+        -279.3391,
+        12.048
+      ],
+      "tile_id": "tile_009_009",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.0235,
+      "dem_navd88_z_m": 12.048,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP11_STATEN_ISLAND_MALL",
+      "name": "Staten Island Mall (2655 Richmond Ave)",
+      "neighborhood": "New Springville (Mid-Island)",
+      "wgs84_lat": 40.5829,
+      "wgs84_lon": -74.1656,
+      "epsg2263_ftus": [
+        938251.67,
+        151686.097
+      ],
+      "epsg32118_m": [
+        285979.6809,
+        46234.0147
+      ],
+      "fivem_xyz_m": [
+        -1020.3191,
+        1034.0147,
+        11.368
+      ],
+      "tile_id": "tile_007_010",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.0648,
+      "dem_navd88_z_m": 11.368,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    },
+    {
+      "cp_id": "CP12_TOTTENVILLE_CONFERENCE_HOUSE",
+      "name": "Conference House Park / Tottenville Southern Tip",
+      "neighborhood": "Tottenville (South Shore West)",
+      "wgs84_lat": 40.5023,
+      "wgs84_lon": -74.2528,
+      "epsg2263_ftus": [
+        913945.638,
+        122379.568
+      ],
+      "epsg32118_m": [
+        278571.1877,
+        37301.3668
+      ],
+      "fivem_xyz_m": [
+        -8428.8123,
+        -7898.6332,
+        9.968
+      ],
+      "tile_id": "tile_000_001",
+      "tile_match": true,
+      "roundtrip_error_mm": 0.0,
+      "float32_world_precision_mm": 0.234,
+      "dem_navd88_z_m": 9.968,
+      "nearest_planimetric_spot_z_m": null,
+      "nearest_spot_dist_m": null,
+      "dem_vs_spot_exact_delta_m": null,
+      "pluto_2263_vs_wgs84_check": null
+    }
+  ]
+}
