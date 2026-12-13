@@ -1,0 +1,114 @@
+[
+  {
+    "feature": "W1 1904 Tower Pinnacles",
+    "source": "LoD2 / LP-1214",
+    "measured_navd88_m": 69.03,
+    "as_built_navd88_m": 69.03,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W1 1904 Twin Gable Peaks",
+    "source": "LoD2 R14",
+    "measured_navd88_m": 64.46,
+    "as_built_navd88_m": 64.46,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W1 1904 Crenellated Parapet",
+    "source": "LoD2 R13",
+    "measured_navd88_m": 58.95,
+    "as_built_navd88_m": 58.95,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W2 1922 East Slate Ridge",
+    "source": "LoD2 R04",
+    "measured_navd88_m": 61.8,
+    "as_built_navd88_m": 61.8,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W2 1922 Rear 4-Story Tower",
+    "source": "LoD2 R07",
+    "measured_navd88_m": 61.25,
+    "as_built_navd88_m": 61.25,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W2 1922 East Parapet",
+    "source": "LoD2 R02",
+    "measured_navd88_m": 55.25,
+    "as_built_navd88_m": 55.25,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W3 1925 Aud Copper Turrets",
+    "source": "LP-1214 / 04.jpg",
+    "measured_navd88_m": 65.2,
+    "as_built_navd88_m": 65.2,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W3 1925 Aud Slate Ridge",
+    "source": "LoD2 R26",
+    "measured_navd88_m": 62.16,
+    "as_built_navd88_m": 62.16,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W3 1925 Aud Limestone Parapet",
+    "source": "LoD2 R25",
+    "measured_navd88_m": 58.65,
+    "as_built_navd88_m": 58.65,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W4 1937 Pool Copper Gable",
+    "source": "LoD2 R15",
+    "measured_navd88_m": 53.65,
+    "as_built_navd88_m": 53.65,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W5 1937 North Gym Parapet",
+    "source": "LoD2 R28",
+    "measured_navd88_m": 55.33,
+    "as_built_navd88_m": 55.33,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W6 1961 SW Penthouse",
+    "source": "LoD2 R05",
+    "measured_navd88_m": 59.25,
+    "as_built_navd88_m": 59.4,
+    "delta_m": 0.15
+  },
+  {
+    "feature": "W6 1961 4-Story Roof",
+    "source": "LoD2 R01",
+    "measured_navd88_m": 56.64,
+    "as_built_navd88_m": 56.64,
+    "delta_m": 0.0
+  },
+  {
+    "feature": "W7 2017 STV Copper Ridge",
+    "source": "Inferred 2017 STV Plans",
+    "measured_navd88_m": 53.55,
+    "as_built_navd88_m": 53.55,
+    "delta_m": -0.0
+  },
+  {
+    "feature": "B2 5165063 Bleacher Terrace",
+    "source": "OTI BIN 5165063",
+    "measured_navd88_m": 46.04,
+    "as_built_navd88_m": 46.03,
+    "delta_m": -0.005
+  },
+  {
+    "feature": "B3 5166146 Track Fieldhouse",
+    "source": "OTI BIN 5166146",
+    "measured_navd88_m": 45.08,
+    "as_built_navd88_m": 45.08,
+    "delta_m": 0.0
+  }
+]

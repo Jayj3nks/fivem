@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-curtis",
+  "nyc_bin": "5106483",
+  "building_name": "Curtis High School Campus (105 Hamilton Avenue / PLUTO 105 St Marks Place) (Wing 2)",
+  "address": "105 ST MARKS PLACE",
+  "wgs84_latlon": [
+    40.6454898,
+    -74.0819445
+  ],
+  "generated_utc": "2026-12-13T17:20:25Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.645490,-74.081945&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.645490,-74.081945",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\references\\atlas-curtis\\BIN_5106483_curtis_high_school_campus\\current\\aerial_ortho\\BIN_5106483_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\references\\atlas-curtis\\BIN_5106483_curtis_high_school_campus\\current\\aerial_ortho\\BIN_5106483_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "55dcdea188f522fefbc0b5ebd9d6a134a64c3e4c7de04551f55a23ba79eb3d6d",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=292993.77,53099.40,293143.77,53249.40&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\01.jpg",
+      "sha256": "82095353d6f13efe11ac3b6894a4aaf15d044fbd5adcd4c94675a811744fcca6",
+      "bytes": 1031955,
+      "source_url": "https://hollywiesnerolivieri.com/wp-content/uploads/2013/07/fullsizeoutput_6e52.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\02.jpg",
+      "sha256": "7cc90f0fa31ba1d0965e74823dbfc411fac0bbb25c265161099e41267555e99a",
+      "bytes": 208258,
+      "source_url": "https://www.adamseuro.com/public/projects/4/1303504772.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\03.jpg",
+      "sha256": "4a45703f0477a623f5c651a3c5879740bb7e895fcf75dc7d3aeae6ec141a4af9",
+      "bytes": 197124,
+      "source_url": "https://imagescdn.homes.com/i2/zZgR690IJwPk4YN010muawRSh2O7eGB6GWPiM0H6luk/117/randall-manor-staten-island-ny-2.jpg?p=1",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\04.jpg",
+      "sha256": "52386bc87ffe9b349d7fc2b72cef47e359a4961f5cdd4ae3d133ae385dc19839",
+      "bytes": 80273,
+      "source_url": "https://archinect.gumlet.io/uploads/z3/z3lhu8j7seqjy1mb.jpg?auto=compress%2Cformat&enlarge=true&fit=crop&w=615",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "05.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\05.jpg",
+      "sha256": "b52c950dfe7f5b49e0a203c6d49aa78022b68af54e69ab7b99fcf7620354a267",
+      "bytes": 111129,
+      "source_url": "https://imagescdn.homes.com/i2/lahMl6UFNbNsMx3bMXq-9ozg-11j9SS93K8A6mLwwxg/117/curtis-high-school-staten-island-ny-6.jpg?p=1",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "06.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\02-atlas-curtis\\References\\01 Curtis High School\\06.jpg",
+      "sha256": "4107807e2f1494c1e1f6c32dd00b79ffa870cc7646d36ec7a93e73e7cf5d5acf",
+      "bytes": 166093,
+      "source_url": "https://3.files.edl.io/eee9/23/05/15/152343-f781d0a7-27b1-4dd8-88ef-6c0948ae41e7.png",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "COVERED (SRC-CURR-01 Wikimedia 2008, SRC-HIST-02/03 NYPL, Leads 01.jpg/02.jpg)",
+    "elevation_north_st_marks": "COVERED (SRC-CURR-01 Wikimedia 2008, Lead 03.jpg 2017 STV Annex, Lead 04.jpg 1925 Aud)",
+    "elevation_west_field": "COVERED (Lead 05.jpg, Lead 06.jpg, NYS 2024 Ortho, NYC LoD2)",
+    "elevation_south_hamilton": "PARTIAL (Lead 01.jpg oblique, NYPL 105031, NYC LoD2 R01-R10, NYS 2024 Ortho; street-level eye view missing)",
+    "roof": "COVERED (NYS 2024 6-in Ortho + 31 LoD2 Roof Surfaces)",
+    "interior_layout": "FICTIONALIZED_CIVIC (Original school interior rooms kept anonymized per policy; public Collegiate Gothic scale & LP-1214 proportions used)"
+  },
+  "missing_viewpoints": [
+    "direct_street_level_photo_south_hamilton_1961_facade",
+    "inner_courtyard_elevations_between_1904_and_1937_pool",
+    "exact_historical_blueprints_and_room_assignments (explicitly omitted per privacy/non-reconstruction policy)"
+  ],
+  "temporal_separation": {
+    "historical_archive_sources": [
+      {
+        "id": "SRC-HIST-01",
+        "title": "NYC Landmarks Preservation Commission Designation Report LP-1214: Curtis High School",
+        "author": "NYC Landmarks Preservation Commission",
+        "date": "1982-10-12",
+        "url": "https://s-media.nyc.gov/agencies/lpc/lp/1214.pdf",
+        "license": "NYC Public Document (Public Record)",
+        "wings_documented": [
+          "W1_1904",
+          "W2_1922",
+          "W3_1925",
+          "W4_1937_pool",
+          "W5_1937_ngym",
+          "W6_1961"
+        ],
+        "confidence": "HIGH"
+      },
+      {
+        "id": "SRC-HIST-02",
+        "title": "Curtis High School, Staten Island NY (Pre-1922 Original 1904 Core Postcard)",
+        "author": "NYPL Irma and Paul Milstein Division of United States History",
+        "date": "1904-1921",
+        "url": "https://digitalcollections.nypl.org/items/510d47e1-c11a-a3d9-e040-e00a18064a99",
+        "license": "NYPL Public Domain",
+        "wings_documented": [
+          "W1_1904"
+        ],
+        "confidence": "HIGH"
+      },
+      {
+        "id": "SRC-HIST-03",
+        "title": "Curtis High School showing 1922 South & 1925 Auditorium additions",
+        "author": "NYPL Irma and Paul Milstein Division",
+        "date": "1926-1936",
+        "url": "https://digitalcollections.nypl.org/items/510d47e2-51e7-a3d9-e040-e00a18064a99",
+        "license": "NYPL Public Domain",
+        "wings_documented": [
+          "W1_1904",
+          "W2_1922",
+          "W3_1925"
+        ],
+        "confidence": "HIGH"
+      }
+    ],
+    "current_era_sources": [
+      {
+        "id": "SRC-CURR-01",
+        "title": "Curtis High School East & North Facade (Wikimedia Commons jeh)",
+        "author": "Jim.henderson (Wikimedia Commons)",
+        "date": "2008-09-01",
+        "url": "https://commons.wikimedia.org/wiki/File:Curtis_High_Sch_SI_jeh.JPG",
+        "license": "CC0 / Public Domain",
+        "wings_documented": [
+          "W1_1904",
+          "W3_1925"
+        ],
+        "confidence": "HIGH"
+      },
+      {
+        "id": "SRC-CURR-02",
+        "title": "NYS ITS 2024 6-inch Aerial Orthoimagery (Staten Island)",
+        "author": "NYS ITS Geospatial Services",
+        "date": "2024",
+        "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+        "license": "Public Domain (NYS GIS)",
+        "wings_documented": [
+          "W1_1904",
+          "W2_1922",
+          "W3_1925",
+          "W4_1937_pool",
+          "W5_1937_ngym",
+          "W6_1961",
+          "W7_2017",
+          "B2_5165063",
+          "B3_5166146",
+          "Field_Track"
+        ],
+        "confidence": "HIGH"
+      },
+      {
+        "id": "SRC-CURR-03",
+        "title": "NYC 3D Building Model (LoD2) + NYC OTI Planimetrics + 1m LiDAR DEM + MapPLUTO BBL 5000220001",
+        "author": "NYC Office of Technology and Innovation (OTI) / DCP",
+        "date": "2014-2024",
+        "url": "https://data.cityofnewyork.us/d/jh45-qr5r",
+        "license": "NYC Open Data (Open License)",
+        "wings_documented": [
+          "All 3 BINs + 31 LoD2 Roof Surfaces"
+        ],
+        "confidence": "HIGH"
+      },
+      {
+        "id": "SRC-CURR-04",
+        "title": "Archive Reference Leads 01.jpg - 06.jpg (East Plaza, 2017 STV Annex, 1925 Aud, Warriors Field)",
+        "author": "See individual source_url entries in archive_references_readonly_links",
+        "date": "2011-2023",
+        "url": "See archive_references_readonly_links",
+        "license": "Visual inspection lead ONLY (copyright retained by owners; zero bytes redistributed)",
+        "wings_documented": [
+          "W1_1904",
+          "W3_1925",
+          "W4_1937_pool",
+          "W7_2017",
+          "B2_5165063",
+          "Field_Track"
+        ],
+        "confidence": "HIGH"
+      }
+    ]
+  }
+}

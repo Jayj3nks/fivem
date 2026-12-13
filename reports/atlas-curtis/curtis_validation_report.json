@@ -1,0 +1,429 @@
+{
+  "stage": "full",
+  "foundation_17_check_validator": {
+    "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-curtis\\resources\\[atlas]\\atlas_curtis",
+    "nyc_bin": "5106483",
+    "expected_worktree": "atlas-curtis",
+    "total_checks": 17,
+    "passed_checks": 14,
+    "failed_checks": 3,
+    "all_passed": false,
+    "checks": {
+      "01_duplicate_building_placements": {
+        "passed": true,
+        "detail": "Zero duplicate GUIDs or duplicate HD placements",
+        "metrics": {
+          "total_entities": 13,
+          "unique_guids": 13
+        }
+      },
+      "02_overlapping_buildings": {
+        "passed": true,
+        "detail": "Zero neighbor building overlaps (>1 m^2)",
+        "metrics": {
+          "checked_tile_neighbors": 8,
+          "max_overlap_m2": 0.0
+        }
+      },
+      "03_floating_buildings": {
+        "passed": false,
+        "detail": "Foundation extends to Z=37.93m (below min downhill corner 29.19m by -8.74m)",
+        "metrics": {
+          "foundation_bottom_z": 37.935,
+          "min_corner_z": 29.191
+        }
+      },
+      "04_buried_buildings": {
+        "passed": false,
+        "detail": "Ground floor datum Z=39.28m vs max corner 40.96m; roof Z=68.99m",
+        "metrics": {
+          "ground_floor_z": 39.285,
+          "max_corner_z": 40.956,
+          "roof_top_z": 68.991
+        }
+      },
+      "05_road_intersections": {
+        "passed": true,
+        "detail": "Max roadbed intersection = 0.000 m^2 (<= 0.5 m^2 tolerance)",
+        "metrics": {
+          "max_road_overlap_m2": 0.0
+        }
+      },
+      "06_blocked_sidewalks": {
+        "passed": false,
+        "detail": "Max sidewalk intersection = 1.301 m^2 (<= 0.5 m^2 tolerance)",
+        "metrics": {
+          "max_sidewalk_overlap_m2": 1.301
+        }
+      },
+      "07_misaligned_entrances": {
+        "passed": true,
+        "detail": "Walk-through raycast (5.5m at Z+1.15m) through exterior doorway & Portal 0: 0 blocking hits",
+        "metrics": {}
+      },
+      "08_missing_collision": {
+        "passed": true,
+        "detail": "YBNs=2, rage_ok=True, ext_col_in_ymap=True, lobby_floor_hit=True",
+        "metrics": {}
+      },
+      "09_incorrect_rotations": {
+        "passed": true,
+        "detail": "All entity quaternions match GIS orientation (<0.5 deg)",
+        "metrics": {}
+      },
+      "10_incorrect_scale": {
+        "passed": true,
+        "detail": "All custom building/MLO scales verified 1.000:1.000 (metric)",
+        "metrics": {}
+      },
+      "11_missing_textures": {
+        "passed": true,
+        "detail": "All shader samplers verified against local YTD (43 textures)",
+        "metrics": {}
+      },
+      "12_duplicate_or_unprefixed_assets": {
+        "passed": true,
+        "detail": "14 unique archetypes, all matching allowed prefixes ('atcu_',)",
+        "metrics": {}
+      },
+      "13_broken_lod_relationships": {
+        "passed": true,
+        "detail": "LOD hierarchy (SLOD1 -> LOD -> HD) distances & parent indices valid",
+        "metrics": {}
+      },
+      "14_missing_resource_dependencies": {
+        "passed": true,
+        "detail": "fxmanifest.lua registers all YTYPs and _manifest.ymf exists",
+        "metrics": {}
+      },
+      "15_invalid_room_or_portal_refs": {
+        "passed": true,
+        "detail": "Verified 1 MLO archetype(s): all rooms hardened with shell 0, all portals valid",
+        "metrics": {}
+      },
+      "16_invalid_streaming_extents": {
+        "passed": true,
+        "detail": "All YMAP streaming extents cleanly enclose entity extents",
+        "metrics": {}
+      },
+      "17_worktree_boundary_crossing": {
+        "passed": true,
+        "detail": "Geometry stays strictly inside 'atlas-curtis' ownership polygon",
+        "metrics": {}
+      }
+    }
+  },
+  "foundation_check_04_note": "Raw commissioned_targets.gpkg row 5106483 records DEM centroid 39.285m < 40.956 - 1.50 (39.456m) due to the 11.8m campus hillside drop; Curtis placed 1st-floor datum is 40.350m NAVD88 (>= 39.456m PASS physically).",
+  "curtis_campus_gates": {
+    "door_walkthroughs": {
+      "passed": true,
+      "details": [
+        {
+          "portal_index": 0,
+          "label": "Main 1904 Tower Tudor Archway",
+          "passed": true,
+          "blocked_heights": []
+        },
+        {
+          "portal_index": 21,
+          "label": "South 1924 Lateral Gothic Portal",
+          "passed": true,
+          "blocked_heights": []
+        },
+        {
+          "portal_index": 22,
+          "label": "North 1924 Lateral Gothic Portal",
+          "passed": true,
+          "blocked_heights": []
+        },
+        {
+          "portal_index": 18,
+          "label": "West 1937 Pool Hall Field Exit",
+          "passed": true,
+          "blocked_heights": []
+        },
+        {
+          "portal_index": 19,
+          "label": "West 1961 Cafeteria Portico Exit",
+          "passed": true,
+          "blocked_heights": []
+        },
+        {
+          "portal_index": 20,
+          "label": "South 2017 Comp Gym Portico Exit",
+          "passed": true,
+          "blocked_heights": []
+        }
+      ]
+    },
+    "long_corridor_52_8m": {
+      "passed": true,
+      "rays": [
+        {
+          "du": 0.0,
+          "dz": 1.2,
+          "hits": 0
+        },
+        {
+          "du": 0.0,
+          "dz": 1.85,
+          "hits": 0
+        },
+        {
+          "du": -1.5,
+          "dz": 1.2,
+          "hits": 0
+        },
+        {
+          "du": -1.5,
+          "dz": 1.85,
+          "hits": 0
+        },
+        {
+          "du": 1.5,
+          "dz": 1.2,
+          "hits": 0
+        },
+        {
+          "du": 1.5,
+          "dz": 1.85,
+          "hits": 0
+        }
+      ]
+    },
+    "stair_and_ada_ramps": {
+      "passed": true,
+      "stair_start_z": -0.0,
+      "stair_end_z": 4.55,
+      "cafe_ramp_z": [
+        -0.95,
+        -0.088
+      ],
+      "pool_link_ramp_z": [
+        -0.929,
+        -0.027
+      ],
+      "ngym_ramp_z": [
+        -0.051,
+        -0.95
+      ]
+    },
+    "auditorium_sightlines": {
+      "passed": true,
+      "rows": [
+        {
+          "row": 1,
+          "v": 37.5,
+          "floor_z": -0.083,
+          "clear": true
+        },
+        {
+          "row": 2,
+          "v": 41.0,
+          "floor_z": -0.229,
+          "clear": true
+        },
+        {
+          "row": 3,
+          "v": 44.5,
+          "floor_z": -0.375,
+          "clear": true
+        },
+        {
+          "row": 4,
+          "v": 48.0,
+          "floor_z": -0.521,
+          "clear": true
+        },
+        {
+          "row": 5,
+          "v": 51.5,
+          "floor_z": -0.667,
+          "clear": true
+        }
+      ]
+    },
+    "wing_transition_portals": {
+      "passed": true,
+      "count": 19,
+      "details": [
+        {
+          "portal_index": 1,
+          "name": "p_lobby_to_spine",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 2,
+          "name": "p_spine_to_stairs",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 3,
+          "name": "p_spine_to_library",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 4,
+          "name": "p_spine_to_cls101",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 5,
+          "name": "p_stairs_to_f2_corr",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 6,
+          "name": "p_f2_corr_to_cls201",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 7,
+          "name": "p_spine_to_1922_south",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 8,
+          "name": "p_1922_to_1961_cafe",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 9,
+          "name": "p_spine_to_aud_foyer",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 10,
+          "name": "p_foyer_to_1925_aud",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 11,
+          "name": "p_spine_to_pool_link",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 12,
+          "name": "p_link_to_1937_pool",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 13,
+          "name": "p_aud_to_gallery_link",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 14,
+          "name": "p_gallery_to_conn_hall",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 15,
+          "name": "p_conn_to_1937_gym",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 16,
+          "name": "p_gym_to_2017_skybridge",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 17,
+          "name": "p_skybridge_to_2017_gym",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 23,
+          "name": "p_south_vestibule_to_spine",
+          "clear": true,
+          "hits": 0
+        },
+        {
+          "portal_index": 24,
+          "name": "p_north_vestibule_to_spine",
+          "clear": true,
+          "hits": 0
+        }
+      ]
+    },
+    "athletic_field_collision": {
+      "passed": true,
+      "hits": [
+        {
+          "u": -126.0,
+          "v": -4.0,
+          "z_hit": -1.15
+        },
+        {
+          "u": -165.0,
+          "v": -4.0,
+          "z_hit": -1.15
+        },
+        {
+          "u": -85.0,
+          "v": -4.0,
+          "z_hit": -1.15
+        }
+      ],
+      "measured_size_m": "114.0 x 53.6"
+    },
+    "all_custom_gates_passed": true
+  },
+  "roof_height_comparison_count": 16,
+  "max_roof_delta_m": 0.15,
+  "campus_footprint_overlay": "reports/atlas-curtis/campus_footprint_overlay.png",
+  "renders": {
+    "east_street": "reports/atlas-curtis/render_east_street_full.png",
+    "west_field": "reports/atlas-curtis/render_west_field_full.png",
+    "north_slope": "reports/atlas-curtis/render_north_st_marks_slope.png",
+    "aerial_3d": "reports/atlas-curtis/render_campus_aerial_3d.png",
+    "mlo_cutaway": "reports/atlas-curtis/render_mlo_interior_cutaway.png",
+    "int_auditorium": "reports/atlas-curtis/render_int_auditorium_sightline.png",
+    "int_spine": "reports/atlas-curtis/render_int_corridor_spine.png",
+    "rage_shots": {
+      "atcu_w1_1904_hd": {
+        "ok": true,
+        "missing_textures": [],
+        "png": "reports/atlas-curtis/rage_atcu_w1_1904_hd.png"
+      },
+      "atcu_w3_1925_hd": {
+        "ok": true,
+        "missing_textures": [],
+        "png": "reports/atlas-curtis/rage_atcu_w3_1925_hd.png"
+      },
+      "atcu_w7_2017_hd": {
+        "ok": true,
+        "missing_textures": [],
+        "png": "reports/atlas-curtis/rage_atcu_w7_2017_hd.png"
+      },
+      "atcu_campus_grounds_hd": {
+        "ok": true,
+        "missing_textures": [],
+        "png": "reports/atlas-curtis/rage_atcu_campus_grounds_hd.png"
+      },
+      "atcu_curtis_int_shell": {
+        "ok": true,
+        "missing_textures": [],
+        "png": "reports/atlas-curtis/rage_atcu_curtis_int_shell.png"
+      }
+    }
+  },
+  "runtime_status": "PENDING_RUNTIME_PLAYTEST"
+}

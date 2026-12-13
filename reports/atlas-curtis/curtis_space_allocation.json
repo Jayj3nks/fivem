@@ -1,0 +1,347 @@
+[
+  {
+    "wing_id": "W1_1904_core_tower",
+    "name": "1904 Original Core & 5-Story Central Tower",
+    "year_built": 1904,
+    "footprint_m2": 1222.0,
+    "floors_total": 4,
+    "estimated_gross_floor_area_m2": 4888.0,
+    "playable_floors": [
+      1,
+      2
+    ],
+    "shell_only_floors": [
+      3,
+      4
+    ],
+    "playable_mlo_area_m2": 771.17,
+    "interior_coverage_pct": 15.8,
+    "rooms": [
+      {
+        "room_index": 1,
+        "name": "rm_1904_grand_lobby",
+        "floor": 1,
+        "area_m2": 58.12,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 2,
+        "name": "rm_1904_corridor_spine",
+        "floor": 1,
+        "area_m2": 223.87,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 3,
+        "name": "rm_1904_stair_core",
+        "floor": 1,
+        "area_m2": 69.63,
+        "clear_height_m": 8.25,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 4,
+        "name": "rm_1904_library_north",
+        "floor": 1,
+        "area_m2": 72.07,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 5,
+        "name": "rm_1904_classroom_101",
+        "floor": 1,
+        "area_m2": 69.75,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 6,
+        "name": "rm_1904_corridor_f2",
+        "floor": 2,
+        "area_m2": 144.16,
+        "clear_height_m": 3.7,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 7,
+        "name": "rm_1904_classroom_201",
+        "floor": 2,
+        "area_m2": 60.99,
+        "clear_height_m": 3.7,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 19,
+        "name": "rm_1904_south_vestibule",
+        "floor": 1,
+        "area_m2": 36.29,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 20,
+        "name": "rm_1904_north_vestibule",
+        "floor": 1,
+        "area_m2": 36.29,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (OTI 2022 + LoD2 R13/R14 + LP-1214 + 1904/2023 photos)"
+  },
+  {
+    "wing_id": "W2_1922_south_wing",
+    "name": "1922 South Classroom/Workshop Wing & 4-Story Rear Tower",
+    "year_built": 1922,
+    "footprint_m2": 756.0,
+    "floors_total": 3,
+    "estimated_gross_floor_area_m2": 2268.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [
+      2,
+      3
+    ],
+    "playable_mlo_area_m2": 159.98,
+    "interior_coverage_pct": 7.1,
+    "rooms": [
+      {
+        "room_index": 8,
+        "name": "rm_1922_south_hall",
+        "floor": 1,
+        "area_m2": 159.98,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (LoD2 R02/R03/R04/R07/R08/R09/R10 + LP-1214 + 1926 NYPL postcard)"
+  },
+  {
+    "wing_id": "W3_1925_north_auditorium",
+    "name": "1925 Perpendicular Gothic North Auditorium Wing",
+    "year_built": 1925,
+    "footprint_m2": 782.0,
+    "floors_total": 2,
+    "estimated_gross_floor_area_m2": 1564.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [
+      0
+    ],
+    "playable_mlo_area_m2": 709.09,
+    "interior_coverage_pct": 45.3,
+    "rooms": [
+      {
+        "room_index": 10,
+        "name": "rm_1925_auditorium_foyer",
+        "floor": 1,
+        "area_m2": 79.91,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 11,
+        "name": "rm_1925_auditorium",
+        "floor": 1,
+        "area_m2": 629.18,
+        "clear_height_m": 13.05,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (LoD2 R25/R26/R30 + LP-1214 + 2008 Wikimedia + 04.jpg)"
+  },
+  {
+    "wing_id": "W4_1937_pool_west",
+    "name": "1937 West Natatorium / Athletic Hall (Copper Gable)",
+    "year_built": 1937,
+    "footprint_m2": 994.0,
+    "floors_total": 1,
+    "estimated_gross_floor_area_m2": 994.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [],
+    "playable_mlo_area_m2": 807.45,
+    "interior_coverage_pct": 81.2,
+    "rooms": [
+      {
+        "room_index": 12,
+        "name": "rm_1904_west_pool_link",
+        "floor": 1,
+        "area_m2": 98.43,
+        "clear_height_m": 5.1,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 13,
+        "name": "rm_1937_pool_hall",
+        "floor": 1,
+        "area_m2": 709.02,
+        "clear_height_m": 8.55,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (LoD2 R15 + 2024 Ortho + 05.jpg)"
+  },
+  {
+    "wing_id": "W5_1937_north_gym_connector",
+    "name": "1937 North-Center Gymnasium & Courtyard Connector",
+    "year_built": 1937,
+    "footprint_m2": 1178.0,
+    "floors_total": 2,
+    "estimated_gross_floor_area_m2": 2356.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [
+      0
+    ],
+    "playable_mlo_area_m2": 875.22,
+    "interior_coverage_pct": 37.1,
+    "rooms": [
+      {
+        "room_index": 14,
+        "name": "rm_1937_north_gallery_link",
+        "floor": 1,
+        "area_m2": 18.82,
+        "clear_height_m": 4.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 15,
+        "name": "rm_1937_north_connector_hall",
+        "floor": 1,
+        "area_m2": 218.96,
+        "clear_height_m": 5.1,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 16,
+        "name": "rm_1937_north_gym",
+        "floor": 1,
+        "area_m2": 637.44,
+        "clear_height_m": 10.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (LoD2 R20/R28 + 2024 Ortho + 05.jpg)"
+  },
+  {
+    "wing_id": "W6_1961_sw_cafeteria",
+    "name": "1961 South-West Cafeteria & Classroom Addition",
+    "year_built": 1961,
+    "footprint_m2": 1311.0,
+    "floors_total": 4,
+    "estimated_gross_floor_area_m2": 5244.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [
+      2,
+      3,
+      4
+    ],
+    "playable_mlo_area_m2": 843.6,
+    "interior_coverage_pct": 16.1,
+    "rooms": [
+      {
+        "room_index": 9,
+        "name": "rm_1961_cafeteria_commons",
+        "floor": 1,
+        "area_m2": 843.6,
+        "clear_height_m": 5.1,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "verified_measured (LoD2 R05/R11/R12 + 2024 Ortho + 05.jpg)"
+  },
+  {
+    "wing_id": "W7_2017_nw_annex",
+    "name": "2017 Northwest Competition Gym & Media Annex",
+    "year_built": 2017,
+    "footprint_m2": 1036.0,
+    "floors_total": 3,
+    "estimated_gross_floor_area_m2": 3108.0,
+    "playable_floors": [
+      1
+    ],
+    "shell_only_floors": [
+      2,
+      3
+    ],
+    "playable_mlo_area_m2": 832.73,
+    "interior_coverage_pct": 26.8,
+    "rooms": [
+      {
+        "room_index": 17,
+        "name": "rm_2017_skybridge",
+        "floor": 1,
+        "area_m2": 48.16,
+        "clear_height_m": 5.1,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      },
+      {
+        "room_index": 18,
+        "name": "rm_2017_competition_gym",
+        "floor": 1,
+        "area_m2": 784.57,
+        "clear_height_m": 10.15,
+        "status": "PLAYABLE",
+        "provenance": "fictionalized_playable"
+      }
+    ],
+    "provenance": "measured_2022_oti_plus_photo_triangulation (OTI 2022 delta + 2024 Ortho + 05.jpg)"
+  },
+  {
+    "wing_id": "B2_5165063_bleachers",
+    "name": "North Grandstand Bleachers & Retaining Sub-Structure (BIN 5165063)",
+    "year_built": 1937,
+    "footprint_m2": 180.2,
+    "floors_total": 1,
+    "estimated_gross_floor_area_m2": 180.2,
+    "playable_floors": [],
+    "shell_only_floors": [],
+    "playable_mlo_area_m2": 0,
+    "interior_coverage_pct": 0.0,
+    "rooms": [],
+    "provenance": "verified_measured (OTI BIN 5165063 + 2024 Ortho + 05.jpg)"
+  },
+  {
+    "wing_id": "B3_5166146_fieldhouse",
+    "name": "Athletic Track Fieldhouse Pavilion (BIN 5166146)",
+    "year_built": 1937,
+    "footprint_m2": 76.3,
+    "floors_total": 1,
+    "estimated_gross_floor_area_m2": 76.3,
+    "playable_floors": [],
+    "shell_only_floors": [],
+    "playable_mlo_area_m2": 0,
+    "interior_coverage_pct": 0.0,
+    "rooms": [],
+    "provenance": "verified_measured (OTI BIN 5166146 + LoD2 + 2024 Ortho + 05.jpg)"
+  }
+]
