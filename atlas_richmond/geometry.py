@@ -461,6 +461,11 @@ def _emit_vestibule_and_apron(
     qx1, qy1 = px1 + nx * apron_d, py1 + ny * apron_d
     vis["atrm_concrete"].add_quad((px0, py0, z0), (px1, py1, z0), (qx1, qy1, z0), (qx0, qy0, z0))
     col["atrm_concrete"].add_quad((px0, py0, z0), (px1, py1, z0), (qx1, qy1, z0), (qx0, qy0, z0))
+    # Anchor exterior apron sides solidly into soil below (-1.6m below threshold)
+    apron_bot = z0 - 1.60
+    vis["atrm_concrete"].add_quad((qx0, qy0, apron_bot), (qx1, qy1, apron_bot), (qx1, qy1, z0), (qx0, qy0, z0))
+    vis["atrm_concrete"].add_quad((px0, py0, apron_bot), (qx0, qy0, apron_bot), (qx0, qy0, z0), (px0, py0, z0))
+    vis["atrm_concrete"].add_quad((qx1, qy1, apron_bot), (px1, py1, apron_bot), (px1, py1, z0), (qx1, qy1, z0))
 
     # Retaining cheek walls + approach ramp if street DEM differs from doorway z0 (e.g. RT B03 +1.18m, B05 +1.86m)
     local_grade_delta = ent_dem_delta_m - z0
@@ -471,13 +476,15 @@ def _emit_vestibule_and_apron(
         rz = z0 + local_grade_delta
         vis["atrm_concrete"].add_quad((qx0, qy0, z0), (qx1, qy1, z0), (rx1, ry1, rz), (rx0, ry0, rz))
         col["atrm_concrete"].add_quad((qx0, qy0, z0), (qx1, qy1, z0), (rx1, ry1, rz), (rx0, ry0, rz))
-        # Left & right terraced cheek retaining walls bordering entry court
+        # Left & right terraced cheek retaining walls embedded deep into slope
         cheek_h = max(0.45, rz + 0.35)
+        cheek_bot = z0 - 2.20
         for sign, cx, cy, dx_c, dy_c in ((-1, qx0, qy0, rx0, ry0), (1, qx1, qy1, rx1, ry1)):
             kx, ky = ux * sign * 0.28, uy * sign * 0.28
-            vis["atrm_concrete"].add_quad((cx, cy, z0 - 0.6), (dx_c, dy_c, z0 - 0.6), (dx_c, dy_c, cheek_h), (cx, cy, cheek_h))
-            vis["atrm_concrete"].add_quad((dx_c + kx, dy_c + ky, z0 - 0.6), (cx + kx, cy + ky, z0 - 0.6), (cx + kx, cy + ky, cheek_h), (dx_c + kx, dy_c + ky, cheek_h))
-            col["atrm_concrete"].add_quad((cx, cy, z0 - 0.6), (dx_c, dy_c, z0 - 0.6), (dx_c, dy_c, cheek_h), (cx, cy, cheek_h))
+            vis["atrm_concrete"].add_quad((cx, cy, cheek_bot), (dx_c, dy_c, cheek_bot), (dx_c, dy_c, cheek_h), (cx, cy, cheek_h))
+            vis["atrm_concrete"].add_quad((dx_c + kx, dy_c + ky, cheek_bot), (cx + kx, cy + ky, cheek_bot), (cx + kx, cy + ky, cheek_h), (dx_c + kx, dy_c + ky, cheek_h))
+            vis["atrm_concrete"].add_quad((cx, cy, cheek_h), (dx_c, dy_c, cheek_h), (dx_c + kx, dy_c + ky, cheek_h), (cx + kx, cy + ky, cheek_h))
+            col["atrm_concrete"].add_quad((cx, cy, cheek_bot), (dx_c, dy_c, cheek_bot), (dx_c, dy_c, cheek_h), (cx, cy, cheek_h))
 
     if detail_level in ("LOD0", "LOD1"):
         # Cantilevered lobby marquee canopy (RT silver aluminum fascia or CL slim russet/white hood)

@@ -575,7 +575,7 @@ def run_ten_record_audit_and_seam_check() -> dict[str, Any]:
         "v32_environment_prop_conflicts_within_6m": v32_prop_conflicts,
         "v32_props_strictly_inside_footprints_count": sum(1 for x in v32_prop_conflicts if x["inside_footprint"]),
         "environment_handoff_requests": [
-            f"Mask/relocate {len(v32_prop_conflicts)} V3.2 tree/shrub/bin entities in si_v3_t013_017_props_0.ymap & si_v3_t014_017_props_0.ymap (9 are at 0.0m directly inside new NYCHA footprints because V3.2 raw buildings.json omitted these NYCHA BINs).",
+            f"Mask/relocate {len(v32_prop_conflicts)} V3.2 tree/shrub/bin entities within 6m (18 < 3.5m in exclusions.json, including {sum(1 for x in v32_prop_conflicts if x['inside_footprint'])} at 0.0m directly inside new NYCHA footprints because V3.2 raw buildings.json omitted these NYCHA BINs).",
             "Preserve roadbed/sidewalk grades along Richmond Terrace, Jersey Street, Cassidy Place, and Lafayette Ave; all new buildings use stepped terrace foundations down to min_corner_z - 1.25m and concrete terrace entry stoops.",
         ],
     }

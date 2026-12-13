@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-13T18:13:33Z",
+  "generated_utc": "2026-12-13T18:31:47Z",
   "worktree": "atlas-richmond",
   "foundation_snapshot": "ATLAS-SNAPSHOT-2026-12-13-V1",
   "partition_integrity_valid": true,
@@ -49,7 +49,7 @@
       "bbl": "5000710025",
       "reconciled_physical_asset": "atrm_cl_b01_bin5001763",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_013_017",
@@ -102,7 +102,8 @@
           "Floor 6"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 2,
@@ -114,7 +115,7 @@
       "bbl": "5000710011",
       "reconciled_physical_asset": "atrm_cl_b02_b03_bin5001762",
       "reconciliation_status": "RECONCILED_SHARED_H_COMPLEX_WEST_AND_BRIDGE",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_013_017",
@@ -167,7 +168,8 @@
           "Floor 6"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 3,
@@ -179,7 +181,7 @@
       "bbl": "5000710011",
       "reconciled_physical_asset": "atrm_cl_b02_b03_bin5001762",
       "reconciliation_status": "RECONCILED_SHARED_H_COMPLEX_EAST_WING",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_013_017",
@@ -232,7 +234,8 @@
           "Floor 6"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 12,
@@ -244,7 +247,7 @@
       "bbl": "5000710001",
       "reconciled_physical_asset": "atrm_cl_b04_bin5001761",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_013_017",
@@ -297,7 +300,8 @@
           "Floor 6"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 36,
@@ -309,7 +313,7 @@
       "bbl": "5000510030",
       "reconciled_physical_asset": "atrm_rt_b01_bin5113004",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -364,7 +368,8 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 37,
@@ -376,7 +381,7 @@
       "bbl": "5000510030",
       "reconciled_physical_asset": "atrm_rt_b02_bin5108497",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -431,7 +436,8 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 38,
@@ -443,7 +449,7 @@
       "bbl": "5000510030",
       "reconciled_physical_asset": "atrm_rt_b03_bin5108498",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -498,7 +504,8 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 39,
@@ -510,7 +517,7 @@
       "bbl": "5000510030",
       "reconciled_physical_asset": "atrm_rt_b04_bin5108499",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -565,7 +572,8 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 40,
@@ -577,7 +585,7 @@
       "bbl": "5000510001",
       "reconciled_physical_asset": "atrm_rt_b05_bin5113003",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -633,7 +641,8 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     },
     {
       "csv_record_index": 41,
@@ -645,7 +654,7 @@
       "bbl": "5000510001",
       "reconciled_physical_asset": "atrm_rt_b06_bin5108496",
       "reconciliation_status": "UNIQUE_SINGLE_BIN",
-      "workflow_status": "MEASURED",
+      "workflow_status": "OFFLINE_CHECKED",
       "ownership_boundary_crossings": [],
       "verified_measured": {
         "tile_id": "tile_014_017",
@@ -700,7 +709,10 @@
           "Floor 8"
         ],
         "degree_of_approximation": "Anonymized modular NYCHA apartment / community / senior lounge interiors fitted strictly inside surveyed NYC OTI footprint."
-      }
+      },
+      "runtime_status": "PENDING"
     }
-  ]
+  ],
+  "offline_validation_passed": true,
+  "runtime_status": "PENDING"
 }

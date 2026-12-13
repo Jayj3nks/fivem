@@ -111,23 +111,20 @@ def load_commissioned_record(nyc_bin: str) -> dict[str, Any]:
 
 
 def load_ancillary_record(nyc_bin: str) -> dict[str, Any]:
-    """Load ancillary parcel structure (`5166134` pavilion, `5146062` garage) from `buildings.json` & LoD2."""
-    from atlas_foundation import EXISTING_RAW_GIS_DIR
-    from atlas_foundation.building_db import geom_wgs84_to_epsg32118
+    """Load ancillary parcel structure (`5166134` pavilion, `5146062` garage) from surveyed NYC LoD2 & DEM."""
     from atlas_richmond.geometry import load_lod2_building
 
     aspec = ANCILLARY_STRUCTURES[str(nyc_bin)]
-    tid = aspec["tile"]
-    raw_list = json.loads((EXISTING_RAW_GIS_DIR / tid / "buildings.json").read_text(encoding="utf-8"))
-    rec = next(it for it in raw_list if str(it.get("bin") or "").split(".")[0] == str(nyc_bin))
-    geom_m = geom_wgs84_to_epsg32118(rec["the_geom"])
+    lod2 = load_lod2_building(str(nyc_bin))
+    if not lod2 or not lod2.get("roof_surfaces"):
+        raise ValueError(f"Ancillary BIN {nyc_bin} missing from LoD2 dataset")
+    geom_m = Polygon([(float(pt[0]), float(pt[1])) for pt in lod2["roof_surfaces"][0]]).buffer(0)
     if isinstance(geom_m, MultiPolygon):
         geom_m = max(geom_m.geoms, key=lambda p: p.area)
     c = geom_m.centroid
     hdg = 0.0
-    gnd_datum = round(sample_dem_elevation_m(c.x, c.y) or float(aspec.get("ground_z_m", 18.0)), 3)
-    lod2 = load_lod2_building(str(nyc_bin))
-    roof_z = float(lod2["max_roof_z_m"]) if lod2 else (gnd_datum + 4.2)
+    gnd_datum = round(sample_dem_elevation_m(c.x, c.y) or float(lod2.get("ground_z_m") or 18.0), 3)
+    roof_z = float(lod2["max_roof_z_m"])
     height_m = round(max(3.2, roof_z - gnd_datum), 3)
 
     world_pos = epsg32118_to_fivem(c.x, c.y, gnd_datum)
@@ -377,25 +374,33 @@ def export_atrm_ox_doorlock(buildings: list[dict[str, Any]], out_json: Path) -> 
 def run_rage_plot(
     stream_dir: Path,
     ytyp_path: Path,
-    ext_ymap_path: Path,
+    ymap_path: Path,
     ydr_path: Path,
     ybn_path: Path,
     out_png: Path,
+    region_xy: tuple[float, float, float, float] | None = None,
+    extra_inputs: list[Path] | None = None,
 ) -> dict[str, Any]:
-    """Generate native `rage.exe plot` top-down inspection PNG showing bounds, MLO rooms, portals, and collision."""
+    """Generate native `rage.exe plot` top-down inspection PNG cropped strictly onto the target building + MLO."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         str(RAGE_EXE),
         "--no-update-check",
         "plot",
-        str(stream_dir),
         "--ytyp", str(ytyp_path),
-        "--ymap", str(ext_ymap_path),
+        "--ymap", str(ymap_path),
         "--ydr", str(ydr_path),
         "--ybn", str(ybn_path),
         "--labels",
-        "-o", str(out_png),
     ]
+    if region_xy is not None:
+        x0, y0, x1, y1 = region_xy
+        cmd.extend(["--region", f"{x0:.2f},{y0:.2f},{x1:.2f},{y1:.2f}"])
+    cmd.extend(["-o", str(out_png)])
+    if extra_inputs:
+        cmd.extend(str(p) for p in extra_inputs)
+    else:
+        cmd.append(str(stream_dir))
     res = subprocess.run(cmd, capture_output=True, text=True)
     return {
         "ok": res.returncode == 0 and out_png.exists() and out_png.stat().st_size > 1000,

@@ -9,14 +9,14 @@
     40.647127,
     -74.0877259
   ],
-  "generated_utc": "2026-12-13T18:13:30Z",
+  "generated_utc": "2026-12-13T18:31:46Z",
   "policy": {
     "google_maps_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.647127,-74.087726&zoom=19&basemap=satellite",
     "google_street_view_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.647127,-74.087726",
     "google_compliance_rule": "Permitted ONLY for human visual inspection; zero ripping, scraping, or feeding restricted imagery to modeling tools."
   },
   "nys_ortho_aerial_2024": {
-    "status": "ok",
+    "status": "ok_cached_local",
     "capture_year": "2024",
     "crs": "EPSG:32118",
     "half_extent_m": 65.0,

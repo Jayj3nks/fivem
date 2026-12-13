@@ -48,6 +48,7 @@
 ---
 
 ### Checkpoint #2 — Isolated Pilot Builds & Side-by-Side Comparison (`OFFLINE_CHECKED` for Pilots `5113004` & `5001763`, `RUNTIME_PASSED: PENDING`)
+- **Commit:** `b9f328c` (`atlas-richmond`)
 - **Files Created / Modified:**
   - `atlas_richmond/geometry.py`
   - `atlas_richmond/packaging.py`
@@ -71,3 +72,34 @@
   - `5001763` (`145 CASSIDY PLACE`, CL B01): `OFFLINE_CHECKED` *(isolated pilot; Runtime Pending)*
   - Remaining `7` physical BINs (`5108497, 5108498, 5108499, 5113003, 5108496, 5001762, 5001761`) + `2` ancillary structures (`5166134, 5146062`): `MEASURED` -> scaling next.
 - **Next Action:** Create `atlas_richmond/validator.py` & `atlas_richmond/build_developments.py` to build unified production resource `resources/[atlas]/atlas_richmond/` with two independent placement layers (`atrm_richmond_terrace_*` & `atrm_cassidy_lafayette_*`), generate site visual comparison boards, write `fragments/atlas-richmond/`, run `atlas_foundation.integrate`, run `pytest`, and commit final deliverables.
+
+---
+
+### Checkpoint #3 — Production Dual-Development Build, 17-Check Validation & Visual Comparison (`OFFLINE_CHECKED` 10/10 Records, `RUNTIME_PASSED: PENDING`)
+- **Files Created / Modified:**
+  - `atlas_richmond/validator.py`
+  - `atlas_richmond/build_developments.py`
+  - `atlas_richmond/audit_and_refs.py` (fixed dynamic inside-footprint exclusion count text)
+  - `atlas_richmond/geometry.py` (anchored entry plaza & terraced retaining cheek wall aprons into grade `-1.6 m / -2.2 m`)
+  - `atlas_richmond/packaging.py` (added `--region` cropped per-building `rage.exe plot` + LoD2 ancillary loader)
+  - `resources/[atlas]/atlas_richmond/` (`fxmanifest.lua`, `ox_doorlock_richmond.json`, `stream/` w/ 1 shared `.ytd`, `atrm_richmond_terrace.{ytyp,ext.ymap,milo_.ymap}`, `atrm_cassidy_lafayette.{ytyp,ext.ymap,milo_.ymap}`, 39 `.ydr`s, 21 `.ybn`s, `_manifest.ymf`; `cwxml/*.xml`; `source_handoff/*.glb`)
+  - `fragments/atlas-richmond/{fragment.json,resources.cfg,exclusions.json}`
+  - `reports/atlas-richmond/validation_report.{json,md}`, `visual_comparison_richmond_terrace.png`, `visual_comparison_cassidy_lafayette.png`, `renders/`, updated `ten_record_audit.{json,md}`
+  - `tests/test_atlas_richmond.py`
+- **Commands & Test Results (Executed After Final Code Edit):**
+  - `python -m atlas_richmond.audit_and_refs` -> `10 CSV records -> 9 physical BINs`, St George isolation `689.95 m`, `22` V3.2 prop conflicts within `6m` (`11` at `0.0 m`, `18` `< 3.5 m` in `exclusions.json`).
+  - `python -m atlas_richmond.build_developments` -> `17/17` validation checks PASS (`68/68` RSC7 `rage.exe resource info` valid), `integration_conflicts: 0`, `stream/` = `1.838 MB` (`max_file = 1.245 MB`, `4` YMAPs, `2` YTYPs, `1` shared YTD), `3` retaining wall segments (`166.4 m`).
+  - `pytest tests/test_atlas_foundation.py tests/test_atlas_richmond.py -v` -> **`11 passed in 5.91s`**.
+- **Defects Resolved:**
+  - Single-MLO `rage.exe plot` region cropping + temp single-instance `.ymap` resolved multi-instance `.milo_.ymap` defaulting to entity 0 on `5108499`, `5113003`, and `5001762` plot generation.
+  - Deepened Jersey Street entry plaza apron skirt (`-1.60 m`) & cheek retaining walls (`-2.20 m`) on sloped fronts (`5108498`, `5113003`).
+  - Reconciled V3.2 `exclusions.json` filter (`18` props `< 3.5 m` inside `exclusions.json` vs `22` within `6.0 m` in `environment_seam_report.json`).
+- **Final Unit Status Ledger:**
+  - All `10` CSV commissioned records across `9` physical BINs (`5113004, 5108497, 5108498, 5108499, 5113003, 5108496, 5001763, 5001762 [Bldgs 2+3 unified H-complex], 5001761`) + `2` ancillary structures (`5166134, 5146062`) + surveyed retaining walls: **`OFFLINE_CHECKED`**
+  - Live interactive FiveM runtime walkthrough (`approach, entry, stairs, exit, camera clipping, daylight, night, restarts, distant LOD transitions`): **`RUNTIME_PASSED: PENDING`** (blocked offline per single-PC concurrent client rule).
+- **How to Reproduce Full Build & Verification:**
+  1. `cd C:\Users\Shadow\.gemini\antigravity\worktrees\fivem\atlas-richmond`
+  2. `C:\Users\Shadow\staten-island-fivem\.venv\Scripts\python.exe -m atlas_richmond.audit_and_refs`
+  3. `C:\Users\Shadow\staten-island-fivem\.venv\Scripts\python.exe -m atlas_richmond.build_pilots`
+  4. `C:\Users\Shadow\staten-island-fivem\.venv\Scripts\python.exe -m atlas_richmond.build_developments`
+  5. `C:\Users\Shadow\staten-island-fivem\.venv\Scripts\python.exe -m pytest tests/test_atlas_foundation.py tests/test_atlas_richmond.py -v`
