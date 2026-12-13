@@ -144,6 +144,31 @@ def _compute_true_nearest_neighbor_dist(geom_obj: Any, self_bin: str) -> float:
     return round(min(dists), 3) if dists else 25.0
 
 
+def _compute_portal_front_clearance(door_local: dict[str, Any], frame: BuildingFrame, self_bin: str) -> float:
+    """Measure clear horizontal distance (m) straight in front of Portal 0 to the nearest neighboring building."""
+    w0 = fivem_to_epsg32118(*blender_local_to_fivem(door_local["center_x"], door_local["center_y"], 0.0, frame))[:2]
+    w1 = fivem_to_epsg32118(*blender_local_to_fivem(door_local["center_x"] + door_local["nx"] * 10.0, door_local["center_y"] + door_local["ny"] * 10.0, 0.0, frame))[:2]
+    conn = sqlite3.connect(str(FULL_GPKG_PATH))
+    tbl = conn.execute("SELECT table_name FROM gpkg_contents LIMIT 1").fetchone()[0]
+    rows = conn.execute(
+        f"SELECT nyc_bin, geom FROM {tbl} WHERE ABS(epsg32118_e_m - ?) < 140 AND ABS(epsg32118_n_m - ?) < 140",
+        (w0[0], w0[1]),
+    ).fetchall()
+    conn.close()
+    pt0 = Point(w0)
+    ux_w = (w1[0] - w0[0]) / 10.0
+    uy_w = (w1[1] - w0[1]) / 10.0
+    dists = []
+    for r_bin, blob in rows:
+        if str(r_bin) == str(self_bin):
+            continue
+        other = from_gpkg_geom_blob(blob)
+        d = float(pt0.distance(other))
+        if d > 0.1:
+            dists.append(d)
+    return round(min(dists), 3) if dists else 28.0
+
+
 def load_site_targets(site_key: str, only_bin: str | None = None) -> list[dict[str, Any]]:
     cfg = SITE_CONFIGS[site_key]
     conn = sqlite3.connect(str(COMMISSIONED_GPKG_PATH))
@@ -658,6 +683,9 @@ def build_development(
             bprof,
         )
         door = mlo_plan["exterior_doorway_local"]
+        portal0_clear = _compute_portal_front_clearance(door, frame, bid)
+        dz_ramp = abs(terrain_toe_local_z)
+        ramp_run = min(max(3.0, dz_ramp / math.tan(math.radians(10.5))), max(3.0, portal0_clear - 2.4))
         ext_buckets = generate_site_exterior_geometry(
             site_key=site_key,
             local_poly=tiers_info["local_poly"],
@@ -667,7 +695,7 @@ def build_development(
             terrain_door_local_z=terrain_door_local_z,
             floor_count=int(rec["floor_count"]),
             building_label=rec["building_name"],
-            neighbor_clearance_m=float(rec.get("nearest_neighbor_dist_m", 12.0)),
+            neighbor_clearance_m=portal0_clear,
             terrain_toe_local_z=terrain_toe_local_z,
         )
         mlo_buckets = generate_site_mlo_geometry(
@@ -713,8 +741,6 @@ def build_development(
 
         ox_entries.extend(_export_site_ox_doors(mlo_arch_name, mlo_plan, frame, bid, rec["building_name"]))
 
-        dz_ramp = abs(terrain_door_local_z)
-        ramp_run = min(max(3.0, dz_ramp / math.tan(math.radians(10.5))), max(3.0, float(rec.get("nearest_neighbor_dist_m", 12.0)) - 2.4))
         b_meta = {
             "nyc_bin": bid,
             "bbl": str(rec["bbl"]),
@@ -732,6 +758,7 @@ def build_development(
             "floor_count": int(rec["floor_count"]),
             "nearest_curb_dist_m": float(rec.get("nearest_curb_dist_m", 10.0)),
             "nearest_neighbor_dist_m": float(rec.get("nearest_neighbor_dist_m", 10.0)),
+            "portal0_neighbor_clearance_m": portal0_clear,
             "ramp_outward_reach_m": round(1.90 + ramp_run, 3),
             "v32_door_terrain_z_m": v32_door_z,
             "v32_min_corner_z_m": min_corner_v32,

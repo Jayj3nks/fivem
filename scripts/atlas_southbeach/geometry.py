@@ -488,8 +488,8 @@ def generate_site_exterior_geometry(
                 collidable=True, uv_scale=0.5,
             )
 
-            # Berry Houses distinct rooftop pipe perimeter guardrail (02 Berry/01..02.jpg)
-            if site_key == "berry" and elen >= 2.2 and top_h > 10.0:
+            # Berry Houses & 70 New Lane rooftop safety guardrails (02 Berry/01..02.jpg, 05 New Lane/01..03.jpg)
+            if site_key in ("berry", "new_lane") and elen >= 2.2 and top_h > 10.0:
                 _add_box_oriented(
                     buckets, "entry_metal", mx, my, ex, ey, nx, ny,
                     -elen * 0.48, elen * 0.48, -0.15, -0.09, top_h + parapet_h + 0.55, top_h + parapet_h + 0.61,
@@ -684,17 +684,31 @@ def generate_site_exterior_geometry(
             collidable=True,
         )
 
-    # New Lane shore-adjacent retaining bluff terrace on eastern bay edge (+X / +E facing shore), non-overlapping water.xml
+    # New Lane shore-adjacent retaining bluff terrace on eastern bay edge (+X ~ 60.4..64.0, y ~ +1..+23.5, v32 ~ 11.68m = local -2.14m), non-overlapping water.xml
     if site_key == "new_lane":
         bx_min, by_min, bx_max, by_max = local_poly.bounds
-        wall_x0 = bx_max + 2.2
-        wall_x1 = bx_max + 2.75
+        wall_x0 = bx_max + 0.6
+        wall_x1 = bx_max + 3.6
         if neighbor_clearance_m > 6.0:
+            # Paved bluff terrace walk sitting cleanly flush with V3.2 terrain (-2.14m local / 11.68m NAVD88)
             _add_box_oriented(
-                buckets, "concrete_trim", 0.5 * (wall_x0 + wall_x1), 0.5 * (by_min + by_max),
+                buckets, "site_paving", 0.5 * (wall_x0 + wall_x1), 12.2,
                 0.0, 1.0, 1.0, 0.0,
-                -(by_max - by_min) * 0.42, (by_max - by_min) * 0.42, -0.25, 0.25,
-                base_z - 1.2, 0.35, collidable=True, uv_scale=0.25,
+                -11.0, 11.0, -1.5, 1.5,
+                base_z - 1.5, -2.02, collidable=True, uv_scale=0.25,
+            )
+            # Engineered concrete coastal bluff retaining curb & pipe overlook balustrade
+            _add_box_oriented(
+                buckets, "concrete_trim", wall_x1 + 0.25, 12.2,
+                0.0, 1.0, 1.0, 0.0,
+                -11.0, 11.0, -0.25, 0.25,
+                base_z - 2.2, -1.45, collidable=True, uv_scale=0.25,
+            )
+            _add_box_oriented(
+                buckets, "entry_metal", wall_x1 + 0.25, 12.2,
+                0.0, 1.0, 1.0, 0.0,
+                -10.9, 10.9, -0.04, 0.04,
+                -1.15, -1.08, collidable=False, uv_scale=0.5,
             )
 
     return buckets

@@ -1,0 +1,87 @@
+[
+  {
+    "name": "atsb_nl_b01_mlo_p_ext_to_lobby",
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "portal_index": 0,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 7759.352,
+      "y": 4380.076,
+      "z": 13.825
+    },
+    "heading": 32.53,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 0,
+    "room_to": 1
+  },
+  {
+    "name": "atsb_nl_b01_mlo_p_corridor_to_stairs",
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "portal_index": 2,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 7750.889,
+      "y": 4366.658,
+      "z": 13.825
+    },
+    "heading": 32.53,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 3
+  },
+  {
+    "name": "atsb_nl_b01_mlo_p_corridor_to_rear_left",
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "portal_index": 3,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 7774.578,
+      "y": 4378.859,
+      "z": 13.825
+    },
+    "heading": 32.53,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 4
+  },
+  {
+    "name": "atsb_nl_b01_mlo_p_rear_left_to_right",
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "portal_index": 4,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 7765.177,
+      "y": 4368.365,
+      "z": 13.825
+    },
+    "heading": 32.53,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 4,
+    "room_to": 5
+  },
+  {
+    "name": "atsb_nl_b01_mlo_p_corridor_to_facility",
+    "nyc_bin": "5042254",
+    "building_name": "New Lane Area \u2014 Building 1",
+    "portal_index": 5,
+    "model": "v_ilev_fh_frontdoor",
+    "coords": {
+      "x": 7775.614,
+      "y": 4382.426,
+      "z": 13.825
+    },
+    "heading": 32.53,
+    "locked": false,
+    "maxDistance": 2.2,
+    "room_from": 2,
+    "room_to": 6
+  }
+]

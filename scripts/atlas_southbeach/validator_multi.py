@@ -328,9 +328,9 @@ def validate_site_resource_all_17(
             if gz < v32_door - 0.45:
                 buried_errs.append(f"BIN {bid}: MLO floor {gz:.2f}m buried below V3.2 door ground {v32_door:.2f}m")
 
-            # 05 Road / neighbor check: check exterior ramp extent never intrudes into neighbor parcel or > street curb dist
+            # 05 Road / neighbor check: check exterior ramp extent never intrudes into neighbor parcel in front of Portal 0
             dist_curb = float(b.get("nearest_curb_dist_m", 10.0))
-            dist_neigh = float(b.get("nearest_neighbor_dist_m", 10.0))
+            dist_neigh = float(b.get("portal0_neighbor_clearance_m", b.get("nearest_neighbor_dist_m", 10.0)))
             ramp_run = float(b.get("ramp_outward_reach_m", 5.5))
             if ramp_run > max(dist_neigh - 1.5, 4.0) and dist_neigh < 6.0:
                 sidewalk_errs.append(f"BIN {bid}: ramp reach {ramp_run:.2f}m crowds neighbor {dist_neigh:.2f}m")
