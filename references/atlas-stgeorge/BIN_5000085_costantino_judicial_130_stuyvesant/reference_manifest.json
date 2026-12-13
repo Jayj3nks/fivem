@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000085",
+  "building_name": "Mark A. Costantino Judicial Center (130 Stuyvesant Place)",
+  "address": "130 STUYVESANT PLACE",
+  "wgs84_latlon": [
+    40.642883,
+    -74.0771486
+  ],
+  "generated_utc": "2026-12-13T17:22:29Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.642883,-74.077149&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.642883,-74.077149",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000085_costantino_judicial_130_stuyvesant\\current\\aerial_ortho\\BIN_5000085_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000085_costantino_judicial_130_stuyvesant\\current\\aerial_ortho\\BIN_5000085_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "98688ee70715b63262e0bb2190059370fef07bc1f5925c5edd97650d3cb91ccc",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=293399.17,52809.56,293549.17,52959.56&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\13 Costantino Judicial Center 130 Stuyvesant Place\\01.jpg",
+      "sha256": "682745d509747cb070990a8f1571473e2808aef8c759e29247bd6384ee943f58",
+      "bytes": 119977,
+      "source_url": "https://home4.nyc.gov/assets/dcas/images/business/staten-island-buildings/130_Stuyvesant_Place.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (1 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "MISSING",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}

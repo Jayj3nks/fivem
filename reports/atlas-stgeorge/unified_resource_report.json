@@ -1,0 +1,300 @@
+{
+  "resource_dir": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\resources\\[atlas]\\atlas_stgeorge",
+  "stream_files_count": 56,
+  "stream_total_mb": 0.943,
+  "rage_rsc7_checked": 55,
+  "rage_rsc7_all_ok": true,
+  "ymf_ok": true,
+  "ferry_boundary": {
+    "ferry_found": true,
+    "ferry_bin": "5141706",
+    "min_distance_m": 206.05,
+    "per_bin_distance_m": {
+      "5000064": 206.05,
+      "5000090": 309.25,
+      "5151735": 415.84,
+      "5151736": 468.72,
+      "5000085": 276.86,
+      "5000063": 224.95
+    },
+    "ferry_untouched": true
+  },
+  "integration_gate": {
+    "conflict_count": 0,
+    "valid": true,
+    "fragments_loaded": [
+      "atlas-foundation",
+      "atlas-stgeorge"
+    ],
+    "active_bin_count": 6
+  },
+  "stage_summaries": {
+    "5000064": {
+      "address": "18 RICHMOND TERRACE",
+      "stats": {
+        "ext_hd_tris": 4782,
+        "ext_lod1_tris": 424,
+        "ext_lod2_tris": 124,
+        "ext_col_tris": 394,
+        "int_shell_tris": 1826,
+        "int_col_tris": 744
+      },
+      "grade_walk_tests": [
+        {
+          "name": "richmond_terr_portico_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "richmond_terr_sidewalk_foot",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -2.428,
+          "expected_z": -2.42
+        },
+        {
+          "name": "richmond_terr_portico_deck",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.56,
+          "expected_z": 0.56
+        },
+        {
+          "name": "courtyard_grade_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "rotunda_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "courtroom_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "upper_stair_landing_z350",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 3.5,
+          "expected_z": 3.5
+        }
+      ]
+    },
+    "5000090": {
+      "address": "100 RICHMOND TERRACE",
+      "stats": {
+        "ext_hd_tris": 1552,
+        "ext_lod1_tris": 94,
+        "ext_lod2_tris": 94,
+        "ext_col_tris": 210,
+        "int_shell_tris": 1342,
+        "int_col_tris": 594
+      },
+      "grade_walk_tests": [
+        {
+          "name": "richmond_terr_portico_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "richmond_terr_sidewalk_foot",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -1.42,
+          "expected_z": -1.42
+        },
+        {
+          "name": "richmond_terr_entry_terrace",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "family_lobby_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "hearing_room_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -0.0,
+          "expected_z": 0.0
+        }
+      ]
+    },
+    "5151735": {
+      "address": "26 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE)",
+      "stats": {
+        "ext_hd_tris": 1444,
+        "ext_lod1_tris": 180,
+        "ext_lod2_tris": 152,
+        "ext_col_tris": 282,
+        "int_shell_tris": 1730,
+        "int_col_tris": 666
+      },
+      "grade_walk_tests": [
+        {
+          "name": "central_ave_west_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "memorial_green_east_steps_foot",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -1.784,
+          "expected_z": -1.8
+        },
+        {
+          "name": "central_lobby_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "supreme_courtroom_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        }
+      ]
+    },
+    "5151736": {
+      "address": "54 CENTRAL AVENUE (PLUTO 22 CENTRAL AVE LOT)",
+      "stats": {
+        "ext_hd_tris": 408,
+        "ext_lod1_tris": 46,
+        "ext_lod2_tris": 46,
+        "ext_col_tris": 128,
+        "int_shell_tris": 722,
+        "int_col_tris": 378
+      },
+      "grade_walk_tests": [
+        {
+          "name": "central_ave_garage_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "garage_bay_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        }
+      ]
+    },
+    "5000085": {
+      "address": "130 STUYVESANT PLACE",
+      "stats": {
+        "ext_hd_tris": 1116,
+        "ext_lod1_tris": 134,
+        "ext_lod2_tris": 116,
+        "ext_col_tris": 170,
+        "int_shell_tris": 1230,
+        "int_col_tris": 582
+      },
+      "grade_walk_tests": [
+        {
+          "name": "stuyvesant_pl_lower_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "stuyvesant_sidewalk_foot",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -4.689,
+          "expected_z": -4.7
+        },
+        {
+          "name": "stuyvesant_vestibule_z420",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -4.2,
+          "expected_z": -4.2
+        },
+        {
+          "name": "agency_lobby_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        }
+      ]
+    },
+    "5000063": {
+      "address": "10 RICHMOND TERRACE",
+      "stats": {
+        "ext_hd_tris": 3590,
+        "ext_lod1_tris": 164,
+        "ext_lod2_tris": 132,
+        "ext_col_tris": 312,
+        "int_shell_tris": 1826,
+        "int_col_tris": 702
+      },
+      "grade_walk_tests": [
+        {
+          "name": "richmond_terr_plaza_entry",
+          "kind": "doorway",
+          "passed": true,
+          "ext_hits": 0,
+          "int_hits": 0
+        },
+        {
+          "name": "richmond_terr_steps_foot",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": -2.069,
+          "expected_z": -2.1
+        },
+        {
+          "name": "richmond_terr_plaza_deck",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "great_hall_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        },
+        {
+          "name": "board_hall_floor_z0",
+          "kind": "floor_z",
+          "passed": true,
+          "got_z": 0.0,
+          "expected_z": 0.0
+        }
+      ]
+    }
+  }
+}

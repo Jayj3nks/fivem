@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5000064",
+  "building_name": "Richmond County Supreme Courthouse (Historic, 18 Richmond Terrace)",
+  "address": "18 RICHMOND TERRACE",
+  "wgs84_latlon": [
+    40.643013,
+    -74.0765756
+  ],
+  "generated_utc": "2026-12-13T17:22:26Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.643013,-74.076576&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.643013,-74.076576",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000064_supreme_courthouse_18_richmond\\current\\aerial_ortho\\BIN_5000064_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5000064_supreme_courthouse_18_richmond\\current\\aerial_ortho\\BIN_5000064_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "5b7b269b5119de74e2d0807409244058b97b2156851f9c0befda8ae68d141050",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=293447.65,52823.95,293597.65,52973.95&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\10 Supreme courthouse 18 Richmond Terrace\\01.jpg",
+      "sha256": "3f9a3f55406e958beed1473edcf92c56c75d46a3e181483795126df8fa86b535",
+      "bytes": 126261,
+      "source_url": "https://www.nyc.gov/assets/dcas/images/press-releases/staten-island-supreme-court-pressrelease-20230719.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "Wikimedia Commons / NYC.gov official asset (reusable with attribution)"
+    },
+    {
+      "filename": "02.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\10 Supreme courthouse 18 Richmond Terrace\\02.jpg",
+      "sha256": "3c01d3bbfea7c138fdf4f01faaf183815aea0c561d8df7a8d477376410a54992",
+      "bytes": 1371088,
+      "source_url": "https://images.squarespace-cdn.com/content/v1/64c0194fdc1c785b00cdf15a/37026ed1-5bd9-430f-b520-0e8ec4a0332f/20230522-DSC_7521-HDR.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "03.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\10 Supreme courthouse 18 Richmond Terrace\\03.jpg",
+      "sha256": "caa575b4e30ea55ee6c9ee2a590caa8877c879255b1840710d0c751c13b28b60",
+      "bytes": 352356,
+      "source_url": "https://static.wixstatic.com/media/c61465_50d7659b310f46769f7c59f9628c8261~mv2.jpg/v1/fill/w_980%2Ch_735%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c61465_50d7659b310f46769f7c59f9628c8261~mv2.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "04.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\10 Supreme courthouse 18 Richmond Terrace\\04.jpg",
+      "sha256": "a95657043d009dddf395ba9eb8c9b18ea1c66c4c2b6c235f6df4ee98be5a28ca",
+      "bytes": 1576232,
+      "source_url": "https://images.squarespace-cdn.com/content/v1/64c0194fdc1c785b00cdf15a/c4fe151a-48de-4cd2-9a89-e19525a5fcba/20230522-DSC_7687.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    },
+    {
+      "filename": "05.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\10 Supreme courthouse 18 Richmond Terrace\\05.jpg",
+      "sha256": "d0539d3793704f48b279625bc7fe3c2a14aedf43bf5cd645551251f7665a2186",
+      "bytes": 5975888,
+      "source_url": "https://static.wixstatic.com/media/f00a6f_06818342c4b44f2ab0d8a4046f6f4457~mv2.jpg/v1/fill/w_5996%2Ch_3365%2Cal_c%2Cq_90/Staten%20Island%20Moonlit%20Steps%201.jpg",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (5 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "MISSING",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}

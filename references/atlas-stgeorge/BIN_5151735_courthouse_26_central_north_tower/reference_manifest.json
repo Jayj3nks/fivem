@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "worktree_id": "atlas-stgeorge",
+  "nyc_bin": "5151735",
+  "building_name": "Richmond County Courthouse (Contemporary, 26 Central Avenue / PLUTO 22 Central Ave) (Wing 2)",
+  "address": "22 CENTRAL AVENUE",
+  "wgs84_latlon": [
+    40.6407742,
+    -74.0772696
+  ],
+  "generated_utc": "2026-12-13T17:22:28Z",
+  "policy": {
+    "google_maps_earth_interactive_review_url": "https://www.google.com/maps/@?api=1&map_action=map&center=40.640774,-74.077270&zoom=19&basemap=satellite",
+    "google_street_view_review_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.640774,-74.077270",
+    "google_compliance_rule": "Permitted ONLY for human visual inspection and comparison notes. NEVER rip Google 3D meshes, scrape restricted tiles, or feed restricted imagery to modeling/training tools.",
+    "no_fabrication_rule": "Missing viewpoints are listed explicitly below. Never fabricate reference photos."
+  },
+  "nyc_ortho_aerial": {
+    "status": "ok",
+    "capture_year": "2024",
+    "crs": "EPSG:32118",
+    "half_extent_m": 75.0,
+    "license": "Public Domain (NYS ITS Geospatial Services Orthoimagery Program; legacy maps.nyc.gov/xyz migrated to API Portal)",
+    "clean_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151735_courthouse_26_central_north_tower\\current\\aerial_ortho\\BIN_5151735_nyc_ortho_2024_z19_clean.png",
+    "overlay_image": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\atlas-stgeorge\\references\\atlas-stgeorge\\BIN_5151735_courthouse_26_central_north_tower\\current\\aerial_ortho\\BIN_5151735_nyc_ortho_2024_z19.png",
+    "sha256_overlay": "11363153fc3d38388c5a9d3d8b866c5b48c81505d93c6f1f688fd6c505775927",
+    "sample_tile_url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=293388.73,52575.39,293538.73,52725.39&bboxSR=32118&imageSR=32118&size=768,768&format=png&f=image"
+  },
+  "archive_references_readonly_links": [
+    {
+      "filename": "01.jpg",
+      "cache_path": "C:\\Users\\Shadow\\atlas-gis-cache\\Atlas-Worktrees\\01-atlas-stgeorge\\References\\12 Richmond County Courthouse 26 Central Avenue\\01.jpg",
+      "sha256": "73d8e1d1ee95c378fa194c60c9fb055346dbfac298a7a0f1e97b6706ae3c3aec",
+      "bytes": 1378504,
+      "source_url": "https://images.ctfassets.net/1aemqu6a6t65/4cvJ9B2TpnD3K34UvtQH4Y/cff542156f6951cf4b380f75201493b6/staten-island-supreme-courthouse-staten-island-nyc-courtesy",
+      "temporal_bucket": "current_or_undated_verify",
+      "usage_note": "External web photograph from supplied Atlas-Worktrees lead list \u2014 visual reference ONLY; verify license before redistributing image bytes."
+    }
+  ],
+  "viewpoint_coverage": {
+    "elevation_front": "MISSING",
+    "elevation_rear": "MISSING",
+    "elevation_left": "MISSING",
+    "elevation_right": "MISSING",
+    "roof": "COVERED (NYC OTI 2024 Aerial Ortho z19, CC BY 4.0)",
+    "oblique_aerial": "MISSING",
+    "street_context": "LEAD_PHOTOS_AVAILABLE (1 archive leads \u2014 verify building-specific angle)",
+    "architectural_details": "MISSING",
+    "materials": "PARTIAL_FROM_LEAD_PHOTOS (brick bond/color visible in archive leads; close-up texture uses CC0 library)",
+    "neighboring_buildings": "PARTIAL_PLAN_ONLY (NYC OTI 2024 Aerial Ortho z19)"
+  },
+  "missing_viewpoints": [
+    "elevation_front",
+    "elevation_rear",
+    "elevation_left",
+    "elevation_right",
+    "oblique_aerial",
+    "architectural_details"
+  ]
+}
