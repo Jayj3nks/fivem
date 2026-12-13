@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-13T21:31:18Z",
+  "atlas_root": "C:\\Users\\Shadow\\atlas-gis-cache\\street_reference_atlas",
+  "crs": "EPSG:32118 (NAD83 / NY Long Island meters); FiveM origin=(287000, 45200, 0)",
+  "licensing_compliance": {
+    "google_maps_scraped": false,
+    "note": "Zero Google Maps / Google Street View imagery scraped or archived. Only public-domain government data (NYC Open Data, NYS ITS) and CC-BY-SA / CC0 / PD open imagery (Panoramax, Wikimedia Commons) are cached. Interactive outbound Google Street View inspection URLs are provided for human visual cross-check only."
+  },
+  "sources": [
+    {
+      "id": "nyc_cscl",
+      "url": "https://data.cityofnewyork.us/resource/inkn-q76z.json",
+      "license": "Public Domain (NYC Open Data)"
+    },
+    {
+      "id": "nyc_street_trees",
+      "url": "https://data.cityofnewyork.us/resource/uvpi-gqnh.json",
+      "license": "Public Domain (NYC Open Data)"
+    },
+    {
+      "id": "nys_its_2024_ortho",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export",
+      "license": "Public Domain (NYS ITS GIS)"
+    },
+    {
+      "id": "panoramax",
+      "url": "https://api.panoramax.xyz/api/search",
+      "license": "CC-BY-SA-4.0 / CC0"
+    },
+    {
+      "id": "wikimedia_commons",
+      "url": "https://commons.wikimedia.org/w/api.php",
+      "license": "CC-BY-SA / CC0 / Public Domain"
+    },
+    {
+      "id": "atlas_phase0_buildings",
+      "path": "C:\\Users\\Shadow\\atlas-gis-cache\\db\\staten_island_buildings.gpkg",
+      "license": "Public Domain (NYC OTI + DCP PLUTO)"
+    }
+  ],
+  "results": {
+    "acquire": {
+      "cscl_segments": 16717,
+      "unique_named_streets": 3505,
+      "trees_count": 105318,
+      "lpc_landmarks": 141,
+      "nyc_facilities": 1859
+    },
+    "photos": {
+      "panoramax_indexed": 5614,
+      "wikimedia_indexed": 1153,
+      "cached_local_ground_photos": 2135
+    },
+    "ortho": {
+      "nys_2024_ortho_tiles_2048px": 789,
+      "coverage_pct": 100.0
+    },
+    "database": {
+      "gpkg_mb": 13.98,
+      "segments_indexed": 16717,
+      "named_streets_indexed": 3505,
+      "named_streets_with_open_ground_photos": 227
+    },
+    "cards": {
+      "rendered_street_cards_1280x720": 3505
+    },
+    "webmap": {
+      "index_html": "C:\\Users\\Shadow\\atlas-gis-cache\\street_reference_atlas\\webmap\\index.html",
+      "serve_script": "C:\\Users\\Shadow\\atlas-gis-cache\\street_reference_atlas\\serve_atlas.py"
+    },
+    "total_disk_gb": 1.87
+  }
+}
