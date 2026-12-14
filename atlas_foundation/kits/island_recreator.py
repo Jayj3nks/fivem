@@ -77,12 +77,23 @@ V32_DISTRICTS = [
     "si_clean_south_shore_west",
 ]
 
-# Exact EPSG:32118 footprints (+4m safety pad) of the 4 preserved Polymorph landmarks
+# Exact EPSG:32118 footprints (+4m safety pad) of preserved Polymorph landmarks & 9/11 Memorial Plaza
 POLYMORPH_LANDMARK_BOXES: dict[str, tuple[float, float, float, float]] = {
     "si_mlo_st_george_terminal": (293738.0, 52906.0, 293968.0, 53158.0),
     "si_ferry_gangways": (293906.0, 53021.0, 293936.0, 53048.0),
     "si_ollis_ferry": (293918.0, 53028.0, 294017.0, 53111.0),
     "si_mlo_staten_island_mall": (285724.0, 45805.0, 286244.0, 46424.0),
+    "atlas_mlo_si_911_postcards": (293578.0, 53244.0, 293608.0, 53272.0),
+}
+
+# NYC BINs upgraded to full playable Polymorph floorplan MLOs (excluded from procedural vernacular fill!)
+POLYMORPH_MLO_BINS: set[str] = {
+    "5016999",  # atlas_mlo_si_bodega (Victory Blvd)
+    "5017010",  # atlas_mlo_si_highranch (Castleton Corners)
+    "5016881",  # atlas_mlo_si_duplex (Castleton Corners)
+    "5017005",  # atlas_mlo_si_nycha_proto (Victory Blvd showcase)
+    "5106476",  # atlas_mlo_nypd_120 (78 Richmond Terrace)
+    "5002472",  # atlas_mlo_fdny_e155 (14 Brighton Ave)
 }
 
 RESOURCE_NAME = "atlas_si_streetscape_world"
@@ -413,8 +424,8 @@ def build_full_island_world(
     all_tiles = sorted(set(bldg_tile_map.keys()) | set(prop_tile_map.keys()))
     print(f"  Discovered {len(bldg_tile_map)} _bldgs tiles + {len(prop_tile_map)} _props_0 tiles ({len(all_tiles)} total tiles)", flush=True)
 
-    # 1. Load Hero Exclusion Zones (70 commissioned Wave 1/2 BINs + 4 Polymorph landmarks!)
-    excluded_bins: set[str] = set()
+    # 1. Load Hero Exclusion Zones (70 commissioned Wave 1/2 BINs + 6 Polymorph MLO BINs + 5 Polymorph Landmark boxes!)
+    excluded_bins: set[str] = set(POLYMORPH_MLO_BINS)
     hero_polys: list[Polygon] = []
     if COMMISSIONED_GPKG_PATH.is_file():
         cconn = sqlite3.connect(str(COMMISSIONED_GPKG_PATH))
@@ -426,6 +437,15 @@ def build_full_island_world(
                 if g is not None:
                     hero_polys.append(g.buffer(3.5))
         cconn.close()
+    if FULL_GPKG_PATH.is_file() and POLYMORPH_MLO_BINS:
+        fconn = sqlite3.connect(str(FULL_GPKG_PATH))
+        qmarks = ",".join("?" for _ in POLYMORPH_MLO_BINS)
+        for bid, gblob in fconn.execute(f"SELECT nyc_bin, geom FROM buildings WHERE nyc_bin IN ({qmarks})", tuple(POLYMORPH_MLO_BINS)):
+            if gblob:
+                g = from_gpkg_geom_blob(gblob)
+                if g is not None:
+                    hero_polys.append(g.buffer(4.0))
+        fconn.close()
     for lname, (he0, hn0, he1, hn1) in POLYMORPH_LANDMARK_BOXES.items():
         hero_polys.append(box(he0, hn0, he1, hn1))
     hero_tree = STRtree(hero_polys) if hero_polys else None

@@ -199,6 +199,17 @@
     <FileName>atvn_trim_white_d.dds</FileName>
   </Item>
   <Item>
+    <Name>atvn_shutter_navy_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atvn_shutter_navy_d.dds</FileName>
+  </Item>
+  <Item>
     <Name>atvn_iron_black_d</Name>
     <Unk32 value="0" />
     <Usage>UNKNOWN</Usage>

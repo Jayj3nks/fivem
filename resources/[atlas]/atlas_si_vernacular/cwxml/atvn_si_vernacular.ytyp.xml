@@ -33,10 +33,10 @@
       <lodDist value="320" />
       <flags value="32" />
       <specialAttribute value="0" />
-      <bbMin x="-5.45" y="-6.5" z="-3.5" />
-      <bbMax x="5.45" y="6.05" z="8.1" />
-      <bsCentre x="0.0" y="-0.225" z="2.3" />
-      <bsRadius value="10.134995" />
+      <bbMin x="-5.65" y="-6.5" z="-3.5" />
+      <bbMax x="5.45" y="6.05" z="8.25" />
+      <bsCentre x="-0.1" y="-0.225" z="2.375" />
+      <bsRadius value="10.231997" />
       <hdTextureDist value="45" />
       <name>atvn_high_ranch</name>
       <textureDictionary>atvn_si_vernacular</textureDictionary>
@@ -62,9 +62,9 @@
       <flags value="32" />
       <specialAttribute value="0" />
       <bbMin x="-5.9" y="-7.275" z="-3.5" />
-      <bbMax x="5.9" y="5.2" z="9.4" />
-      <bsCentre x="0.0" y="-1.0375" z="2.95" />
-      <bsRadius value="10.738664" />
+      <bbMax x="6.1" y="5.2" z="9.55" />
+      <bsCentre x="0.1" y="-1.0375" z="3.025" />
+      <bsRadius value="10.838913" />
       <hdTextureDist value="45" />
       <name>atvn_colonial_2st</name>
       <textureDictionary>atvn_si_vernacular</textureDictionary>
@@ -103,10 +103,10 @@
       <lodDist value="360" />
       <flags value="32" />
       <specialAttribute value="0" />
-      <bbMin x="-5.08" y="-11.125" z="-3.5" />
-      <bbMax x="5.08" y="6.58" z="10.35" />
-      <bsCentre x="0.0" y="-2.2725" z="3.425" />
-      <bsRadius value="12.334049" />
+      <bbMin x="-5.1" y="-11.125" z="-3.5" />
+      <bbMax x="5.08" y="6.58" z="10.45" />
+      <bsCentre x="-0.01" y="-2.2725" z="3.475" />
+      <bsRadius value="12.366304" />
       <hdTextureDist value="45" />
       <name>atvn_victorian_porch</name>
       <textureDictionary>atvn_si_vernacular</textureDictionary>
@@ -118,9 +118,9 @@
       <flags value="32" />
       <specialAttribute value="0" />
       <bbMin x="-5.35" y="-11.075" z="-3.5" />
-      <bbMax x="5.3" y="6.75" z="10.55" />
-      <bsCentre x="-0.025" y="-2.1625" z="3.525" />
-      <bsRadius value="12.535506" />
+      <bbMax x="5.3" y="6.75" z="10.65" />
+      <bsCentre x="-0.025" y="-2.1625" z="3.575" />
+      <bsRadius value="12.563595" />
       <hdTextureDist value="45" />
       <name>atvn_victorian_turret</name>
       <textureDictionary>atvn_si_vernacular</textureDictionary>

@@ -64,6 +64,7 @@ VERN_MATERIALS: dict[str, MaterialSpec] = {
     "limestone": MaterialSpec("limestone", "atvn_limestone_d", "atvn_concrete_n", "atvn_flat_s", PH_CONCRETE, 0.65, 0.20, 20.0, (194, 188, 176, 255)),
     "stone_base": MaterialSpec("stone_base", "atvn_stone_base_d", "atvn_concrete_n", "atvn_flat_s", PH_CONCRETE, 0.80, 0.16, 16.0, (124, 122, 118, 255)),
     "trim_white": MaterialSpec("trim_white", "atvn_trim_white_d", "atvn_flat_n", "atvn_flat_s", PH_WOOD, 0.30, 0.28, 26.0, (238, 236, 230, 255)),
+    "shutter_navy": MaterialSpec("shutter_navy", "atvn_shutter_navy_d", "atvn_flat_n", "atvn_flat_s", PH_WOOD, 0.40, 0.24, 22.0, (34, 52, 74, 255)),
     "iron_black": MaterialSpec("iron_black", "atvn_iron_black_d", "atvn_flat_n", "atvn_metal_s", PH_METAL, 0.35, 0.48, 38.0, (38, 42, 48, 255)),
     "win_res": MaterialSpec("win_res", "atvn_win_res_d", "atvn_flat_n", "atvn_glass_s", PH_GLASS, 0.20, 0.75, 58.0, (48, 66, 84, 255)),
     "storefront": MaterialSpec("storefront", "atvn_storefront_d", "atvn_flat_n", "atvn_glass_s", PH_GLASS, 0.20, 0.78, 60.0, (54, 76, 94, 255)),
@@ -128,7 +129,15 @@ def _generate_vernacular_textures() -> dict[str, tuple[Image.Image, str]]:
     tex["atvn_concrete_n"] = (load_cc0_texture("sidewalk_concrete", "normal", 256, (128, 128, 255)), "BC1_UNORM")
 
     tex["atvn_roof_flat_d"] = (Image.new("RGB", (64, 64), (66, 68, 72)), "BC1_UNORM")
-    tex["atvn_trim_white_d"] = (Image.new("RGB", (64, 64), (238, 236, 230)), "BC1_UNORM")
+    tex["atvn_trim_white_d"] = (Image.new("RGB", (64, 64), (242, 240, 234)), "BC1_UNORM")
+    # Louvered dark-navy Staten Island architectural window shutter (64x128)
+    sh_im = Image.new("RGB", (64, 128), (32, 48, 68))
+    sh_d = ImageDraw.Draw(sh_im)
+    sh_d.rectangle((0, 0, 63, 127), outline=(22, 34, 50), width=5)
+    for sy in range(10, 118, 8):
+        sh_d.line((7, sy, 56, sy), fill=(48, 68, 92), width=2)
+        sh_d.line((7, sy + 3, 56, sy + 3), fill=(20, 32, 46), width=2)
+    tex["atvn_shutter_navy_d"] = (sh_im, "BC1_UNORM")
     tex["atvn_iron_black_d"] = (Image.new("RGB", (64, 64), (36, 40, 46)), "BC1_UNORM")
 
     # NYC Residential Double-Hung Window w/ White Trim & Warm Interior Reflection (256x256)
@@ -273,6 +282,15 @@ def _add_gable_roof(
         gb.add_tri((x1, y0, z_eave), (x1, y1, z_eave), (x1, ym, zr), uv_scale=0.35)
 
 
+def _add_corner_trims(km: KitMeshSet, hw: float, hd: float, z0: float, z1: float, mat: str = "trim_white", w: float = 0.14) -> None:
+    """Add crisp 3D vertical corner trim boards on clapboard/vinyl residential facades."""
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            cx = sx * (hw + 0.01)
+            cy = sy * (hd + 0.01)
+            km.bucket(mat).add_box(cx - w * 0.5, cx + w * 0.5, cy - w * 0.5, cy + w * 0.5, z0, z1)
+
+
 def _add_window_row_south(
     km: KitMeshSet,
     xs: list[float],
@@ -281,19 +299,26 @@ def _add_window_row_south(
     win_w: float = 1.15,
     win_h: float = 1.55,
     add_sills: bool = True,
+    add_shutters: bool = False,
 ) -> None:
     hw = win_w * 0.5
     for cx in xs:
+        # 3D projecting outer trim frame + recessed window pane for real sunlight/shadow depth!
+        km.bucket("trim_white").add_box(cx - hw - 0.06, cx + hw + 0.06, y_face - 0.06, y_face + 0.01, z0 - 0.04, z0 + win_h + 0.05)
         km.bucket("win_res").add_quad(
-            (cx - hw, y_face - 0.03, z0),
-            (cx + hw, y_face - 0.03, z0),
-            (cx + hw, y_face - 0.03, z0 + win_h),
-            (cx - hw, y_face - 0.03, z0 + win_h),
+            (cx - hw, y_face - 0.068, z0),
+            (cx + hw, y_face - 0.068, z0),
+            (cx + hw, y_face - 0.068, z0 + win_h),
+            (cx - hw, y_face - 0.068, z0 + win_h),
             uv_fit=True,
         )
         if add_sills:
-            km.bucket("limestone").add_box(cx - hw - 0.08, cx + hw + 0.08, y_face - 0.12, y_face + 0.02, z0 - 0.12, z0)
-            km.bucket("limestone").add_box(cx - hw - 0.06, cx + hw + 0.06, y_face - 0.10, y_face + 0.02, z0 + win_h, z0 + win_h + 0.14)
+            km.bucket("limestone").add_box(cx - hw - 0.10, cx + hw + 0.10, y_face - 0.14, y_face + 0.02, z0 - 0.14, z0 - 0.02)
+            km.bucket("limestone").add_box(cx - hw - 0.08, cx + hw + 0.08, y_face - 0.12, y_face + 0.02, z0 + win_h + 0.02, z0 + win_h + 0.16)
+        if add_shutters:
+            sw = 0.34
+            km.bucket("shutter_navy").add_box(cx - hw - 0.06 - sw, cx - hw - 0.06, y_face - 0.07, y_face + 0.01, z0, z0 + win_h, uv_fit_faces={"south"})
+            km.bucket("shutter_navy").add_box(cx + hw + 0.06, cx + hw + 0.06 + sw, y_face - 0.07, y_face + 0.01, z0, z0 + win_h, uv_fit_faces={"south"})
 
 
 def _add_window_row_north(km: KitMeshSet, xs: list[float], y_face: float, z0: float, win_w: float = 1.15, win_h: float = 1.55) -> None:
@@ -346,6 +371,7 @@ def _build_duplex_brick_vinyl() -> KitMeshSet:
     km.bucket("brick_red").add_box(-hw, hw, -hd, hd, 0.75, 3.85)
     km.bucket("limestone").add_box(-hw - 0.06, hw + 0.06, -hd - 0.06, hd + 0.06, 3.80, 3.98)
     km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 3.98, 6.85)
+    _add_corner_trims(km, hw, hd, 3.98, 6.85)
     _add_gable_roof(km, -hw, hw, -hd, hd, 6.85, 2.35, "siding_cream", "shingle_roof", overhang=0.38, ridge_along_y=True)
     # Front projecting bay window + entry door + concrete stoop
     km.bucket("brick_red").add_box(-3.1, -0.3, -hd - 0.55, -hd, 0.75, 3.75)
@@ -385,9 +411,11 @@ def _build_high_ranch() -> KitMeshSet:
     km.bucket("garage_door").add_quad((-4.2, -hd - 0.03, 0.15), (-0.6, -hd - 0.03, 0.15), (-0.6, -hd - 0.03, 2.45), (-4.2, -hd - 0.03, 2.45), uv_fit=True)
     km.bucket("door_entry").add_quad((0.8, -hd - 0.03, 0.25), (1.85, -hd - 0.03, 0.25), (1.85, -hd - 0.03, 2.40), (0.8, -hd - 0.03, 2.40), uv_fit=True)
     _add_window_row_south(km, [3.4], -hd, 0.95, win_w=1.5, win_h=1.25)
-    # Upper floor picture window + bedrooms
+    # Upper floor picture window + shuttered bedrooms + corner trim + chimney
+    _add_corner_trims(km, hw, hd, 2.95, 5.85)
+    km.bucket("brick_red").add_box(-hw - 0.55, -hw + 0.15, 0.2, 1.2, 0.0, 8.25)
     _add_window_row_south(km, [-2.7], -hd - 0.45, 3.65, win_w=2.6, win_h=1.55)
-    _add_window_row_south(km, [1.2, 3.4], -hd - 0.45, 3.65, win_w=1.25, win_h=1.50)
+    _add_window_row_south(km, [1.2, 3.4], -hd - 0.45, 3.65, win_w=1.20, win_h=1.50, add_shutters=True)
     _add_window_row_north(km, [-3.0, 0.0, 3.0], hd, 3.65)
     _add_window_row_side(km, [-2.0, 2.0], hw, "east", 3.65)
     _add_window_row_side(km, [-2.0, 2.0], -hw, "west", 3.65)
@@ -452,10 +480,12 @@ def _build_victorian_porch() -> KitMeshSet:
     km.bucket("trim_white").add_box(-hw + 0.1, -1.6, -hd - 2.12, -hd - 2.04, 1.15, 1.80)
     km.bucket("trim_white").add_box(1.6, hw - 0.1, -hd - 2.12, -hd - 2.04, 1.15, 1.80)
     _add_front_stoop(km, 0.0, -hd - 2.25, 2.2, 1.02, steps=5)
-    # Windows & front door
-    km.bucket("door_entry").add_quad((-0.55, -hd - 0.03, 1.05), (0.55, -hd - 0.03, 1.05), (0.55, -hd - 0.03, 3.35), (-0.55, -hd - 0.03, 3.35), uv_fit=True)
-    _add_window_row_south(km, [-2.7, 2.7], -hd, 1.65, win_w=1.25, win_h=1.65, add_sills=False)
-    _add_window_row_south(km, [-2.7, 0.0, 2.7], -hd, 4.85, win_w=1.20, win_h=1.55, add_sills=False)
+    # Windows & front door + crisp corner trim boards + brick chimney
+    _add_corner_trims(km, hw, hd, 1.05, 7.15)
+    km.bucket("brick_red").add_box(-hw - 0.50, -hw + 0.15, 0.5, 1.5, 0.0, 10.45)
+    km.bucket("door_entry").add_quad((-0.55, -hd - 0.04, 1.05), (0.55, -hd - 0.04, 1.05), (0.55, -hd - 0.04, 3.35), (-0.55, -hd - 0.04, 3.35), uv_fit=True)
+    _add_window_row_south(km, [-2.7, 2.7], -hd, 1.65, win_w=1.20, win_h=1.65, add_sills=False, add_shutters=True)
+    _add_window_row_south(km, [-2.7, 0.0, 2.7], -hd, 4.85, win_w=1.15, win_h=1.55, add_sills=False, add_shutters=True)
     _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 1.65)
     _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 4.85)
     _add_window_row_side(km, [-3.0, 0.0, 3.0], hw, "east", 1.65)
@@ -623,10 +653,11 @@ def _build_colonial_cape() -> KitMeshSet:
         _add_window_row_south(km, [dx], -hd + 0.55, 4.15, win_w=0.95, win_h=1.15, add_sills=False)
     # Brick side chimney
     km.bucket("brick_red").add_box(hw - 0.15, hw + 0.55, -0.55, 0.55, 0.0, 7.25)
-    # Front centered entry door, stoop & flanking windows
-    km.bucket("door_entry").add_quad((-0.55, -hd - 0.03, 0.75), (0.55, -hd - 0.03, 0.75), (0.55, -hd - 0.03, 2.95), (-0.55, -hd - 0.03, 2.95), uv_fit=True)
+    # Front centered entry door, stoop & flanking shuttered windows + corner trim boards
+    _add_corner_trims(km, hw, hd, 0.70, 3.65)
+    km.bucket("door_entry").add_quad((-0.55, -hd - 0.04, 0.75), (0.55, -hd - 0.04, 0.75), (0.55, -hd - 0.04, 2.95), (-0.55, -hd - 0.04, 2.95), uv_fit=True)
     _add_front_stoop(km, 0.0, -hd, 1.90, 0.75, steps=3)
-    _add_window_row_south(km, [-2.7, 2.7], -hd, 1.35, win_w=1.25, win_h=1.45)
+    _add_window_row_south(km, [-2.7, 2.7], -hd, 1.35, win_w=1.25, win_h=1.45, add_shutters=True)
     _add_window_row_north(km, [-2.7, 0.0, 2.7], hd, 1.35)
     _add_window_row_side(km, [-1.5, 1.5], -hw, "west", 1.35)
     # LOD1 & LOD2
@@ -653,9 +684,11 @@ def _build_colonial_2st() -> KitMeshSet:
         km.bucket("trim_white").add_cylinder(cx, -hd - 1.25, 0.75, 3.45, 0.13, 0.11, sides=10)
     km.bucket("door_entry").add_quad((-0.60, -hd - 0.03, 0.78), (0.60, -hd - 0.03, 0.78), (0.60, -hd - 0.03, 3.05), (-0.60, -hd - 0.03, 3.05), uv_fit=True)
     _add_front_stoop(km, 0.0, -hd, 2.8, 0.78, steps=4)
-    # Symmetrical 5-bay Colonial windows
-    _add_window_row_south(km, [-3.8, -2.2, 2.2, 3.8], -hd, 1.38, win_w=1.10, win_h=1.55)
-    _add_window_row_south(km, [-3.8, -2.0, 0.0, 2.0, 3.8], -hd, 4.45, win_w=1.10, win_h=1.50)
+    # Symmetrical 5-bay shuttered Colonial windows + corner trims + brick chimney
+    _add_corner_trims(km, hw, hd, 3.85, 6.75)
+    km.bucket("brick_buff").add_box(hw - 0.15, hw + 0.60, -0.55, 0.55, 0.0, 9.55)
+    _add_window_row_south(km, [-3.8, -2.2, 2.2, 3.8], -hd, 1.38, win_w=1.05, win_h=1.55, add_shutters=True)
+    _add_window_row_south(km, [-3.8, -2.0, 0.0, 2.0, 3.8], -hd, 4.45, win_w=1.05, win_h=1.50, add_shutters=True)
     _add_window_row_north(km, [-3.4, 0.0, 3.4], hd, 1.45)
     _add_window_row_north(km, [-3.4, 0.0, 3.4], hd, 4.45)
     _add_window_row_side(km, [-2.0, 2.0], hw, "east", 1.45)
@@ -751,7 +784,9 @@ def _build_victorian_turret() -> KitMeshSet:
         km.bucket("trim_white").add_box(px - 0.10, px + 0.10, -hd - 2.35, -hd - 2.15, 0.95, 3.75)
     km.bucket("door_entry").add_quad((1.15, -hd - 0.03, 0.95), (2.25, -hd - 0.03, 0.95), (2.25, -hd - 0.03, 3.25), (1.15, -hd - 0.03, 3.25), uv_fit=True)
     _add_front_stoop(km, 1.7, -hd - 2.3, 2.1, 0.95, steps=4)
-    _add_window_row_south(km, [1.7, 3.5], -hd, 4.75, win_w=1.15, win_h=1.60)
+    _add_corner_trims(km, hw, hd, 0.95, 7.15)
+    km.bucket("brick_red").add_box(hw - 0.2, hw + 0.45, 0.5, 1.5, 0.0, 10.65)
+    _add_window_row_south(km, [1.7, 3.5], -hd, 4.75, win_w=1.15, win_h=1.60, add_shutters=True)
     _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 1.65)
     _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 4.75)
     _add_window_row_side(km, [-3.0, 1.0, 4.0], hw, "east", 1.65)

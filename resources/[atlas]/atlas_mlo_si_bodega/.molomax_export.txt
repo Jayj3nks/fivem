@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_si_bodega_shell.ydr
+stream\exterior\atlas_mlo_si_bodega_ext.ydr
+stream\mlo\atlas_mlo_si_bodega.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_si_bodega_ext_col.ybn
+stream\mlo\atlas_mlo_si_bodega.ytyp
+stream\mlo\atlas_mlo_si_bodega_milo_.ymap
+stream\exterior\atlas_mlo_si_bodega_exterior.ymap

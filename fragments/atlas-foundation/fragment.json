@@ -4,8 +4,15 @@
   "branch": "atlas-foundation",
   "asset_prefix": "atf_",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "updated_utc": "2026-12-14T16:58:00Z",
-  "replaced_bins": [],
+  "updated_utc": "2026-12-14T17:19:00Z",
+  "replaced_bins": [
+    "5002472",
+    "5016881",
+    "5016999",
+    "5017005",
+    "5017010",
+    "5106476"
+  ],
   "resources": [
     {
       "resource_name": "atlas_nyc_props",
@@ -76,6 +83,62 @@
       "overrides_v32_ymaps": 358,
       "bins": [],
       "archetypes": []
+    },
+    {
+      "resource_name": "atlas_mlo_si_bodega",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_bodega",
+      "enabled": true,
+      "kind": "polymorph_floorplan_mlo",
+      "bins": ["5016999"],
+      "archetypes": ["atlas_mlo_si_bodega"]
+    },
+    {
+      "resource_name": "atlas_mlo_si_highranch",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_highranch",
+      "enabled": true,
+      "kind": "polymorph_floorplan_mlo",
+      "bins": ["5017010"],
+      "archetypes": ["atlas_mlo_si_highranch"]
+    },
+    {
+      "resource_name": "atlas_mlo_si_duplex",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_duplex",
+      "enabled": true,
+      "kind": "polymorph_floorplan_mlo",
+      "bins": ["5016881"],
+      "archetypes": ["atlas_mlo_si_duplex"]
+    },
+    {
+      "resource_name": "atlas_mlo_si_nycha_proto",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_nycha_proto",
+      "enabled": true,
+      "kind": "polymorph_floorplan_mlo",
+      "bins": ["5017005"],
+      "archetypes": ["atlas_mlo_si_nycha_proto"]
+    },
+    {
+      "resource_name": "atlas_mlo_nypd_120",
+      "resource_path": "resources/[atlas]/atlas_mlo_nypd_120",
+      "enabled": true,
+      "kind": "polymorph_civic_mlo",
+      "bins": ["5106476"],
+      "archetypes": ["atlas_mlo_nypd_120"]
+    },
+    {
+      "resource_name": "atlas_mlo_fdny_e155",
+      "resource_path": "resources/[atlas]/atlas_mlo_fdny_e155",
+      "enabled": true,
+      "kind": "polymorph_civic_mlo",
+      "bins": ["5002472"],
+      "archetypes": ["atlas_mlo_fdny_e155"]
+    },
+    {
+      "resource_name": "atlas_mlo_si_911_postcards",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_911_postcards",
+      "enabled": true,
+      "kind": "polymorph_meshy_monument",
+      "bins": [],
+      "archetypes": ["atlas_mlo_si_911_postcards"]
     },
     {
       "resource_name": "atlas_pilot_stapleton",

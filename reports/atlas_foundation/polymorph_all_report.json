@@ -1,0 +1,267 @@
+{
+  "group": "all",
+  "count": 7,
+  "all_rage_ok": true,
+  "total_ymaps": 13,
+  "total_stream_kb": 10067.87,
+  "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\polymorph_all_contact_sheet.png",
+  "projects": [
+    {
+      "resource_name": "atlas_mlo_si_bodega",
+      "title": "2-Story NYC Corner Bodega + Upstairs 1BR Apt",
+      "nyc_bin": "5016999",
+      "origin_fivem": [
+        3636.55,
+        4481.18,
+        63.95
+      ],
+      "heading_deg": -166.58,
+      "footprint_wh_m": [
+        8.8,
+        14.5
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_bodega.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_bodega_viewport.png",
+      "stream_total_kb": 1674.09,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 6,
+        "total_mlo_entities": 25
+      },
+      "check_warnings": 0,
+      "elapsed_s": 3.3
+    },
+    {
+      "resource_name": "atlas_mlo_si_highranch",
+      "title": "Staten Island Split-Level High-Ranch w/ Garage",
+      "nyc_bin": "5017010",
+      "origin_fivem": [
+        3810.15,
+        4456.22,
+        58.25
+      ],
+      "heading_deg": 114.66,
+      "footprint_wh_m": [
+        10.2,
+        11.4
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_highranch.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_highranch_viewport.png",
+      "stream_total_kb": 1647.79,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 8,
+        "total_mlo_entities": 21
+      },
+      "check_warnings": 0,
+      "elapsed_s": 2.2
+    },
+    {
+      "resource_name": "atlas_mlo_si_duplex",
+      "title": "Semi-Attached NYC 2-Family Brick/Vinyl Duplex",
+      "nyc_bin": "5016881",
+      "origin_fivem": [
+        3814.53,
+        4537.12,
+        54.6
+      ],
+      "heading_deg": -114.22,
+      "footprint_wh_m": [
+        8.4,
+        14.0
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_duplex.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_duplex_viewport.png",
+      "stream_total_kb": 1639.93,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 6,
+        "total_mlo_entities": 17
+      },
+      "check_warnings": 0,
+      "elapsed_s": 1.9
+    },
+    {
+      "resource_name": "atlas_mlo_si_nycha_proto",
+      "title": "NYCHA Standardized Staten Island Brick Slab Prototype",
+      "nyc_bin": "5017005",
+      "origin_fivem": [
+        3722.1,
+        4507.6,
+        58.75
+      ],
+      "heading_deg": -81.6,
+      "footprint_wh_m": [
+        18.0,
+        14.0
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_nycha_proto.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_nycha_proto_viewport.png",
+      "stream_total_kb": 925.61,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 6,
+        "total_mlo_entities": 18
+      },
+      "check_warnings": 0,
+      "elapsed_s": 2.2
+    },
+    {
+      "resource_name": "atlas_mlo_nypd_120",
+      "title": "NYPD 120th Precinct Stationhouse (78 Richmond Terr)",
+      "nyc_bin": "5106476",
+      "origin_fivem": [
+        6448.53,
+        7880.56,
+        13.25
+      ],
+      "heading_deg": 120.26,
+      "footprint_wh_m": [
+        30.7,
+        24.7
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_nypd_120.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_nypd_120_viewport.png",
+      "stream_total_kb": 1165.66,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 7,
+        "total_mlo_entities": 35
+      },
+      "check_warnings": 0,
+      "elapsed_s": 2.0
+    },
+    {
+      "resource_name": "atlas_mlo_fdny_e155",
+      "title": "FDNY Engine 155 / Ladder 78 Firehouse (14 Brighton Ave)",
+      "nyc_bin": "5002472",
+      "origin_fivem": [
+        5578.16,
+        7093.4,
+        36.35
+      ],
+      "heading_deg": -165.91,
+      "footprint_wh_m": [
+        14.5,
+        30.7
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_fdny_e155.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_fdny_e155_viewport.png",
+      "stream_total_kb": 1435.63,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 6,
+        "total_mlo_entities": 31
+      },
+      "check_warnings": 0,
+      "elapsed_s": 1.9
+    },
+    {
+      "resource_name": "atlas_mlo_si_911_postcards",
+      "title": "Staten Island 9/11 Postcards Memorial (Meshy + Polymorph)",
+      "nyc_bin": "MEMORIAL_911",
+      "origin_fivem": [
+        6592.8,
+        8058.3,
+        2.68
+      ],
+      "heading_deg": -28.0,
+      "footprint_wh_m": [
+        18.0,
+        14.0
+      ],
+      "is_mlo": false,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_911_postcards.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_911_postcards_viewport.png",
+      "stream_total_kb": 1579.16,
+      "ymap_count": 1,
+      "rage_checked": 4,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": false,
+        "milo_hardened": false
+      },
+      "check_warnings": 0,
+      "elapsed_s": 1.8
+    }
+  ]
+}

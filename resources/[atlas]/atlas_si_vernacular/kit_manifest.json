@@ -5,8 +5,8 @@
   "ytyp_name": "atvn_si_vernacular",
   "archetype_count": 16,
   "stream_file_count": 19,
-  "stream_total_kb": 1236.18,
-  "ytd_size_kb": 1082.05,
+  "stream_total_kb": 1265.94,
+  "ytd_size_kb": 1083.47,
   "rsc7_checked": 19,
   "rsc7_all_ok": true,
   "rage_failures": [],
@@ -29,7 +29,7 @@
         7.38,
         9.2
       ],
-      "tris_lod0": 414,
+      "tris_lod0": 498,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
@@ -53,7 +53,7 @@
         7.38,
         9.15
       ],
-      "tris_lod0": 414,
+      "tris_lod0": 450,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
@@ -68,16 +68,16 @@
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_high_ranch.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_high_ranch.glb",
       "bmin": [
-        -5.45,
+        -5.65,
         -6.5,
         -3.5
       ],
       "bmax": [
         5.45,
         6.05,
-        8.1
+        8.25
       ],
-      "tris_lod0": 176,
+      "tris_lod0": 332,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -101,7 +101,7 @@
         4.65,
         7.25
       ],
-      "tris_lod0": 366,
+      "tris_lod0": 510,
       "tris_lod1": 18,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -121,11 +121,11 @@
         -3.5
       ],
       "bmax": [
-        5.9,
+        6.1,
         5.2,
-        9.4
+        9.55
       ],
-      "tris_lod0": 636,
+      "tris_lod0": 1020,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -149,7 +149,7 @@
         6.83,
         8.35
       ],
-      "tris_lod0": 392,
+      "tris_lod0": 428,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
@@ -173,7 +173,7 @@
         7.2,
         10.8
       ],
-      "tris_lod0": 86,
+      "tris_lod0": 134,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -188,16 +188,16 @@
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_victorian_porch.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_victorian_porch.glb",
       "bmin": [
-        -5.08,
+        -5.1,
         -11.125,
         -3.5
       ],
       "bmax": [
         5.08,
         6.58,
-        10.35
+        10.45
       ],
-      "tris_lod0": 556,
+      "tris_lod0": 808,
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
@@ -219,9 +219,9 @@
       "bmax": [
         5.3,
         6.75,
-        10.55
+        10.65
       ],
-      "tris_lod0": 498,
+      "tris_lod0": 654,
       "tris_lod1": 18,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
@@ -245,7 +245,7 @@
         7.33,
         7.82
       ],
-      "tris_lod0": 170,
+      "tris_lod0": 206,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -269,7 +269,7 @@
         7.24,
         7.78
       ],
-      "tris_lod0": 172,
+      "tris_lod0": 220,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -293,7 +293,7 @@
         7.7,
         13.1
       ],
-      "tris_lod0": 580,
+      "tris_lod0": 676,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -317,7 +317,7 @@
         8.42,
         19.55
       ],
-      "tris_lod0": 1126,
+      "tris_lod0": 1534,
       "tris_lod1": 36,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -365,7 +365,7 @@
         7.1,
         8.35
       ],
-      "tris_lod0": 150,
+      "tris_lod0": 210,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
@@ -389,7 +389,7 @@
         7.25,
         11.45
       ],
-      "tris_lod0": 796,
+      "tris_lod0": 928,
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,

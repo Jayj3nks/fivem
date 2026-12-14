@@ -249,3 +249,44 @@ def test_street_atlas_procedural_placer_zero_roadbed_and_hero_bin_protection(tmp
     assert res["nyc_props_placed"] > 20
     assert res["props_ymap"]["unique_guids"] == res["props_ymap"]["entity_count"]
     assert res["bldgs_ymap"]["unique_guids"] == res["bldgs_ymap"]["entity_count"]
+
+
+def test_seven_polymorph_floorplan_mlos_and_meshy_memorial():
+    rep = json.loads((REPORTS_DIR / "polymorph_all_report.json").read_text(encoding="utf-8"))
+    assert rep["count"] == 7
+    assert rep["all_rage_ok"] is True
+    assert Path(rep["contact_sheet_png"]).is_file()
+
+    expected_mlos = {
+        "atlas_mlo_si_bodega",
+        "atlas_mlo_si_highranch",
+        "atlas_mlo_si_duplex",
+        "atlas_mlo_si_nycha_proto",
+        "atlas_mlo_nypd_120",
+        "atlas_mlo_fdny_e155",
+    }
+    seen = set()
+    for p in rep["projects"]:
+        rname = p["resource_name"]
+        seen.add(rname)
+        assert Path(p["mmx_path"]).is_file() and Path(p["mmx_path"]).stat().st_size > 1024
+        assert Path(p["viewport_png"]).is_file()
+        rdir = ATLAS_RESOURCES_DIR / rname
+        assert (rdir / "fxmanifest.lua").is_file()
+        ext_ymap = rdir / "stream" / "exterior" / f"{rname}_exterior.ymap"
+        ext_ybn = rdir / "stream" / "exterior" / f"{rname}_ext_col.ybn"
+        assert ext_ymap.is_file() and ext_ybn.is_file()
+        md = gta5.MapData.import_rsc(str(ext_ymap)).result
+        assert (int(md.content_flags) & 64) == 64
+        assert len(md.physics_dictionaries) >= 1
+        b = gta5.Bound.import_rsc(str(ext_ybn)).result
+        assert isinstance(b, gta5.BoundComposite) and b.generate_bvh is True
+        if rname in expected_mlos:
+            ytyp_p = rdir / "stream" / "mlo" / f"{rname}.ytyp"
+            mt = gta.MapTypes.import_rsc(str(ytyp_p)).result
+            mlo_defs = [a for a in mt.archetypes if isinstance(a, gta5.ArchetypeDefinitionMlo)]
+            assert len(mlo_defs) == 1
+            for rm in mlo_defs[0].rooms:
+                assert 0 in list(rm.attached_objects), f"{rname} room {rm.name} missing shell entity 0!"
+    assert seen == expected_mlos | {"atlas_mlo_si_911_postcards"}
+

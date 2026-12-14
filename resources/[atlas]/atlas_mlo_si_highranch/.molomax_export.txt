@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_si_highranch_shell.ydr
+stream\exterior\atlas_mlo_si_highranch_ext.ydr
+stream\mlo\atlas_mlo_si_highranch.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_si_highranch_ext_col.ybn
+stream\mlo\atlas_mlo_si_highranch.ytyp
+stream\mlo\atlas_mlo_si_highranch_milo_.ymap
+stream\exterior\atlas_mlo_si_highranch_exterior.ymap
