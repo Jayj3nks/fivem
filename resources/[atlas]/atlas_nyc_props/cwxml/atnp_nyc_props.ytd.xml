@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TextureDictionary>
+  <Item>
+    <Name>atnp_flat_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_flat_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_flat_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_flat_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_metal_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_metal_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_glass_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_glass_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_concrete_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_concrete_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_concrete_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_concrete_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_bark_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_bark_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_bark_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_bark_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_iron_silver_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_iron_silver_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_iron_black_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_iron_black_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_pole_green_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_pole_green_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_alum_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_alum_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_sig_yellow_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_sig_yellow_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_usps_olive_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_usps_olive_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_usps_plain_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_usps_plain_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_fdny_plain_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_fdny_plain_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_lamp_glow_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="64" />
+    <Height value="64" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_lamp_glow_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_sig_face_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="128" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_sig_face_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_ped_face_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_ped_face_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_blade_green_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_blade_green_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_sign_parking_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_sign_parking_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_sign_oneway_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="128" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_sign_oneway_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_mta_bus_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_mta_bus_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_linknyc_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_linknyc_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_dsny_mesh_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_dsny_mesh_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_usps_blue_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_usps_blue_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_fdny_red_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_fdny_red_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_parks_wood_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_parks_wood_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_glass_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_glass_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_bodega_awn_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_bodega_awn_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_bodega_gate_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_bodega_gate_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atnp_foliage_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atnp_foliage_d.dds</FileName>
+  </Item>
+</TextureDictionary>

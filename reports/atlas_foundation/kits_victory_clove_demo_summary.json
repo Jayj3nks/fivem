@@ -1,0 +1,56 @@
+{
+  "corridor_name": "victory_clove_demo",
+  "bbox_epsg32118": [
+    290200.0,
+    49500.0,
+    290900.0,
+    50050.0
+  ],
+  "cscl_segments_processed": 48,
+  "commissioned_hero_bins_protected": 0,
+  "buildings_skipped_roadbed_safety": 0,
+  "roadbed_intrusions_props": 0,
+  "roadbed_intrusions_bldgs": 0,
+  "vernacular_buildings_placed": 245,
+  "vernacular_breakdown": {
+    "atvn_duplex_brick_vinyl": 45,
+    "atvn_strip_plaza": 4,
+    "atvn_victorian_porch": 21,
+    "atvn_high_ranch": 112,
+    "atvn_rowhouse_bow": 47,
+    "atvn_apt_prewar_5st": 2,
+    "atvn_bodega_3st": 3,
+    "atvn_bodega_2st": 11
+  },
+  "nyc_props_placed": 233,
+  "props_breakdown": {
+    "atnp_lamp_cobra": 60,
+    "atnp_hydrant_nyc": 16,
+    "atnp_sign_parking": 18,
+    "atnp_signal_mast": 12,
+    "atnp_ped_signal": 13,
+    "atnp_trash_dsny": 1,
+    "atnp_bus_stop": 4,
+    "atnp_sign_oneway": 5,
+    "atnp_mailbox_usps": 1,
+    "atnp_relay_usps": 2,
+    "atnp_bench_parks": 6,
+    "atnp_bus_shelter": 1,
+    "atnp_linknyc": 1,
+    "atnp_callbox_fdny": 1,
+    "atnp_tree_plane": 92
+  },
+  "props_ymap": {
+    "ymap": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\kits_victory_clove_demo\\stream\\atnp_victory_clove_demo_props.ymap",
+    "entity_count": 233,
+    "unique_guids": 233,
+    "rage_ok": true
+  },
+  "bldgs_ymap": {
+    "ymap": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\kits_victory_clove_demo\\stream\\atvn_victory_clove_demo_bldgs.ymap",
+    "entity_count": 245,
+    "unique_guids": 245,
+    "rage_ok": true
+  },
+  "overlay_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\kits_victory_clove_demo_overlay.png"
+}

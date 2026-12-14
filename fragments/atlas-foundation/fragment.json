@@ -4,9 +4,57 @@
   "branch": "atlas-foundation",
   "asset_prefix": "atf_",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "updated_utc": "2026-12-13T17:09:51Z",
+  "updated_utc": "2026-12-14T16:40:00Z",
   "replaced_bins": [],
   "resources": [
+    {
+      "resource_name": "atlas_nyc_props",
+      "resource_path": "resources/[atlas]/atlas_nyc_props",
+      "enabled": true,
+      "kind": "shared_prop_kit",
+      "kit_prefix": "atnp_",
+      "bins": [],
+      "archetypes": [
+        "atnp_hydrant_nyc",
+        "atnp_signal_mast",
+        "atnp_ped_signal",
+        "atnp_sign_parking",
+        "atnp_sign_oneway",
+        "atnp_lamp_cobra",
+        "atnp_lamp_bishop",
+        "atnp_bus_stop",
+        "atnp_bus_shelter",
+        "atnp_linknyc",
+        "atnp_trash_dsny",
+        "atnp_mailbox_usps",
+        "atnp_relay_usps",
+        "atnp_bench_parks",
+        "atnp_callbox_fdny",
+        "atnp_bodega_awning",
+        "atnp_bodega_gate",
+        "atnp_fire_escape",
+        "atnp_boardwalk_rail",
+        "atnp_tree_plane"
+      ]
+    },
+    {
+      "resource_name": "atlas_si_vernacular",
+      "resource_path": "resources/[atlas]/atlas_si_vernacular",
+      "enabled": true,
+      "kind": "shared_vernacular_kit",
+      "kit_prefix": "atvn_",
+      "bins": [],
+      "archetypes": [
+        "atvn_duplex_brick_vinyl",
+        "atvn_high_ranch",
+        "atvn_rowhouse_bow",
+        "atvn_victorian_porch",
+        "atvn_bodega_2st",
+        "atvn_bodega_3st",
+        "atvn_apt_prewar_5st",
+        "atvn_strip_plaza"
+      ]
+    },
     {
       "resource_name": "atlas_pilot_stapleton",
       "resource_path": "resources/[atlas]/atlas_pilot_stapleton",

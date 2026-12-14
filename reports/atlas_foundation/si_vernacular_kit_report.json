@@ -1,0 +1,211 @@
+{
+  "resource_name": "atlas_si_vernacular",
+  "prefix": "atvn_",
+  "ytd_name": "atvn_si_vernacular",
+  "ytyp_name": "atvn_si_vernacular",
+  "archetype_count": 8,
+  "stream_file_count": 11,
+  "stream_total_kb": 1095.1,
+  "ytd_size_kb": 1015.38,
+  "rsc7_checked": 11,
+  "rsc7_all_ok": true,
+  "rage_failures": [],
+  "manifest_ymf_ok": true,
+  "renders_ok_count": 8,
+  "renders_missing_textures": [],
+  "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\si_vernacular_kit\\si_vernacular_contact_sheet.png",
+  "archetypes": [
+    {
+      "name": "atvn_duplex_brick_vinyl",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_duplex_brick_vinyl.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_duplex_brick_vinyl.glb",
+      "bmin": [
+        -4.58,
+        -9.475,
+        -3.5
+      ],
+      "bmax": [
+        4.58,
+        7.38,
+        9.2
+      ],
+      "tris_lod0": 414,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 24,
+      "description": "NYC Semi-Detached Brick + Vinyl Duplex",
+      "target_arch_category": "attached_rowhouse_or_duplex",
+      "nominal_width_m": 8.4,
+      "nominal_depth_m": 14.0,
+      "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_high_ranch",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_high_ranch.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_high_ranch.glb",
+      "bmin": [
+        -5.45,
+        -6.5,
+        -3.5
+      ],
+      "bmax": [
+        5.45,
+        6.05,
+        8.1
+      ],
+      "tris_lod0": 176,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Staten Island Split-Level High-Ranch w/ Garage",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 10.2,
+      "nominal_depth_m": 11.4,
+      "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_rowhouse_bow",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_rowhouse_bow.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_rowhouse_bow.glb",
+      "bmin": [
+        -3.15,
+        -9.575,
+        -3.5
+      ],
+      "bmax": [
+        3.15,
+        6.83,
+        8.35
+      ],
+      "tris_lod0": 392,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 24,
+      "description": "Attached Brick Bow-Window NYC Townhouse",
+      "target_arch_category": "attached_rowhouse_or_duplex",
+      "nominal_width_m": 6.2,
+      "nominal_depth_m": 13.6,
+      "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_victorian_porch",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_victorian_porch.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_victorian_porch.glb",
+      "bmin": [
+        -5.08,
+        -11.125,
+        -3.5
+      ],
+      "bmax": [
+        5.08,
+        6.58,
+        10.35
+      ],
+      "tris_lod0": 556,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 24,
+      "description": "North Shore Victorian Clapboard House w/ Wraparound Porch",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 9.2,
+      "nominal_depth_m": 12.2,
+      "lod_dist": 360.0
+    },
+    {
+      "name": "atvn_bodega_2st",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_bodega_2st.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_bodega_2st.glb",
+      "bmin": [
+        -4.48,
+        -8.6,
+        -3.5
+      ],
+      "bmax": [
+        4.48,
+        7.33,
+        7.82
+      ],
+      "tris_lod0": 170,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "2-Story NYC Corner Brick Bodega / Mixed-Use Taxpayer",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 8.8,
+      "nominal_depth_m": 14.5,
+      "lod_dist": 360.0
+    },
+    {
+      "name": "atvn_bodega_3st",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_bodega_3st.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_bodega_3st.glb",
+      "bmin": [
+        -5.7,
+        -8.9,
+        -3.5
+      ],
+      "bmax": [
+        5.7,
+        7.7,
+        13.1
+      ],
+      "tris_lod0": 580,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "3-Story NYC Mixed-Use Brick Storefront + Fire Escape",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 11.2,
+      "nominal_depth_m": 15.2,
+      "lod_dist": 400.0
+    },
+    {
+      "name": "atvn_apt_prewar_5st",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_apt_prewar_5st.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_apt_prewar_5st.glb",
+      "bmin": [
+        -11.18,
+        -8.68,
+        -3.5
+      ],
+      "bmax": [
+        11.18,
+        8.42,
+        19.55
+      ],
+      "tris_lod0": 1126,
+      "tris_lod1": 36,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "5-Story Prewar NYC Red-Brick Apartment Block",
+      "target_arch_category": "multifamily_apartment",
+      "nominal_width_m": 22.0,
+      "nominal_depth_m": 16.0,
+      "lod_dist": 500.0
+    },
+    {
+      "name": "atvn_strip_plaza",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_strip_plaza.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_strip_plaza.glb",
+      "bmin": [
+        -12.25,
+        -8.9,
+        -3.5
+      ],
+      "bmax": [
+        12.25,
+        6.5,
+        5.95
+      ],
+      "tris_lod0": 142,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 72,
+      "description": "3-Bay Hylan/Richmond Ave Retail Strip Plaza",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 24.0,
+      "nominal_depth_m": 13.0,
+      "lod_dist": 420.0
+    }
+  ]
+}

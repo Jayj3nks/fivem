@@ -1,0 +1,286 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CMapTypes>
+  <archetypes>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="120" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.19" y="-0.22" z="0.0" />
+      <bbMax x="0.19" y="0.17" z="0.93" />
+      <bsCentre x="0.0" y="-0.025" z="0.465" />
+      <bsRadius value="0.53884137" />
+      <hdTextureDist value="45" />
+      <name>atnp_hydrant_nyc</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_hydrant_nyc</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="240" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.22" y="-0.2092" z="0.0" />
+      <bbMax x="4.2051" y="0.2092" z="6.4" />
+      <bsCentre x="1.99255" y="0.0" z="3.2" />
+      <bsRadius value="3.8960419" />
+      <hdTextureDist value="45" />
+      <name>atnp_signal_mast</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_signal_mast</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="140" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.26" y="-0.14" z="0.0" />
+      <bbMax x="0.26" y="0.14" z="2.95" />
+      <bsCentre x="0.0" y="0.0" z="1.475" />
+      <bsRadius value="1.5042689" />
+      <hdTextureDist value="45" />
+      <name>atnp_ped_signal</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_ped_signal</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="120" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.19" y="-0.03" z="0.0" />
+      <bbMax x="0.19" y="0.02" z="2.85" />
+      <bsCentre x="0.0" y="-0.005" z="1.425" />
+      <bsRadius value="1.4378282" />
+      <hdTextureDist value="45" />
+      <name>atnp_sign_parking</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_sign_parking</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="130" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.46" y="-0.04" z="0.0" />
+      <bbMax x="0.46" y="0.04" z="3.1" />
+      <bsCentre x="0.0" y="0.0" z="1.55" />
+      <bsRadius value="1.6173126" />
+      <hdTextureDist value="45" />
+      <name>atnp_sign_oneway</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_sign_oneway</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="260" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.18" y="-0.1712" z="0.0" />
+      <bbMax x="2.85" y="0.1712" z="8.54" />
+      <bsCentre x="1.335" y="0.0" z="4.27" />
+      <bsRadius value="4.534031" />
+      <hdTextureDist value="45" />
+      <name>atnp_lamp_cobra</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_lamp_cobra</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="200" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.22" y="-0.22" z="0.0" />
+      <bbMax x="1.17" y="0.22" z="5.4601" />
+      <bsCentre x="0.475" y="0.0" z="2.73005" />
+      <bsRadius value="2.8257031" />
+      <hdTextureDist value="45" />
+      <name>atnp_lamp_bishop</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_lamp_bishop</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="140" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.22" y="-0.0808" z="0.0" />
+      <bbMax x="0.22" y="0.0808" z="3.05" />
+      <bsCentre x="0.0" y="0.0" z="1.525" />
+      <bsRadius value="1.5429043" />
+      <hdTextureDist value="45" />
+      <name>atnp_bus_stop</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_bus_stop</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="200" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05" y="-0.82" z="0.0" />
+      <bbMax x="2.05" y="0.82" z="2.55" />
+      <bsCentre x="0.0" y="0.0" z="1.275" />
+      <bsRadius value="2.5496128" />
+      <hdTextureDist value="45" />
+      <name>atnp_bus_shelter</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_bus_shelter</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.45" y="-0.15" z="0.0" />
+      <bbMax x="0.45" y="0.15" z="2.88" />
+      <bsCentre x="0.0" y="0.0" z="1.44" />
+      <bsRadius value="1.5161134" />
+      <hdTextureDist value="45" />
+      <name>atnp_linknyc</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_linknyc</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="110" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0.0" />
+      <bbMax x="0.31" y="0.31" z="0.88" />
+      <bsCentre x="0.0" y="0.0" z="0.44" />
+      <bsRadius value="0.621128" />
+      <hdTextureDist value="45" />
+      <name>atnp_trash_dsny</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_trash_dsny</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="120" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.28" y="-0.32" z="0.0" />
+      <bbMax x="0.28" y="0.26" z="1.24" />
+      <bsCentre x="0.0" y="-0.03" z="0.62" />
+      <bsRadius value="0.73952687" />
+      <hdTextureDist value="45" />
+      <name>atnp_mailbox_usps</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_mailbox_usps</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="120" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.32" y="-0.28" z="0.0" />
+      <bbMax x="0.32" y="0.28" z="1.32" />
+      <bsCentre x="0.0" y="0.0" z="0.66" />
+      <bsRadius value="0.7851114" />
+      <hdTextureDist value="45" />
+      <name>atnp_relay_usps</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_relay_usps</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="130" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.96" y="-0.3" z="0.0" />
+      <bbMax x="0.96" y="0.34" z="0.86" />
+      <bsCentre x="0.0" y="0.02" z="0.43" />
+      <bsRadius value="1.0995" />
+      <hdTextureDist value="45" />
+      <name>atnp_bench_parks</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_bench_parks</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="130" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.18" y="-0.1522" z="0.0" />
+      <bbMax x="0.18" y="0.1522" z="1.76" />
+      <bsCentre x="0.0" y="0.0" z="0.88" />
+      <bsRadius value="0.91102403" />
+      <hdTextureDist value="45" />
+      <name>atnp_callbox_fdny</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_callbox_fdny</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="180" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.125" y="-1.35" z="0.0" />
+      <bbMax x="2.125" y="0.0" z="1.15" />
+      <bsCentre x="0.0" y="-0.675" z="0.575" />
+      <bsRadius value="2.30258" />
+      <hdTextureDist value="45" />
+      <name>atnp_bodega_awning</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_bodega_awning</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.68" y="-0.24" z="0.0" />
+      <bbMax x="1.68" y="0.05" z="2.86" />
+      <bsCentre x="0.0" y="-0.095" z="1.43" />
+      <bsRadius value="2.2109556" />
+      <hdTextureDist value="45" />
+      <name>atnp_bodega_gate</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_bodega_gate</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="200" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.6" y="-1.05" z="-0.5762" />
+      <bbMax x="1.6" y="0.0152" z="2.9214" />
+      <bsCentre x="0.0" y="-0.5174" z="1.1726" />
+      <bsRadius value="2.429396" />
+      <hdTextureDist value="45" />
+      <name>atnp_fire_escape</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_fire_escape</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="220" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0" y="-1.5" z="0.0" />
+      <bbMax x="2.0" y="1.5" z="1.15" />
+      <bsCentre x="0.0" y="0.0" z="0.575" />
+      <bsRadius value="2.5652728" />
+      <hdTextureDist value="45" />
+      <name>atnp_boardwalk_rail</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_boardwalk_rail</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="280" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-3.6314" y="-3.5591" z="0.0" />
+      <bbMax x="3.4818" y="3.265" z="8.95" />
+      <bsCentre x="-0.0748" y="-0.14705" z="4.475" />
+      <bsRadius value="6.65711" />
+      <hdTextureDist value="45" />
+      <name>atnp_tree_plane</name>
+      <textureDictionary>atnp_nyc_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atnp_tree_plane</assetName>
+    </Item>
+  </archetypes>
+  <name>atnp_nyc_props</name>
+</CMapTypes>

@@ -1,0 +1,439 @@
+{
+  "resource_name": "atlas_nyc_props",
+  "prefix": "atnp_",
+  "ytd_name": "atnp_nyc_props",
+  "ytyp_name": "atnp_nyc_props",
+  "archetype_count": 20,
+  "stream_file_count": 23,
+  "stream_total_kb": 375.15,
+  "ytd_size_kb": 250.64,
+  "rsc7_checked": 23,
+  "rsc7_all_ok": true,
+  "rage_failures": [],
+  "manifest_ymf_ok": true,
+  "renders_ok_count": 20,
+  "renders_missing_textures": [],
+  "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\nyc_props_kit\\nyc_props_contact_sheet.png",
+  "archetypes": [
+    {
+      "name": "atnp_hydrant_nyc",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_hydrant_nyc.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_hydrant_nyc.glb",
+      "bmin": [
+        -0.19,
+        -0.22,
+        0.0
+      ],
+      "bmax": [
+        0.19,
+        0.17,
+        0.93
+      ],
+      "tris_lod0": 304,
+      "tris_lod1": 64,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "NYC silver/black Dresser cast-iron fire hydrant",
+      "lod_dist": 120.0
+    },
+    {
+      "name": "atnp_signal_mast",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_signal_mast.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_signal_mast.glb",
+      "bmin": [
+        -0.22,
+        -0.2092,
+        0.0
+      ],
+      "bmax": [
+        4.2051,
+        0.2092,
+        6.4
+      ],
+      "tris_lod0": 172,
+      "tris_lod1": 56,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "NYC DOT M-2 traffic signal pole + arm + yellow head + green street blade",
+      "lod_dist": 240.0
+    },
+    {
+      "name": "atnp_ped_signal",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_ped_signal.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_ped_signal.glb",
+      "bmin": [
+        -0.26,
+        -0.14,
+        0.0
+      ],
+      "bmax": [
+        0.26,
+        0.14,
+        2.95
+      ],
+      "tris_lod0": 90,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "NYC countdown pedestrian signal post",
+      "lod_dist": 140.0
+    },
+    {
+      "name": "atnp_sign_parking",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_sign_parking.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_sign_parking.glb",
+      "bmin": [
+        -0.19,
+        -0.03,
+        0.0
+      ],
+      "bmax": [
+        0.19,
+        0.02,
+        2.85
+      ],
+      "tris_lod0": 36,
+      "tris_lod1": 24,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "NYC stacked red/white Alternate-Side Parking regulatory sign",
+      "lod_dist": 120.0
+    },
+    {
+      "name": "atnp_sign_oneway",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_sign_oneway.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_sign_oneway.glb",
+      "bmin": [
+        -0.46,
+        -0.04,
+        0.0
+      ],
+      "bmax": [
+        0.46,
+        0.04,
+        3.1
+      ],
+      "tris_lod0": 56,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 24,
+      "description": "NYC black/white ONE WAY + green street blade post",
+      "lod_dist": 130.0
+    },
+    {
+      "name": "atnp_lamp_cobra",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_lamp_cobra.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_lamp_cobra.glb",
+      "bmin": [
+        -0.18,
+        -0.1712,
+        0.0
+      ],
+      "bmax": [
+        2.85,
+        0.1712,
+        8.54
+      ],
+      "tris_lod0": 188,
+      "tris_lod1": 44,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "NYC DOT aluminum cobra-head streetlight pole",
+      "lod_dist": 260.0
+    },
+    {
+      "name": "atnp_lamp_bishop",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_lamp_bishop.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_lamp_bishop.glb",
+      "bmin": [
+        -0.22,
+        -0.22,
+        0.0
+      ],
+      "bmax": [
+        1.17,
+        0.22,
+        5.4601
+      ],
+      "tris_lod0": 304,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "Historic NYC Bishop's Crook teardrop lamppost",
+      "lod_dist": 200.0
+    },
+    {
+      "name": "atnp_bus_stop",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_bus_stop.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_bus_stop.glb",
+      "bmin": [
+        -0.22,
+        -0.0808,
+        0.0
+      ],
+      "bmax": [
+        0.22,
+        0.0808,
+        3.05
+      ],
+      "tris_lod0": 84,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 24,
+      "description": "MTA NYC Bus Stop totem (S40/S51/S79-SBS)",
+      "lod_dist": 140.0
+    },
+    {
+      "name": "atnp_bus_shelter",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_bus_shelter.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_bus_shelter.glb",
+      "bmin": [
+        -2.05,
+        -0.82,
+        0.0
+      ],
+      "bmax": [
+        2.05,
+        0.82,
+        2.55
+      ],
+      "tris_lod0": 124,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 48,
+      "description": "NYC DOT dark-steel & glass Bus Shelter",
+      "lod_dist": 200.0
+    },
+    {
+      "name": "atnp_linknyc",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_linknyc.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_linknyc.glb",
+      "bmin": [
+        -0.45,
+        -0.15,
+        0.0
+      ],
+      "bmax": [
+        0.45,
+        0.15,
+        2.88
+      ],
+      "tris_lod0": 28,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "NYC LinkNYC Wi-Fi Kiosk",
+      "lod_dist": 160.0
+    },
+    {
+      "name": "atnp_trash_dsny",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_trash_dsny.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_trash_dsny.glb",
+      "bmin": [
+        -0.31,
+        -0.31,
+        0.0
+      ],
+      "bmax": [
+        0.31,
+        0.31,
+        0.88
+      ],
+      "tris_lod0": 120,
+      "tris_lod1": 32,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "DSNY NYC green wire-mesh corner litter basket",
+      "lod_dist": 110.0
+    },
+    {
+      "name": "atnp_mailbox_usps",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_mailbox_usps.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_mailbox_usps.glb",
+      "bmin": [
+        -0.28,
+        -0.32,
+        0.0
+      ],
+      "bmax": [
+        0.28,
+        0.26,
+        1.24
+      ],
+      "tris_lod0": 112,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "USPS iconic blue curved-top collection mailbox",
+      "lod_dist": 120.0
+    },
+    {
+      "name": "atnp_relay_usps",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_relay_usps.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_relay_usps.glb",
+      "bmin": [
+        -0.32,
+        -0.28,
+        0.0
+      ],
+      "bmax": [
+        0.32,
+        0.28,
+        1.32
+      ],
+      "tris_lod0": 72,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "USPS olive-green steel street relay box",
+      "lod_dist": 120.0
+    },
+    {
+      "name": "atnp_bench_parks",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_bench_parks.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_bench_parks.glb",
+      "bmin": [
+        -0.96,
+        -0.3,
+        0.0
+      ],
+      "bmax": [
+        0.96,
+        0.34,
+        0.86
+      ],
+      "tris_lod0": 192,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "NYC Parks 1939 World's Fair curved wood & iron bench",
+      "lod_dist": 130.0
+    },
+    {
+      "name": "atnp_callbox_fdny",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_callbox_fdny.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_callbox_fdny.glb",
+      "bmin": [
+        -0.18,
+        -0.1522,
+        0.0
+      ],
+      "bmax": [
+        0.18,
+        0.1522,
+        1.76
+      ],
+      "tris_lod0": 124,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "FDNY red cast-iron corner fire-alarm callbox pedestal",
+      "lod_dist": 130.0
+    },
+    {
+      "name": "atnp_bodega_awning",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_bodega_awning.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_bodega_awning.glb",
+      "bmin": [
+        -2.125,
+        -1.35,
+        0.0
+      ],
+      "bmax": [
+        2.125,
+        0.0,
+        1.15
+      ],
+      "tris_lod0": 46,
+      "tris_lod1": 4,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "NYC corner bodega striped awning + DELI/GROCERY/PIZZA fascia",
+      "lod_dist": 180.0
+    },
+    {
+      "name": "atnp_bodega_gate",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_bodega_gate.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_bodega_gate.glb",
+      "bmin": [
+        -1.68,
+        -0.24,
+        0.0
+      ],
+      "bmax": [
+        1.68,
+        0.05,
+        2.86
+      ],
+      "tris_lod0": 48,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "description": "NYC corrugated steel roll-down storefront security shutter",
+      "lod_dist": 160.0
+    },
+    {
+      "name": "atnp_fire_escape",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_fire_escape.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_fire_escape.glb",
+      "bmin": [
+        -1.6,
+        -1.05,
+        -0.5762
+      ],
+      "bmax": [
+        1.6,
+        0.0152,
+        2.9214
+      ],
+      "tris_lod0": 244,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 24,
+      "description": "NYC black wrought-iron exterior fire escape balcony & drop stair",
+      "lod_dist": 200.0
+    },
+    {
+      "name": "atnp_boardwalk_rail",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_boardwalk_rail.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_boardwalk_rail.glb",
+      "bmin": [
+        -2.0,
+        -1.5,
+        0.0
+      ],
+      "bmax": [
+        2.0,
+        1.5,
+        1.15
+      ],
+      "tris_lod0": 92,
+      "tris_lod1": 24,
+      "tris_lod2": 0,
+      "col_tris_embedded": 24,
+      "description": "Staten Island FDR Boardwalk timber deck + concrete post & pipe railing",
+      "lod_dist": 220.0
+    },
+    {
+      "name": "atnp_tree_plane",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\stream\\atnp_tree_plane.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_props\\glb\\atnp_tree_plane.glb",
+      "bmin": [
+        -3.6314,
+        -3.5591,
+        0.0
+      ],
+      "bmax": [
+        3.4818,
+        3.265,
+        8.95
+      ],
+      "tris_lod0": 648,
+      "tris_lod1": 66,
+      "tris_lod2": 0,
+      "col_tris_embedded": 32,
+      "description": "Northeastern London Planetree / Pin Oak deciduous street tree",
+      "lod_dist": 280.0
+    }
+  ]
+}
