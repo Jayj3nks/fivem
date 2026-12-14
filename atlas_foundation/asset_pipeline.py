@@ -968,7 +968,7 @@ def build_complete_building_resource(
         vis_int, col_int = generate_mlo_interior_geometry(mlo_plan)
         ydr_int, _, _, tris_int = build_ydr_from_buckets(f"{stem}_int_shell", vis_int, stream_dir, xml_dir, daylight_ao=(215, 215, 215, 255))
         ybn_int, col_tris_int = build_ybn_from_buckets(
-            f"{stem}_mlo_col",
+            f"{stem}_mlo",
             col_int,
             stream_dir,
             xml_dir,

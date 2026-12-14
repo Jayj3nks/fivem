@@ -292,7 +292,7 @@ def validate_building_resource(
 
     # 7. Misaligned entrances (raycast horizontal walk-through test straight through exterior doorway & Portal 0!)
     ext_ybn = next((f for f in ybn_files if "ext_col" in f.name), None)
-    int_ybn = next((f for f in ybn_files if "mlo_col" in f.name), None)
+    int_ybn = next((f for f in ybn_files if f.name.endswith("_mlo.ybn") or "mlo_col" in f.name), None)
     door_clear = False
     door_detail = "No MLO doorway found"
     if ext_ybn and meta.get("mlo_plan"):

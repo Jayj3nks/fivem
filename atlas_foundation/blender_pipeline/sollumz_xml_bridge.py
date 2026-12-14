@@ -83,16 +83,25 @@ def validate_rsc7_with_rage(asset_path: Path, rage_exe: Path = RAGE_EXE) -> dict
     }
 
 
-def generate_manifest_ymf(stream_dir: Path, rage_exe: Path = RAGE_EXE) -> dict[str, Any]:
+def generate_manifest_ymf(
+    stream_dir: Path,
+    rage_exe: Path = RAGE_EXE,
+    gta5_exe: Path | None = Path(r"C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy\GTA5.exe"),
+) -> dict[str, Any]:
     """Generate `_manifest.ymf` inside a FiveM resource `stream/` directory via `rage-cli`."""
     if not rage_exe.exists():
         return {"ok": False, "error": f"rage.exe not found at {rage_exe}"}
     out_ymf = stream_dir / "_manifest.ymf"
-    res = subprocess.run(
-        [str(rage_exe), "--no-update-check", "manifest", "generate", str(stream_dir), "-o", str(out_ymf)],
-        capture_output=True,
-        text=True,
-    )
+    cmd = [str(rage_exe), "--no-update-check", "manifest", "generate", str(stream_dir), "-o", str(out_ymf)]
+    if gta5_exe is not None and gta5_exe.exists():
+        cmd.extend(["--exe", str(gta5_exe)])
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 and "--exe" in cmd:
+        res = subprocess.run(
+            [str(rage_exe), "--no-update-check", "manifest", "generate", str(stream_dir), "-o", str(out_ymf)],
+            capture_output=True,
+            text=True,
+        )
     # Fallback syntax check if subcommand differs in rage 0.30.0
     if res.returncode != 0:
         res2 = subprocess.run(

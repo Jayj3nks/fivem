@@ -471,14 +471,14 @@ def export_mlo_ytyp_and_milo(
     mt = gta.MapTypes()
     mt.name = gta5.CombinedHashString(blueprint.archetype_name)
 
-    # 1. Shell drawable archetype
+    # 1. Shell drawable archetype (interior collision lives on the MLO archetype, NEVER on the shell drawable)
     sh_arch = gta5.ArchetypeDefinition()
     sh_arch.name = gta5.CombinedHashString(blueprint.shell_name)
     sh_arch.asset_name = gta5.CombinedHashString(blueprint.shell_name)
     sh_arch.texture_dictionary = gta5.CombinedHashString(txd_name)
-    sh_arch.physics_dictionary = gta5.CombinedHashString(blueprint.shell_name)
+    sh_arch.physics_dictionary = gta5.CombinedHashString("")
     sh_arch.asset_type = gta5.ArchetypeAssetType.DRAWABLE
-    sh_arch.flags = 32
+    sh_arch.flags = 0
     sh_arch.lod_distance = 450.0
     sh_arch.hd_texture_distance = 120.0
     sh_arch.bb_min = pymateria.Vector3f(*shell_bounds_min)
@@ -486,13 +486,13 @@ def export_mlo_ytyp_and_milo(
     sh_arch.bs_center = pymateria.Vector3f(cx, cy, cz)
     sh_arch.bs_radius = float(rad)
 
-    # 2. MLO archetype definition
+    # 2. MLO archetype definition (physics_dictionary MUST equal mlo.name to match _manifest.ymf CInteriorBoundsFiles)
     mlo = gta5.ArchetypeDefinitionMlo()
     mlo.name = gta5.CombinedHashString(blueprint.archetype_name)
     mlo.asset_name = gta5.CombinedHashString(blueprint.archetype_name)
-    mlo.physics_dictionary = gta5.CombinedHashString(blueprint.shell_name)
+    mlo.physics_dictionary = gta5.CombinedHashString(blueprint.archetype_name)
     mlo.asset_type = gta5.ArchetypeAssetType.ASSETLESS
-    mlo.flags = 32
+    mlo.flags = 0
     mlo.mlo_flags = 0
     mlo.lod_distance = 450.0
     mlo.hd_texture_distance = 120.0
@@ -505,8 +505,8 @@ def export_mlo_ytyp_and_milo(
     ents = []
     e0 = gta5.ArchetypeEntity()
     e0.archetype_name = gta5.CombinedHashString(blueprint.shell_name)
-    e0.flags = 1572864
-    e0.guid = 0
+    e0.flags = 0
+    e0.guid = (abs(hash(f"{blueprint.archetype_name}:shell")) % 1_000_000_000) + 100_000_000
     e0.position = pymateria.Vector3f(0.0, 0.0, 0.0)
     e0.rotation = pymateria.Quaternion(0.0, 0.0, 0.0, 1.0)
     e0.scale_xy = 1.0
@@ -524,8 +524,8 @@ def export_mlo_ytyp_and_milo(
         idx = len(ents)
         ep = gta5.ArchetypeEntity()
         ep.archetype_name = gta5.CombinedHashString(str(prop["arch"]).lower())
-        ep.flags = 1572864
-        ep.guid = 0
+        ep.flags = 1572872
+        ep.guid = (abs(hash(f"{blueprint.archetype_name}:prop:{idx}")) % 1_000_000_000) + 200_000_000
         ep.position = pymateria.Vector3f(float(prop["x"]), float(prop["y"]), float(prop["z"]))
         qx, qy, qz, qw = yaw_deg_to_gta_entity_quat(float(prop.get("yaw_deg", 0.0)))
         ep.rotation = pymateria.Quaternion(qx, qy, qz, qw)
@@ -552,7 +552,7 @@ def export_mlo_ytyp_and_milo(
         rd.blend = 1.0
         rd.timecycle_name = gta5.HashString(r.timecycle)
         rd.secondary_timecycle_name = gta5.HashString("")
-        rd.flags = int(r.flags)
+        rd.flags = int(r.flags) if int(r.flags) != 0 else 96
         rd.portal_count = sum(1 for p in blueprint.portals if p.room_from == r.room_id or p.room_to == r.room_id)
         rd.floor_id = 0
         rd.exterior_visibility_depth = -1
@@ -594,7 +594,7 @@ def export_mlo_ytyp_and_milo(
 
     inst = gta5.ArchetypeEntityMloInstance()
     inst.archetype_name = gta5.CombinedHashString(blueprint.archetype_name)
-    inst.flags = 1572864
+    inst.flags = 1572865
     inst.guid = abs(hash(blueprint.archetype_name)) % 1_000_000_000 + 700_000_000
     inst.position = pymateria.Vector3f(wx, wy, wz)
     inst.rotation = pymateria.Quaternion(qx, qy, qz, qw)
@@ -602,7 +602,7 @@ def export_mlo_ytyp_and_milo(
     inst.scale_z = 1.0
     inst.parent_index = -1
     inst.lod_distance = 450.0
-    inst.lod_level = gta5.ArchetypeLodType.ORPHANHD
+    inst.lod_level = gta5.ArchetypeLodType.HD
     inst.priority_level = gta5.PriorityLevel.REQUIRED
     inst.ambient_occlusion_multiplier = 255
     inst.artificial_ambient_occlusion = 255
@@ -1163,7 +1163,7 @@ def write_native_mlo_ytyp_and_ymap(
         a.name = gta5.CombinedHashString(name)
         a.asset_name = gta5.CombinedHashString(name)
         a.texture_dictionary = gta5.CombinedHashString(tx_dict)
-        a.physics_dictionary = gta5.CombinedHashString(name)
+        a.physics_dictionary = gta5.CombinedHashString("")
         a.asset_type = gta5.ArchetypeAssetType.DRAWABLE
         a.flags = 32
         a.lod_distance = float(lod_dist)
@@ -1181,25 +1181,27 @@ def write_native_mlo_ytyp_and_ymap(
     arch_l1 = _base(ext_lod1_name, ytd_name, ext_bbox_min, ext_bbox_max, 650.0)
     arch_l2 = _base(ext_lod2_name, ytd_name, ext_bbox_min, ext_bbox_max, 1800.0)
     arch_sh = _base(shell_drawable_name, ytd_name, int_bmin, int_bmax, 450.0)
+    arch_sh.flags = 0
 
     mlo = gta5.ArchetypeDefinitionMlo()
     mlo.name = gta5.CombinedHashString(f"{mlo_name}_mlo")
     mlo.asset_name = gta5.CombinedHashString(f"{mlo_name}_mlo")
-    mlo.physics_dictionary = gta5.CombinedHashString(f"{mlo_name}_mlo_col")
+    mlo.physics_dictionary = gta5.CombinedHashString(f"{mlo_name}_mlo")
     mlo.asset_type = gta5.ArchetypeAssetType.ASSETLESS
     mlo.mlo_flags = 0
-    mlo.flags = 32
+    mlo.flags = 0
     mlo.lod_distance = 450.0
     mlo.hd_texture_distance = 200.0
     mlo.bounding_box = pymateria.AABB3f(pymateria.Vector3f(*int_bmin), pymateria.Vector3f(*int_bmax))
     msc, msr = _sp(int_bmin, int_bmax)
     mlo.bounding_sphere = pymateria.Sphere(msc, msr)
 
+    bg = (abs(hash(mlo_name)) % 500_000_000) + 100_000_000
     mlo_ents = []
     e0 = gta5.ArchetypeEntity()
     e0.archetype_name = gta5.CombinedHashString(shell_drawable_name)
-    e0.flags = 1572864
-    e0.guid = 0
+    e0.flags = 0
+    e0.guid = bg + 100
     e0.position = pymateria.Vector3f(0.0, 0.0, 0.0)
     e0.rotation = pymateria.Quaternion(0.0, 0.0, 0.0, 1.0)
     e0.scale_xy, e0.scale_z, e0.parent_index, e0.lod_distance = 1.0, 1.0, -1, 450.0
@@ -1214,8 +1216,8 @@ def write_native_mlo_ytyp_and_ymap(
         idx = len(mlo_ents)
         ep = gta5.ArchetypeEntity()
         ep.archetype_name = gta5.CombinedHashString(str(prop["arch"]).lower())
-        ep.flags = 1572864
-        ep.guid = 0
+        ep.flags = 1572872
+        ep.guid = bg + 100 + idx
         ep.position = pymateria.Vector3f(float(prop["x"]), float(prop["y"]), float(prop["z"]))
         qx, qy, qz, qw = yaw_deg_to_gta_entity_quat(float(prop.get("yaw_deg", 0.0)))
         ep.rotation = pymateria.Quaternion(qx, qy, qz, qw)
@@ -1234,7 +1236,7 @@ def write_native_mlo_ytyp_and_ymap(
     rm0.bounding_box = pymateria.AABB3f(pymateria.Vector3f(*int_bmin), pymateria.Vector3f(*int_bmax))
     rm0.blend = 1.0
     rm0.timecycle_name, rm0.secondary_timecycle_name = gta5.CombinedHashString(""), gta5.CombinedHashString("")
-    rm0.flags = 0
+    rm0.flags = 96
     rm0.portal_count = sum(1 for p in mlo_plan["portals"] if p["room_from"] == 0 or p["room_to"] == 0)
     rm0.floor_id, rm0.exterior_visibility_depth = 0, -1
     rm0.attached_objects = [0]
@@ -1250,7 +1252,7 @@ def write_native_mlo_ytyp_and_ymap(
         r.blend = 1.0
         r.timecycle_name = gta5.CombinedHashString(rspec.get("timecycle", "int_cleanapt"))
         r.secondary_timecycle_name = gta5.CombinedHashString("")
-        r.flags = 0
+        r.flags = 96
         rid = int(rspec["room_index"])
         r.portal_count = sum(1 for p in mlo_plan["portals"] if p["room_from"] == rid or p["room_to"] == rid)
         r.floor_id, r.exterior_visibility_depth = 0, -1
@@ -1298,7 +1300,6 @@ def write_native_mlo_ytyp_and_ymap(
     md_ext.flags = 0
     md_ext.content_flags = 1 | 2 | 64
     md_ext.physics_dictionaries = [gta5.CombinedHashString(ext_col_name)]
-    bg = (abs(hash(mlo_name)) % 500_000_000) + 100_000_000
     md_ext.entities = [
         _went(ext_lod2_name, bg + 1, 1800.0, 650.0, gta5.ArchetypeLodType.SLOD1, -1, 1),
         _went(ext_lod1_name, bg + 2, 650.0, 240.0, gta5.ArchetypeLodType.LOD, 0, 1),
@@ -1318,12 +1319,12 @@ def write_native_mlo_ytyp_and_ymap(
     md_milo.content_flags = 9
     inst = gta5.ArchetypeEntityMloInstance()
     inst.archetype_name = gta5.CombinedHashString(f"{mlo_name}_mlo")
-    inst.flags = 1572864
+    inst.flags = 1572865
     inst.guid = bg + 10
     inst.position = pymateria.Vector3f(wx, wy, wz)
     inst.rotation = pymateria.Quaternion(qx, qy, qz, qw)
     inst.scale_xy, inst.scale_z, inst.parent_index, inst.lod_distance = 1.0, 1.0, -1, 450.0
-    inst.lod_level = gta5.ArchetypeLodType.ORPHANHD
+    inst.lod_level = gta5.ArchetypeLodType.HD
     inst.priority_level = gta5.PriorityLevel.REQUIRED
     inst.ambient_occlusion_multiplier = 255
     inst.artificial_ambient_occlusion = 255
