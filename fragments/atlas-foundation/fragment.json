@@ -4,7 +4,7 @@
   "branch": "atlas-foundation",
   "asset_prefix": "atf_",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "updated_utc": "2026-12-14T16:40:00Z",
+  "updated_utc": "2026-12-14T16:58:00Z",
   "replaced_bins": [],
   "resources": [
     {
@@ -46,14 +46,36 @@
       "bins": [],
       "archetypes": [
         "atvn_duplex_brick_vinyl",
+        "atvn_duplex_buff_tan",
         "atvn_high_ranch",
+        "atvn_colonial_cape",
+        "atvn_colonial_2st",
         "atvn_rowhouse_bow",
+        "atvn_townhouse_vinyl",
         "atvn_victorian_porch",
+        "atvn_victorian_turret",
         "atvn_bodega_2st",
+        "atvn_commercial_deli_corner",
         "atvn_bodega_3st",
         "atvn_apt_prewar_5st",
-        "atvn_strip_plaza"
+        "atvn_strip_plaza",
+        "atvn_warehouse_industrial",
+        "atvn_civic_brick_lowrise"
       ]
+    },
+    {
+      "resource_name": "atlas_si_streetscape_world",
+      "resource_path": "resources/[atlas]/atlas_si_streetscape_world",
+      "enabled": true,
+      "kind": "full_island_v32_override",
+      "depends_on": [
+        "atlas_nyc_props",
+        "atlas_si_vernacular"
+      ],
+      "net_new_mapdatastore_slots": 0,
+      "overrides_v32_ymaps": 358,
+      "bins": [],
+      "archetypes": []
     },
     {
       "resource_name": "atlas_pilot_stapleton",

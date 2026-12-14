@@ -1,8 +1,9 @@
 # Project Atlas — NYC Streetscape Prop Kit, Staten Island Vernacular Building Kit & Street-Atlas Procedural Placement Engine
 
-**Status:** Verified offline (`34/34` RSC7 binaries passed `rage-cli`, `28/28` 3D renders verified with `0` missing textures, Street-Atlas placement validated with `0` roadbed intrusions; live FiveM client walk/drive walkthrough pending).
+**Status:** Verified offline (`42/42` kit RSC7 binaries + `359/359` full-island override binaries passed `rage-cli`, `36/36` 3D renders verified with `0` missing textures, full 190-tile Street-Atlas placement validated with `0` roadbed intrusions and `0` net new `MapDataStore` slots; live FiveM client walk/drive walkthrough pending).
 **Owner Worktree:** `atlas-foundation` (`geospatial_architectural_foundation_staten_island`)
-**Fragment Registration:** Enabled in [fragment.json](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/fragments/atlas-foundation/fragment.json) (`ensure atlas_nyc_props`, `ensure atlas_si_vernacular`) ahead of `atlas-environment` and all 7 district worktrees.
+**Fragment Registration:** Enabled in [fragment.json](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/fragments/atlas-foundation/fragment.json) (`ensure atlas_nyc_props`, `ensure atlas_si_vernacular`, `ensure atlas_si_streetscape_world`) ahead of `atlas-environment` and all 7 district worktrees.
+**Full-Island Forensic & Engine Audit:** See [ISLAND_SCALE_ARCHITECTURE_AND_OBSTACLE_AUDIT.md](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/ISLAND_SCALE_ARCHITECTURE_AND_OBSTACLE_AUDIT.md).
 
 ---
 
@@ -50,23 +51,31 @@ Both reusable kits live under `resources/[atlas]/` as pure, standalone FiveM Gen
 
 ---
 
-## 3. Tier 3 Staten Island Vernacular Building Kit (`atlas_si_vernacular` / prefix `atvn_`)
+## 3. Tier 3 Staten Island Vernacular Building Kit (`atlas_si_vernacular` / prefix `atvn_` — 16 Archetypes)
 
 - **Resource:** [resources/[atlas]/atlas_si_vernacular/](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/resources/%5Batlas%5D/atlas_si_vernacular/fxmanifest.lua)
 - **Builder:** [si_vernacular_kit.py](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/atlas_foundation/kits/si_vernacular_kit.py)
 - **Verification Report & 3D Contact Sheet:** [si_vernacular_kit_report.json](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/reports/atlas_foundation/si_vernacular_kit_report.json) | [si_vernacular_contact_sheet.png](file:///C:/Users/Shadow/.gemini/antigravity/worktrees/fivem/geospatial_architectural_foundation_staten_island/reports/atlas_foundation/renders/si_vernacular_kit/si_vernacular_contact_sheet.png)
-- **Payload:** `11` RSC7 binaries (`8` `.ydr` + `atvn_si_vernacular.ytd` + `atvn_si_vernacular.ytyp` + `_manifest.ymf`), `1,095.10 KB` total (`1,015.38 KB` YTD), `11/11` `rage-cli` PASS, `8/8` 3D renders PASS (`0` missing textures). Every archetype provides **3 LODs** (`HIGH` / `MEDIUM` / `LOW`), `-3.5 m` foundation skirt, and street-facing `-Y` primary facade.
+- **Payload:** `19` RSC7 binaries (`16` `.ydr` + `atvn_si_vernacular.ytd` + `atvn_si_vernacular.ytyp` + `_manifest.ymf`), `1,236.18 KB` total (`1,082.05 KB` YTD), `19/19` `rage-cli` PASS, `16/16` 3D renders PASS (`0` missing textures). Every archetype provides **3 LODs** (`HIGH` / `MEDIUM` / `LOW`), `-3.5 m` foundation skirt, and street-facing `-Y` primary facade.
 
-| Archetype | Description | Nominal Footprint (W × D) | Z Span (m) | LOD0 / LOD1 / LOD2 Tris | Target Category | LOD Dist |
-|---|---|---|---:|---|---|---:|
-| `atvn_duplex_brick_vinyl` | NYC Semi-Detached Brick + Vinyl Duplex | `8.4 × 14.0 m` | `-3.5 .. +9.2` | 414 / 30 / 12 | `attached_rowhouse_or_duplex` | 320 m |
-| `atvn_high_ranch` | Staten Island Split-Level High-Ranch w/ Garage | `10.2 × 11.4 m` | `-3.5 .. +8.1` | 176 / 30 / 12 | `detached_residential` (post-1938) | 320 m |
-| `atvn_rowhouse_bow` | Attached Brick Bow-Window NYC Townhouse | `6.2 × 13.6 m` | `-3.5 .. +8.35` | 392 / 24 / 12 | `attached_rowhouse_or_duplex` (narrow) | 320 m |
-| `atvn_victorian_porch` | North Shore Victorian Clapboard House w/ Wraparound Porch | `9.2 × 12.2 m` | `-3.5 .. +10.35` | 556 / 30 / 12 | `detached_residential` (1750–1938) | 360 m |
-| `atvn_bodega_2st` | 2-Story NYC Corner Brick Bodega / Mixed-Use Taxpayer | `8.8 × 14.5 m` | `-3.5 .. +7.82` | 170 / 24 / 12 | `commercial_mixed` (1–2 fl) | 360 m |
-| `atvn_bodega_3st` | 3-Story NYC Mixed-Use Brick Storefront + Fire Escape | `11.2 × 15.2 m` | `-3.5 .. +13.1` | 580 / 24 / 12 | `commercial_mixed` (3+ fl) | 400 m |
-| `atvn_apt_prewar_5st` | 5-Story Prewar NYC Red-Brick Apartment Block | `22.0 × 16.0 m` | `-3.5 .. +19.55` | 1,126 / 36 / 12 | `multifamily_apartment` (4+ fl) | 500 m |
-| `atvn_strip_plaza` | 3-Bay Hylan / Richmond Ave Retail Strip Plaza | `24.0 × 13.0 m` | `-3.5 .. +5.95` | 142 / 24 / 12 | `commercial_mixed` (wide 1 fl) | 420 m |
+| Archetype | Description | Nominal Footprint (W × D) | Target Category | LOD Dist |
+|---|---|---|---:|---:|
+| `atvn_duplex_brick_vinyl` | NYC Semi-Detached Red-Brick + Cream Vinyl Duplex | `8.4 × 14.0 m` | `attached_rowhouse_or_duplex` | 320 m |
+| `atvn_duplex_buff_tan` | Semi-Detached Buff-Brick + Sage Vinyl Duplex (paired twin) | `8.4 × 14.0 m` | `attached_rowhouse_or_duplex` | 320 m |
+| `atvn_high_ranch` | Staten Island Split-Level High-Ranch w/ Garage | `10.2 × 11.4 m` | `detached_residential` | 320 m |
+| `atvn_colonial_cape` | Mid-Island 1.5-Story Cape Cod w/ Dormers & Chimney | `9.4 × 8.6 m` | `detached_residential` | 320 m |
+| `atvn_colonial_2st` | 2-Story Center-Hall Brick/Vinyl Colonial w/ Portico | `11.0 × 9.6 m` | `detached_residential` | 340 m |
+| `atvn_rowhouse_bow` | Attached Brick Bow-Window NYC Townhouse | `6.2 × 13.6 m` | `attached_rowhouse_or_duplex` | 320 m |
+| `atvn_townhouse_vinyl` | South Shore 3-Story Modern Vinyl Townhouse w/ Garage | `6.0 × 13.8 m` | `attached_rowhouse_or_duplex` | 320 m |
+| `atvn_victorian_porch` | North Shore Cream Victorian Clapboard w/ Wraparound Porch | `9.2 × 12.2 m` | `detached_residential` | 360 m |
+| `atvn_victorian_turret` | North Shore Slate-Blue Victorian w/ Corner Bay Tower | `9.6 × 12.6 m` | `detached_residential` | 360 m |
+| `atvn_bodega_2st` | 2-Story NYC Corner Red-Brick Bodega / Mixed-Use | `8.8 × 14.5 m` | `commercial_mixed` | 360 m |
+| `atvn_commercial_deli_corner` | 2-Story Buff-Brick Corner Deli / Pizza Mixed-Use (Green Awning) | `9.2 × 14.2 m` | `commercial_mixed` | 360 m |
+| `atvn_bodega_3st` | 3-Story NYC Mixed-Use Brick Storefront + Fire Escape | `11.2 × 15.2 m` | `commercial_mixed` | 400 m |
+| `atvn_apt_prewar_5st` | 5-Story Prewar NYC Red-Brick Apartment Block | `22.0 × 16.0 m` | `multifamily_apartment` | 500 m |
+| `atvn_strip_plaza` | 3-Bay Hylan / Richmond Ave Retail Strip Plaza | `24.0 × 13.0 m` | `commercial_mixed` | 420 m |
+| `atvn_warehouse_industrial` | West Shore Brick/Corrugated Industrial Warehouse & Auto-Shop | `22.0 × 14.0 m` | `industrial_garage` | 420 m |
+| `atvn_civic_brick_lowrise` | 2.5-Story Red-Brick & Limestone Civic / School / Parish Hall | `20.0 × 14.0 m` | `commercial_or_institutional` | 440 m |
 
 ---
 

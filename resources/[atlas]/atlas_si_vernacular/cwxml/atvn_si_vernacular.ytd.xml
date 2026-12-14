@@ -100,6 +100,17 @@
     <FileName>atvn_siding_blue_d.dds</FileName>
   </Item>
   <Item>
+    <Name>atvn_siding_sage_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atvn_siding_sage_d.dds</FileName>
+  </Item>
+  <Item>
     <Name>atvn_siding_n</Name>
     <Unk32 value="0" />
     <Usage>UNKNOWN</Usage>
@@ -274,5 +285,27 @@
     <MipLevels value="0" />
     <Format>D3DFMT_DXT1</Format>
     <FileName>atvn_shutter_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atvn_awning_green_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atvn_awning_green_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atvn_metal_corrug_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atvn_metal_corrug_d.dds</FileName>
   </Item>
 </TextureDictionary>

@@ -58,6 +58,7 @@ VERN_MATERIALS: dict[str, MaterialSpec] = {
     "brick_buff": MaterialSpec("brick_buff", "atvn_brick_buff_d", "atvn_brick_n", "atvn_flat_s", PH_BRICK, 0.85, 0.18, 20.0, (182, 146, 108, 255)),
     "siding_cream": MaterialSpec("siding_cream", "atvn_siding_cream_d", "atvn_siding_n", "atvn_flat_s", PH_WOOD, 0.75, 0.22, 22.0, (216, 212, 198, 255)),
     "siding_blue": MaterialSpec("siding_blue", "atvn_siding_blue_d", "atvn_siding_n", "atvn_flat_s", PH_WOOD, 0.75, 0.22, 22.0, (148, 168, 182, 255)),
+    "siding_sage": MaterialSpec("siding_sage", "atvn_siding_sage_d", "atvn_siding_n", "atvn_flat_s", PH_WOOD, 0.75, 0.22, 22.0, (174, 186, 166, 255)),
     "shingle_roof": MaterialSpec("shingle_roof", "atvn_shingle_d", "atvn_shingle_n", "atvn_flat_s", PH_CONCRETE, 0.85, 0.16, 16.0, (74, 72, 70, 255)),
     "roof_flat": MaterialSpec("roof_flat", "atvn_roof_flat_d", "atvn_flat_n", "atvn_flat_s", PH_CONCRETE, 0.50, 0.14, 14.0, (66, 68, 72, 255)),
     "limestone": MaterialSpec("limestone", "atvn_limestone_d", "atvn_concrete_n", "atvn_flat_s", PH_CONCRETE, 0.65, 0.20, 20.0, (194, 188, 176, 255)),
@@ -69,8 +70,10 @@ VERN_MATERIALS: dict[str, MaterialSpec] = {
     "door_entry": MaterialSpec("door_entry", "atvn_door_entry_d", "atvn_flat_n", "atvn_flat_s", PH_WOOD, 0.40, 0.30, 24.0, (92, 48, 36, 255)),
     "garage_door": MaterialSpec("garage_door", "atvn_garage_d", "atvn_flat_n", "atvn_metal_s", PH_METAL, 0.45, 0.36, 28.0, (224, 224, 220, 255)),
     "awning_deli": MaterialSpec("awning_deli", "atvn_awning_deli_d", "atvn_flat_n", "atvn_flat_s", PH_CONCRETE, 0.45, 0.15, 16.0, (198, 40, 36, 255)),
+    "awning_green": MaterialSpec("awning_green", "atvn_awning_green_d", "atvn_flat_n", "atvn_flat_s", PH_CONCRETE, 0.45, 0.15, 16.0, (28, 108, 56, 255)),
     "plaza_sign": MaterialSpec("plaza_sign", "atvn_plaza_sign_d", "atvn_flat_n", "atvn_glass_s", PH_GLASS, 0.20, 0.65, 48.0, (32, 62, 114, 255)),
     "shutter_gate": MaterialSpec("shutter_gate", "atvn_shutter_d", "atvn_flat_n", "atvn_metal_s", PH_METAL, 0.65, 0.44, 32.0, (144, 148, 154, 255)),
+    "metal_corrug": MaterialSpec("metal_corrug", "atvn_metal_corrug_d", "atvn_flat_n", "atvn_metal_s", PH_METAL, 0.55, 0.42, 30.0, (162, 168, 174, 255)),
 }
 
 
@@ -113,6 +116,7 @@ def _generate_vernacular_textures() -> dict[str, tuple[Image.Image, str]]:
         return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
     tex["atvn_siding_cream_d"] = (_recolor_siding((224.0, 218.0, 204.0)), "BC1_UNORM")
     tex["atvn_siding_blue_d"] = (_recolor_siding((162.0, 184.0, 202.0)), "BC1_UNORM")
+    tex["atvn_siding_sage_d"] = (_recolor_siding((178.0, 192.0, 170.0)), "BC1_UNORM")
     tex["atvn_siding_n"] = (load_cc0_texture("lap_siding", "normal", 512, (128, 128, 255)), "BC1_UNORM")
 
     tex["atvn_shingle_d"] = (load_cc0_texture("roof_shingles", "diffuse", 512, (74, 72, 70)), "BC1_UNORM")
@@ -208,6 +212,25 @@ def _generate_vernacular_textures() -> dict[str, tuple[Image.Image, str]]:
         d.rectangle((0, y + 7, 255, y + 12), fill=(124, 128, 134))
         d.line((0, y + 14, 255, y + 14), fill=(86, 90, 96), width=2)
     tex["atvn_shutter_d"] = (im, "BC1_UNORM")
+
+    # Green/Cream Striped Corner Deli & Bakery Awning (512x256)
+    im = Image.new("RGB", (512, 256), (26, 104, 58))
+    d = ImageDraw.Draw(im)
+    for x in range(0, 512, 64):
+        d.rectangle((x, 0, x + 31, 178), fill=(26, 104, 58))
+        d.rectangle((x + 32, 0, x + 63, 178), fill=(240, 238, 228))
+    d.rectangle((0, 178, 511, 255), fill=(22, 68, 42))
+    d.text((20, 196), "PIZZA • BAGELS • MARKET", fill=(252, 240, 140), font=_font(34))
+    tex["atvn_awning_green_d"] = (im, "BC1_UNORM")
+
+    # Vertical Corrugated Industrial Metal Cladding (256x256)
+    im = Image.new("RGB", (256, 256), (156, 162, 168))
+    d = ImageDraw.Draw(im)
+    for x in range(0, 256, 16):
+        d.rectangle((x, 0, x + 6, 255), fill=(178, 184, 190))
+        d.rectangle((x + 7, 0, x + 12, 255), fill=(134, 140, 148))
+        d.line((x + 14, 0, x + 14, 255), fill=(98, 104, 112), width=2)
+    tex["atvn_metal_corrug_d"] = (im, "BC1_UNORM")
 
     return tex
 
@@ -585,15 +608,264 @@ def _build_strip_plaza() -> KitMeshSet:
     return km
 
 
+def _build_colonial_cape() -> KitMeshSet:
+    """Mid-Island / New Dorp / Great Kills 1.5-story Cape Cod w/ pitched roof dormers & chimney."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 4.7, 4.3  # 9.4m x 8.6m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.70)
+    km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 0.70, 3.65)
+    km.bucket("trim_white").add_box(-hw - 0.08, hw + 0.08, -hd - 0.08, hd + 0.08, 3.55, 3.72)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 3.65, 3.10, "siding_cream", "shingle_roof", overhang=0.35, ridge_along_y=False)
+    # Two front gabled dormers
+    for dx in (-2.2, 2.2):
+        km.bucket("siding_cream").add_box(dx - 0.85, dx + 0.85, -hd + 0.55, -hd + 2.35, 3.65, 5.55)
+        _add_gable_roof(km, dx - 0.85, dx + 0.85, -hd + 0.55, -hd + 2.35, 5.55, 0.65, "trim_white", "shingle_roof", overhang=0.16, ridge_along_y=True)
+        _add_window_row_south(km, [dx], -hd + 0.55, 4.15, win_w=0.95, win_h=1.15, add_sills=False)
+    # Brick side chimney
+    km.bucket("brick_red").add_box(hw - 0.15, hw + 0.55, -0.55, 0.55, 0.0, 7.25)
+    # Front centered entry door, stoop & flanking windows
+    km.bucket("door_entry").add_quad((-0.55, -hd - 0.03, 0.75), (0.55, -hd - 0.03, 0.75), (0.55, -hd - 0.03, 2.95), (-0.55, -hd - 0.03, 2.95), uv_fit=True)
+    _add_front_stoop(km, 0.0, -hd, 1.90, 0.75, steps=3)
+    _add_window_row_south(km, [-2.7, 2.7], -hd, 1.35, win_w=1.25, win_h=1.45)
+    _add_window_row_north(km, [-2.7, 0.0, 2.7], hd, 1.35)
+    _add_window_row_side(km, [-1.5, 1.5], -hw, "west", 1.35)
+    # LOD1 & LOD2
+    km.bucket("siding_cream", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.65)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 3.65, 3.10, "siding_cream", "shingle_roof", overhang=0.2, ridge_along_y=False, lod=1)
+    km.bucket("siding_cream", 2).add_box(-hw, hw, -hd, hd, -3.5, 5.6)
+    km.col_bucket("siding_cream").add_box(-hw, hw, -hd, hd, -3.5, 6.4)
+    return km
+
+
+def _build_colonial_2st() -> KitMeshSet:
+    """Todt Hill / Westerleigh / Eltingville 2-story Center-Hall Colonial w/ brick front & portico."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 5.5, 4.8  # 11.0m x 9.6m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.75)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.75, 3.85)
+    km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 3.85, 6.75)
+    km.bucket("trim_white").add_box(-hw - 0.12, hw + 0.12, -hd - 0.12, hd + 0.12, 6.68, 6.92)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 6.85, 2.55, "siding_cream", "shingle_roof", overhang=0.40, ridge_along_y=False)
+    # Classic white-columned front center-hall portico
+    km.bucket("trim_white").add_box(-1.65, 1.65, -hd - 1.45, -hd, 3.40, 3.65)
+    _add_gable_roof(km, -1.65, 1.65, -hd - 1.45, -hd, 3.65, 0.95, "trim_white", "shingle_roof", overhang=0.18, ridge_along_y=True)
+    for cx in (-1.45, 1.45):
+        km.bucket("trim_white").add_cylinder(cx, -hd - 1.25, 0.75, 3.45, 0.13, 0.11, sides=10)
+    km.bucket("door_entry").add_quad((-0.60, -hd - 0.03, 0.78), (0.60, -hd - 0.03, 0.78), (0.60, -hd - 0.03, 3.05), (-0.60, -hd - 0.03, 3.05), uv_fit=True)
+    _add_front_stoop(km, 0.0, -hd, 2.8, 0.78, steps=4)
+    # Symmetrical 5-bay Colonial windows
+    _add_window_row_south(km, [-3.8, -2.2, 2.2, 3.8], -hd, 1.38, win_w=1.10, win_h=1.55)
+    _add_window_row_south(km, [-3.8, -2.0, 0.0, 2.0, 3.8], -hd, 4.45, win_w=1.10, win_h=1.50)
+    _add_window_row_north(km, [-3.4, 0.0, 3.4], hd, 1.45)
+    _add_window_row_north(km, [-3.4, 0.0, 3.4], hd, 4.45)
+    _add_window_row_side(km, [-2.0, 2.0], hw, "east", 1.45)
+    _add_window_row_side(km, [-2.0, 2.0], hw, "east", 4.45)
+    _add_window_row_side(km, [-2.0, 2.0], -hw, "west", 1.45)
+    _add_window_row_side(km, [-2.0, 2.0], -hw, "west", 4.45)
+    # LOD1 & LOD2
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.85)
+    km.bucket("siding_cream", 1).add_box(-hw, hw, -hd, hd, 3.85, 6.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 6.85, 2.55, "siding_cream", "shingle_roof", overhang=0.2, ridge_along_y=False, lod=1)
+    km.bucket("brick_buff", 2).add_box(-hw, hw, -hd, hd, -3.5, 8.2)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 8.8)
+    return km
+
+
+def _build_duplex_buff_tan() -> KitMeshSet:
+    """Semi-attached Staten Island Buff Brick + Soft Sage Vinyl Duplex (paired twin variant)."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 4.2, 7.0  # 8.4m x 14.0m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.75)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.75, 3.85)
+    km.bucket("limestone").add_box(-hw - 0.06, hw + 0.06, -hd - 0.06, hd + 0.06, 3.80, 3.98)
+    km.bucket("siding_sage").add_box(-hw, hw, -hd, hd, 3.98, 6.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 6.85, 2.30, "siding_sage", "shingle_roof", overhang=0.38, ridge_along_y=True)
+    # Mirrored projecting bay (right side) & stoop (left side) so paired duplexes read naturally!
+    km.bucket("brick_buff").add_box(0.3, 3.1, -hd - 0.55, -hd, 0.75, 3.75)
+    km.bucket("siding_sage").add_box(0.3, 3.1, -hd - 0.55, -hd, 3.98, 6.65)
+    km.bucket("trim_white").add_box(0.2, 3.2, -hd - 0.62, -hd, 6.62, 6.82)
+    _add_window_row_south(km, [1.7], -hd - 0.55, 1.45, win_w=2.0, win_h=1.55)
+    _add_window_row_south(km, [1.7], -hd - 0.55, 4.55, win_w=2.0, win_h=1.50)
+    _add_window_row_south(km, [-2.0], -hd, 4.55, win_w=1.2, win_h=1.50)
+    km.bucket("door_entry").add_quad((-2.55, -hd - 0.03, 0.85), (-1.45, -hd - 0.03, 0.85), (-1.45, -hd - 0.03, 3.05), (-2.55, -hd - 0.03, 3.05), uv_fit=True)
+    _add_front_stoop(km, -2.0, -hd, 1.85, 0.85, steps=4)
+    _add_window_row_north(km, [-2.2, 0.0, 2.2], hd, 1.55)
+    _add_window_row_north(km, [-2.2, 0.0, 2.2], hd, 4.55)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], -hw, "west", 1.55)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], -hw, "west", 4.55)
+    # LOD1 & LOD2
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.9)
+    km.bucket("siding_sage", 1).add_box(-hw, hw, -hd, hd, 3.9, 6.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 6.85, 2.30, "siding_sage", "shingle_roof", overhang=0.2, lod=1)
+    km.bucket("siding_sage", 2).add_box(-hw, hw, -hd, hd, -3.5, 7.6)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 8.6)
+    km.col_bucket("limestone").add_box(-3.0, -1.0, -hd - 2.45, -hd, -1.0, 0.90)
+    return km
+
+
+def _build_townhouse_vinyl() -> KitMeshSet:
+    """South Shore / Arden Heights / Huguenot Modern 3-Story Vinyl Townhouse w/ Built-In Garage."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 3.0, 6.9  # 6.0m x 13.8m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.25)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.25, 3.10)
+    km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 3.10, 8.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 8.85, 1.95, "siding_cream", "shingle_roof", overhang=0.30, ridge_along_y=False)
+    # Ground-floor drive-in garage + narrow entry door
+    km.bucket("garage_door").add_quad((-2.55, -hd - 0.03, 0.25), (0.55, -hd - 0.03, 0.25), (0.55, -hd - 0.03, 2.60), (-2.55, -hd - 0.03, 2.60), uv_fit=True)
+    km.bucket("door_entry").add_quad((1.15, -hd - 0.03, 0.30), (2.25, -hd - 0.03, 0.30), (2.25, -hd - 0.03, 2.55), (1.15, -hd - 0.03, 2.55), uv_fit=True)
+    # 2nd-floor front balcony deck + railing
+    km.bucket("trim_white").add_box(-2.6, 2.6, -hd - 1.10, -hd, 3.00, 3.22)
+    km.bucket("iron_black").add_box(-2.55, 2.55, -hd - 1.08, -hd - 1.02, 3.22, 4.15)
+    _add_window_row_south(km, [-1.4, 1.4], -hd, 3.65, win_w=1.45, win_h=1.70, add_sills=False)
+    _add_window_row_south(km, [-1.4, 1.4], -hd, 6.45, win_w=1.30, win_h=1.55, add_sills=False)
+    _add_window_row_north(km, [-1.4, 1.4], hd, 3.65)
+    _add_window_row_north(km, [-1.4, 1.4], hd, 6.45)
+    # LOD1 & LOD2
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.10)
+    km.bucket("siding_cream", 1).add_box(-hw, hw, -hd, hd, 3.10, 8.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 8.85, 1.95, "siding_cream", "shingle_roof", overhang=0.2, ridge_along_y=False, lod=1)
+    km.bucket("siding_cream", 2).add_box(-hw, hw, -hd, hd, -3.5, 9.6)
+    km.col_bucket("siding_cream").add_box(-hw, hw, -hd, hd, -3.5, 10.2)
+    return km
+
+
+def _build_victorian_turret() -> KitMeshSet:
+    """St. George / New Brighton / Stapleton Painted Slate-Blue Victorian w/ Corner Bay & Porch."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 4.8, 6.3  # 9.6m x 12.6m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.95)
+    km.bucket("siding_blue").add_box(-hw, hw, -hd, hd, 0.95, 7.15)
+    km.bucket("trim_white").add_box(-hw - 0.12, hw + 0.12, -hd - 0.12, hd + 0.12, 7.05, 7.28)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 7.20, 3.10, "siding_blue", "shingle_roof", overhang=0.45, ridge_along_y=True)
+    # Projecting 2-story octagonal/square corner bay tower on front-left
+    km.bucket("siding_blue").add_box(-hw - 0.45, -1.1, -hd - 1.05, -hd + 1.8, 0.95, 8.35)
+    km.bucket("shingle_roof").add_cylinder(-3.1, -hd + 0.35, 8.35, 10.55, 2.25, 0.12, sides=8)
+    _add_window_row_south(km, [-3.0], -hd - 1.05, 1.65, win_w=1.40, win_h=1.75)
+    _add_window_row_south(km, [-3.0], -hd - 1.05, 4.75, win_w=1.40, win_h=1.65)
+    # Front covered porch on right half + wood posts & steps
+    km.bucket("stone_base").add_box(-1.1, hw + 0.3, -hd - 2.3, -hd, -3.5, 0.95)
+    km.bucket("shingle_roof").add_quad((-1.2, -hd - 2.5, 3.85), (hw + 0.5, -hd - 2.5, 3.85), (hw + 0.5, -hd, 4.55), (-1.2, -hd, 4.55), uv_scale=0.35)
+    km.bucket("trim_white").add_box(-1.2, hw + 0.5, -hd - 2.5, -hd - 2.25, 3.70, 3.92)
+    for px in (-0.8, 1.8, 4.6):
+        km.bucket("trim_white").add_box(px - 0.10, px + 0.10, -hd - 2.35, -hd - 2.15, 0.95, 3.75)
+    km.bucket("door_entry").add_quad((1.15, -hd - 0.03, 0.95), (2.25, -hd - 0.03, 0.95), (2.25, -hd - 0.03, 3.25), (1.15, -hd - 0.03, 3.25), uv_fit=True)
+    _add_front_stoop(km, 1.7, -hd - 2.3, 2.1, 0.95, steps=4)
+    _add_window_row_south(km, [1.7, 3.5], -hd, 4.75, win_w=1.15, win_h=1.60)
+    _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 1.65)
+    _add_window_row_north(km, [-2.5, 0.0, 2.5], hd, 4.75)
+    _add_window_row_side(km, [-3.0, 1.0, 4.0], hw, "east", 1.65)
+    _add_window_row_side(km, [-3.0, 1.0, 4.0], hw, "east", 4.75)
+    # LOD1 & LOD2
+    km.bucket("siding_blue", 1).add_box(-hw, hw, -hd, hd, -3.5, 7.20)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 7.20, 3.10, "siding_blue", "shingle_roof", overhang=0.2, lod=1)
+    km.bucket("siding_blue", 2).add_box(-hw, hw, -hd, hd, -3.5, 8.8)
+    km.col_bucket("siding_blue").add_box(-hw, hw, -hd, hd, -3.5, 9.8)
+    km.col_bucket("stone_base").add_box(-1.1, hw + 0.3, -hd - 2.3, -hd, -3.5, 0.98)
+    return km
+
+
+def _build_commercial_deli_corner() -> KitMeshSet:
+    """2-Story Buff-Brick NYC Corner Deli / Pizza / Bagel Mixed-Use w/ Green-Cream Striped Awning."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 4.6, 7.1  # 9.2m x 14.2m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.15)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.15, 7.45)
+    km.bucket("limestone").add_box(-hw - 0.14, hw + 0.14, -hd - 0.18, hd + 0.14, 7.30, 7.78)
+    km.bucket("roof_flat").add_box(-hw + 0.25, hw - 0.25, -hd + 0.25, hd - 0.25, 7.10, 7.35)
+    # Ground-floor glazed corner storefront + roll-down shutter bay + green/cream striped awning
+    km.bucket("storefront").add_quad((-3.9, -hd - 0.04, 0.18), (1.8, -hd - 0.04, 0.18), (1.8, -hd - 0.04, 3.15), (-3.9, -hd - 0.04, 3.15), uv_fit=True)
+    km.bucket("shutter_gate").add_quad((2.2, -hd - 0.04, 0.18), (4.1, -hd - 0.04, 0.18), (4.1, -hd - 0.04, 2.95), (2.2, -hd - 0.04, 2.95), uv_fit=True)
+    km.bucket("awning_green").add_quad((-4.3, -hd - 1.35, 3.20), (4.3, -hd - 1.35, 3.20), (4.3, -hd, 4.15), (-4.3, -hd, 4.15), uv_rect=(0.0, 0.0, 1.0, 0.68))
+    km.bucket("awning_green").add_quad((-4.3, -hd - 1.35, 2.86), (4.3, -hd - 1.35, 2.86), (4.3, -hd - 1.35, 3.20), (-4.3, -hd - 1.35, 3.20), uv_rect=(0.0, 0.69, 1.0, 1.0))
+    # 2nd-floor apartment windows
+    _add_window_row_south(km, [-2.9, -0.95, 0.95, 2.9], -hd, 4.70, win_w=1.20, win_h=1.70)
+    _add_window_row_north(km, [-2.6, 0.0, 2.6], hd, 4.70)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], hw, "east", 4.70)
+    # LOD1 & LOD2
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 7.65)
+    km.bucket("awning_green", 1).add_box(-4.3, 4.3, -hd - 1.35, -hd, 2.90, 4.10)
+    km.bucket("brick_buff", 2).add_box(-hw, hw, -hd, hd, -3.5, 7.65)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 7.78)
+    return km
+
+
+def _build_warehouse_industrial() -> KitMeshSet:
+    """West Shore / Port Richmond / Arthur Kill Rd Brick+Metal Industrial Warehouse & Auto-Shop."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 11.0, 7.0  # 22.0m x 14.0m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.25)
+    km.bucket("brick_red").add_box(-hw, hw, -hd, hd, 0.25, 3.40)
+    km.bucket("metal_corrug").add_box(-hw, hw, -hd, hd, 3.40, 7.10)
+    km.bucket("iron_black").add_box(-hw - 0.10, hw + 0.10, -hd - 0.10, hd + 0.10, 7.05, 7.35)
+    km.bucket("roof_flat").add_box(-hw + 0.2, hw - 0.2, -hd + 0.2, hd - 0.2, 6.90, 7.15)
+    # 3 tall corrugated industrial loading bays + side office storefront
+    for bx in (-7.2, -2.0, 3.2):
+        km.bucket("shutter_gate").add_quad((bx - 2.0, -hd - 0.04, 0.25), (bx + 2.0, -hd - 0.04, 0.25), (bx + 2.0, -hd - 0.04, 4.35), (bx - 2.0, -hd - 0.04, 4.35), uv_fit=True)
+        km.bucket("iron_black").add_box(bx - 2.15, bx + 2.15, -hd - 0.12, -hd, 4.35, 4.55)
+    km.bucket("storefront").add_quad((6.6, -hd - 0.04, 0.25), (10.1, -hd - 0.04, 0.25), (10.1, -hd - 0.04, 2.85), (6.6, -hd - 0.04, 2.85), uv_fit=True)
+    # High clerestory warehouse windows + rooftop HVAC/vents
+    _add_window_row_south(km, [-8.5, -4.5, 0.0, 4.5, 8.5], -hd, 5.15, win_w=2.2, win_h=1.05, add_sills=False)
+    for vx in (-6.0, 0.0, 6.0):
+        km.bucket("iron_black").add_box(vx - 1.2, vx + 1.2, -1.4, 1.4, 7.15, 8.35)
+    # LOD1 & LOD2
+    km.bucket("brick_red", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.40)
+    km.bucket("metal_corrug", 1).add_box(-hw, hw, -hd, hd, 3.40, 7.25)
+    km.bucket("metal_corrug", 2).add_box(-hw, hw, -hd, hd, -3.5, 7.25)
+    km.col_bucket("metal_corrug").add_box(-hw, hw, -hd, hd, -3.5, 7.35)
+    return km
+
+
+def _build_civic_brick_lowrise() -> KitMeshSet:
+    """Staten Island 2.5-Story Red-Brick & Limestone Civic / School / Parish / Clinic Hall."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 10.0, 7.0  # 20.0m x 14.0m
+    km.bucket("limestone").add_box(-hw - 0.15, hw + 0.15, -hd - 0.15, hd + 0.15, -3.5, 1.35)
+    km.bucket("brick_red").add_box(-hw, hw, -hd, hd, 1.35, 10.25)
+    km.bucket("limestone").add_box(-hw - 0.25, hw + 0.25, -hd - 0.25, hd + 0.25, 10.05, 10.75)
+    km.bucket("brick_red").add_box(-hw, hw, -hd, hd, 10.75, 11.45)
+    km.bucket("roof_flat").add_box(-hw + 0.3, hw - 0.3, -hd + 0.3, hd - 0.3, 10.90, 11.15)
+    # Classical limestone portico + broad civic entrance steps
+    km.bucket("limestone").add_box(-3.6, 3.6, -hd - 1.85, -hd, 7.30, 8.15)
+    for cx in (-3.2, -1.3, 1.3, 3.2):
+        km.bucket("limestone").add_cylinder(cx, -hd - 1.55, 1.35, 7.35, 0.24, 0.20, sides=10)
+    km.bucket("door_entry").add_quad((-1.35, -hd - 0.04, 1.35), (1.35, -hd - 0.04, 1.35), (1.35, -hd - 0.04, 4.10), (-1.35, -hd - 0.04, 4.10), uv_fit=True)
+    _add_front_stoop(km, 0.0, -hd, 6.2, 1.35, steps=5)
+    # Tall institutional school/civic window bays (2 floors)
+    xs = [-7.8, -5.2, 5.2, 7.8]
+    _add_window_row_south(km, xs, -hd, 2.15, win_w=1.65, win_h=2.45)
+    _add_window_row_south(km, [-7.8, -5.2, -2.0, 0.0, 2.0, 5.2, 7.8], -hd, 6.15, win_w=1.55, win_h=2.45)
+    _add_window_row_north(km, [-7.2, -3.6, 0.0, 3.6, 7.2], hd, 2.15, win_w=1.60, win_h=2.35)
+    _add_window_row_north(km, [-7.2, -3.6, 0.0, 3.6, 7.2], hd, 6.15, win_w=1.60, win_h=2.35)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], hw, "east", 2.15, win_w=1.50, win_h=2.35)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], hw, "east", 6.15, win_w=1.50, win_h=2.35)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], -hw, "west", 2.15, win_w=1.50, win_h=2.35)
+    _add_window_row_side(km, [-4.0, 0.0, 4.0], -hw, "west", 6.15, win_w=1.50, win_h=2.35)
+    # LOD1 & LOD2
+    km.bucket("limestone", 1).add_box(-hw, hw, -hd, hd, -3.5, 1.35)
+    km.bucket("brick_red", 1).add_box(-hw, hw, -hd, hd, 1.35, 11.45)
+    km.bucket("brick_red", 2).add_box(-hw, hw, -hd, hd, -3.5, 11.45)
+    km.col_bucket("brick_red").add_box(-hw, hw, -hd, hd, -3.5, 11.45)
+    return km
+
+
 VERNACULAR_REGISTRY: list[tuple[str, str, str, tuple[float, float], float, Any]] = [
     ("atvn_duplex_brick_vinyl", "NYC Semi-Detached Brick + Vinyl Duplex", "attached_rowhouse_or_duplex", (8.4, 14.0), 320.0, _build_duplex_brick_vinyl),
+    ("atvn_duplex_buff_tan", "Semi-Detached Buff-Brick + Sage Vinyl Duplex", "attached_rowhouse_or_duplex", (8.4, 14.0), 320.0, _build_duplex_buff_tan),
     ("atvn_high_ranch", "Staten Island Split-Level High-Ranch w/ Garage", "detached_residential", (10.2, 11.4), 320.0, _build_high_ranch),
+    ("atvn_colonial_cape", "Mid-Island 1.5-Story Cape Cod w/ Dormers", "detached_residential", (9.4, 8.6), 320.0, _build_colonial_cape),
+    ("atvn_colonial_2st", "2-Story Center-Hall Brick/Vinyl Colonial w/ Portico", "detached_residential", (11.0, 9.6), 340.0, _build_colonial_2st),
     ("atvn_rowhouse_bow", "Attached Brick Bow-Window NYC Townhouse", "attached_rowhouse_or_duplex", (6.2, 13.6), 320.0, _build_rowhouse_bow),
-    ("atvn_victorian_porch", "North Shore Victorian Clapboard House w/ Wraparound Porch", "detached_residential", (9.2, 12.2), 360.0, _build_victorian_porch),
-    ("atvn_bodega_2st", "2-Story NYC Corner Brick Bodega / Mixed-Use Taxpayer", "commercial_mixed", (8.8, 14.5), 360.0, _build_bodega_2st),
+    ("atvn_townhouse_vinyl", "South Shore 3-Story Modern Vinyl Townhouse w/ Garage", "attached_rowhouse_or_duplex", (6.0, 13.8), 320.0, _build_townhouse_vinyl),
+    ("atvn_victorian_porch", "North Shore Cream Victorian Clapboard House w/ Porch", "detached_residential", (9.2, 12.2), 360.0, _build_victorian_porch),
+    ("atvn_victorian_turret", "North Shore Slate-Blue Victorian w/ Corner Bay Tower", "detached_residential", (9.6, 12.6), 360.0, _build_victorian_turret),
+    ("atvn_bodega_2st", "2-Story NYC Corner Red-Brick Bodega / Mixed-Use", "commercial_mixed", (8.8, 14.5), 360.0, _build_bodega_2st),
+    ("atvn_commercial_deli_corner", "2-Story Buff-Brick Corner Deli / Pizza Mixed-Use", "commercial_mixed", (9.2, 14.2), 360.0, _build_commercial_deli_corner),
     ("atvn_bodega_3st", "3-Story NYC Mixed-Use Brick Storefront + Fire Escape", "commercial_mixed", (11.2, 15.2), 400.0, _build_bodega_3st),
     ("atvn_apt_prewar_5st", "5-Story Prewar NYC Red-Brick Apartment Block", "multifamily_apartment", (22.0, 16.0), 500.0, _build_apt_prewar_5st),
     ("atvn_strip_plaza", "3-Bay Hylan/Richmond Ave Retail Strip Plaza", "commercial_mixed", (24.0, 13.0), 420.0, _build_strip_plaza),
+    ("atvn_warehouse_industrial", "West Shore Brick/Corrugated Industrial Warehouse", "industrial_garage", (22.0, 14.0), 420.0, _build_warehouse_industrial),
+    ("atvn_civic_brick_lowrise", "2.5-Story Red-Brick & Limestone Civic / School Hall", "commercial_or_institutional", (20.0, 14.0), 440.0, _build_civic_brick_lowrise),
 ]
 
 
@@ -630,7 +902,7 @@ def build_si_vernacular_kit(render_previews: bool = True) -> dict[str, Any]:
         archetypes.append(info)
 
     ytyp_path = write_kit_ytyp(archetypes, YTD_NAME, YTYP_NAME, stream_dir, cwxml_dir)
-    write_kit_fxmanifest(res_dir, YTYP_NAME, "Project Atlas Tier 3 Staten Island Vernacular Building Kit (8 archetypes)")
+    write_kit_fxmanifest(res_dir, YTYP_NAME, "Project Atlas Tier 3 Staten Island Vernacular Building Kit (16 archetypes)")
     ymf_info = generate_manifest_ymf(stream_dir)
 
     rage_failures: list[dict[str, Any]] = []

@@ -3,15 +3,15 @@
   "prefix": "atvn_",
   "ytd_name": "atvn_si_vernacular",
   "ytyp_name": "atvn_si_vernacular",
-  "archetype_count": 8,
-  "stream_file_count": 11,
-  "stream_total_kb": 1095.1,
-  "ytd_size_kb": 1015.38,
-  "rsc7_checked": 11,
+  "archetype_count": 16,
+  "stream_file_count": 19,
+  "stream_total_kb": 1236.18,
+  "ytd_size_kb": 1082.05,
+  "rsc7_checked": 19,
   "rsc7_all_ok": true,
   "rage_failures": [],
   "manifest_ymf_ok": true,
-  "renders_ok_count": 8,
+  "renders_ok_count": 16,
   "renders_missing_textures": [],
   "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\si_vernacular_kit\\si_vernacular_contact_sheet.png",
   "archetypes": [
@@ -34,6 +34,30 @@
       "tris_lod2": 12,
       "col_tris_embedded": 24,
       "description": "NYC Semi-Detached Brick + Vinyl Duplex",
+      "target_arch_category": "attached_rowhouse_or_duplex",
+      "nominal_width_m": 8.4,
+      "nominal_depth_m": 14.0,
+      "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_duplex_buff_tan",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_duplex_buff_tan.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_duplex_buff_tan.glb",
+      "bmin": [
+        -4.58,
+        -9.475,
+        -3.5
+      ],
+      "bmax": [
+        4.58,
+        7.38,
+        9.15
+      ],
+      "tris_lod0": 414,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 24,
+      "description": "Semi-Detached Buff-Brick + Sage Vinyl Duplex",
       "target_arch_category": "attached_rowhouse_or_duplex",
       "nominal_width_m": 8.4,
       "nominal_depth_m": 14.0,
@@ -64,6 +88,54 @@
       "lod_dist": 320.0
     },
     {
+      "name": "atvn_colonial_cape",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_colonial_cape.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_colonial_cape.glb",
+      "bmin": [
+        -5.05,
+        -6.475,
+        -3.5
+      ],
+      "bmax": [
+        5.25,
+        4.65,
+        7.25
+      ],
+      "tris_lod0": 366,
+      "tris_lod1": 18,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Mid-Island 1.5-Story Cape Cod w/ Dormers",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 9.4,
+      "nominal_depth_m": 8.6,
+      "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_colonial_2st",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_colonial_2st.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_colonial_2st.glb",
+      "bmin": [
+        -5.9,
+        -7.275,
+        -3.5
+      ],
+      "bmax": [
+        5.9,
+        5.2,
+        9.4
+      ],
+      "tris_lod0": 636,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "2-Story Center-Hall Brick/Vinyl Colonial w/ Portico",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 11.0,
+      "nominal_depth_m": 9.6,
+      "lod_dist": 340.0
+    },
+    {
       "name": "atvn_rowhouse_bow",
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_rowhouse_bow.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_rowhouse_bow.glb",
@@ -88,6 +160,30 @@
       "lod_dist": 320.0
     },
     {
+      "name": "atvn_townhouse_vinyl",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_townhouse_vinyl.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_townhouse_vinyl.glb",
+      "bmin": [
+        -3.3,
+        -8.0,
+        -3.5
+      ],
+      "bmax": [
+        3.3,
+        7.2,
+        10.8
+      ],
+      "tris_lod0": 86,
+      "tris_lod1": 30,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "South Shore 3-Story Modern Vinyl Townhouse w/ Garage",
+      "target_arch_category": "attached_rowhouse_or_duplex",
+      "nominal_width_m": 6.0,
+      "nominal_depth_m": 13.8,
+      "lod_dist": 320.0
+    },
+    {
       "name": "atvn_victorian_porch",
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_victorian_porch.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_victorian_porch.glb",
@@ -105,10 +201,34 @@
       "tris_lod1": 30,
       "tris_lod2": 12,
       "col_tris_embedded": 24,
-      "description": "North Shore Victorian Clapboard House w/ Wraparound Porch",
+      "description": "North Shore Cream Victorian Clapboard House w/ Porch",
       "target_arch_category": "detached_residential",
       "nominal_width_m": 9.2,
       "nominal_depth_m": 12.2,
+      "lod_dist": 360.0
+    },
+    {
+      "name": "atvn_victorian_turret",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_victorian_turret.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_victorian_turret.glb",
+      "bmin": [
+        -5.35,
+        -11.075,
+        -3.5
+      ],
+      "bmax": [
+        5.3,
+        6.75,
+        10.55
+      ],
+      "tris_lod0": 498,
+      "tris_lod1": 18,
+      "tris_lod2": 12,
+      "col_tris_embedded": 24,
+      "description": "North Shore Slate-Blue Victorian w/ Corner Bay Tower",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 9.6,
+      "nominal_depth_m": 12.6,
       "lod_dist": 360.0
     },
     {
@@ -129,10 +249,34 @@
       "tris_lod1": 24,
       "tris_lod2": 12,
       "col_tris_embedded": 12,
-      "description": "2-Story NYC Corner Brick Bodega / Mixed-Use Taxpayer",
+      "description": "2-Story NYC Corner Red-Brick Bodega / Mixed-Use",
       "target_arch_category": "commercial_mixed",
       "nominal_width_m": 8.8,
       "nominal_depth_m": 14.5,
+      "lod_dist": 360.0
+    },
+    {
+      "name": "atvn_commercial_deli_corner",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_commercial_deli_corner.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_commercial_deli_corner.glb",
+      "bmin": [
+        -4.74,
+        -8.45,
+        -3.5
+      ],
+      "bmax": [
+        4.74,
+        7.24,
+        7.78
+      ],
+      "tris_lod0": 172,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "2-Story Buff-Brick Corner Deli / Pizza Mixed-Use",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 9.2,
+      "nominal_depth_m": 14.2,
       "lod_dist": 360.0
     },
     {
@@ -206,6 +350,54 @@
       "nominal_width_m": 24.0,
       "nominal_depth_m": 13.0,
       "lod_dist": 420.0
+    },
+    {
+      "name": "atvn_warehouse_industrial",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_warehouse_industrial.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_warehouse_industrial.glb",
+      "bmin": [
+        -11.1,
+        -7.12,
+        -3.5
+      ],
+      "bmax": [
+        11.1,
+        7.1,
+        8.35
+      ],
+      "tris_lod0": 150,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "West Shore Brick/Corrugated Industrial Warehouse",
+      "target_arch_category": "industrial_garage",
+      "nominal_width_m": 22.0,
+      "nominal_depth_m": 14.0,
+      "lod_dist": 420.0
+    },
+    {
+      "name": "atvn_civic_brick_lowrise",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_civic_brick_lowrise.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_civic_brick_lowrise.glb",
+      "bmin": [
+        -10.25,
+        -9.775,
+        -3.5
+      ],
+      "bmax": [
+        10.25,
+        7.25,
+        11.45
+      ],
+      "tris_lod0": 796,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "2.5-Story Red-Brick & Limestone Civic / School Hall",
+      "target_arch_category": "commercial_or_institutional",
+      "nominal_width_m": 20.0,
+      "nominal_depth_m": 14.0,
+      "lod_dist": 440.0
     }
   ]
 }

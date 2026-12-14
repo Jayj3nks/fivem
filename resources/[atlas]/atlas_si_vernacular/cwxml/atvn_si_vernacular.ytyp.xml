@@ -19,6 +19,20 @@
       <lodDist value="320" />
       <flags value="32" />
       <specialAttribute value="0" />
+      <bbMin x="-4.58" y="-9.475" z="-3.5" />
+      <bbMax x="4.58" y="7.38" z="9.15" />
+      <bsCentre x="0.0" y="-1.0475" z="2.825" />
+      <bsRadius value="11.489333" />
+      <hdTextureDist value="45" />
+      <name>atvn_duplex_buff_tan</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_duplex_buff_tan</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
       <bbMin x="-5.45" y="-6.5" z="-3.5" />
       <bbMax x="5.45" y="6.05" z="8.1" />
       <bsCentre x="0.0" y="-0.225" z="2.3" />
@@ -33,6 +47,34 @@
       <lodDist value="320" />
       <flags value="32" />
       <specialAttribute value="0" />
+      <bbMin x="-5.05" y="-6.475" z="-3.5" />
+      <bbMax x="5.25" y="4.65" z="7.25" />
+      <bsCentre x="0.1" y="-0.9125" z="1.875" />
+      <bsRadius value="9.292714" />
+      <hdTextureDist value="45" />
+      <name>atvn_colonial_cape</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_colonial_cape</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="340" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-5.9" y="-7.275" z="-3.5" />
+      <bbMax x="5.9" y="5.2" z="9.4" />
+      <bsCentre x="0.0" y="-1.0375" z="2.95" />
+      <bsRadius value="10.738664" />
+      <hdTextureDist value="45" />
+      <name>atvn_colonial_2st</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_colonial_2st</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
       <bbMin x="-3.15" y="-9.575" z="-3.5" />
       <bbMax x="3.15" y="6.83" z="8.35" />
       <bsCentre x="0.0" y="-1.3725" z="2.425" />
@@ -42,6 +84,20 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_rowhouse_bow</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-3.3" y="-8.0" z="-3.5" />
+      <bbMax x="3.3" y="7.2" z="10.8" />
+      <bsCentre x="0.0" y="-0.4" z="3.65" />
+      <bsRadius value="10.944062" />
+      <hdTextureDist value="45" />
+      <name>atvn_townhouse_vinyl</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_townhouse_vinyl</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
       <lodDist value="360" />
@@ -61,6 +117,20 @@
       <lodDist value="360" />
       <flags value="32" />
       <specialAttribute value="0" />
+      <bbMin x="-5.35" y="-11.075" z="-3.5" />
+      <bbMax x="5.3" y="6.75" z="10.55" />
+      <bsCentre x="-0.025" y="-2.1625" z="3.525" />
+      <bsRadius value="12.535506" />
+      <hdTextureDist value="45" />
+      <name>atvn_victorian_turret</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_victorian_turret</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="360" />
+      <flags value="32" />
+      <specialAttribute value="0" />
       <bbMin x="-4.48" y="-8.6" z="-3.5" />
       <bbMax x="4.48" y="7.33" z="7.82" />
       <bsCentre x="0.0" y="-0.635" z="2.16" />
@@ -70,6 +140,20 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_bodega_2st</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="360" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-4.74" y="-8.45" z="-3.5" />
+      <bbMax x="4.74" y="7.24" z="7.78" />
+      <bsCentre x="0.0" y="-0.605" z="2.14" />
+      <bsRadius value="10.762027" />
+      <hdTextureDist value="45" />
+      <name>atvn_commercial_deli_corner</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_commercial_deli_corner</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
       <lodDist value="400" />
@@ -112,6 +196,34 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_strip_plaza</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="420" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-11.1" y="-7.12" z="-3.5" />
+      <bbMax x="11.1" y="7.1" z="8.35" />
+      <bsCentre x="0.0" y="-0.01" z="2.425" />
+      <bsRadius value="14.452257" />
+      <hdTextureDist value="45" />
+      <name>atvn_warehouse_industrial</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_warehouse_industrial</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="440" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-10.25" y="-9.775" z="-3.5" />
+      <bbMax x="10.25" y="7.25" z="11.45" />
+      <bsCentre x="0.0" y="-1.2625" z="3.975" />
+      <bsRadius value="15.27746" />
+      <hdTextureDist value="45" />
+      <name>atvn_civic_brick_lowrise</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_civic_brick_lowrise</assetName>
     </Item>
   </archetypes>
   <name>atvn_si_vernacular</name>

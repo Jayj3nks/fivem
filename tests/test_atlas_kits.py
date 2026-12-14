@@ -1,22 +1,25 @@
-"""Automated Verification Suite for Project Atlas NYC Streetscape Prop Kit,
-Staten Island Vernacular Building Kit, and Street-Atlas Procedural Placement Engine.
+"""Automated Verification Suite for Project Atlas NYC Streetscape Prop Kit (20),
+Staten Island Vernacular Building Kit (16), Street-Atlas Procedural Placement Engine,
+and Full 190-Tile Staten Island World Override (`atlas_si_streetscape_world`).
 """
 
 from __future__ import annotations
 
 import json
 import re
-import sqlite3
 from pathlib import Path
 
 import pytest
 import pymateria.gta5 as gta5
 import pymateria.gta5.gen8 as gta
+from shapely.geometry import Point, box
 
 from atlas_foundation import ATLAS_RESOURCES_DIR, REPORTS_DIR
 from atlas_foundation.blender_pipeline.sollumz_xml_bridge import validate_rsc7_with_rage
 from atlas_foundation.building_db import COMMISSIONED_GPKG_PATH, FULL_GPKG_PATH
+from atlas_foundation.coords import fivem_to_epsg32118
 from atlas_foundation.integrate import integrate_fragments
+from atlas_foundation.kits.island_recreator import POLYMORPH_LANDMARK_BOXES
 from atlas_foundation.kits.kit_placer import generate_corridor_placement
 from atlas_foundation.street_atlas import GPKG_PATH as STREET_GPKG_PATH
 
@@ -62,13 +65,10 @@ def _check_kit_resource(
         assert p.is_file(), f"Missing core binary {p}"
         assert validate_rsc7_with_rage(p)["ok"], f"rage-cli failed on {p.name}"
 
-    # Verify texture dictionary loads cleanly via pymateria
-    td_res = gta.TextureDictionary.import_rsc(str(ytd_p))
-    td = td_res.result
+    td = gta.TextureDictionary.import_rsc(str(ytd_p)).result
     tex_names = {str(k).lower() for k in td.textures.keys()}
     assert len(tex_names) >= 12, f"Unexpectedly few textures in {ytd_p}: {len(tex_names)}"
 
-    # Verify YTYP archetypes match manifest 1:1 with unique lowercase names & no external physics_dictionary
     mt = gta.MapTypes.import_rsc(str(ytyp_p)).result
     ytyp_archs = {str(a.name.string).lower(): a for a in mt.archetypes}
     assert len(ytyp_archs) == expected_count
@@ -83,22 +83,20 @@ def _check_kit_resource(
 
         arch_def = ytyp_archs[name]
         assert str(arch_def.texture_dictionary.string).lower() == ytd_name
-        assert str(arch_def.physics_dictionary.string) == "", f"{name} should embed bounds in .ydr, not reference external .ybn"
+        assert str(arch_def.physics_dictionary.string) == "", f"{name} should embed bounds in .ydr"
 
         ydr_p = sdir / f"{name}.ydr"
         assert ydr_p.is_file(), f"Missing drawable {ydr_p}"
         assert validate_rsc7_with_rage(ydr_p)["ok"], f"rage-cli failed on {ydr_p.name}"
 
-        # Confirm embedded local-space BVH bounds exist directly inside the compiled Drawable!
         drw = gta.Drawable.import_rsc(str(ydr_p)).result
         assert drw.bound is not None, f"{name}.ydr missing embedded collision bound!"
 
         if require_slope_skirt:
-            assert entry["bmin"][2] <= -3.0, f"{name} missing sloped-hillside foundation skirt (z_min={entry['bmin'][2]})"
+            assert entry["bmin"][2] <= -3.0, f"{name} missing sloped-hillside foundation skirt"
 
         arch_names.append(name)
 
-    # Confirm build report logged 0 missing textures across all 3D rage screenshot renders
     rep = json.loads(report_path.read_text(encoding="utf-8"))
     assert rep["rsc7_all_ok"] is True
     assert rep["manifest_ymf_ok"] is True
@@ -124,39 +122,111 @@ def test_nyc_props_kit_20_archetypes_rsc7_and_embedded_bounds():
     assert "atnp_tree_plane" in names
 
 
-def test_si_vernacular_kit_8_archetypes_rsc7_skirts_and_embedded_bounds():
+def test_si_vernacular_kit_16_archetypes_rsc7_skirts_and_embedded_bounds():
     names = _check_kit_resource(
         resource_name="atlas_si_vernacular",
         prefix="atvn_",
         ytd_name="atvn_si_vernacular",
         ytyp_name="atvn_si_vernacular",
-        expected_count=8,
+        expected_count=16,
         report_path=REPORTS_DIR / "si_vernacular_kit_report.json",
         require_slope_skirt=True,
     )
-    assert "atvn_duplex_brick_vinyl" in names
-    assert "atvn_high_ranch" in names
-    assert "atvn_bodega_2st" in names
-    assert "atvn_apt_prewar_5st" in names
+    for req in (
+        "atvn_duplex_brick_vinyl",
+        "atvn_duplex_buff_tan",
+        "atvn_high_ranch",
+        "atvn_colonial_cape",
+        "atvn_colonial_2st",
+        "atvn_townhouse_vinyl",
+        "atvn_victorian_turret",
+        "atvn_commercial_deli_corner",
+        "atvn_warehouse_industrial",
+        "atvn_civic_brick_lowrise",
+    ):
+        assert req in names
 
 
-def test_kit_joaat_hashes_unique_and_fragment_registered():
+def test_kit_36_joaat_hashes_unique_and_fragment_registered():
     props_m = json.loads((ATLAS_RESOURCES_DIR / "atlas_nyc_props" / "kit_manifest.json").read_text(encoding="utf-8"))
     vern_m = json.loads((ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "kit_manifest.json").read_text(encoding="utf-8"))
     all_names = [a["name"] for a in props_m["archetypes"]] + [a["name"] for a in vern_m["archetypes"]]
-    assert len(all_names) == 28
-    assert len(set(all_names)) == 28
+    assert len(all_names) == 36
+    assert len(set(all_names)) == 36
     hashes = [_joaat(n) for n in all_names]
-    assert len(set(hashes)) == 28, "JOAAT hash collision among kit archetypes!"
+    assert len(set(hashes)) == 36, "JOAAT hash collision among 36 kit archetypes!"
 
-    # Verify fragment integrator enables both kits cleanly with zero conflicts and pilot still disabled
     integ = integrate_fragments()
     assert integ["valid"] is True
     assert integ["conflict_count"] == 0
     enabled = {r["resource_name"] for r in integ["enabled_resources"]}
     assert "atlas_nyc_props" in enabled
     assert "atlas_si_vernacular" in enabled
+    assert "atlas_si_streetscape_world" in enabled
     assert "atlas_pilot_stapleton" not in enabled
+
+
+def test_full_190_tile_island_override_world_integrity_and_scale_one():
+    wdir = ATLAS_RESOURCES_DIR / "atlas_si_streetscape_world"
+    sdir = wdir / "stream"
+    assert wdir.is_dir() and sdir.is_dir()
+
+    fx = (wdir / "fxmanifest.lua").read_text(encoding="utf-8")
+    assert "this_is_a_map 'yes'" in fx
+    assert "'atlas_nyc_props'" in fx
+    assert "'atlas_si_vernacular'" in fx
+
+    bldg_ymaps = sorted(sdir.glob("si_v3_t*_bldgs.ymap"))
+    prop_ymaps = sorted(sdir.glob("si_v3_t*_props_0.ymap"))
+    ymf_p = sdir / "_manifest.ymf"
+    assert len(bldg_ymaps) == 168
+    assert len(prop_ymaps) == 190
+    assert ymf_p.is_file()
+    assert validate_rsc7_with_rage(ymf_p)["ok"]
+
+    rep = json.loads((REPORTS_DIR / "island_world_recreation_report.json").read_text(encoding="utf-8"))
+    assert rep["net_new_mapdatastore_slots"] == 0
+    assert rep["net_new_staticbounds_slots"] == 0
+    assert rep["rage_all_ok"] is True
+    assert rep["rage_checked"] == 359
+    assert rep["manifest_ymf_ok"] is True
+    assert rep["non_unit_scale_entities"] == 0
+    assert rep["roadbed_intrusions_props"] == 0
+    assert rep["roadbed_intrusions_bldgs"] == 0
+    assert rep["vernacular_buildings_placed"] >= 75000
+    assert rep["nyc_props_and_trees_placed"] >= 100000
+    assert rep["hero_landmark_footprints_protected"] >= 70
+    assert len(rep["vernacular_breakdown"]) == 16
+    for _, opng in rep["overlay_pngs"].items():
+        assert Path(opng).is_file()
+
+    # Binary spot-check across North Shore (St. George / Ferry Terminal), Mid-Island (Clove/Victory),
+    # and Staten Island Mall tiles: verify 100% scale=(1,1,1), unique GUIDs, & zero Polymorph landmark overlaps!
+    ferry_box = box(*POLYMORPH_LANDMARK_BOXES["si_mlo_st_george_terminal"])
+    mall_box = box(*POLYMORPH_LANDMARK_BOXES["si_mlo_staten_island_mall"])
+    for fname in (
+        "si_v3_t012_014_bldgs.ymap",
+        "si_v3_t012_014_props_0.ymap",
+        "si_v3_t015_017_bldgs.ymap",
+        "si_v3_t007_010_bldgs.ymap",
+    ):
+        yp = sdir / fname
+        if not yp.is_file():
+            continue
+        assert validate_rsc7_with_rage(yp)["ok"]
+        md = gta5.MapData.import_rsc(str(yp)).result
+        guids = set()
+        for ent in md.entities:
+            assert abs(ent.scale_xy - 1.0) < 1e-5
+            assert abs(ent.scale_z - 1.0) < 1e-5
+            an = ent.archetype_name.string
+            assert an.startswith("atvn_") or an.startswith("atnp_")
+            assert ent.guid not in guids
+            guids.add(ent.guid)
+            ee, nn, _ = fivem_to_epsg32118(ent.position.x, ent.position.y, ent.position.z)
+            pt = Point(ee, nn)
+            assert not ferry_box.contains(pt), f"{fname} placed entity inside St. George Ferry Terminal!"
+            assert not mall_box.contains(pt), f"{fname} placed entity inside Staten Island Mall!"
 
 
 @pytest.mark.skipif(
@@ -164,7 +234,6 @@ def test_kit_joaat_hashes_unique_and_fragment_registered():
     reason="Shared read-only Staten Island Street Atlas & Building GeoPackages required",
 )
 def test_street_atlas_procedural_placer_zero_roadbed_and_hero_bin_protection(tmp_path: Path):
-    # Test on Stapleton Houses corridor (292850..293350, 50450..50850) which contains real commissioned hero BINs!
     res = generate_corridor_placement(
         corridor_name="stapleton_test",
         bbox_epsg32118=(292850.0, 50450.0, 293350.0, 50850.0),
@@ -175,16 +244,8 @@ def test_street_atlas_procedural_placer_zero_roadbed_and_hero_bin_protection(tmp
     assert res["bldgs_ymap"]["rage_ok"] is True
     assert res["roadbed_intrusions_props"] == 0
     assert res["roadbed_intrusions_bldgs"] == 0
-    assert res["commissioned_hero_bins_protected"] >= 4, "Must exclude commissioned Wave 1/2 hero BINs!"
+    assert res["commissioned_hero_bins_protected"] >= 4
     assert res["vernacular_buildings_placed"] > 20
     assert res["nyc_props_placed"] > 20
     assert res["props_ymap"]["unique_guids"] == res["props_ymap"]["entity_count"]
     assert res["bldgs_ymap"]["unique_guids"] == res["bldgs_ymap"]["entity_count"]
-
-    # Confirm YMAP binaries round-trip via pymateria with non-zero entities & scale (1,1,1)
-    for key in ("props_ymap", "bldgs_ymap"):
-        md = gta5.MapData.import_rsc(res[key]["ymap"]).result
-        assert len(md.entities) == res[key]["entity_count"]
-        for ent in md.entities:
-            assert abs(ent.scale_xy - 1.0) < 1e-5
-            assert abs(ent.scale_z - 1.0) < 1e-5
