@@ -1,0 +1,365 @@
+{
+  "resource_name": "atlas_nyc_barriers",
+  "ytd_name": "atbr_nyc_barriers",
+  "ytyp_name": "atbr_nyc_barriers",
+  "archetype_count": 15,
+  "meshy_barrier_count": 10,
+  "utility_archetype_count": 5,
+  "stream_total_mb": 3.49,
+  "rage_checked": 18,
+  "rage_all_ok": true,
+  "rage_failures": [],
+  "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atlas_nyc_barriers_contact_sheet.png",
+  "archetypes": [
+    {
+      "name": "atbr_fence_chainlink",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_fence_chainlink.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_fence_chainlink.glb",
+      "bmin": [
+        -2.0,
+        -0.0612,
+        -0.06
+      ],
+      "bmax": [
+        2.0,
+        0.0612,
+        1.99
+      ],
+      "tris_lod0": 3975,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 145.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_fence_chainlink_3d.png"
+    },
+    {
+      "name": "atbr_gate_chainlink",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_gate_chainlink.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_gate_chainlink.glb",
+      "bmin": [
+        -2.0,
+        -0.1289,
+        -0.06
+      ],
+      "bmax": [
+        2.0,
+        0.1289,
+        2.09
+      ],
+      "tris_lod0": 3954,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 150.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_gate_chainlink_3d.png"
+    },
+    {
+      "name": "atbr_fence_iron_nyc",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_fence_iron_nyc.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_fence_iron_nyc.glb",
+      "bmin": [
+        -2.0,
+        -0.0908,
+        -0.06
+      ],
+      "bmax": [
+        2.0,
+        0.0908,
+        1.79
+      ],
+      "tris_lod0": 3483,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 150.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_fence_iron_nyc_3d.png"
+    },
+    {
+      "name": "atbr_gate_iron_nyc",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_gate_iron_nyc.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_gate_iron_nyc.glb",
+      "bmin": [
+        -1.75,
+        -0.1187,
+        -0.06
+      ],
+      "bmax": [
+        1.75,
+        0.1187,
+        2.04
+      ],
+      "tris_lod0": 3970,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 155.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_gate_iron_nyc_3d.png"
+    },
+    {
+      "name": "atbr_fence_pvc_white",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_fence_pvc_white.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_fence_pvc_white.glb",
+      "bmin": [
+        -2.0,
+        -0.0696,
+        -0.06
+      ],
+      "bmax": [
+        2.0,
+        0.0696,
+        1.79
+      ],
+      "tris_lod0": 1810,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 145.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_fence_pvc_white_3d.png"
+    },
+    {
+      "name": "atbr_fence_wood_cedar",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_fence_wood_cedar.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_fence_wood_cedar.glb",
+      "bmin": [
+        -2.0,
+        -0.0692,
+        -0.06
+      ],
+      "bmax": [
+        2.0,
+        0.0692,
+        1.79
+      ],
+      "tris_lod0": 2354,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 145.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_fence_wood_cedar_3d.png"
+    },
+    {
+      "name": "atbr_barricade_nypd",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_barricade_nypd.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_barricade_nypd.glb",
+      "bmin": [
+        -1.25,
+        -0.185,
+        -0.02
+      ],
+      "bmax": [
+        1.25,
+        0.185,
+        1.08
+      ],
+      "tris_lod0": 2833,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 130.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_barricade_nypd_3d.png"
+    },
+    {
+      "name": "atbr_barrier_jersey",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_barrier_jersey.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_barrier_jersey.glb",
+      "bmin": [
+        -1.5,
+        -0.2932,
+        -0.04
+      ],
+      "bmax": [
+        1.5,
+        0.2932,
+        0.82
+      ],
+      "tris_lod0": 2082,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 155.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_barrier_jersey_3d.png"
+    },
+    {
+      "name": "atbr_wall_retaining",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_wall_retaining.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_wall_retaining.glb",
+      "bmin": [
+        -2.0,
+        -0.31,
+        -0.65
+      ],
+      "bmax": [
+        2.0,
+        0.31,
+        1.6
+      ],
+      "tris_lod0": 3162,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 175.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_wall_retaining_3d.png"
+    },
+    {
+      "name": "atbr_guardrail_wbeam",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_guardrail_wbeam.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_guardrail_wbeam.glb",
+      "bmin": [
+        -2.0,
+        -0.1923,
+        -0.08
+      ],
+      "bmax": [
+        2.0,
+        0.1923,
+        0.77
+      ],
+      "tris_lod0": 2410,
+      "tris_lod1": 12,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 175.0,
+      "hd_texture_dist": 45.0,
+      "source": "meshy_3d",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_guardrail_wbeam_3d.png"
+    },
+    {
+      "name": "atbr_util_pole",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_util_pole.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_util_pole.glb",
+      "bmin": [
+        -0.18,
+        -1.28,
+        -0.65
+      ],
+      "bmax": [
+        0.18,
+        1.28,
+        10.4
+      ],
+      "tris_lod0": 488,
+      "tris_lod1": 24,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 185.0,
+      "hd_texture_dist": 50.0,
+      "flags": 32,
+      "source": "procedural_nyc",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_util_pole_3d.png"
+    },
+    {
+      "name": "atbr_util_pole_trans",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_util_pole_trans.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_util_pole_trans.glb",
+      "bmin": [
+        -0.18,
+        -1.28,
+        -0.65
+      ],
+      "bmax": [
+        0.69,
+        1.28,
+        10.4
+      ],
+      "tris_lod0": 648,
+      "tris_lod1": 36,
+      "tris_lod2": 0,
+      "col_tris_embedded": 12,
+      "lod_dist": 185.0,
+      "hd_texture_dist": 50.0,
+      "flags": 32,
+      "source": "procedural_nyc",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_util_pole_trans_3d.png"
+    },
+    {
+      "name": "atbr_wire_span_25m",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_wire_span_25m.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_wire_span_25m.glb",
+      "bmin": [
+        -0.0023,
+        -1.128,
+        7.856
+      ],
+      "bmax": [
+        25.0023,
+        1.128,
+        9.9879
+      ],
+      "tris_lod0": 320,
+      "tris_lod1": 80,
+      "tris_lod2": 0,
+      "col_tris_embedded": 0,
+      "lod_dist": 155.0,
+      "hd_texture_dist": 50.0,
+      "flags": 32,
+      "source": "procedural_nyc",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_wire_span_25m_3d.png"
+    },
+    {
+      "name": "atbr_wire_span_35m",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_wire_span_35m.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_wire_span_35m.glb",
+      "bmin": [
+        -0.0023,
+        -1.128,
+        7.576
+      ],
+      "bmax": [
+        35.0023,
+        1.128,
+        9.9879
+      ],
+      "tris_lod0": 320,
+      "tris_lod1": 80,
+      "tris_lod2": 0,
+      "col_tris_embedded": 0,
+      "lod_dist": 165.0,
+      "hd_texture_dist": 50.0,
+      "flags": 32,
+      "source": "procedural_nyc",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_wire_span_35m_3d.png"
+    },
+    {
+      "name": "atbr_wire_span_45m",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\stream\\atbr_wire_span_45m.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_nyc_barriers\\glb\\atbr_wire_span_45m.glb",
+      "bmin": [
+        -0.0023,
+        -1.128,
+        7.296
+      ],
+      "bmax": [
+        45.0023,
+        1.128,
+        9.9879
+      ],
+      "tris_lod0": 320,
+      "tris_lod1": 80,
+      "tris_lod2": 0,
+      "col_tris_embedded": 0,
+      "lod_dist": 175.0,
+      "hd_texture_dist": 50.0,
+      "flags": 32,
+      "source": "procedural_nyc",
+      "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_nyc_barriers\\atbr_wire_span_45m_3d.png"
+    }
+  ]
+}

@@ -4,14 +4,25 @@
   "branch": "atlas-foundation",
   "asset_prefix": "atf_",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "updated_utc": "2026-12-14T17:19:00Z",
+  "updated_utc": "2026-12-14T18:36:00Z",
   "replaced_bins": [
     "5002472",
     "5016881",
+    "5016997",
     "5016999",
     "5017005",
     "5017010",
-    "5106476"
+    "5052167",
+    "5095250",
+    "5106476",
+    "5106813",
+    "5109966",
+    "5135204",
+    "5135536",
+    "5151612",
+    "5155776",
+    "5156444",
+    "5156898"
   ],
   "resources": [
     {
@@ -67,7 +78,59 @@
         "atvn_apt_prewar_5st",
         "atvn_strip_plaza",
         "atvn_warehouse_industrial",
-        "atvn_civic_brick_lowrise"
+        "atvn_civic_brick_lowrise",
+        "atvn_rowhouse_narrow",
+        "atvn_garage_detached",
+        "atvn_shop_small",
+        "atvn_strip_bay_long",
+        "atvn_commercial_bigbox",
+        "atvn_industrial_hall"
+      ]
+    },
+    {
+      "resource_name": "atlas_nyc_barriers",
+      "resource_path": "resources/[atlas]/atlas_nyc_barriers",
+      "enabled": true,
+      "kind": "shared_barriers_and_utilities_kit",
+      "kit_prefix": "atbr_",
+      "bins": [],
+      "archetypes": [
+        "atbr_fence_chainlink",
+        "atbr_gate_chainlink",
+        "atbr_fence_iron_nyc",
+        "atbr_gate_iron_nyc",
+        "atbr_fence_pvc_white",
+        "atbr_fence_wood_cedar",
+        "atbr_barricade_nypd",
+        "atbr_barrier_jersey",
+        "atbr_wall_retaining",
+        "atbr_guardrail_wbeam",
+        "atbr_util_pole",
+        "atbr_util_pole_trans",
+        "atbr_wire_span_25m",
+        "atbr_wire_span_35m",
+        "atbr_wire_span_45m"
+      ]
+    },
+    {
+      "resource_name": "atlas_si_road_markings",
+      "resource_path": "resources/[atlas]/atlas_si_road_markings",
+      "enabled": true,
+      "kind": "full_island_road_paint_override",
+      "net_new_mapdatastore_slots": 0,
+      "bins": [],
+      "archetypes": []
+    },
+    {
+      "resource_name": "atlas_si_bridges",
+      "resource_path": "resources/[atlas]/atlas_si_bridges",
+      "enabled": true,
+      "kind": "bridges_and_meshy_overpasses",
+      "net_new_mapdatastore_slots": 1,
+      "bins": [],
+      "archetypes": [
+        "atov_highway_overpass",
+        "atov_rail_viaduct_overpass"
       ]
     },
     {
@@ -77,6 +140,7 @@
       "kind": "full_island_v32_override",
       "depends_on": [
         "atlas_nyc_props",
+        "atlas_nyc_barriers",
         "atlas_si_vernacular"
       ],
       "net_new_mapdatastore_slots": 0,
@@ -139,6 +203,78 @@
       "kind": "polymorph_meshy_monument",
       "bins": [],
       "archetypes": ["atlas_mlo_si_911_postcards"]
+    },
+    {
+      "resource_name": "atlas_mlo_mcdonalds_hylan",
+      "resource_path": "resources/[atlas]/atlas_mlo_mcdonalds_hylan",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5052167"],
+      "archetypes": ["atlas_mlo_mcdonalds_hylan"]
+    },
+    {
+      "resource_name": "atlas_mlo_strip_victory",
+      "resource_path": "resources/[atlas]/atlas_mlo_strip_victory",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5016997"],
+      "archetypes": ["atlas_mlo_strip_victory"]
+    },
+    {
+      "resource_name": "atlas_mlo_strip_forest",
+      "resource_path": "resources/[atlas]/atlas_mlo_strip_forest",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5095250"],
+      "archetypes": ["atlas_mlo_strip_forest"]
+    },
+    {
+      "resource_name": "atlas_mlo_coned_arthur_kill",
+      "resource_path": "resources/[atlas]/atlas_mlo_coned_arthur_kill",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5156898"],
+      "archetypes": ["atlas_mlo_coned_arthur_kill"]
+    },
+    {
+      "resource_name": "atlas_mlo_dep_wastewater",
+      "resource_path": "resources/[atlas]/atlas_mlo_dep_wastewater",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5109966", "5156444"],
+      "archetypes": ["atlas_mlo_dep_wastewater"]
+    },
+    {
+      "resource_name": "atlas_mlo_auto_dealership",
+      "resource_path": "resources/[atlas]/atlas_mlo_auto_dealership",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5155776"],
+      "archetypes": ["atlas_mlo_auto_dealership"]
+    },
+    {
+      "resource_name": "atlas_mlo_construction_site",
+      "resource_path": "resources/[atlas]/atlas_mlo_construction_site",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5106813"],
+      "archetypes": ["atlas_mlo_construction_site"]
+    },
+    {
+      "resource_name": "atlas_mlo_warehouse_westshore",
+      "resource_path": "resources/[atlas]/atlas_mlo_warehouse_westshore",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5151612"],
+      "archetypes": ["atlas_mlo_warehouse_westshore"]
+    },
+    {
+      "resource_name": "atlas_mlo_st_george_theatre",
+      "resource_path": "resources/[atlas]/atlas_mlo_st_george_theatre",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5135204"],
+      "archetypes": ["atlas_mlo_st_george_theatre"]
     },
     {
       "resource_name": "atlas_pilot_stapleton",

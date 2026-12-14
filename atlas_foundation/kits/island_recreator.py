@@ -60,6 +60,7 @@ from atlas_foundation.coords import (
     yaw_deg_to_gta_entity_quat,
 )
 from atlas_foundation.kits.kit_placer import _det_guid, _rotated_rect_poly, _yaw_neg_y_toward
+from atlas_foundation.kits.street_image_analyzer import StreetImageCrossReferencer
 from atlas_foundation.street_atlas import (
     GPKG_PATH as STREET_GPKG_PATH,
     TREES_PATH,
@@ -88,15 +89,63 @@ POLYMORPH_LANDMARK_BOXES: dict[str, tuple[float, float, float, float]] = {
 
 # NYC BINs upgraded to full playable Polymorph floorplan MLOs (excluded from procedural vernacular fill!)
 POLYMORPH_MLO_BINS: set[str] = {
+    # Wave 2 Polymorph MLOs (preserved 100% untouched!)
     "5016999",  # atlas_mlo_si_bodega (Victory Blvd)
     "5017010",  # atlas_mlo_si_highranch (Castleton Corners)
     "5016881",  # atlas_mlo_si_duplex (Castleton Corners)
     "5017005",  # atlas_mlo_si_nycha_proto (Victory Blvd showcase)
     "5106476",  # atlas_mlo_nypd_120 (78 Richmond Terrace)
     "5002472",  # atlas_mlo_fdny_e155 (14 Brighton Ave)
+    # Wave 3 Meshy + Polymorph Real-Floorplan Hero MLOs
+    "5052167",  # atlas_mlo_mcdonalds_hylan (McDonald's Hylan Blvd & Midland Ave)
+    "5016997",  # atlas_mlo_strip_victory (1460 Victory Blvd 4-Store Connecting Strip)
+    "5095250",  # atlas_mlo_strip_forest (Forest Ave 3-Store Connecting Strip)
+    "5156898",  # atlas_mlo_coned_arthur_kill (Con Edison Arthur Kill Power Station)
+    "5109966",  # atlas_mlo_dep_wastewater (NYC DEP Port Richmond WRRF)
+    "5156444",  # Port Richmond WRRF Digester/Clarifier Tank Pad
+    "5135536",  # Oakwood Beach WRRF
+    "5155776",  # atlas_mlo_auto_dealership (Hylan Blvd Auto Row Car Dealership)
+    "5106813",  # atlas_mlo_construction_site (Stapleton Waterfront Construction Site)
+    "5151612",  # atlas_mlo_warehouse_westshore (West Shore / Gulf Ave Distribution Warehouse)
+    "5135204",  # atlas_mlo_st_george_theatre (35 Hyatt St Historic St. George Theatre)
+}
+
+# Tiles already carrying utility poles from atlas_environment (avoid duplicate poles on these 4 tiles!)
+ATLAS_ENV_POLE_TILES: set[tuple[int, int]] = {
+    (14, 15),
+    (14, 17),
+    (15, 15),
+    (15, 17),
 }
 
 RESOURCE_NAME = "atlas_si_streetscape_world"
+
+
+def _local_tangent_and_right_normal(ln: LineString, s_m: float) -> tuple[float, float, float, float]:
+    """Compute exact local unit tangent `(ux, uy)` and right-hand normal `(nx_r, ny_r)` at distance `s_m` along `ln`."""
+    L = ln.length
+    s0 = max(0.0, s_m - 1.6)
+    s1 = min(L, s_m + 1.6)
+    if s1 - s0 < 0.2:
+        s0, s1 = 0.0, L
+    p0 = ln.interpolate(s0)
+    p1 = ln.interpolate(s1)
+    dx, dy = p1.x - p0.x, p1.y - p0.y
+    nrm = max(1e-6, math.hypot(dx, dy))
+    ux, uy = dx / nrm, dy / nrm
+    return ux, uy, uy, -ux  # right-hand normal = (uy, -ux)
+
+
+def _orient_arm_toward_road(pe: float, pn: float, ln: LineString, cand_dx: float, cand_dy: float) -> float:
+    """Return GTA entity yaw (deg) aligning local `+X` arm strictly OVER the roadway centerline `ln`.
+    Mathematically verifies `dist(arm_tip, ln) < dist(pole_base, ln)` — 0% backward lamps/signals!"""
+    yaw = math.degrees(math.atan2(cand_dy, cand_dx))
+    r = math.radians(yaw)
+    tip_ok = Point(pe + 2.4 * math.cos(r), pn + 2.4 * math.sin(r))
+    base_pt = Point(pe, pn)
+    if ln.distance(tip_ok) > ln.distance(base_pt):
+        yaw = ((yaw + 180.0 + 180.0) % 360.0) - 180.0
+    return yaw
 
 
 def _bin_hash_int(tag: str) -> int:
@@ -112,58 +161,117 @@ def select_vernacular_16(
     year_built: int,
     nyc_bin: str,
     worktree_id: str,
+    visual_cues: dict[str, float] | None = None,
 ) -> list[tuple[str, float, float, float]]:
-    """Return prioritized candidate list of `(archetype, nom_w, nom_d, lod_dist)` for a real NYC building."""
+    """Return prioritized candidate list of `(archetype, nom_w, nom_d, lod_dist)` across all 22
+    Staten Island vernacular archetypes (preserving all 16 original models + 6 missing-building fillers),
+    guided by real street-image & 2024 orthophoto facade/roof cues!"""
     cat = (arch_category or "").lower()
     w, d = min(width_m, depth_m), max(width_m, depth_m)
+    area = w * d
     h = _bin_hash_int(nyc_bin or f"{width_m:.1f}_{depth_m:.1f}_{year_built}")
     wt = (worktree_id or "").lower()
     is_north = wt in ("atlas-stgeorge", "atlas-curtis", "atlas-stapleton")
     is_south = wt in ("atlas-southbeach", "atlas-todthill")
+    vc = visual_cues or {}
+    prefer_brick = vc.get("facade_brick", 0.25) > (vc.get("facade_vinyl", 0.35) * 0.72)
+    bright_flat_roof = vc.get("roof_bright", 0.45) > 0.54
+
+    # 0. Detached 1-2 Car Residential Garages / Outbuildings (recovers ~8,883 missing garages!)
+    if area <= 39.0 and floors <= 1.5 and height_m <= 5.2 and "commercial" not in cat:
+        return [
+            ("atvn_garage_detached", 3.6, 5.4, 240.0),
+            ("atvn_shop_small", 5.4, 9.6, 280.0),
+        ]
 
     # 1. Industrial / Warehouse / Auto-body (West Shore, Port Richmond, Mariners Harbor, Arthur Kill)
     if "industrial" in cat or "warehouse" in cat or "garage" in cat:
+        if d >= 28.0 and w >= 15.0:
+            return [
+                ("atvn_industrial_hall", 32.0, 18.0, 480.0),
+                ("atvn_warehouse_industrial", 22.0, 14.0, 420.0),
+                ("atvn_strip_bay_long", 34.0, 14.0, 440.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
+            ]
         if d >= 14.5:
             return [
                 ("atvn_warehouse_industrial", 22.0, 14.0, 420.0),
                 ("atvn_strip_plaza", 24.0, 13.0, 400.0),
                 ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
             ]
-        return [("atvn_bodega_2st", 8.8, 14.5, 360.0), ("atvn_colonial_cape", 9.4, 8.6, 320.0)]
+        return [
+            ("atvn_shop_small", 5.4, 9.6, 300.0),
+            ("atvn_garage_detached", 3.6, 5.4, 240.0),
+            ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+        ]
 
     # 2. Institutional / Civic / Schools / Churches / Clinics
     if "institutional" in cat or "civic" in cat or "school" in cat or "public" in cat:
+        if d >= 26.0 and w >= 18.0:
+            return [
+                ("atvn_commercial_bigbox", 32.0, 22.0, 480.0),
+                ("atvn_civic_brick_lowrise", 20.0, 14.0, 440.0),
+                ("atvn_bodega_3st", 11.2, 15.2, 400.0),
+            ]
         if d >= 14.0 or floors >= 2.0:
             return [
                 ("atvn_civic_brick_lowrise", 20.0, 14.0, 440.0),
                 ("atvn_bodega_3st", 11.2, 15.2, 400.0),
                 ("atvn_colonial_2st", 11.0, 9.6, 340.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
             ]
-        return [("atvn_colonial_2st", 11.0, 9.6, 340.0), ("atvn_bodega_2st", 8.8, 14.5, 360.0)]
+        return [
+            ("atvn_colonial_2st", 11.0, 9.6, 340.0),
+            ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+            ("atvn_shop_small", 5.4, 9.6, 300.0),
+        ]
 
     # 3. Commercial Mixed-Use / Retail Corridors (Victory Blvd, Hylan Blvd, Bay St, Forest Ave, Richmond Ave)
     if "commercial" in cat:
+        if d >= 28.0 and w >= 19.0 and floors <= 2.2:
+            return [
+                ("atvn_commercial_bigbox", 32.0, 22.0, 480.0),
+                ("atvn_strip_bay_long", 34.0, 14.0, 440.0),
+                ("atvn_strip_plaza", 24.0, 13.0, 420.0),
+                ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+            ]
+        if d >= 27.0 and floors <= 2.0:
+            return [
+                ("atvn_strip_bay_long", 34.0, 14.0, 440.0),
+                ("atvn_strip_plaza", 24.0, 13.0, 420.0),
+                ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
+            ]
         if floors >= 3.0 or height_m >= 10.0:
             return [
                 ("atvn_bodega_3st", 11.2, 15.2, 400.0),
                 ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
             ]
         if d >= 18.0 and floors <= 1.6:
             return [
                 ("atvn_strip_plaza", 24.0, 13.0, 420.0),
                 ("atvn_commercial_deli_corner", 9.2, 14.2, 360.0),
                 ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+                ("atvn_shop_small", 5.4, 9.6, 300.0),
             ]
-        if h % 2 == 0:
+        if w < 7.5 or area < 80.0:
+            return [
+                ("atvn_shop_small", 5.4, 9.6, 320.0),
+                ("atvn_bodega_2st", 8.8, 14.5, 360.0),
+                ("atvn_garage_detached", 3.6, 5.4, 240.0),
+            ]
+        if prefer_brick or (h % 2 == 0 and not bright_flat_roof):
             return [
                 ("atvn_bodega_2st", 8.8, 14.5, 360.0),
                 ("atvn_commercial_deli_corner", 9.2, 14.2, 360.0),
-                ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+                ("atvn_shop_small", 5.4, 9.6, 320.0),
             ]
         return [
             ("atvn_commercial_deli_corner", 9.2, 14.2, 360.0),
             ("atvn_bodega_2st", 8.8, 14.5, 360.0),
-            ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+            ("atvn_shop_small", 5.4, 9.6, 320.0),
         ]
 
     # 4. Multifamily 4+ Story Brick Apartment Blocks
@@ -172,46 +280,66 @@ def select_vernacular_16(
             ("atvn_apt_prewar_5st", 22.0, 16.0, 500.0),
             ("atvn_bodega_3st", 11.2, 15.2, 400.0),
             ("atvn_duplex_brick_vinyl", 8.4, 14.0, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 300.0),
         ]
 
-    # 5. Attached Rowhouses, Townhouses & Semi-Attached Duplexes
+    # 5. Narrow Staten Island Rowhouses (recovers 14,594 full-size narrow 3.2m..5.3m rowhouses!)
+    if w < 5.35 and d >= 8.0:
+        return [
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
+            ("atvn_townhouse_vinyl", 6.0, 13.8, 320.0),
+            ("atvn_rowhouse_bow", 6.2, 13.6, 320.0),
+            ("atvn_garage_detached", 3.6, 5.4, 240.0),
+        ]
+
+    # 6. Attached Rowhouses, Townhouses & Semi-Attached Duplexes
     if "attached" in cat or "rowhouse" in cat or "duplex" in cat:
         if w <= 7.2:
-            if year_built >= 1978 or (is_south and year_built >= 1968):
+            if (not prefer_brick) and (year_built >= 1978 or (is_south and year_built >= 1968)):
                 return [
                     ("atvn_townhouse_vinyl", 6.0, 13.8, 320.0),
                     ("atvn_rowhouse_bow", 6.2, 13.6, 320.0),
+                    ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
                 ]
             return [
                 ("atvn_rowhouse_bow", 6.2, 13.6, 320.0),
                 ("atvn_townhouse_vinyl", 6.0, 13.8, 320.0),
+                ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
             ]
-        if h % 2 == 0:
+        if prefer_brick or h % 2 == 0:
             return [
                 ("atvn_duplex_brick_vinyl", 8.4, 14.0, 320.0),
                 ("atvn_rowhouse_bow", 6.2, 13.6, 320.0),
+                ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
             ]
         return [
             ("atvn_duplex_buff_tan", 8.4, 14.0, 320.0),
             ("atvn_rowhouse_bow", 6.2, 13.6, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
         ]
 
-    # 6. Detached Residential (North Shore Victorians, Mid-Island Capes & High-Ranches, Todt Hill/South Shore Colonials)
+    # 7. Detached Residential (North Shore Victorians, Mid-Island Capes & High-Ranches, Todt Hill/South Shore Colonials)
     if (1750 <= year_built <= 1936) or (is_north and year_built <= 1945 and floors >= 2.0):
         if h % 2 == 0:
             return [
                 ("atvn_victorian_porch", 9.2, 12.2, 360.0),
                 ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+                ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
+                ("atvn_garage_detached", 3.6, 5.4, 240.0),
             ]
         return [
             ("atvn_victorian_turret", 9.6, 12.6, 360.0),
             ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
+            ("atvn_garage_detached", 3.6, 5.4, 240.0),
         ]
 
     if floors <= 1.7 or height_m <= 6.2:
         return [
             ("atvn_colonial_cape", 9.4, 8.6, 320.0),
             ("atvn_high_ranch", 10.2, 11.4, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
+            ("atvn_garage_detached", 3.6, 5.4, 240.0),
         ]
 
     if d >= 10.6 and (year_built >= 1982 or (h % 3 == 0)):
@@ -219,18 +347,21 @@ def select_vernacular_16(
             ("atvn_colonial_2st", 11.0, 9.6, 340.0),
             ("atvn_high_ranch", 10.2, 11.4, 320.0),
             ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
         ]
 
-    # Classic Staten Island High-Ranch mixed cleanly with Capes & 2-Story Colonials
     if h % 4 == 0:
         return [
             ("atvn_colonial_2st", 11.0, 9.6, 340.0),
             ("atvn_high_ranch", 10.2, 11.4, 320.0),
             ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+            ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
         ]
     return [
         ("atvn_high_ranch", 10.2, 11.4, 320.0),
         ("atvn_colonial_cape", 9.4, 8.6, 320.0),
+        ("atvn_rowhouse_narrow", 4.1, 11.8, 310.0),
+        ("atvn_garage_detached", 3.6, 5.4, 240.0),
     ]
 
 
@@ -419,6 +550,9 @@ def build_full_island_world(
     validate_all_rage: bool = True,
 ) -> dict[str, Any]:
     t0 = time.time()
+    print("[IslandRecreator] Initializing Street-Image Cross-Referencer (789 2024 orthos + 2,135 ground photos)...", flush=True)
+    img_ref = StreetImageCrossReferencer(max_cached_orthos=36)
+    print(f"  Street-Image Cross-Referencer ready: {len(img_ref.photo_sigs):,} ground photos indexed in {time.time()-t0:.1f}s", flush=True)
     print("[IslandRecreator] Discovering V3.2 190-tile baseline...", flush=True)
     bldg_tile_map, prop_tile_map = _discover_v32_tiles()
     all_tiles = sorted(set(bldg_tile_map.keys()) | set(prop_tile_map.keys()))
@@ -474,6 +608,7 @@ def build_full_island_world(
             "dominant_arch_category": str(sr["dominant_arch_category"] or ""),
             "assigned_worktree": str(sr["assigned_worktree"] or ""),
             "signal_count": int(sr["signal_count"] or 0),
+            "slope_pct": float(sr["slope_pct"] or 0.0),
         }
         if rw_type == "path_trail":
             rpoly = ln.buffer(1.6)
@@ -629,12 +764,14 @@ def build_full_island_world(
                     continue
 
                 w, d = br["avail_width_m"], br["avail_depth_m"]
-                if w < 4.5 or d < 5.0:
-                    continue  # Skip detached backyard sheds/tiny garages
+                if (w * d) < 9.5 or min(w, d) < 2.2:
+                    continue  # Skip only tiny sheds < 9.5 m^2; recover ALL narrow rowhouses & detached garages!
 
+                # Continuous street-image cross-reference (2024 ortho roof + nearest ground photo facade cues!)
+                vcues = img_ref.sample_building_visual_cues(be, bn, w, d)
                 candidates = select_vernacular_16(
                     br["arch_category"], w, d, br["floor_count"], br["height_m"],
-                    br["year_built"], bid, br["worktree_id"],
+                    br["year_built"], bid, br["worktree_id"], visual_cues=vcues,
                 )
 
                 # Vector toward nearest vehicular CSCL street centerline
@@ -649,6 +786,10 @@ def build_full_island_world(
                         to_st_x, to_st_y = vx / vn, vy / vn
 
                 orient_deg = br["orientation_deg"]
+                cat_low = (br["arch_category"] or "").lower()
+                is_attached_like = any(k in cat_low for k in ("attached", "rowhouse", "duplex", "commercial")) or min(w, d) <= 6.2
+                max_overlap_ratio = 0.36 if is_attached_like else 0.22
+
                 chosen = None
                 for arch, nom_w, nom_d, lod_dist in candidates:
                     base_yaw = orient_deg if nom_w >= nom_d else (orient_deg + 90.0)
@@ -660,8 +801,8 @@ def build_full_island_world(
                     while yaw < -180.0:
                         yaw += 360.0
 
-                    # Try exact center first, then modest 1.0m / 2.0m setback away from street
-                    for push in (0.0, 1.0, 2.0):
+                    # Try exact center first, then modest 1.0m / 2.2m setback away from street
+                    for push in (0.0, 1.0, 2.2):
                         ce = be - to_st_x * push
                         cn = bn - to_st_y * push
                         fp = _rotated_rect_poly(ce, cn, nom_w, nom_d, yaw)
@@ -669,32 +810,30 @@ def build_full_island_world(
                             continue
                         if hero_tree is not None and len(hero_tree.query(fp, predicate="intersects")) > 0:
                             continue
+                        # Check overlap with already-placed vernacular buildings before accepting this candidate
+                        overlapped = False
+                        fp_area = max(fp.area, 1.0)
+                        fpx0, fpy0, fpx1, fpy1 = fp.bounds
+                        for op in placed_poly_tree_list:
+                            ob = op.bounds
+                            if fpx1 < ob[0] or fpx0 > ob[2] or fpy1 < ob[1] or fpy0 > ob[3]:
+                                continue
+                            inter = fp.intersection(op).area
+                            if inter / min(fp_area, max(op.area, 1.0)) > max_overlap_ratio:
+                                overlapped = True
+                                break
+                        if overlapped:
+                            continue
                         chosen = (arch, nom_w, nom_d, lod_dist, ce, cn, yaw, fp)
                         break
                     if chosen is not None:
                         break
 
                 if chosen is None:
-                    total_skipped_roadbed_bldg += 1
+                    total_skipped_overlap_bldg += 1
                     continue
 
                 arch, nom_w, nom_d, lod_dist, ce, cn, yaw, fp = chosen
-
-                # Prevent heavy overlap with already-placed vernacular buildings (allow flush party walls <= 20%)
-                overlapped = False
-                fp_area = max(fp.area, 1.0)
-                fpx0, fpy0, fpx1, fpy1 = fp.bounds
-                for op in placed_poly_tree_list:
-                    ob = op.bounds
-                    if fpx1 < ob[0] or fpx0 > ob[2] or fpy1 < ob[1] or fpy0 > ob[3]:
-                        continue
-                    inter = fp.intersection(op).area
-                    if inter / min(fp_area, max(op.area, 1.0)) > 0.20:
-                        overlapped = True
-                        break
-                if overlapped:
-                    total_skipped_overlap_bldg += 1
-                    continue
 
                 gz = _fast_sample_dem_m(ce, cn)
                 if gz is None:
@@ -807,88 +946,177 @@ def build_full_island_world(
                         overlay_props[rname].append(ent_rec)
                 return True
 
-            # B1. CSCL Streetscape Props for segments owned by this tile
+            # B1. CSCL Streetscape Props + Street-Image-Driven Meshy Barriers + Con Ed Utility Poles & Wires!
+            def _place_wire_span(pa: tuple[float, float, float], pb: tuple[float, float, float], tag: str) -> None:
+                """Connect two consecutive utility poles with the matching zero-collision sagged catenary wire span."""
+                dist_xy = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
+                if not (19.0 <= dist_xy <= 51.0):
+                    return
+                if dist_xy < 30.0:
+                    warch, lod_d = "atbr_wire_span_25m", 155.0
+                elif dist_xy < 40.5:
+                    warch, lod_d = "atbr_wire_span_35m", 165.0
+                else:
+                    warch, lod_d = "atbr_wire_span_45m", 175.0
+                yaw_w = math.degrees(math.atan2(pb[1] - pa[1], pb[0] - pa[0]))
+                z_base = 0.5 * (pa[2] + pb[2])
+                fx, fy, fz = epsg32118_to_fivem(pa[0], pa[1], z_base)
+                ent_rec = {
+                    "archetype": warch,
+                    "guid": _det_guid(f"t{tx:03d}_{ty:03d}_w_{tag}_{pa[0]:.1f}_{pa[1]:.1f}"),
+                    "x": round(fx, 3),
+                    "y": round(fy, 3),
+                    "z": round(fz, 3),
+                    "yaw_deg": round(yaw_w, 2),
+                    "e": pa[0],
+                    "n": pa[1],
+                    "lod_dist": lod_d,
+                }
+                tile_prop_ents.append(ent_rec)
+                grand_prop_counts[warch] += 1
+
+            allow_poles_this_tile = (tx, ty) not in ATLAS_ENV_POLE_TILES
+
             for s_idx, (sr, ln) in enumerate(all_segs_by_tile.get((tx, ty), [])):
                 rw_type = sr["rw_type"]
                 L = ln.length
-                c0, c1 = ln.coords[0], ln.coords[-1]
-                dx, dy = c1[0] - c0[0], c1[1] - c0[1]
-                norm = max(1e-6, math.hypot(dx, dy))
-                ux, uy = dx / norm, dy / norm
-                nx_r, ny_r = uy, -ux
-                yaw_along = math.degrees(math.atan2(uy, ux))
-                yaw_face_r = _yaw_neg_y_toward(-nx_r, -ny_r)
-                yaw_face_l = _yaw_neg_y_toward(nx_r, ny_r)
+                slope_pct = float(sr.get("slope_pct", 0.0))
 
                 if rw_type == "path_trail":
                     if L >= 80.0:
                         n_b = min(3, max(1, int(L // 160.0)))
                         for k in range(n_b):
-                            pt = ln.interpolate((k + 0.5) / n_b, normalized=True)
+                            s_m = ((k + 0.5) / n_b) * L
+                            pt = ln.interpolate(s_m)
+                            ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                            yaw_face_r = _yaw_neg_y_toward(-nx_r, -ny_r)
                             _try_prop("atnp_bench_parks", pt.x + nx_r * 2.4, pt.y + ny_r * 2.4, yaw_face_r, same_type_sep=85.0, lod_dist=125.0, tag=f"pbn_{s_idx}_{k}")
                     continue
 
                 if rw_type == "boardwalk":
                     n_r = max(1, int(L // 4.2))
                     for k in range(n_r):
-                        pt = ln.interpolate((k + 0.5) / n_r, normalized=True)
+                        s_m = ((k + 0.5) / n_r) * L
+                        pt = ln.interpolate(s_m)
+                        ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                        yaw_face_r = _yaw_neg_y_toward(-nx_r, -ny_r)
                         _try_prop("atnp_boardwalk_rail", pt.x + nx_r * 3.8, pt.y + ny_r * 3.8, yaw_face_r, same_type_sep=3.8, any_prop_sep=1.2, lod_dist=190.0, tag=f"bw_{s_idx}_{k}")
                     if L >= 35.0:
-                        pt = ln.interpolate(0.5, normalized=True)
+                        s_m = 0.5 * L
+                        pt = ln.interpolate(s_m)
+                        ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                        yaw_face_l = _yaw_neg_y_toward(nx_r, ny_r)
+                        pe_l, pn_l = pt.x - nx_r * 4.4, pt.y - ny_r * 4.4
+                        yaw_lmp = _orient_arm_toward_road(pe_l, pn_l, ln, nx_r, ny_r)
                         _try_prop("atnp_bench_parks", pt.x - nx_r * 3.8, pt.y - ny_r * 3.8, yaw_face_l, same_type_sep=45.0, lod_dist=140.0, tag=f"bwb_{s_idx}")
-                        _try_prop("atnp_lamp_bishop", pt.x - nx_r * 4.4, pt.y - ny_r * 4.4, math.degrees(math.atan2(ny_r, nx_r)), same_type_sep=35.0, lod_dist=220.0, tag=f"bwl_{s_idx}")
+                        _try_prop("atnp_lamp_bishop", pe_l, pn_l, yaw_lmp, same_type_sep=35.0, lod_dist=220.0, tag=f"bwl_{s_idx}")
                     continue
 
                 if rw_type in ("highway", "ramp", "bridge"):
                     rw = max(sr["street_width_m"] or 10.0, 7.5)
-                    curb_off = rw * 0.5 + 1.4
-                    n_l = max(1, int(L // 60.0))
+                    curb_off = rw * 0.5 + 1.5
+                    # Highway Cobra Streetlights (100% locally oriented overhanging the roadway!)
+                    n_l = max(1, int(L // 58.0))
                     for k in range(n_l):
-                        pt = ln.interpolate((k + 0.5) / n_l, normalized=True)
+                        s_m = ((k + 0.5) / n_l) * L
+                        pt = ln.interpolate(s_m)
+                        ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
                         side = 1.0 if ((s_idx + k) % 2 == 0) else -1.0
-                        yaw_in = math.degrees(math.atan2(-side * ny_r, -side * nx_r))
-                        _try_prop("atnp_lamp_cobra", pt.x + side * nx_r * curb_off, pt.y + side * ny_r * curb_off, yaw_in, same_type_sep=45.0, lod_dist=250.0, tag=f"hwl_{s_idx}_{k}")
+                        pe, pn = pt.x + side * nx_r * curb_off, pt.y + side * ny_r * curb_off
+                        yaw_in = _orient_arm_toward_road(pe, pn, ln, -side * nx_r, -side * ny_r)
+                        _try_prop("atnp_lamp_cobra", pe, pn, yaw_in, same_type_sep=45.0, lod_dist=250.0, tag=f"hwl_{s_idx}_{k}")
+                    # Visually isolated Meshy W-Beam Highway Guardrails along outer shoulders (skip over-water bridges!)
+                    if rw_type in ("highway", "ramp") and L >= 16.0:
+                        g_off = rw * 0.5 + 1.15
+                        n_g = min(40, max(1, int((L - 4.0) // 4.2)))
+                        for k in range(n_g):
+                            s_m = 2.2 + k * 4.2
+                            if s_m > L - 2.2:
+                                break
+                            pt = ln.interpolate(s_m)
+                            ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                            yaw_along = math.degrees(math.atan2(uy, ux))
+                            for side in (-1.0, 1.0):
+                                ge, gn = pt.x + side * nx_r * g_off, pt.y + side * ny_r * g_off
+                                _try_prop("atbr_guardrail_wbeam", ge, gn, yaw_along if side > 0 else yaw_along + 180.0, same_type_sep=3.7, any_prop_sep=1.2, lod_dist=170.0, tag=f"gr_{s_idx}_{k}_{int(side)}", margin_bldg=1.2, margin_road_extra=0.25)
                     continue
 
                 if rw_type != "street":
                     continue
 
                 rw = max(sr["street_width_m"] or 9.14, 6.5)
-                curb_off = rw * 0.5 + 1.25
-                is_commercial = "commercial" in sr["dominant_arch_category"].lower() or rw >= 12.0
+                curb_off = rw * 0.5 + 1.30
+                cat_low = sr["dominant_arch_category"].lower()
+                is_commercial = "commercial" in cat_low or rw >= 12.2
+                is_industrial = any(k in cat_low for k in ("industrial", "warehouse", "garage"))
+                is_civic = any(k in cat_low for k in ("civic", "school", "nycha", "institutional", "public"))
                 is_arterial = rw >= 11.2 or is_commercial
                 is_historic = sr["assigned_worktree"] in ("atlas-stgeorge", "atlas-curtis")
 
+                # 1. STREET LIGHTS — Local Tangent + Mathematically Verified Roadway Overhang (0% backward!)
                 lamp_arch = "atnp_lamp_bishop" if is_historic else "atnp_lamp_cobra"
-                n_l = max(1, int(L // 48.0))
+                n_l = max(1, int(L // 46.0))
                 for k in range(n_l):
-                    pt = ln.interpolate((k + 0.5) / n_l, normalized=True)
+                    s_m = ((k + 0.5) / n_l) * L
+                    pt = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
                     side = 1.0 if ((s_idx + k) % 2 == 0) else -1.0
-                    yaw_in = math.degrees(math.atan2(-side * ny_r, -side * nx_r))
-                    _try_prop(lamp_arch, pt.x + side * nx_r * curb_off, pt.y + side * ny_r * curb_off, yaw_in, same_type_sep=36.0, lod_dist=230.0, tag=f"lmp_{s_idx}_{k}")
+                    pe, pn = pt.x + side * nx_r * curb_off, pt.y + side * ny_r * curb_off
+                    yaw_in = _orient_arm_toward_road(pe, pn, ln, -side * nx_r, -side * ny_r)
+                    _try_prop(lamp_arch, pe, pn, yaw_in, same_type_sep=36.0, lod_dist=230.0, tag=f"lmp_{s_idx}_{k}")
 
+                # 2. NYC FIRE HYDRANT — Local curb tangent, steamer nozzle (-Y) facing roadway!
                 if L >= 35.0:
-                    pt = ln.interpolate(0.22, normalized=True)
+                    s_m = 0.22 * L
+                    pt = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                    yaw_face_r = _yaw_neg_y_toward(-nx_r, -ny_r)
                     _try_prop("atnp_hydrant_nyc", pt.x + nx_r * curb_off, pt.y + ny_r * curb_off, yaw_face_r, same_type_sep=85.0, lod_dist=125.0, tag=f"hyd_{s_idx}")
 
-                if L >= 28.0:
-                    pt = ln.interpolate(0.75, normalized=True)
-                    sign_arch = "atnp_sign_oneway" if sr["trafdir"] in ("FT", "TF") else "atnp_sign_parking"
-                    _try_prop(sign_arch, pt.x - nx_r * curb_off, pt.y - ny_r * curb_off, yaw_face_l, same_type_sep=48.0, lod_dist=120.0, tag=f"sgn_{s_idx}")
+                # 3. STREET SIGNS — FIXED ORIENTATION!
+                #    - ONE WAY (`atnp_sign_oneway`): `+X` arrow strictly matches CSCL `trafdir` (FT vs TF)!
+                #    - PARKING (`atnp_sign_parking`): `-Y` face strictly faces ONCOMING TRAFFIC (canted 14 deg toward lane)!
+                if L >= 26.0:
+                    s_m = 0.74 * L
+                    pt = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                    if sr["trafdir"] in ("FT", "TF"):
+                        # +X arrow along travel direction!
+                        arrow_dx, arrow_dy = (ux, uy) if sr["trafdir"] == "FT" else (-ux, -uy)
+                        yaw_ow = math.degrees(math.atan2(arrow_dy, arrow_dx))
+                        _try_prop("atnp_sign_oneway", pt.x - nx_r * curb_off, pt.y - ny_r * curb_off, yaw_ow, same_type_sep=48.0, lod_dist=120.0, tag=f"ow_{s_idx}")
+                    else:
+                        # Left curb (-nx_r, -ny_r): traffic drives along -(ux, uy) -> face oncoming +(ux, uy) canted 14° toward road (+nx_r)!
+                        yaw_pk = _yaw_neg_y_toward(ux * 0.97 + nx_r * 0.24, uy * 0.97 + ny_r * 0.24)
+                        _try_prop("atnp_sign_parking", pt.x - nx_r * curb_off, pt.y - ny_r * curb_off, yaw_pk, same_type_sep=48.0, lod_dist=120.0, tag=f"pk_{s_idx}")
 
+                # 4. ARTERIAL TRAFFIC SIGNALS, PED SIGNALS & DSNY TRASH BASKETS (local tangent!)
                 if is_arterial and sr["signal_count"] > 0 and L >= 22.0:
-                    p_end = ln.interpolate(0.90, normalized=True)
-                    yaw_in = math.degrees(math.atan2(-ny_r, -nx_r))
-                    _try_prop("atnp_signal_mast", p_end.x + nx_r * (curb_off + 0.35), p_end.y + ny_r * (curb_off + 0.35), yaw_in, same_type_sep=48.0, lod_dist=230.0, tag=f"sig_{s_idx}")
+                    s_m = 0.88 * L
+                    p_end = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                    pe_s, pn_s = p_end.x + nx_r * (curb_off + 0.35), p_end.y + ny_r * (curb_off + 0.35)
+                    yaw_sig = _orient_arm_toward_road(pe_s, pn_s, ln, -nx_r, -ny_r)
+                    yaw_face_l = _yaw_neg_y_toward(nx_r, ny_r)
+                    yaw_along = math.degrees(math.atan2(uy, ux))
+                    _try_prop("atnp_signal_mast", pe_s, pn_s, yaw_sig, same_type_sep=48.0, lod_dist=230.0, tag=f"sig_{s_idx}")
                     _try_prop("atnp_ped_signal", p_end.x - nx_r * (curb_off + 0.2), p_end.y - ny_r * (curb_off + 0.2), yaw_face_l, same_type_sep=32.0, lod_dist=135.0, tag=f"ped_{s_idx}")
                     _try_prop("atnp_trash_dsny", p_end.x + nx_r * (curb_off + 0.9), p_end.y + ny_r * (curb_off + 0.9), yaw_along, same_type_sep=45.0, lod_dist=110.0, tag=f"tr_{s_idx}")
 
-                if is_commercial and L >= 35.0:
-                    pm = ln.interpolate(0.50, normalized=True)
+                # 5. COMMERCIAL BUS SHELTERS, BUS STOPS (FACING ONCOMING TRAFFIC!), LINKNYC, MAILBOXES, CALLBOXES
+                if is_commercial and L >= 32.0:
+                    s_m = 0.50 * L
+                    pm = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                    yaw_face_r = _yaw_neg_y_toward(-nx_r, -ny_r)
+                    yaw_face_l = _yaw_neg_y_toward(nx_r, ny_r)
+                    # Bus stop sign on right curb (+nx_r) faces oncoming traffic -(ux, uy) canted toward road (-nx_r)!
+                    yaw_bs_r = _yaw_neg_y_toward(-ux * 0.97 - nx_r * 0.24, -uy * 0.97 - ny_r * 0.24)
+                    yaw_bs_l = _yaw_neg_y_toward(ux * 0.97 + nx_r * 0.24, uy * 0.97 + ny_r * 0.24)
                     mod = s_idx % 6
                     if mod == 0:
-                        _try_prop("atnp_bus_shelter", pm.x + nx_r * (curb_off + 0.8), pm.y + ny_r * (curb_off + 0.8), yaw_face_r, same_type_sep=145.0, lod_dist=190.0, tag=f"sh_{s_idx}")
-                        _try_prop("atnp_bus_stop", pm.x + nx_r * curb_off + ux * 3.5, pm.y + ny_r * curb_off + uy * 3.5, yaw_face_r, same_type_sep=95.0, lod_dist=135.0, tag=f"bs_{s_idx}")
+                        _try_prop("atnp_bus_shelter", pm.x + nx_r * (curb_off + 0.9), pm.y + ny_r * (curb_off + 0.9), yaw_face_r, same_type_sep=145.0, lod_dist=190.0, tag=f"sh_{s_idx}")
+                        _try_prop("atnp_bus_stop", pm.x + nx_r * curb_off + ux * 3.5, pm.y + ny_r * curb_off + uy * 3.5, yaw_bs_r, same_type_sep=95.0, lod_dist=135.0, tag=f"bs_{s_idx}")
                     elif mod == 1:
                         _try_prop("atnp_linknyc", pm.x - nx_r * (curb_off + 0.5), pm.y - ny_r * (curb_off + 0.5), yaw_face_l, same_type_sep=140.0, lod_dist=150.0, tag=f"lk_{s_idx}")
                     elif mod == 2:
@@ -899,7 +1127,85 @@ def build_full_island_world(
                     elif mod == 4:
                         _try_prop("atnp_bench_parks", pm.x + nx_r * (curb_off + 0.7), pm.y + ny_r * (curb_off + 0.7), yaw_face_r, same_type_sep=90.0, lod_dist=125.0, tag=f"bn_{s_idx}")
                     else:
-                        _try_prop("atnp_bus_stop", pm.x - nx_r * curb_off, pm.y - ny_r * curb_off, yaw_face_l, same_type_sep=95.0, lod_dist=135.0, tag=f"bs2_{s_idx}")
+                        _try_prop("atnp_bus_stop", pm.x - nx_r * curb_off, pm.y - ny_r * curb_off, yaw_bs_l, same_type_sep=95.0, lod_dist=135.0, tag=f"bs2_{s_idx}")
+
+                # 6. ISLAND-WIDE PROCEDURAL CON ED UTILITY POLES & OVERHEAD SAGGED WIRES (all 186 non-env tiles!)
+                if allow_poles_this_tile and L >= 26.0 and not is_historic:
+                    pole_side = 1.0 if (s_idx % 2 == 0) else -1.0
+                    pole_off = curb_off + 0.45
+                    pole_spacing = 35.0
+                    n_poles = max(2, int(round((L - 10.0) / pole_spacing)) + 1)
+                    placed_poles: list[tuple[float, float, float]] = []
+                    for pk in range(n_poles):
+                        s_m = 5.0 + pk * ((L - 10.0) / max(1, n_poles - 1))
+                        pt = ln.interpolate(s_m)
+                        ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                        pe = pt.x + pole_side * nx_r * pole_off
+                        pn = pt.y + pole_side * ny_r * pole_off
+                        yaw_p = math.degrees(math.atan2(uy, ux))
+                        p_arch = "atbr_util_pole_trans" if ((s_idx + pk) % 4 == 0) else "atbr_util_pole"
+                        if _try_prop(p_arch, pe, pn, yaw_p, same_type_sep=22.0, any_prop_sep=2.2, lod_dist=185.0, tag=f"up_{s_idx}_{pk}", margin_bldg=1.1, margin_road_extra=0.3):
+                            gz_p = _fast_sample_dem_m(pe, pn)
+                            if gz_p is not None:
+                                placed_poles.append((pe, pn, float(gz_p)))
+                    # String zero-collision catenary wires between every consecutive pole pair!
+                    for wi in range(len(placed_poles) - 1):
+                        _place_wire_span(placed_poles[wi], placed_poles[wi + 1], f"{s_idx}_{wi}")
+
+                # 7. STREET-IMAGE-CROSS-REFERENCED MESHY FENCES, GATES, BARRICADES & RETAINING WALLS!
+                #    Placed cleanly behind sidewalk (`curb_off + 2.35m`), checking 2024 orthos at EVERY
+                #    lot panel to preserve real driveways & match real Staten Island fence materials!
+                if L >= 18.0 and (not is_commercial or is_civic or is_industrial or slope_pct >= 6.5):
+                    fence_off = curb_off + 2.45
+                    panel_step = 4.05
+                    n_panels = min(28, max(1, int((L - 12.0) // panel_step)))
+                    # Place continuous realistic property-frontage runs on both sides (leaving corners open >= 6m!)
+                    for side in (-1.0, 1.0):
+                        for fk in range(n_panels):
+                            s_m = 6.5 + fk * panel_step
+                            if s_m > L - 6.5:
+                                break
+                            pt = ln.interpolate(s_m)
+                            ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                            fe = pt.x + side * nx_r * fence_off
+                            fn = pt.y + side * ny_r * fence_off
+                            if not _is_clear_prop(fe, fn, margin_bldg=1.25, margin_road_extra=0.85):
+                                continue
+
+                            # Check cross-curb DEM slope for hillside retaining walls!
+                            z_road = _fast_sample_dem_m(pt.x, pt.y)
+                            z_lot = _fast_sample_dem_m(fe + side * nx_r * 2.5, fn + side * ny_r * 2.5)
+                            cross_slope = abs(z_lot - z_road) if (z_road is not None and z_lot is not None) else 0.0
+
+                            # Cross-reference 2024 24cm/px orthophoto: leave real driveways OPEN (or place industrial gate)!
+                            is_drv = img_ref.is_paved_driveway_or_apron(fe, fn)
+                            if is_drv:
+                                if is_industrial and fk % 4 == 1:
+                                    yaw_f = math.degrees(math.atan2(uy, ux))
+                                    _try_prop("atbr_gate_chainlink", fe, fn, yaw_f, same_type_sep=14.0, any_prop_sep=1.2, lod_dist=150.0, tag=f"gcl_{s_idx}_{fk}_{int(side)}", margin_bldg=1.25, margin_road_extra=0.85)
+                                elif is_civic and fk % 5 == 2:
+                                    yaw_f = math.degrees(math.atan2(uy, ux))
+                                    _try_prop("atbr_gate_iron_nyc", fe, fn, yaw_f, same_type_sep=18.0, any_prop_sep=1.2, lod_dist=155.0, tag=f"gir_{s_idx}_{fk}_{int(side)}", margin_bldg=1.25, margin_road_extra=0.85)
+                                continue
+
+                            f_arch = img_ref.classify_fence_from_images(
+                                fe, fn, sr["dominant_arch_category"], sr["assigned_worktree"], slope_pct, cross_slope, is_highway=False
+                            )
+                            if f_arch is None:
+                                continue
+                            yaw_f = math.degrees(math.atan2(uy, ux))
+                            if side < 0:
+                                yaw_f += 180.0
+                            _try_prop(f_arch, fe, fn, yaw_f, same_type_sep=3.65, any_prop_sep=1.15, lod_dist=145.0, tag=f"fn_{s_idx}_{fk}_{int(side)}", margin_bldg=1.25, margin_road_extra=0.85)
+
+                # 8. CIVIC / NYPD / INDUSTRIAL BARRICADES & JERSEY BARRIERS AT KEY LOTS
+                if (is_civic or is_industrial) and L >= 28.0 and (s_idx % 5 == 0):
+                    s_m = 0.35 * L
+                    pt = ln.interpolate(s_m)
+                    ux, uy, nx_r, ny_r = _local_tangent_and_right_normal(ln, s_m)
+                    yaw_b = math.degrees(math.atan2(uy, ux))
+                    b_arch = "atbr_barrier_jersey" if is_industrial else "atbr_barricade_nypd"
+                    _try_prop(b_arch, pt.x + nx_r * (curb_off + 0.8), pt.y + ny_r * (curb_off + 0.8), yaw_b, same_type_sep=38.0, any_prop_sep=1.8, lod_dist=140.0, tag=f"bar_{s_idx}", margin_bldg=1.2, margin_road_extra=0.45)
 
             # B2. Real NYC Street Tree Census coordinates (scale 1.0, trunk-only collision!)
             for te, tn, idx in trees_by_tile.get((tx, ty), []):
@@ -957,6 +1263,7 @@ def build_full_island_world(
             shutil.copy2(yp, stg / yp.name)
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_nyc_props" / "stream" / "atnp_nyc_props.ytyp", stg / "atnp_nyc_props.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "stream" / "atvn_si_vernacular.ytyp", stg / "atvn_si_vernacular.ytyp")
+        shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_nyc_barriers" / "stream" / "atbr_nyc_barriers.ytyp", stg / "atbr_nyc_barriers.ytyp")
         ymf_res = generate_manifest_ymf(stg)
         if ymf_res.get("ok"):
             shutil.copy2(stg / "_manifest.ymf", stream_dir / "_manifest.ymf")
@@ -974,6 +1281,7 @@ def build_full_island_world(
         "",
         "dependencies {",
         "    'atlas_nyc_props',",
+        "    'atlas_nyc_barriers',",
         "    'atlas_si_vernacular',",
         "}",
         "",
@@ -1033,6 +1341,7 @@ def build_full_island_world(
         "census_street_trees_placed": total_census_trees,
         "greenbelt_woodland_trees_placed": total_woodland_trees,
         "props_breakdown": dict(grand_prop_counts.most_common()),
+        "street_image_cross_reference": img_ref.summary(),
         "overlay_pngs": overlay_paths,
         "elapsed_seconds": round(time.time() - t0, 1),
     }

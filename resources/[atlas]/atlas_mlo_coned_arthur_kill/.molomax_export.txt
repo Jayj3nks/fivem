@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_coned_arthur_kill_shell.ydr
+stream\exterior\atlas_mlo_coned_arthur_kill_ext.ydr
+stream\mlo\atlas_mlo_coned_arthur_kill.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_coned_arthur_kill_ext_col.ybn
+stream\mlo\atlas_mlo_coned_arthur_kill.ytyp
+stream\mlo\atlas_mlo_coned_arthur_kill_milo_.ymap
+stream\exterior\atlas_mlo_coned_arthur_kill_exterior.ymap

@@ -3,15 +3,15 @@
   "prefix": "atvn_",
   "ytd_name": "atvn_si_vernacular",
   "ytyp_name": "atvn_si_vernacular",
-  "archetype_count": 16,
-  "stream_file_count": 19,
-  "stream_total_kb": 1265.94,
+  "archetype_count": 22,
+  "stream_file_count": 25,
+  "stream_total_kb": 1297.15,
   "ytd_size_kb": 1083.47,
-  "rsc7_checked": 19,
+  "rsc7_checked": 25,
   "rsc7_all_ok": true,
   "rage_failures": [],
   "manifest_ymf_ok": true,
-  "renders_ok_count": 16,
+  "renders_ok_count": 22,
   "renders_missing_textures": [],
   "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\si_vernacular_kit\\si_vernacular_contact_sheet.png",
   "archetypes": [
@@ -160,6 +160,30 @@
       "lod_dist": 320.0
     },
     {
+      "name": "atvn_rowhouse_narrow",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_rowhouse_narrow.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_rowhouse_narrow.glb",
+      "bmin": [
+        -2.13,
+        -8.075,
+        -3.5
+      ],
+      "bmax": [
+        2.13,
+        5.96,
+        6.9
+      ],
+      "tris_lod0": 464,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Attached Narrow 2-Story Staten Island Rowhouse",
+      "target_arch_category": "attached_rowhouse_or_duplex",
+      "nominal_width_m": 4.1,
+      "nominal_depth_m": 11.8,
+      "lod_dist": 300.0
+    },
+    {
       "name": "atvn_townhouse_vinyl",
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_townhouse_vinyl.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_townhouse_vinyl.glb",
@@ -182,6 +206,30 @@
       "nominal_width_m": 6.0,
       "nominal_depth_m": 13.8,
       "lod_dist": 320.0
+    },
+    {
+      "name": "atvn_garage_detached",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_garage_detached.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_garage_detached.glb",
+      "bmin": [
+        -2.05,
+        -2.95,
+        -3.5
+      ],
+      "bmax": [
+        2.05,
+        2.95,
+        4.0
+      ],
+      "tris_lod0": 82,
+      "tris_lod1": 18,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Detached Staten Island Residential 1-2 Car Garage",
+      "target_arch_category": "detached_residential",
+      "nominal_width_m": 3.6,
+      "nominal_depth_m": 5.4,
+      "lod_dist": 220.0
     },
     {
       "name": "atvn_victorian_porch",
@@ -230,6 +278,30 @@
       "nominal_width_m": 9.6,
       "nominal_depth_m": 12.6,
       "lod_dist": 360.0
+    },
+    {
+      "name": "atvn_shop_small",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_shop_small.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_shop_small.glb",
+      "bmin": [
+        -2.8,
+        -5.95,
+        -3.5
+      ],
+      "bmax": [
+        2.8,
+        4.9,
+        4.72
+      ],
+      "tris_lod0": 54,
+      "tris_lod1": 12,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Compact 1-Story Neighborhood Storefront Shop",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 5.4,
+      "nominal_depth_m": 9.6,
+      "lod_dist": 320.0
     },
     {
       "name": "atvn_bodega_2st",
@@ -352,6 +424,54 @@
       "lod_dist": 420.0
     },
     {
+      "name": "atvn_strip_bay_long",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_strip_bay_long.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_strip_bay_long.glb",
+      "bmin": [
+        -17.12,
+        -8.3,
+        -3.5
+      ],
+      "bmax": [
+        17.12,
+        7.12,
+        6.2
+      ],
+      "tris_lod0": 186,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "5-Bay Connecting Commercial Strip Complex",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 34.0,
+      "nominal_depth_m": 14.0,
+      "lod_dist": 460.0
+    },
+    {
+      "name": "atvn_commercial_bigbox",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_commercial_bigbox.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_commercial_bigbox.glb",
+      "bmin": [
+        -16.14,
+        -13.1,
+        -3.5
+      ],
+      "bmax": [
+        16.14,
+        11.14,
+        8.95
+      ],
+      "tris_lod0": 138,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Supermarket / Retail Big-Box Hall",
+      "target_arch_category": "commercial_mixed",
+      "nominal_width_m": 32.0,
+      "nominal_depth_m": 22.0,
+      "lod_dist": 480.0
+    },
+    {
       "name": "atvn_warehouse_industrial",
       "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_warehouse_industrial.ydr",
       "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_warehouse_industrial.glb",
@@ -374,6 +494,30 @@
       "nominal_width_m": 22.0,
       "nominal_depth_m": 14.0,
       "lod_dist": 420.0
+    },
+    {
+      "name": "atvn_industrial_hall",
+      "ydr_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\stream\\atvn_industrial_hall.ydr",
+      "glb_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\resources\\[atlas]\\atlas_si_vernacular\\glb\\atvn_industrial_hall.glb",
+      "bmin": [
+        -16.14,
+        -10.4,
+        -3.5
+      ],
+      "bmax": [
+        16.14,
+        9.14,
+        10.6
+      ],
+      "tris_lod0": 224,
+      "tris_lod1": 24,
+      "tris_lod2": 12,
+      "col_tris_embedded": 12,
+      "description": "Large West Shore Logistics & Industrial Hall",
+      "target_arch_category": "industrial_garage",
+      "nominal_width_m": 32.0,
+      "nominal_depth_m": 18.0,
+      "lod_dist": 480.0
     },
     {
       "name": "atvn_civic_brick_lowrise",

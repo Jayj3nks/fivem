@@ -86,6 +86,20 @@
       <assetName>atvn_rowhouse_bow</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
+      <lodDist value="300" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.13" y="-8.075" z="-3.5" />
+      <bbMax x="2.13" y="5.96" z="6.9" />
+      <bsCentre x="0.0" y="-1.0575" z="1.7" />
+      <bsRadius value="8.990117" />
+      <hdTextureDist value="45" />
+      <name>atvn_rowhouse_narrow</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_rowhouse_narrow</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
       <lodDist value="320" />
       <flags value="32" />
       <specialAttribute value="0" />
@@ -98,6 +112,20 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_townhouse_vinyl</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="220" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05" y="-2.95" z="-3.5" />
+      <bbMax x="2.05" y="2.95" z="4.0" />
+      <bsCentre x="0.0" y="0.0" z="0.25" />
+      <bsRadius value="5.193024" />
+      <hdTextureDist value="45" />
+      <name>atvn_garage_detached</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_garage_detached</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
       <lodDist value="360" />
@@ -126,6 +154,20 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_victorian_turret</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.8" y="-5.95" z="-3.5" />
+      <bbMax x="2.8" y="4.9" z="4.72" />
+      <bsCentre x="0.0" y="-0.525" z="0.61" />
+      <bsRadius value="7.359533" />
+      <hdTextureDist value="45" />
+      <name>atvn_shop_small</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_shop_small</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
       <lodDist value="360" />
@@ -198,6 +240,34 @@
       <assetName>atvn_strip_plaza</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
+      <lodDist value="460" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-17.12" y="-8.3" z="-3.5" />
+      <bbMax x="17.12" y="7.12" z="6.2" />
+      <bsCentre x="0.0" y="-0.59" z="1.35" />
+      <bsRadius value="19.392292" />
+      <hdTextureDist value="45" />
+      <name>atvn_strip_bay_long</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_strip_bay_long</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="480" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-16.14" y="-13.1" z="-3.5" />
+      <bbMax x="16.14" y="11.14" z="8.95" />
+      <bsCentre x="0.0" y="-0.98" z="2.725" />
+      <bsRadius value="21.122135" />
+      <hdTextureDist value="45" />
+      <name>atvn_commercial_bigbox</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_commercial_bigbox</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
       <lodDist value="420" />
       <flags value="32" />
       <specialAttribute value="0" />
@@ -210,6 +280,20 @@
       <textureDictionary>atvn_si_vernacular</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atvn_warehouse_industrial</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="480" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-16.14" y="-10.4" z="-3.5" />
+      <bbMax x="16.14" y="9.14" z="10.6" />
+      <bsCentre x="0.0" y="-0.63" z="3.55" />
+      <bsRadius value="20.140879" />
+      <hdTextureDist value="45" />
+      <name>atvn_industrial_hall</name>
+      <textureDictionary>atvn_si_vernacular</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atvn_industrial_hall</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
       <lodDist value="440" />

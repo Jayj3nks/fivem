@@ -9,5 +9,6 @@ this_is_a_map 'yes'
 
 dependencies {
     'atlas_nyc_props',
+    'atlas_nyc_barriers',
     'atlas_si_vernacular',
 }

@@ -128,7 +128,7 @@ def test_si_vernacular_kit_16_archetypes_rsc7_skirts_and_embedded_bounds():
         prefix="atvn_",
         ytd_name="atvn_si_vernacular",
         ytyp_name="atvn_si_vernacular",
-        expected_count=16,
+        expected_count=22,
         report_path=REPORTS_DIR / "si_vernacular_kit_report.json",
         require_slope_skirt=True,
     )
@@ -150,11 +150,16 @@ def test_si_vernacular_kit_16_archetypes_rsc7_skirts_and_embedded_bounds():
 def test_kit_36_joaat_hashes_unique_and_fragment_registered():
     props_m = json.loads((ATLAS_RESOURCES_DIR / "atlas_nyc_props" / "kit_manifest.json").read_text(encoding="utf-8"))
     vern_m = json.loads((ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "kit_manifest.json").read_text(encoding="utf-8"))
-    all_names = [a["name"] for a in props_m["archetypes"]] + [a["name"] for a in vern_m["archetypes"]]
-    assert len(all_names) == 36
-    assert len(set(all_names)) == 36
+    bar_m = json.loads((REPORTS_DIR / "atlas_nyc_barriers_report.json").read_text(encoding="utf-8"))
+    all_names = (
+        [a["name"] for a in props_m["archetypes"]]
+        + [a["name"] for a in vern_m["archetypes"]]
+        + [a["name"] for a in bar_m["archetypes"]]
+    )
+    assert len(all_names) == 57
+    assert len(set(all_names)) == 57
     hashes = [_joaat(n) for n in all_names]
-    assert len(set(hashes)) == 36, "JOAAT hash collision among 36 kit archetypes!"
+    assert len(set(hashes)) == 57, "JOAAT hash collision among 57 kit archetypes!"
 
     integ = integrate_fragments()
     assert integ["valid"] is True
@@ -196,7 +201,7 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
     assert rep["vernacular_buildings_placed"] >= 75000
     assert rep["nyc_props_and_trees_placed"] >= 100000
     assert rep["hero_landmark_footprints_protected"] >= 70
-    assert len(rep["vernacular_breakdown"]) == 16
+    assert len(rep["vernacular_breakdown"]) == 22
     for _, opng in rep["overlay_pngs"].items():
         assert Path(opng).is_file()
 
@@ -220,7 +225,7 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
             assert abs(ent.scale_xy - 1.0) < 1e-5
             assert abs(ent.scale_z - 1.0) < 1e-5
             an = ent.archetype_name.string
-            assert an.startswith("atvn_") or an.startswith("atnp_")
+            assert an.startswith("atvn_") or an.startswith("atnp_") or an.startswith("atbr_")
             assert ent.guid not in guids
             guids.add(ent.guid)
             ee, nn, _ = fivem_to_epsg32118(ent.position.x, ent.position.y, ent.position.z)

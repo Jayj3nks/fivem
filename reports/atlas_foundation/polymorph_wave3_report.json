@@ -1,0 +1,353 @@
+{
+  "wave": "wave3_meshy_heroes",
+  "count": 9,
+  "all_rage_ok": true,
+  "all_mlo_audit_ok": true,
+  "total_ymaps": 18,
+  "total_stream_kb": 20054.22,
+  "contact_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\polymorph_wave3_contact_sheet.png",
+  "projects": [
+    {
+      "resource_name": "atlas_mlo_mcdonalds_hylan",
+      "title": "McDonald's Hylan Blvd & Midland Ave (Meshy + MLO)",
+      "nyc_bin": "5052167",
+      "origin_fivem": [
+        4164.39,
+        288.12,
+        3.39
+      ],
+      "heading_deg": -33.3,
+      "footprint_wh_m": [
+        22.3,
+        11.8
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_mcdonalds_hylan.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_mcdonalds_hylan_viewport.png",
+      "stream_total_kb": 1767.62,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 5,
+        "total_mlo_entities": 31
+      },
+      "elapsed_s": 3.1
+    },
+    {
+      "resource_name": "atlas_mlo_strip_victory",
+      "title": "1460 Victory Blvd 4-Store Strip (Pizzeria/Deli/Barber/Laundromat)",
+      "nyc_bin": "5016997",
+      "origin_fivem": [
+        3534.65,
+        4454.53,
+        69.46
+      ],
+      "heading_deg": 13.0,
+      "footprint_wh_m": [
+        57.8,
+        14.9
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_strip_victory.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_strip_victory_viewport.png",
+      "stream_total_kb": 1848.61,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 6,
+        "total_mlo_entities": 40
+      },
+      "elapsed_s": 2.3
+    },
+    {
+      "resource_name": "atlas_mlo_strip_forest",
+      "title": "Forest Ave 3-Store Strip (Bagel Diner/Wine & Pharmacy/Hardware)",
+      "nyc_bin": "5095250",
+      "origin_fivem": [
+        1851.62,
+        5895.68,
+        10.91
+      ],
+      "heading_deg": -7.5,
+      "footprint_wh_m": [
+        62.5,
+        15.5
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_strip_forest.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_strip_forest_viewport.png",
+      "stream_total_kb": 2220.96,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 5,
+        "total_mlo_entities": 31
+      },
+      "elapsed_s": 2.2
+    },
+    {
+      "resource_name": "atlas_mlo_coned_arthur_kill",
+      "title": "Con Edison Arthur Kill Generating Station (Meshy + MLO)",
+      "nyc_bin": "5156898",
+      "origin_fivem": [
+        -3909.63,
+        2042.01,
+        3.7
+      ],
+      "heading_deg": 53.1,
+      "footprint_wh_m": [
+        60.6,
+        59.9
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_coned_arthur_kill.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_coned_arthur_kill_viewport.png",
+      "stream_total_kb": 2259.48,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 5,
+        "total_mlo_entities": 21
+      },
+      "elapsed_s": 1.9
+    },
+    {
+      "resource_name": "atlas_mlo_dep_wastewater",
+      "title": "NYC DEP Port Richmond Wastewater Plant & Digesters (Meshy + MLO)",
+      "nyc_bin": "5109966",
+      "origin_fivem": [
+        2612.16,
+        7133.1,
+        6.15
+      ],
+      "heading_deg": -72.1,
+      "footprint_wh_m": [
+        44.6,
+        15.4
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_dep_wastewater.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_dep_wastewater_viewport.png",
+      "stream_total_kb": 3490.48,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 4,
+        "total_mlo_entities": 14
+      },
+      "elapsed_s": 2.5
+    },
+    {
+      "resource_name": "atlas_mlo_auto_dealership",
+      "title": "Hylan Blvd Auto Row Car Dealership & 4-Bay Garage (Meshy + MLO)",
+      "nyc_bin": "5155776",
+      "origin_fivem": [
+        4855.26,
+        1131.75,
+        2.31
+      ],
+      "heading_deg": 46.0,
+      "footprint_wh_m": [
+        51.9,
+        36.5
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_auto_dealership.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_auto_dealership_viewport.png",
+      "stream_total_kb": 2051.85,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 5,
+        "total_mlo_entities": 21
+      },
+      "elapsed_s": 2.0
+    },
+    {
+      "resource_name": "atlas_mlo_construction_site",
+      "title": "Stapleton Waterfront Construction Site & Foreman MLO (Meshy + MLO)",
+      "nyc_bin": "5106813",
+      "origin_fivem": [
+        6699.95,
+        5836.15,
+        2.74
+      ],
+      "heading_deg": 7.4,
+      "footprint_wh_m": [
+        55.4,
+        18.1
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_construction_site.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_construction_site_viewport.png",
+      "stream_total_kb": 2325.14,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 3,
+        "total_mlo_entities": 15
+      },
+      "elapsed_s": 1.9
+    },
+    {
+      "resource_name": "atlas_mlo_warehouse_westshore",
+      "title": "West Shore / Gulf Ave Distribution Warehouse (Meshy + MLO)",
+      "nyc_bin": "5151612",
+      "origin_fivem": [
+        -2162.76,
+        4048.09,
+        3.4
+      ],
+      "heading_deg": 53.6,
+      "footprint_wh_m": [
+        67.0,
+        33.2
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_warehouse_westshore.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_warehouse_westshore_viewport.png",
+      "stream_total_kb": 1725.09,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 3,
+        "total_mlo_entities": 23
+      },
+      "elapsed_s": 1.7
+    },
+    {
+      "resource_name": "atlas_mlo_st_george_theatre",
+      "title": "Historic 1929 St. George Theatre & Connected Caf\u00e9 (Meshy + MLO)",
+      "nyc_bin": "5135204",
+      "origin_fivem": [
+        6445.25,
+        7619.77,
+        30.64
+      ],
+      "heading_deg": 30.3,
+      "footprint_wh_m": [
+        50.7,
+        33.4
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_st_george_theatre.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_st_george_theatre_viewport.png",
+      "stream_total_kb": 2364.99,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 5,
+        "total_mlo_entities": 26
+      },
+      "elapsed_s": 2.0
+    }
+  ]
+}

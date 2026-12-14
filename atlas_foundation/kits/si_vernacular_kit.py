@@ -884,6 +884,137 @@ def _build_civic_brick_lowrise() -> KitMeshSet:
     return km
 
 
+def _build_rowhouse_narrow() -> KitMeshSet:
+    """Narrow Attached 2-Story Staten Island Rowhouse (4.1m x 11.8m) — fills narrow lots cleanly."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 2.05, 5.9  # 4.1m x 11.8m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.72)
+    km.bucket("brick_red").add_box(-hw, hw, -hd, hd, 0.72, 3.70)
+    km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 3.70, 6.65)
+    km.bucket("trim_white").add_box(-hw - 0.08, hw + 0.08, -hd - 0.14, hd + 0.06, 6.55, 6.90)
+    km.bucket("roof_flat").add_box(-hw + 0.15, hw - 0.15, -hd + 0.15, hd - 0.15, 6.45, 6.68)
+    km.bucket("door_entry").add_quad((-1.55, -hd - 0.03, 0.75), (-0.45, -hd - 0.03, 0.75), (-0.45, -hd - 0.03, 2.95), (-1.55, -hd - 0.03, 2.95), uv_fit=True)
+    _add_front_stoop(km, -1.0, -hd, 1.50, 0.75, steps=3)
+    _add_window_row_south(km, [0.95], -hd, 1.38, win_w=1.35, win_h=1.55, add_shutters=True)
+    _add_window_row_south(km, [-0.95, 0.95], -hd, 4.30, win_w=1.10, win_h=1.45, add_shutters=True)
+    _add_window_row_north(km, [-0.95, 0.95], hd, 1.45, win_w=1.05, win_h=1.40)
+    _add_window_row_north(km, [-0.95, 0.95], hd, 4.30, win_w=1.05, win_h=1.40)
+    km.bucket("brick_red", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.70)
+    km.bucket("siding_cream", 1).add_box(-hw, hw, -hd, hd, 3.70, 6.80)
+    km.bucket("brick_red", 2).add_box(-hw, hw, -hd, hd, -3.5, 6.80)
+    km.col_bucket("brick_red").add_box(-hw, hw, -hd, hd, -3.5, 6.90)
+    return km
+
+
+def _build_garage_detached() -> KitMeshSet:
+    """Classic Staten Island Detached 1-2 Car Residential Garage (3.6m x 5.4m)."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 1.80, 2.70  # 3.6m x 5.4m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.12)
+    km.bucket("siding_cream").add_box(-hw, hw, -hd, hd, 0.12, 2.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 2.85, 1.15, "siding_cream", "shingle_roof", overhang=0.25, ridge_along_y=True)
+    _add_corner_trims(km, hw, hd, 0.12, 2.85)
+    km.bucket("garage_door").add_quad((-1.35, -hd - 0.03, 0.12), (1.35, -hd - 0.03, 0.12), (1.35, -hd - 0.03, 2.38), (-1.35, -hd - 0.03, 2.38), uv_fit=True)
+    _add_window_row_side(km, [0.0], hw, "east", 1.25, win_w=0.95, win_h=0.90)
+    km.bucket("siding_cream", 1).add_box(-hw, hw, -hd, hd, -3.5, 2.85)
+    _add_gable_roof(km, -hw, hw, -hd, hd, 2.85, 1.15, "siding_cream", "shingle_roof", overhang=0.15, ridge_along_y=True, lod=1)
+    km.bucket("siding_cream", 2).add_box(-hw, hw, -hd, hd, -3.5, 3.6)
+    km.col_bucket("siding_cream").add_box(-hw, hw, -hd, hd, -3.5, 3.9)
+    return km
+
+
+def _build_shop_small() -> KitMeshSet:
+    """Compact 1-Story NYC Neighborhood Storefront (5.4m x 9.6m) — barber, bakery, deli, florist."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 2.70, 4.80  # 5.4m x 9.6m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.15)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.15, 4.45)
+    km.bucket("limestone").add_box(-hw - 0.10, hw + 0.10, -hd - 0.14, hd + 0.10, 4.35, 4.72)
+    km.bucket("roof_flat").add_box(-hw + 0.2, hw - 0.2, -hd + 0.2, hd - 0.2, 4.10, 4.35)
+    km.bucket("storefront").add_quad((-2.25, -hd - 0.04, 0.18), (2.25, -hd - 0.04, 0.18), (2.25, -hd - 0.04, 2.95), (-2.25, -hd - 0.04, 2.95), uv_fit=True)
+    km.bucket("awning_green").add_quad((-2.45, -hd - 1.15, 3.05), (2.45, -hd - 1.15, 3.05), (2.45, -hd, 3.85), (-2.45, -hd, 3.85), uv_rect=(0.0, 0.0, 1.0, 0.68))
+    km.bucket("awning_green").add_quad((-2.45, -hd - 1.15, 2.74), (2.45, -hd - 1.15, 2.74), (2.45, -hd - 1.15, 3.05), (-2.45, -hd - 1.15, 3.05), uv_rect=(0.0, 0.69, 1.0, 1.0))
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 4.65)
+    km.bucket("brick_buff", 2).add_box(-hw, hw, -hd, hd, -3.5, 4.65)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 4.72)
+    return km
+
+
+def _build_strip_bay_long() -> KitMeshSet:
+    """5-Storefront Staten Island Connecting Commercial Strip Complex (34.0m x 14.0m)."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 17.0, 7.0  # 34.0m x 14.0m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.15)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.15, 5.20)
+    km.bucket("limestone").add_box(-hw - 0.12, hw + 0.12, -hd - 0.16, hd + 0.12, 5.10, 5.55)
+    km.bucket("roof_flat").add_box(-hw + 0.25, hw - 0.25, -hd + 0.25, hd - 0.25, 4.85, 5.10)
+    # 5 distinct connected storefront bays w/ pilasters & alternating red/green awnings
+    bay_w = 6.4
+    for idx in range(5):
+        bx = -12.8 + idx * bay_w
+        km.bucket("storefront").add_quad((bx - 2.75, -hd - 0.04, 0.18), (bx + 2.75, -hd - 0.04, 0.18), (bx + 2.75, -hd - 0.04, 3.15), (bx - 2.75, -hd - 0.04, 3.15), uv_fit=True)
+        awn = "awning_deli" if idx % 2 == 0 else "awning_green"
+        km.bucket(awn).add_quad((bx - 2.95, -hd - 1.30, 3.25), (bx + 2.95, -hd - 1.30, 3.25), (bx + 2.95, -hd, 4.15), (bx - 2.95, -hd, 4.15), uv_rect=(0.0, 0.0, 1.0, 0.68))
+        km.bucket(awn).add_quad((bx - 2.95, -hd - 1.30, 2.92), (bx + 2.95, -hd - 1.30, 2.92), (bx + 2.95, -hd - 1.30, 3.25), (bx - 2.95, -hd - 1.30, 3.25), uv_rect=(0.0, 0.69, 1.0, 1.0))
+        km.bucket("brick_red").add_box(bx - 3.22, bx - 2.98, -hd - 0.18, -hd, 0.15, 5.10)
+    km.bucket("brick_red").add_box(16.0, 16.35, -hd - 0.18, -hd, 0.15, 5.10)
+    for hx in (-10.0, 0.0, 10.0):
+        km.bucket("iron_black").add_box(hx - 1.4, hx + 1.4, -1.5, 1.5, 5.10, 6.20)
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 5.50)
+    km.bucket("awning_deli", 1).add_box(-hw + 0.4, hw - 0.4, -hd - 1.3, -hd, 2.95, 4.10)
+    km.bucket("brick_buff", 2).add_box(-hw, hw, -hd, hd, -3.5, 5.50)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 5.55)
+    return km
+
+
+def _build_commercial_bigbox() -> KitMeshSet:
+    """Staten Island Mid-Size Supermarket / Pharmacy / Retail Big-Box Hall (32.0m x 22.0m)."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 16.0, 11.0  # 32.0m x 22.0m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.25)
+    km.bucket("brick_buff").add_box(-hw, hw, -hd, hd, 0.25, 6.80)
+    km.bucket("brick_red").add_box(-hw - 0.08, hw + 0.08, -hd - 0.10, hd + 0.08, 5.40, 6.85)
+    km.bucket("limestone").add_box(-hw - 0.14, hw + 0.14, -hd - 0.18, hd + 0.14, 6.75, 7.25)
+    km.bucket("roof_flat").add_box(-hw + 0.3, hw - 0.3, -hd + 0.3, hd - 0.3, 6.50, 6.80)
+    # Raised central glazed entrance tower + flanking retail glass + canopy
+    km.bucket("brick_red").add_box(-5.5, 5.5, -hd - 0.85, -hd, 0.25, 8.60)
+    km.bucket("limestone").add_box(-5.7, 5.7, -hd - 0.95, -hd, 8.50, 8.95)
+    km.bucket("storefront").add_quad((-4.4, -hd - 0.88, 0.25), (4.4, -hd - 0.88, 0.25), (4.4, -hd - 0.88, 3.85), (-4.4, -hd - 0.88, 3.85), uv_fit=True)
+    km.bucket("storefront").add_quad((-14.2, -hd - 0.04, 0.65), (-6.4, -hd - 0.04, 0.65), (-6.4, -hd - 0.04, 3.60), (-14.2, -hd - 0.04, 3.60), uv_fit=True)
+    km.bucket("storefront").add_quad((6.4, -hd - 0.04, 0.65), (14.2, -hd - 0.04, 0.65), (14.2, -hd - 0.04, 3.60), (6.4, -hd - 0.04, 3.60), uv_fit=True)
+    km.bucket("iron_black").add_box(-15.0, 15.0, -hd - 2.1, -hd, 3.90, 4.18)
+    for hx in (-9.0, 0.0, 9.0):
+        km.bucket("iron_black").add_box(hx - 1.8, hx + 1.8, -2.0, 2.0, 6.80, 8.10)
+    km.bucket("brick_buff", 1).add_box(-hw, hw, -hd, hd, -3.5, 7.15)
+    km.bucket("brick_red", 1).add_box(-5.5, 5.5, -hd - 0.85, -hd, 0.25, 8.80)
+    km.bucket("brick_buff", 2).add_box(-hw, hw, -hd, hd, -3.5, 7.20)
+    km.col_bucket("brick_buff").add_box(-hw, hw, -hd, hd, -3.5, 7.25)
+    return km
+
+
+def _build_industrial_hall() -> KitMeshSet:
+    """West Shore / Arthur Kill Large Industrial Warehouse & Loading Dock Hall (32.0m x 18.0m)."""
+    km = KitMeshSet(VERN_MATERIALS)
+    hw, hd = 16.0, 9.0  # 32.0m x 18.0m
+    km.bucket("stone_base").add_box(-hw, hw, -hd, hd, -3.5, 0.30)
+    km.bucket("limestone").add_box(-hw, hw, -hd, hd, 0.30, 3.80)
+    km.bucket("metal_corrug").add_box(-hw, hw, -hd, hd, 3.80, 9.20)
+    km.bucket("iron_black").add_box(-hw - 0.14, hw + 0.14, -hd - 0.14, hd + 0.14, 9.10, 9.50)
+    km.bucket("roof_flat").add_box(-hw + 0.3, hw - 0.3, -hd + 0.3, hd - 0.3, 8.85, 9.20)
+    for bx in (-11.2, -5.6, 0.0, 5.6):
+        km.bucket("shutter_gate").add_quad((bx - 2.1, -hd - 0.04, 0.85), (bx + 2.1, -hd - 0.04, 0.85), (bx + 2.1, -hd - 0.04, 4.95), (bx - 2.1, -hd - 0.04, 4.95), uv_fit=True)
+        km.bucket("iron_black").add_box(bx - 2.3, bx + 2.3, -hd - 1.4, -hd, 5.00, 5.22)
+    km.bucket("storefront").add_quad((10.0, -hd - 0.04, 0.30), (14.8, -hd - 0.04, 0.30), (14.8, -hd - 0.04, 3.10), (10.0, -hd - 0.04, 3.10), uv_fit=True)
+    _add_window_row_south(km, [-12.0, -6.0, 0.0, 6.0, 12.0], -hd, 6.80, win_w=3.2, win_h=1.25, add_sills=False)
+    for hx in (-10.0, 0.0, 10.0):
+        km.bucket("iron_black").add_box(hx - 1.6, hx + 1.6, -1.8, 1.8, 9.20, 10.60)
+    km.bucket("limestone", 1).add_box(-hw, hw, -hd, hd, -3.5, 3.80)
+    km.bucket("metal_corrug", 1).add_box(-hw, hw, -hd, hd, 3.80, 9.40)
+    km.bucket("metal_corrug", 2).add_box(-hw, hw, -hd, hd, -3.5, 9.40)
+    km.col_bucket("metal_corrug").add_box(-hw, hw, -hd, hd, -3.5, 9.50)
+    return km
+
+
 VERNACULAR_REGISTRY: list[tuple[str, str, str, tuple[float, float], float, Any]] = [
     ("atvn_duplex_brick_vinyl", "NYC Semi-Detached Brick + Vinyl Duplex", "attached_rowhouse_or_duplex", (8.4, 14.0), 320.0, _build_duplex_brick_vinyl),
     ("atvn_duplex_buff_tan", "Semi-Detached Buff-Brick + Sage Vinyl Duplex", "attached_rowhouse_or_duplex", (8.4, 14.0), 320.0, _build_duplex_buff_tan),
@@ -891,15 +1022,21 @@ VERNACULAR_REGISTRY: list[tuple[str, str, str, tuple[float, float], float, Any]]
     ("atvn_colonial_cape", "Mid-Island 1.5-Story Cape Cod w/ Dormers", "detached_residential", (9.4, 8.6), 320.0, _build_colonial_cape),
     ("atvn_colonial_2st", "2-Story Center-Hall Brick/Vinyl Colonial w/ Portico", "detached_residential", (11.0, 9.6), 340.0, _build_colonial_2st),
     ("atvn_rowhouse_bow", "Attached Brick Bow-Window NYC Townhouse", "attached_rowhouse_or_duplex", (6.2, 13.6), 320.0, _build_rowhouse_bow),
+    ("atvn_rowhouse_narrow", "Attached Narrow 2-Story Staten Island Rowhouse", "attached_rowhouse_or_duplex", (4.1, 11.8), 300.0, _build_rowhouse_narrow),
     ("atvn_townhouse_vinyl", "South Shore 3-Story Modern Vinyl Townhouse w/ Garage", "attached_rowhouse_or_duplex", (6.0, 13.8), 320.0, _build_townhouse_vinyl),
+    ("atvn_garage_detached", "Detached Staten Island Residential 1-2 Car Garage", "detached_residential", (3.6, 5.4), 220.0, _build_garage_detached),
     ("atvn_victorian_porch", "North Shore Cream Victorian Clapboard House w/ Porch", "detached_residential", (9.2, 12.2), 360.0, _build_victorian_porch),
     ("atvn_victorian_turret", "North Shore Slate-Blue Victorian w/ Corner Bay Tower", "detached_residential", (9.6, 12.6), 360.0, _build_victorian_turret),
+    ("atvn_shop_small", "Compact 1-Story Neighborhood Storefront Shop", "commercial_mixed", (5.4, 9.6), 320.0, _build_shop_small),
     ("atvn_bodega_2st", "2-Story NYC Corner Red-Brick Bodega / Mixed-Use", "commercial_mixed", (8.8, 14.5), 360.0, _build_bodega_2st),
     ("atvn_commercial_deli_corner", "2-Story Buff-Brick Corner Deli / Pizza Mixed-Use", "commercial_mixed", (9.2, 14.2), 360.0, _build_commercial_deli_corner),
     ("atvn_bodega_3st", "3-Story NYC Mixed-Use Brick Storefront + Fire Escape", "commercial_mixed", (11.2, 15.2), 400.0, _build_bodega_3st),
     ("atvn_apt_prewar_5st", "5-Story Prewar NYC Red-Brick Apartment Block", "multifamily_apartment", (22.0, 16.0), 500.0, _build_apt_prewar_5st),
     ("atvn_strip_plaza", "3-Bay Hylan/Richmond Ave Retail Strip Plaza", "commercial_mixed", (24.0, 13.0), 420.0, _build_strip_plaza),
+    ("atvn_strip_bay_long", "5-Bay Connecting Commercial Strip Complex", "commercial_mixed", (34.0, 14.0), 460.0, _build_strip_bay_long),
+    ("atvn_commercial_bigbox", "Supermarket / Retail Big-Box Hall", "commercial_mixed", (32.0, 22.0), 480.0, _build_commercial_bigbox),
     ("atvn_warehouse_industrial", "West Shore Brick/Corrugated Industrial Warehouse", "industrial_garage", (22.0, 14.0), 420.0, _build_warehouse_industrial),
+    ("atvn_industrial_hall", "Large West Shore Logistics & Industrial Hall", "industrial_garage", (32.0, 18.0), 480.0, _build_industrial_hall),
     ("atvn_civic_brick_lowrise", "2.5-Story Red-Brick & Limestone Civic / School Hall", "commercial_or_institutional", (20.0, 14.0), 440.0, _build_civic_brick_lowrise),
 ]
 
