@@ -604,7 +604,7 @@ def write_kit_ytyp(
         ad = gta5.ArchetypeDefinition()
         ad.name = gta5.CombinedHashString(a["name"])
         ad.asset_name = gta5.CombinedHashString(a["name"])
-        ad.texture_dictionary = gta5.CombinedHashString(ytd_name)
+        ad.texture_dictionary = gta5.CombinedHashString(str(a.get("ytd_name") or ytd_name))
         ad.asset_type = gta5.ArchetypeAssetType.DRAWABLE
         # Embedded drawable bounds inside .ydr -> physics_dictionary intentionally unset so GTA uses embedded bounds!
         ad.lod_distance = float(a.get("lod_dist", 140.0))

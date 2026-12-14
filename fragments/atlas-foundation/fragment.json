@@ -4,25 +4,39 @@
   "branch": "atlas-foundation",
   "asset_prefix": "atf_",
   "foundation_snapshot_id": "ATLAS-SNAPSHOT-2026-12-13-V1",
-  "updated_utc": "2026-12-14T18:36:00Z",
+  "updated_utc": "2026-12-14T23:18:00Z",
   "replaced_bins": [
     "5002472",
+    "5005038",
+    "5005929",
+    "5008326",
+    "5008403",
+    "5008970",
+    "5008971",
+    "5008972",
     "5016881",
     "5016997",
     "5016999",
     "5017005",
     "5017010",
     "5052167",
+    "5095151",
     "5095250",
     "5106476",
+    "5106733",
     "5106813",
     "5109966",
     "5135204",
     "5135536",
+    "5141696",
     "5151612",
+    "5155291",
+    "5155297",
     "5155776",
     "5156444",
-    "5156898"
+    "5156898",
+    "5167121",
+    "5172187"
   ],
   "resources": [
     {
@@ -275,6 +289,109 @@
       "kind": "polymorph_meshy_mlo",
       "bins": ["5135204"],
       "archetypes": ["atlas_mlo_st_george_theatre"]
+    },
+    {
+      "resource_name": "atlas_si_minimap",
+      "resource_path": "resources/[atlas]/atlas_si_minimap",
+      "enabled": true,
+      "kind": "full_island_gps_minimap_nui",
+      "net_new_mapdatastore_slots": 0,
+      "bins": [],
+      "archetypes": []
+    },
+    {
+      "resource_name": "atlas_si_landmarks_kit",
+      "resource_path": "resources/[atlas]/atlas_si_landmarks_kit",
+      "enabled": true,
+      "kind": "shared_meshy_landmarks_kit",
+      "kit_prefix": "atlk_",
+      "net_new_mapdatastore_slots": 0,
+      "bins": [],
+      "archetypes": [
+        "atlk_zoo_dome_pavilion", "atlk_zoo_farm_barn", "atlk_zoo_gate_sign", "atlk_zoo_enclosure_fence",
+        "atlk_cemetery_stone_wall", "atlk_cemetery_headstones", "atlk_mcdonalds_pylon", "atlk_nyc_bball_hoop",
+        "atlk_si_tennis_net", "atlk_si_baseball_backstop", "atlk_si_playground_set", "atlk_si_condo_pool",
+        "atlk_si_park_gazebo", "atlk_si_car_wash", "atlk_si_gas_station", "atlk_si_mcdonalds",
+        "atlk_si_fastfood", "atlk_si_diner", "atlk_si_supermarket", "atlk_si_bank_corner",
+        "atlk_si_pharmacy", "atlk_si_pizzeria_deli", "atlk_si_auto_repair", "atlk_si_auto_dealer",
+        "atlk_si_church", "atlk_si_school", "atlk_si_hospital", "atlk_si_fdny_firehouse",
+        "atlk_si_nypd_precinct", "atlk_clove_condo", "atlk_si_snug_harbor", "atlk_si_borough_hall",
+        "atlk_si_fort_wadsworth", "atlk_si_conference_house", "atlk_si_richmond_court", "atlk_si_ballpark"
+      ]
+    },
+    {
+      "resource_name": "atlas_si_landmarks_world",
+      "resource_path": "resources/[atlas]/atlas_si_landmarks_world",
+      "enabled": true,
+      "kind": "island_landmarks_and_enclosures_ymaps",
+      "depends_on": ["atlas_si_landmarks_kit", "atlas_nyc_barriers"],
+      "net_new_mapdatastore_slots": 4,
+      "bins": [],
+      "archetypes": []
+    },
+    {
+      "resource_name": "atlas_mlo_clove_condo_1000",
+      "resource_path": "resources/[atlas]/atlas_mlo_clove_condo_1000",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5008970"],
+      "archetypes": ["atlas_mlo_clove_condo_1000"]
+    },
+    {
+      "resource_name": "atlas_mlo_clove_condo_1100",
+      "resource_path": "resources/[atlas]/atlas_mlo_clove_condo_1100",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5008972"],
+      "archetypes": ["atlas_mlo_clove_condo_1100"]
+    },
+    {
+      "resource_name": "atlas_mlo_clove_medical_1050",
+      "resource_path": "resources/[atlas]/atlas_mlo_clove_medical_1050",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5008971"],
+      "archetypes": ["atlas_mlo_clove_medical_1050"]
+    },
+    {
+      "resource_name": "atlas_mlo_si_zoo_main",
+      "resource_path": "resources/[atlas]/atlas_mlo_si_zoo_main",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5106733"],
+      "archetypes": ["atlas_mlo_si_zoo_main"]
+    },
+    {
+      "resource_name": "atlas_mlo_mcdonalds_forest",
+      "resource_path": "resources/[atlas]/atlas_mlo_mcdonalds_forest",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5095151"],
+      "archetypes": ["atlas_mlo_mcdonalds_forest"]
+    },
+    {
+      "resource_name": "atlas_mlo_carwash_forest",
+      "resource_path": "resources/[atlas]/atlas_mlo_carwash_forest",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5005929", "5167121"],
+      "archetypes": ["atlas_mlo_carwash_forest"]
+    },
+    {
+      "resource_name": "atlas_mlo_is27_school",
+      "resource_path": "resources/[atlas]/atlas_mlo_is27_school",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5008326"],
+      "archetypes": ["atlas_mlo_is27_school"]
+    },
+    {
+      "resource_name": "atlas_mlo_ps45_school",
+      "resource_path": "resources/[atlas]/atlas_mlo_ps45_school",
+      "enabled": true,
+      "kind": "polymorph_meshy_mlo",
+      "bins": ["5008403"],
+      "archetypes": ["atlas_mlo_ps45_school"]
     },
     {
       "resource_name": "atlas_pilot_stapleton",

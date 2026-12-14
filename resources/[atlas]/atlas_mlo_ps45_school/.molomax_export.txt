@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_ps45_school_shell.ydr
+stream\exterior\atlas_mlo_ps45_school_ext.ydr
+stream\mlo\atlas_mlo_ps45_school.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_ps45_school_ext_col.ybn
+stream\mlo\atlas_mlo_ps45_school.ytyp
+stream\mlo\atlas_mlo_ps45_school_milo_.ymap
+stream\exterior\atlas_mlo_ps45_school_exterior.ymap

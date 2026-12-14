@@ -1,0 +1,498 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TextureDictionary>
+  <Item>
+    <Name>atlk_skirt_p_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_p_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_skirt_p_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_p_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_skirt_p_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_p_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_dome_pavilion_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_dome_pavilion_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_dome_pavilion_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_dome_pavilion_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_dome_pavilion_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_dome_pavilion_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_farm_barn_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_farm_barn_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_farm_barn_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_farm_barn_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_farm_barn_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_farm_barn_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_gate_sign_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_gate_sign_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_gate_sign_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_gate_sign_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_gate_sign_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_gate_sign_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_enclosure_fence_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_enclosure_fence_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_enclosure_fence_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_enclosure_fence_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_zoo_enclosure_fence_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_zoo_enclosure_fence_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_stone_wall_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_stone_wall_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_stone_wall_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_stone_wall_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_stone_wall_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_stone_wall_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_headstones_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_headstones_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_headstones_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_headstones_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_cemetery_headstones_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_cemetery_headstones_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_mcdonalds_pylon_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_mcdonalds_pylon_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_mcdonalds_pylon_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_mcdonalds_pylon_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_mcdonalds_pylon_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_mcdonalds_pylon_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_nyc_bball_hoop_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_nyc_bball_hoop_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_nyc_bball_hoop_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_nyc_bball_hoop_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_nyc_bball_hoop_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_nyc_bball_hoop_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_tennis_net_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_tennis_net_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_tennis_net_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_tennis_net_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_tennis_net_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_tennis_net_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_baseball_backstop_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_baseball_backstop_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_baseball_backstop_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_baseball_backstop_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_baseball_backstop_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_baseball_backstop_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_playground_set_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_playground_set_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_playground_set_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_playground_set_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_playground_set_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_playground_set_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_condo_pool_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_condo_pool_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_condo_pool_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_condo_pool_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_condo_pool_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_condo_pool_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_park_gazebo_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_park_gazebo_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_park_gazebo_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_park_gazebo_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_park_gazebo_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_park_gazebo_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_car_wash_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_car_wash_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_car_wash_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_car_wash_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_car_wash_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_car_wash_s.dds</FileName>
+  </Item>
+</TextureDictionary>

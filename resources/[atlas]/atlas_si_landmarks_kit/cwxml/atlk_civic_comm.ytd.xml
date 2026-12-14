@@ -1,0 +1,762 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TextureDictionary>
+  <Item>
+    <Name>atlk_skirt_c_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_c_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_skirt_c_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="256" />
+    <Height value="256" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_c_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_skirt_c_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="32" />
+    <Height value="32" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_skirt_c_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_gas_station_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_gas_station_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_gas_station_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_gas_station_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_gas_station_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_gas_station_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_mcdonalds_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_mcdonalds_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_mcdonalds_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_mcdonalds_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_mcdonalds_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_mcdonalds_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fastfood_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fastfood_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fastfood_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fastfood_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fastfood_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fastfood_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_diner_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_diner_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_diner_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_diner_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_diner_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_diner_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_supermarket_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_supermarket_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_supermarket_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_supermarket_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_supermarket_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_supermarket_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_bank_corner_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_bank_corner_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_bank_corner_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_bank_corner_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_bank_corner_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_bank_corner_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pharmacy_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pharmacy_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pharmacy_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pharmacy_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pharmacy_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pharmacy_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pizzeria_deli_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pizzeria_deli_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pizzeria_deli_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pizzeria_deli_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_pizzeria_deli_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_pizzeria_deli_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_repair_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_repair_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_repair_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_repair_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_repair_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_repair_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_dealer_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_dealer_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_dealer_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_dealer_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_auto_dealer_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_auto_dealer_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_church_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_church_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_church_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_church_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_church_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_church_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_school_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_school_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_school_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_school_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_school_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_school_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_hospital_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_hospital_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_hospital_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_hospital_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_hospital_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_hospital_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fdny_firehouse_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fdny_firehouse_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fdny_firehouse_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fdny_firehouse_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fdny_firehouse_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fdny_firehouse_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_nypd_precinct_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_nypd_precinct_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_nypd_precinct_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_nypd_precinct_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_nypd_precinct_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_nypd_precinct_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_clove_condo_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_clove_condo_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_clove_condo_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_clove_condo_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_clove_condo_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_clove_condo_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_snug_harbor_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_snug_harbor_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_snug_harbor_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_snug_harbor_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_snug_harbor_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_snug_harbor_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_borough_hall_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_borough_hall_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_borough_hall_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_borough_hall_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_borough_hall_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_borough_hall_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fort_wadsworth_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fort_wadsworth_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fort_wadsworth_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fort_wadsworth_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_fort_wadsworth_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_fort_wadsworth_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_conference_house_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_conference_house_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_conference_house_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_conference_house_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_conference_house_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_conference_house_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_richmond_court_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_richmond_court_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_richmond_court_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_richmond_court_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_richmond_court_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_richmond_court_s.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_ballpark_d</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_ballpark_d.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_ballpark_n</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_ballpark_n.dds</FileName>
+  </Item>
+  <Item>
+    <Name>atlk_si_ballpark_s</Name>
+    <Unk32 value="0" />
+    <Usage>UNKNOWN</Usage>
+    <ExtraFlags value="0" />
+    <Width value="512" />
+    <Height value="512" />
+    <MipLevels value="0" />
+    <Format>D3DFMT_DXT1</Format>
+    <FileName>atlk_si_ballpark_s.dds</FileName>
+  </Item>
+</TextureDictionary>

@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_si_zoo_main_shell.ydr
+stream\exterior\atlas_mlo_si_zoo_main_ext.ydr
+stream\mlo\atlas_mlo_si_zoo_main.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_si_zoo_main_ext_col.ybn
+stream\mlo\atlas_mlo_si_zoo_main.ytyp
+stream\mlo\atlas_mlo_si_zoo_main_milo_.ymap
+stream\exterior\atlas_mlo_si_zoo_main_exterior.ymap

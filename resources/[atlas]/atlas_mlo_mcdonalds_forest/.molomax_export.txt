@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_mcdonalds_forest_shell.ydr
+stream\exterior\atlas_mlo_mcdonalds_forest_ext.ydr
+stream\mlo\atlas_mlo_mcdonalds_forest.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_mcdonalds_forest_ext_col.ybn
+stream\mlo\atlas_mlo_mcdonalds_forest.ytyp
+stream\mlo\atlas_mlo_mcdonalds_forest_milo_.ymap
+stream\exterior\atlas_mlo_mcdonalds_forest_exterior.ymap

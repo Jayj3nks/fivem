@@ -1,0 +1,8 @@
+stream\mlo\atlas_mlo_clove_medical_1050_shell.ydr
+stream\exterior\atlas_mlo_clove_medical_1050_ext.ydr
+stream\mlo\atlas_mlo_clove_medical_1050.ybn
+stream\mlo\_manifest.ymf
+stream\exterior\atlas_mlo_clove_medical_1050_ext_col.ybn
+stream\mlo\atlas_mlo_clove_medical_1050.ytyp
+stream\mlo\atlas_mlo_clove_medical_1050_milo_.ymap
+stream\exterior\atlas_mlo_clove_medical_1050_exterior.ymap

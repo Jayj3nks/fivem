@@ -1,0 +1,39 @@
+{
+  "override_files_protected": 983,
+  "districts": {
+    "si_clean_north_shore": {
+      "kept_files": 242,
+      "excluded_overridden_files": 229,
+      "manifest_ymf_ok": true
+    },
+    "si_clean_east_shore": {
+      "kept_files": 155,
+      "excluded_overridden_files": 129,
+      "manifest_ymf_ok": true
+    },
+    "si_clean_mid_island": {
+      "kept_files": 129,
+      "excluded_overridden_files": 147,
+      "manifest_ymf_ok": true
+    },
+    "si_clean_west_shore": {
+      "kept_files": 240,
+      "excluded_overridden_files": 180,
+      "manifest_ymf_ok": true
+    },
+    "si_clean_south_shore_east": {
+      "kept_files": 134,
+      "excluded_overridden_files": 108,
+      "manifest_ymf_ok": true
+    },
+    "si_clean_south_shore_west": {
+      "kept_files": 197,
+      "excluded_overridden_files": 190,
+      "manifest_ymf_ok": true
+    }
+  },
+  "si_navigation_minimap_dups_removed": 6,
+  "remaining_duplicate_stream_files": 0,
+  "duplicate_pairs": {},
+  "zero_duplicates_ok": true
+}

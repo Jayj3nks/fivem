@@ -1,0 +1,16 @@
+{
+  "resource_name": "atlas_si_minimap",
+  "world_bounds_fivem": {
+    "x_min": -9600.0,
+    "x_max": 11600.0,
+    "y_min": -7400.0,
+    "y_max": 9600.0
+  },
+  "canvas_px": [
+    2560,
+    2052
+  ],
+  "street_map_kb": 534.0,
+  "ortho_map_kb": 4967.1,
+  "elapsed_s": 81.3
+}

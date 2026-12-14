@@ -1,0 +1,49 @@
+{
+  "zone": "Zone 1 \u2014 Clove Rd Spawn, Staten Island Zoo, Broadway & Forest Ave",
+  "built_count": 1,
+  "all_rage_ok": true,
+  "all_audit_ok": true,
+  "total_new_ymap_slots": 2,
+  "contact_sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\polymorph_zone1_contact_sheet.png",
+  "elapsed_s": 11.8,
+  "mlos": [
+    {
+      "resource_name": "atlas_mlo_si_zoo_main",
+      "title": "Staten Island Zoo Main WPA Pavilion (Meshy + MLO)",
+      "nyc_bin": "5106733",
+      "origin_fivem": [
+        3247.36,
+        5726.71,
+        49.49
+      ],
+      "heading_deg": 108.0,
+      "footprint_wh_m": [
+        56.0,
+        28.0
+      ],
+      "is_mlo": true,
+      "mmx_path": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\atlas_foundation\\kits\\polymorph_projects\\atlas_mlo_si_zoo_main.mmx",
+      "viewport_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\polymorph_mlos\\atlas_mlo_si_zoo_main_viewport.png",
+      "stream_total_kb": 2528.53,
+      "ymap_count": 2,
+      "rage_checked": 8,
+      "rage_all_ok": true,
+      "rage_failures": [],
+      "mlo_audit_ok": true,
+      "mlo_audit_issues": [],
+      "col_patch": {
+        "ymap_patched": true,
+        "ybn_bvh_patched": true,
+        "content_flags": 65,
+        "physics_dictionaries_count": 1
+      },
+      "mlo_patch": {
+        "ytyp_hardened": true,
+        "milo_hardened": true,
+        "rooms_with_shell": 4,
+        "total_mlo_entities": 26
+      },
+      "elapsed_s": 4.4
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CMapTypes>
+  <archetypes>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="420" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-8.75" y="-8.75" z="-2.5" />
+      <bbMax x="8.75" y="8.75" z="11.45" />
+      <bsCentre x="0.0" y="0.0" z="4.475" />
+      <bsRadius value="14.204775" />
+      <hdTextureDist value="65" />
+      <name>atlk_zoo_dome_pavilion</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_zoo_dome_pavilion</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="380" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-10.3" y="-5.85" z="-2.0" />
+      <bbMax x="10.3" y="5.85" z="8.25" />
+      <bsCentre x="0.0" y="0.0" z="3.125" />
+      <bsRadius value="12.906515" />
+      <hdTextureDist value="65" />
+      <name>atlk_zoo_farm_barn</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_zoo_farm_barn</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="280" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-3.9" y="-0.9" z="-0.06" />
+      <bbMax x="3.9" y="0.9" z="5.34" />
+      <bsCentre x="0.0" y="0.0" z="2.64" />
+      <bsRadius value="4.828043" />
+      <hdTextureDist value="65" />
+      <name>atlk_zoo_gate_sign</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_zoo_gate_sign</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="180" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.25" y="-0.275" z="-0.08" />
+      <bbMax x="2.25" y="0.275" z="2.22" />
+      <bsCentre x="0.0" y="0.0" z="1.07" />
+      <bsRadius value="2.541776" />
+      <hdTextureDist value="65" />
+      <name>atlk_zoo_enclosure_fence</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_zoo_enclosure_fence</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="220" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.25" y="-0.325" z="-0.8" />
+      <bbMax x="2.25" y="0.325" z="2.24" />
+      <bsCentre x="0.0" y="0.0" z="0.72" />
+      <bsRadius value="2.7346892" />
+      <hdTextureDist value="65" />
+      <name>atlk_cemetery_stone_wall</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_cemetery_stone_wall</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="160" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.9" y="-0.6" z="-0.08" />
+      <bbMax x="1.9" y="0.6" z="1.92" />
+      <bsCentre x="0.0" y="0.0" z="0.92" />
+      <bsRadius value="2.2293496" />
+      <hdTextureDist value="65" />
+      <name>atlk_cemetery_headstones</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_cemetery_headstones</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.4" y="-0.7" z="-0.1" />
+      <bbMax x="1.4" y="0.7" z="9.4" />
+      <bsCentre x="0.0" y="0.0" z="4.65" />
+      <bsRadius value="5.00125" />
+      <hdTextureDist value="65" />
+      <name>atlk_mcdonalds_pylon</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_mcdonalds_pylon</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="175" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.8" y="-0.95" z="-0.06" />
+      <bbMax x="0.8" y="0.95" z="3.79" />
+      <bsCentre x="0.0" y="0.0" z="1.865" />
+      <bsRadius value="2.2908785" />
+      <hdTextureDist value="65" />
+      <name>atlk_nyc_bball_hoop</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_nyc_bball_hoop</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="170" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-5.6" y="-0.225" z="-0.04" />
+      <bbMax x="5.6" y="0.225" z="1.11" />
+      <bsCentre x="0.0" y="0.0" z="0.535" />
+      <bsRadius value="5.6339374" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_tennis_net</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_tennis_net</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="240" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-6.0" y="-2.25" z="-0.08" />
+      <bbMax x="6.0" y="2.25" z="4.52" />
+      <bsCentre x="0.0" y="0.0" z="2.22" />
+      <bsRadius value="6.808267" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_baseball_backstop</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_baseball_backstop</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="220" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-4.75" y="-3.25" z="-0.06" />
+      <bbMax x="4.75" y="3.25" z="4.14" />
+      <bsCentre x="0.0" y="0.0" z="2.04" />
+      <bsRadius value="6.126581" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_playground_set</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_playground_set</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-13.0" y="-8.0" z="-1.6" />
+      <bbMax x="13.0" y="8.0" z="0.61" />
+      <bsCentre x="0.0" y="0.0" z="-0.495" />
+      <bsRadius value="15.304281" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_condo_pool</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_condo_pool</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="280" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-4.5" y="-4.5" z="-1.2" />
+      <bbMax x="4.5" y="4.5" z="7.44" />
+      <bsCentre x="0.0" y="0.0" z="3.12" />
+      <bsRadius value="7.69171" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_park_gazebo</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_park_gazebo</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="420" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-8.0" y="-10.5" z="-2.5" />
+      <bbMax x="8.0" y="10.5" z="5.55" />
+      <bsCentre x="0.0" y="0.0" z="1.525" />
+      <bsRadius value="13.8003845" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_car_wash</name>
+      <textureDictionary>atlk_parks_props</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_car_wash</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="460" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-8.0" z="-1.5" />
+      <bbMax x="12.0" y="8.0" z="6.35" />
+      <bsCentre x="0.0" y="0.0" z="2.425" />
+      <bsRadius value="14.946759" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_gas_station</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_gas_station</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="460" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-6.75" z="-2.5" />
+      <bbMax x="12.0" y="6.75" z="5.35" />
+      <bsCentre x="0.0" y="0.0" z="1.425" />
+      <bsRadius value="14.316708" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_mcdonalds</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_mcdonalds</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="420" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-9.0" y="-6.0" z="-2.5" />
+      <bbMax x="9.0" y="6.0" z="4.75" />
+      <bsCentre x="0.0" y="0.0" z="1.125" />
+      <bsRadius value="11.407919" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_fastfood</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_fastfood</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="440" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-6.25" z="-2.5" />
+      <bbMax x="12.0" y="6.25" z="5.15" />
+      <bsCentre x="0.0" y="0.0" z="1.325" />
+      <bsRadius value="14.060339" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_diner</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_diner</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="560" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-22.0" y="-14.0" z="-3.2" />
+      <bbMax x="22.0" y="14.0" z="7.35" />
+      <bsCentre x="0.0" y="0.0" z="2.075" />
+      <bsRadius value="26.604992" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_supermarket</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_supermarket</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="460" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-11.0" y="-8.0" z="-2.5" />
+      <bbMax x="11.0" y="8.0" z="6.95" />
+      <bsCentre x="0.0" y="0.0" z="2.225" />
+      <bsRadius value="14.398807" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_bank_corner</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_bank_corner</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="480" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-14.0" y="-9.5" z="-2.5" />
+      <bbMax x="14.0" y="9.5" z="6.35" />
+      <bsCentre x="0.0" y="0.0" z="1.925" />
+      <bsRadius value="17.488014" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_pharmacy</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_pharmacy</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="420" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-8.0" y="-6.0" z="-2.8" />
+      <bbMax x="8.0" y="6.0" z="8.75" />
+      <bsCentre x="0.0" y="0.0" z="2.975" />
+      <bsRadius value="11.547754" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_pizzeria_deli</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_pizzeria_deli</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="440" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-11.0" y="-7.0" z="-2.5" />
+      <bbMax x="11.0" y="7.0" z="5.55" />
+      <bsCentre x="0.0" y="0.0" z="1.525" />
+      <bsRadius value="13.6455345" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_auto_repair</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_auto_repair</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="520" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-17.0" y="-10.0" z="-2.8" />
+      <bbMax x="17.0" y="10.0" z="6.75" />
+      <bsCentre x="0.0" y="0.0" z="1.975" />
+      <bsRadius value="20.292871" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_auto_dealer</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_auto_dealer</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="600" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-16.0" y="-9.0" z="-3.2" />
+      <bbMax x="16.0" y="9.0" z="20.95" />
+      <bsCentre x="0.0" y="0.0" z="8.875" />
+      <bsRadius value="21.972837" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_church</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_church</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="620" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-26.0" y="-12.0" z="-3.5" />
+      <bbMax x="26.0" y="12.0" z="13.45" />
+      <bsCentre x="0.0" y="0.0" z="4.975" />
+      <bsRadius value="29.86345" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_school</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_school</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="720" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-23.0" y="-16.0" z="-3.5" />
+      <bbMax x="23.0" y="16.0" z="23.95" />
+      <bsCentre x="0.0" y="0.0" z="10.225" />
+      <bsRadius value="31.198969" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_hospital</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_hospital</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="480" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-9.0" y="-11.0" z="-3.0" />
+      <bbMax x="9.0" y="11.0" z="10.45" />
+      <bsCentre x="0.0" y="0.0" z="3.725" />
+      <bsRadius value="15.72341" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_fdny_firehouse</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_fdny_firehouse</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="520" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-9.0" z="-3.0" />
+      <bbMax x="12.0" y="9.0" z="12.45" />
+      <bsCentre x="0.0" y="0.0" z="4.725" />
+      <bsRadius value="16.872334" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_nypd_precinct</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_nypd_precinct</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="760" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-26.0" y="-9.0" z="-4.0" />
+      <bbMax x="26.0" y="9.0" z="29.95" />
+      <bsCentre x="0.0" y="0.0" z="12.975" />
+      <bsRadius value="32.32879" />
+      <hdTextureDist value="65" />
+      <name>atlk_clove_condo</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_clove_condo</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="680" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-21.0" y="-11.0" z="-3.2" />
+      <bbMax x="21.0" y="11.0" z="14.45" />
+      <bsCentre x="0.0" y="0.0" z="5.625" />
+      <bsRadius value="25.295862" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_snug_harbor</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_snug_harbor</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="760" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-23.0" y="-16.0" z="-3.5" />
+      <bbMax x="23.0" y="16.0" z="24.45" />
+      <bsCentre x="0.0" y="0.0" z="10.475" />
+      <bsRadius value="31.309753" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_borough_hall</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_borough_hall</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="850" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-31.0" y="-26.0" z="-4.0" />
+      <bbMax x="31.0" y="26.0" z="20.45" />
+      <bsCentre x="0.0" y="0.0" z="8.225" />
+      <bsRadius value="42.266426" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_fort_wadsworth</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_fort_wadsworth</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="540" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-10.0" y="-6.75" z="-3.0" />
+      <bbMax x="10.0" y="6.75" z="10.95" />
+      <bsCentre x="0.0" y="0.0" z="3.975" />
+      <bsRadius value="13.936037" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_conference_house</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_conference_house</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="560" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-8.0" z="-3.0" />
+      <bbMax x="12.0" y="8.0" z="13.45" />
+      <bsCentre x="0.0" y="0.0" z="5.225" />
+      <bsRadius value="16.60273" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_richmond_court</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_richmond_court</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="850" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-48.0" y="-36.0" z="-3.5" />
+      <bbMax x="48.0" y="36.0" z="21.95" />
+      <bsCentre x="0.0" y="0.0" z="9.225" />
+      <bsRadius value="61.334538" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_ballpark</name>
+      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_ballpark</assetName>
+    </Item>
+  </archetypes>
+  <name>atlk_si_landmarks</name>
+</CMapTypes>

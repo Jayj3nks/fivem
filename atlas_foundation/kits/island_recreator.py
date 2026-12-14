@@ -558,8 +558,17 @@ def build_full_island_world(
     all_tiles = sorted(set(bldg_tile_map.keys()) | set(prop_tile_map.keys()))
     print(f"  Discovered {len(bldg_tile_map)} _bldgs tiles + {len(prop_tile_map)} _props_0 tiles ({len(all_tiles)} total tiles)", flush=True)
 
-    # 1. Load Hero Exclusion Zones (70 commissioned Wave 1/2 BINs + 6 Polymorph MLO BINs + 5 Polymorph Landmark boxes!)
+    # 1. Load Hero Exclusion Zones (70 commissioned Wave 1/2 BINs + Wave 2/3/4 Polymorph MLO BINs + Island Meshy Landmark BINs!)
     excluded_bins: set[str] = set(POLYMORPH_MLO_BINS)
+    replaced_json = REPORTS_DIR / "replaced_hero_bins.json"
+    if replaced_json.is_file():
+        try:
+            rep_data = json.loads(replaced_json.read_text(encoding="utf-8"))
+            for b in rep_data.get("replaced_bins", []):
+                if b:
+                    excluded_bins.add(str(b).strip())
+        except Exception:
+            pass
     hero_polys: list[Polygon] = []
     if COMMISSIONED_GPKG_PATH.is_file():
         cconn = sqlite3.connect(str(COMMISSIONED_GPKG_PATH))
@@ -571,14 +580,18 @@ def build_full_island_world(
                 if g is not None:
                     hero_polys.append(g.buffer(3.5))
         cconn.close()
-    if FULL_GPKG_PATH.is_file() and POLYMORPH_MLO_BINS:
+    if FULL_GPKG_PATH.is_file() and excluded_bins:
         fconn = sqlite3.connect(str(FULL_GPKG_PATH))
-        qmarks = ",".join("?" for _ in POLYMORPH_MLO_BINS)
-        for bid, gblob in fconn.execute(f"SELECT nyc_bin, geom FROM buildings WHERE nyc_bin IN ({qmarks})", tuple(POLYMORPH_MLO_BINS)):
-            if gblob:
-                g = from_gpkg_geom_blob(gblob)
-                if g is not None:
-                    hero_polys.append(g.buffer(4.0))
+        ex_list = sorted(excluded_bins)
+        # SQLite parameter limit chunking (500 per query)
+        for ci in range(0, len(ex_list), 500):
+            chunk = ex_list[ci:ci + 500]
+            qmarks = ",".join("?" for _ in chunk)
+            for bid, gblob in fconn.execute(f"SELECT nyc_bin, geom FROM buildings WHERE nyc_bin IN ({qmarks})", tuple(chunk)):
+                if gblob:
+                    g = from_gpkg_geom_blob(gblob)
+                    if g is not None:
+                        hero_polys.append(g.buffer(3.2))
         fconn.close()
     for lname, (he0, hn0, he1, hn1) in POLYMORPH_LANDMARK_BOXES.items():
         hero_polys.append(box(he0, hn0, he1, hn1))
