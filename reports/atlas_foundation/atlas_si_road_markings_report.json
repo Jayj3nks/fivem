@@ -7,10 +7,23 @@
   "yellow_tris_old": 1829696,
   "yellow_tris_new": 140276,
   "white_tris_old": 332984,
-  "white_tris_new": 179488,
+  "white_tris_new": 277482,
+  "surface_9layer_totals": {
+    "wood_verts": 679013,
+    "tris_asphalt_worn": 732280,
+    "tris_dirt_clay": 12530,
+    "tris_track_red": 7930,
+    "tris_court_green": 21328,
+    "tris_court_blue": 1012,
+    "extra_white_quads": 50089,
+    "tris_rubber_blue": 15468,
+    "tris_playground_orange": 15386,
+    "fairway_verts": 37793,
+    "tris_golf_bunker": 4085
+  },
   "net_new_mapdatastore_slots": 0,
-  "rage_checked": 31,
+  "rage_checked": 40,
   "rage_all_ok": true,
   "rage_failures": [],
-  "elapsed_s": 116.7
+  "elapsed_s": 211.2
 }

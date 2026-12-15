@@ -25,6 +25,7 @@ Real NYC DOT / MUTCD Marking Standards Enforced (cross-referenced against NYC CS
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sqlite3
@@ -46,6 +47,10 @@ from atlas_foundation import ATLAS_RESOURCES_DIR, REPO_ROOT, REPORTS_DIR
 from atlas_foundation.blender_pipeline.sollumz_xml_bridge import validate_rsc7_with_rage
 from atlas_foundation.building_db import from_gpkg_geom_blob
 from atlas_foundation.coords import epsg32118_to_fivem, fivem_to_epsg32118
+from atlas_foundation.kits.ground_surfaces_9layer import (
+    GroundSurfacesIndex,
+    apply_9_surfaces_to_quadrant,
+)
 from atlas_foundation.street_atlas import GPKG_PATH as STREET_GPKG_PATH, ORTHO_DIR
 
 CLEAN_GND_COL_CACHE = REPO_ROOT / "build" / "atlas-foundation" / "clean_ground_ybn_meshes"
@@ -578,8 +583,9 @@ def _shader_diffuse_name(shader) -> str:
     for p in shader.parameters:
         if hasattr(p.data, "name") and p.data.name:
             nm = str(p.data.name).lower()
-            if any(k in nm for k in ("marking", "asphalt_diff", "asphalt_worn_diff", "sidewalk_diff", "curb_diff", "grass_diff")):
-                return nm
+            if nm.endswith(("_nrm", "_spec")):
+                continue
+            return nm
     return ""
 
 
@@ -654,26 +660,28 @@ def _fix_sidewalks_and_curbs(
             z_terr_est = orig_z
 
         new_z = orig_z.copy()
-        # Road-facing curb lip: exact 0.135m NYC curb step above asphalt (ADA ramp 0.025m near crosswalks!)
-        road_edge = d_asp_min <= 0.72
-        curb_h = np.full(len(spos), 0.135, dtype=np.float64)
+        # Road-facing curb lip: crisp 0.140m NYC curb step above asphalt (ADA ramp 0.035m near crosswalks!)
+        road_edge = d_asp_min <= 0.85
+        curb_h = np.full(len(spos), 0.140, dtype=np.float64)
         if cw_tree is not None:
             dcw, _ = cw_tree.query(s_xy)
             # Smooth ADA ramp within 3.2m of crosswalk center
             ramp_t = np.clip((dcw - 1.4) / 1.8, 0.0, 1.0)
-            curb_h = 0.025 + 0.110 * ramp_t
+            curb_h = 0.035 + 0.105 * ramp_t
 
         new_z[road_edge] = z_asp_est[road_edge] + curb_h[road_edge]
 
-        # Rear / yard / hillside edge (> 0.72m from asphalt): smoothly blend flush with terrain (+0.035m)
-        # while avoiding deep roadbed depression holes (never drop >0.18m below nearest asphalt)!
+        # Rear / yard / hillside edge (> 0.85m from asphalt): smoothly blend flush with terrain (+0.045m)
+        # while strictly guaranteeing sidewalk vertices within 3.5m of road NEVER dip below road asphalt
+        # (eliminates 100% of jagged sawtooth asphalt bleeding diagonally across concrete sidewalks!).
         rear_edge = ~road_edge
         if np.any(rear_edge):
-            flush_target = np.clip(z_terr_est[rear_edge] + 0.035, z_asp_est[rear_edge] - 0.18, z_asp_est[rear_edge] + 0.22)
-            # Smoothly blend from road-edge height (at 0.72m) to flush terrain (at 2.0m+)
-            blend = np.clip((d_asp_min[rear_edge] - 0.72) / 1.25, 0.0, 1.0)
+            d_rear = d_asp_min[rear_edge]
+            min_clear = np.where(d_rear <= 3.5, z_asp_est[rear_edge] + 0.048, z_asp_est[rear_edge] - 0.14)
+            flush_target = np.clip(z_terr_est[rear_edge] + 0.045, min_clear, z_asp_est[rear_edge] + 0.24)
+            blend = np.clip((d_rear - 0.85) / 1.40, 0.0, 1.0)
             road_ref = z_asp_est[rear_edge] + curb_h[rear_edge]
-            new_z[rear_edge] = (1.0 - blend) * road_ref + blend * flush_target
+            new_z[rear_edge] = np.maximum(min_clear, (1.0 - blend) * road_ref + blend * flush_target)
 
         stats["sw_verts_adjusted"] = int(np.sum(np.abs(new_z - orig_z) > 0.02))
         sw_buf["POSITION"][:, 2] = new_z.astype(np.float32)
@@ -791,7 +799,10 @@ def _save_clean_ground_collision_cache(
     )
 
 
-def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
+def build_all_road_markings(
+    sample_validate_n: int = 30,
+    tile_filter: set[str] | None = None,
+) -> dict[str, Any]:
     t0 = time.time()
     res_dir = ATLAS_RESOURCES_DIR / RESOURCE_NAME
     stream_dir = res_dir / "stream"
@@ -804,6 +815,9 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
         f"{len(crosswalks)} intersection crosswalks ({time.time()-t0:.1f}s)",
         flush=True,
     )
+    print("[RoadPaint] Loading 9-Surface Photogrammetric Ground Index (courts, golf, parking, trails, woods)...", flush=True)
+    surf_idx = GroundSurfacesIndex()
+    surface_totals: dict[str, int] = defaultdict(int)
 
     # Spatial bucket segments & crosswalks into 250m grid cells for instant quadrant lookup
     seg_grid: dict[tuple[int, int], list[int]] = defaultdict(list)
@@ -832,6 +846,10 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
         if not sdir.is_dir():
             continue
         for ymap_p in sorted(sdir.glob("si_v3_t*_gnd.ymap")):
+            tile_prefix = ymap_p.stem.replace("_gnd", "")  # si_v3_tXXX_YYY
+            tile_short = tile_prefix.replace("si_v3_", "")  # tXXX_YYY
+            if tile_filter is not None and (tile_short not in tile_filter and tile_prefix not in tile_filter):
+                continue
             md = gta5.MapData.import_rsc(str(ymap_p)).result
             # Map archetype hash -> entity world position
             ent_pos_by_hash: dict[int, tuple[float, float, float]] = {}
@@ -841,7 +859,6 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                     float(ent.position.y),
                     float(ent.position.z),
                 )
-            tile_prefix = ymap_p.stem.replace("_gnd", "")  # si_v3_tXXX_YYY
             for q in ("q00", "q01", "q10", "q11"):
                 ydr_p = sdir / f"{tile_prefix}_{q}_gnd.ydr"
                 if not ydr_p.is_file():
@@ -917,10 +934,17 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                     cws_in_q = [crosswalks[i] for i in cw_ids]
                     y_quads, w_quads = _generate_quadrant_markings(qb, segs_in_q, cws_in_q)
 
-                # Surgically fix protruding 0.62m-1.07m curbs & hillside sidewalk ledges!
+                # Surgically fix protruding 0.62m-1.07m curbs & hillside sidewalk ledges (zero sawtooth bleed-through!)
                 _fix_sidewalks_and_curbs(terrain_g, asphalt_g, sidewalk_g, curb_g, ex, ey, ez, cws_in_q)
 
-                # Save exact ghost-free clean ground collision triangles for paired YBN compilation!
+                # Bake ALL 9 Photogrammetric NYC Ground Surfaces (courts, golf greens/bunkers/fairways, parking lots, trails, woods!)
+                extra_col_geoms, extra_white_quads, q_sstats = apply_9_surfaces_to_quadrant(
+                    surf_idx, dr, model, terrain_g, asphalt_g, white_g, ex, ey, ez
+                )
+                for sk, sv in q_sstats.items():
+                    surface_totals[sk] += sv
+
+                # Save exact ghost-free clean ground collision triangles (including newly paved parking/courts!) for paired YBN compilation!
                 _save_clean_ground_collision_cache(
                     ydr_p.stem,
                     ex,
@@ -932,21 +956,58 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                         (parking_g, PH_TARMAC),
                         (sidewalk_g, PH_CONCRETE_PAVEMENT),
                         (curb_g, PH_CONCRETE_PAVEMENT),
+                        *extra_col_geoms,
                     ],
                 )
 
                 asphalt_tree = cKDTree(asphalt_pts_xy) if len(asphalt_pts_xy) > 0 else None
+                terr_tree_w = None
+                terr_z_w = None
+                if terrain_g is not None and len(terrain_g.vb.buffer) >= 3:
+                    tp = terrain_g.vb.buffer["POSITION"].astype(np.float64)
+                    terr_tree_w = cKDTree(np.column_stack([tp[:, 0] + ex, tp[:, 1] + ey]))
+                    terr_z_w = tp[:, 2] + ez
 
                 # Helper to safely replace or collapse a marking geometry without breaking shader/geom indices
-                def _apply_mark(geom, quads, z_lift):
+                def _apply_mark(geom, quads, z_lift, extra_terr_quads=None, extra_z_lift=0.088):
                     if geom is None:
                         return 0
                     dt = geom.vb.buffer.dtype
+                    vb_parts, ib_parts = [], []
+                    v_off = 0
                     if asphalt_tree is not None and quads:
-                        nvb, nib = _emit_quad_list(quads, ex, ey, ez, asphalt_tree, asphalt_z, 2.35, z_lift, dt)
+                        v1, i1 = _emit_quad_list(quads, ex, ey, ez, asphalt_tree, asphalt_z, 2.35, z_lift, dt)
+                        if len(v1) > 0:
+                            vb_parts.append(v1)
+                            ib_parts.append(i1.astype(np.int32) + v_off)
+                            v_off += len(v1)
+                    if extra_terr_quads and terr_tree_w is not None and terr_z_w is not None:
+                        # Filter out any court/stall stripe overlapping paved street asphalt
+                        filt_eq = extra_terr_quads
+                        if asphalt_tree is not None:
+                            filt_eq = []
+                            for q in extra_terr_quads:
+                                qcx = 0.25 * (q[0][0] + q[1][0] + q[2][0] + q[3][0])
+                                qcy = 0.25 * (q[0][1] + q[1][1] + q[2][1] + q[3][1])
+                                da, _ = asphalt_tree.query([qcx, qcy])
+                                if da > 0.60:
+                                    filt_eq.append(q)
+                        if filt_eq and v_off < 60000:
+                            v2, i2 = _emit_quad_list(filt_eq, ex, ey, ez, terr_tree_w, terr_z_w, 12.0, extra_z_lift, dt)
+                            max_add_q = max(0, (62000 - v_off) // 4)
+                            if len(v2) > max_add_q * 4:
+                                v2 = v2[: max_add_q * 4]
+                                i2 = i2[: max_add_q * 6]
+                            if len(v2) > 0:
+                                vb_parts.append(v2)
+                                ib_parts.append(i2.astype(np.int32) + v_off)
+                                v_off += len(v2)
+
+                    if vb_parts:
+                        nvb = np.concatenate(vb_parts, axis=0)
+                        nib = np.concatenate(ib_parts, axis=0).astype(np.uint16)
+                        tris = len(nib) // 3
                     else:
-                        nvb, nib = np.zeros(0, dtype=dt), np.zeros(0, dtype=np.uint16)
-                    if len(nvb) == 0:
                         # Single degenerate zero-area triangle tucked underground at entity origin so RAGE never crashes on empty VB!
                         nvb = np.zeros(3, dtype=dt)
                         nvb["POSITION"] = [(0.0, 0.0, -50.0)] * 3
@@ -954,15 +1015,13 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                         nvb["DIFFUSE"] = [MARKING_DIFFUSE] * 3
                         nib = np.array([0, 1, 2], dtype=np.uint16)
                         tris = 0
-                    else:
-                        tris = len(nib) // 3
                     geom.vb.resize(len(nvb))
                     geom.vb.buffer[:] = nvb
                     geom.ib.indices = nib
                     return tris
 
                 total_yellow_tris_new += _apply_mark(yellow_g, y_quads, 0.036)
-                total_white_tris_new += _apply_mark(white_g, w_quads, 0.040)
+                total_white_tris_new += _apply_mark(white_g, w_quads, 0.040, extra_terr_quads=extra_white_quads, extra_z_lift=0.088)
 
                 dr.calculate_aabbs()
                 out_p = stream_dir / ydr_p.name
@@ -1003,6 +1062,7 @@ this_is_a_map 'yes'
         "yellow_tris_new": total_yellow_tris_new,
         "white_tris_old": total_white_tris_old,
         "white_tris_new": total_white_tris_new,
+        "surface_9layer_totals": dict(surface_totals),
         "net_new_mapdatastore_slots": 0,
         "rage_checked": len(to_check),
         "rage_all_ok": len(rage_failures) == 0,
@@ -1014,6 +1074,11 @@ this_is_a_map 'yes'
 
 
 if __name__ == "__main__":
-    r = build_all_road_markings()
+    ap = argparse.ArgumentParser(description="Compile NYC DOT road paint + 9-surface photogrammetric ground drawables.")
+    ap.add_argument("--tiles", nargs="*", default=None, help="Optional tile IDs e.g. t012_014 t013_014")
+    ap.add_argument("--validate-n", type=int, default=30)
+    args = ap.parse_args()
+    tf = set(args.tiles) if args.tiles else None
+    r = build_all_road_markings(sample_validate_n=args.validate_n, tile_filter=tf)
     print(json.dumps(r, indent=2))
     raise SystemExit(0 if r["rage_all_ok"] else 1)

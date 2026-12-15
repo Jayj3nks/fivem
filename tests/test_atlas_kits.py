@@ -178,8 +178,9 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
 
     fx = (wdir / "fxmanifest.lua").read_text(encoding="utf-8")
     assert "this_is_a_map 'yes'" in fx
-    assert "'si_clean_vanilla_refs'" in fx
+    assert "'si_clean_vanilla_refs'" not in fx
     assert "'atlas_si_landmarks_kit'" in fx
+    assert "'atlas_si_vernacular'" in fx
     assert "'atlas_nyc_barriers'" in fx
 
     bldg_ymaps = sorted(sdir.glob("si_v3_t*_bldgs.ymap"))
@@ -191,7 +192,7 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
     assert validate_rsc7_with_rage(ymf_p)["ok"]
 
     nrep = json.loads((REPORTS_DIR / "native_gta_precision_world_report.json").read_text(encoding="utf-8"))
-    assert nrep["mode"] == "100%_native_gta_v_non_mlo_zero_guesswork"
+    assert nrep["mode"] == "a_plus_100pct_visible_zero_invisible_walls"
     assert nrep["total_ymaps_written"] == 358
     assert nrep["total_native_buildings"] >= 90000
     assert nrep["total_surveyed_props"] >= 120000
@@ -215,13 +216,9 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
         guids = set()
         for ent in md.entities:
             an = ent.archetype_name.string.lower()
-            assert not an.startswith("atvn_"), f"Custom non-MLO box found: {an}"
-            if an.startswith(("lf_house", "db_apart", "prop_")):
-                assert abs(ent.scale_xy - 1.0) < 1e-4
-                assert abs(ent.scale_z - 1.0) < 1e-4
-            else:
-                assert 0.70 <= ent.scale_xy <= 1.20
-                assert 0.75 <= ent.scale_z <= 1.20
+            assert not an.startswith("si_v3_ref_"), f"Invisible si_v3_ref_* alias found: {an}"
+            assert abs(ent.scale_xy - 1.0) < 1e-4
+            assert abs(ent.scale_z - 1.0) < 1e-4
             assert ent.guid not in guids
             guids.add(ent.guid)
             ee, nn, _ = fivem_to_epsg32118(ent.position.x, ent.position.y, ent.position.z)

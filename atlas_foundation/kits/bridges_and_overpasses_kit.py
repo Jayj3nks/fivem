@@ -29,8 +29,9 @@ from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.spatial import cKDTree
+from shapely.geometry import Polygon, shape
 from shapely.strtree import STRtree
-import trimesh
 
 import pymateria.gta5 as gta5
 from pymateria import Quaternion, Vector3f
@@ -47,13 +48,11 @@ from atlas_foundation.coords import (
     epsg32118_to_fivem,
     epsg32118_to_tile_id,
     fivem_to_epsg32118,
+    wgs84_to_epsg32118,
     yaw_deg_to_gta_entity_quat,
 )
-from atlas_foundation.kits.barriers_and_utilities_kit import (
-    _convert_opengl_normal_to_dx,
-    _pack_rage_spec,
-)
 from atlas_foundation.kits.kit_placer import _det_guid
+from atlas_foundation.kits.road_paint_fixer import CLEAN_GND_COL_CACHE
 from atlas_foundation.kits.mesh_kit_core import (
     KitMeshSet,
     MaterialSpec,
@@ -70,7 +69,7 @@ RESOURCE_NAME = "atlas_si_bridges"
 YTD_NAME = "atbg_si_bridges"
 YTYP_NAME = "atbg_si_bridges"
 YMAP_NAME = "atlas_si_bridges"
-MESHY_OVERPASS_DIR = Path(r"C:\Users\Shadow\atlas-gis-cache\meshy_overpasses")
+PLANIMETRIC_BRIDGES_GEOJSON = Path(r"C:\Users\Shadow\atlas-gis-cache\a_plus_intel\nyc_planimetric_bridges_overpasses_si.geojson")
 V32_CLEAN_ROOT = Path(r"C:\Users\Shadow\staten-island-fivem\server\server-data\resources\[clean]")
 
 
@@ -94,9 +93,6 @@ def _build_materials() -> dict[str, MaterialSpec]:
         "hazard":     MaterialSpec("hazard",     "atbg_hazard_d",     "atbg_flat_n",     "atbg_flat_s",  PH_CONCRETE, 0.25, 0.30, 26.0, (230, 178, 28, 255)),
         "sign_border":MaterialSpec("sign_border","atbg_sign_border_d","atbg_flat_n",     "atbg_metal_s", PH_METAL,    0.20, 0.40, 32.0, (22, 108, 62, 255)),
         "beacon_red": MaterialSpec("beacon_red", "atbg_beacon_red_d", "atbg_flat_n",     "atbg_metal_s", PH_METAL,    0.15, 0.65, 50.0, (226, 36, 32, 255)),
-        # Meshy 3D Overpasses
-        "atov_highway_overpass": MaterialSpec("atov_highway_overpass", "atov_hwy_d", "atov_hwy_n", "atov_hwy_s", PH_CONCRETE, 0.72, 0.30, 26.0, (140, 146, 150, 255)),
-        "atov_rail_viaduct_overpass": MaterialSpec("atov_rail_viaduct_overpass", "atov_rail_d", "atov_rail_n", "atov_rail_s", PH_METAL, 0.72, 0.38, 32.0, (124, 128, 134, 255)),
     }
 
 
@@ -143,17 +139,6 @@ def _generate_textures() -> dict[str, tuple[Image.Image, str]]:
     sd.text((155, 118), "RETURN TO STATEN ISLAND / ALL LANES U-TURN", fill=(246, 224, 72), font=_font(32))
     sd.text((310, 178), "MTA BRIDGES & PORT AUTHORITY NY/NJ", fill=(224, 240, 230), font=_font(24))
     tex["atbg_sign_border_d"] = (sgn, "BC1_UNORM")
-
-    # Both Meshy 3D Overpass 2K PBR texture sets -> crisp 1024px BC1
-    for stem, short in [("atov_highway_overpass", "atov_hwy"), ("atov_rail_viaduct_overpass", "atov_rail")]:
-        tdir = MESHY_OVERPASS_DIR / stem / f"{stem}_textures"
-        diff_p = tdir / "base_color.png"
-        nrm_p = tdir / "normal.png"
-        if not diff_p.is_file():
-            raise FileNotFoundError(f"Missing Meshy overpass texture: {diff_p}")
-        tex[f"{short}_d"] = (Image.open(diff_p).convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), "BC1_UNORM")
-        tex[f"{short}_n"] = (_convert_opengl_normal_to_dx(nrm_p, 1024), "BC1_UNORM")
-        tex[f"{short}_s"] = (_pack_rage_spec(tdir, 1024), "BC1_UNORM")
 
     return tex
 
@@ -663,129 +648,282 @@ def _build_outerbridge_sections(mats: dict[str, MaterialSpec], z0: float) -> lis
     return out
 
 
-def _build_meshy_overpass_kit(
-    name: str,
+def _build_cad_overpass_kit(
     mats: dict[str, MaterialSpec],
-    span_x: float,
-    width_y: float,
-    height_z: float,
-    clear_under_z: float,
-    pier_w: float,
+    span: float,
+    wid: float,
+    dz_a: float,
+    dz_b: float,
+    dz_trench: float,
+    is_rail: bool = False,
 ) -> KitMeshSet:
-    """Compile a visually isolated Meshy 3D Overpass GLB into native `.ydr` with SURGICAL
-    pier+deck-only BVH collision so vehicles drive freely underneath with ZERO invisible obstacles!"""
-    glb_path = MESHY_OVERPASS_DIR / name / f"{name}.glb"
-    scene = trimesh.load(str(glb_path), force="scene")
-    geoms = list(scene.geometry.values())
-    mesh = trimesh.util.concatenate(geoms) if len(geoms) > 1 else geoms[0]
+    """Build a razor-sharp deterministic NYC DOT Civil-CAD parametric highway overpass or SIR steel rail viaduct.
 
-    v_gltf = np.asarray(mesh.vertices, dtype=np.float64)
-    faces = np.asarray(mesh.faces, dtype=np.int32)
-    uv_tri = np.asarray(mesh.visual.uv, dtype=np.float64)
-
-    # Convert glTF Y-up -> GTA Z-up (x, -z, y)
-    v = np.column_stack([v_gltf[:, 0], -v_gltf[:, 2], v_gltf[:, 1]])
-    ext = v.max(axis=0) - v.min(axis=0)
-    if ext[1] > ext[0]:
-        v = np.column_stack([-v[:, 1], v[:, 0], v[:, 2]])
-        ext = v.max(axis=0) - v.min(axis=0)
-
-    cx = 0.5 * (v[:, 0].min() + v[:, 0].max())
-    cy = 0.5 * (v[:, 1].min() + v[:, 1].max())
-    zmin = v[:, 2].min()
-    v[:, 0] = (v[:, 0] - cx) * (span_x / max(1e-4, ext[0]))
-    v[:, 1] = (v[:, 1] - cy) * (width_y / max(1e-4, ext[1]))
-    v[:, 2] = (v[:, 2] - zmin) * (height_z / max(1e-4, ext[2])) - 0.15
-
-    # Flip trimesh V back to DirectX top-left V
-    uv_dx = np.column_stack([uv_tri[:, 0], 1.0 - uv_tri[:, 1]])
-
+    Coordinate system (local):
+      - Span runs along X from `-span/2` (abutment A, elevation `dz_a`) to `+span/2` (abutment B, elevation `dz_b`).
+      - Width runs along Y from `-wid/2` to `+wid/2`.
+      - Seamless `7.0 m` flush approach ramps extend cleanly onto existing compiled V3.2 asphalt at BOTH ends
+        (`-span/2 - 7.0 .. -span/2` and `+span/2 .. +span/2 + 7.0`) tapering `-0.09 m` into the road surface so
+        vehicles glide across at highway speed with 0.00 m vertical step!
+      - Open underpass clearance underneath `-span*0.44 .. +span*0.44` is 100% unobstructed visually & in BVH collision!
+    """
     kit = KitMeshSet(mats)
-    b0 = kit.bucket(name, 0)
-    b0.verts = [(float(p[0]), float(p[1]), float(p[2])) for p in v]
-    b0.uvs = [(float(u[0]), float(u[1])) for u in uv_dx]
-    b0.faces = [(int(f[0]), int(f[1]), int(f[2])) for f in faces]
+    hs = span * 0.5
+    hw = wid * 0.5
+    ramp_len = 7.0
+    girder_d = 1.05 if not is_rail else 1.25
+    # Guarantee minimum 3.9m clear vertical opening above trench floor when terrain drops sharply
+    z_deck_mid = 0.5 * (dz_a + dz_b)
+    min_deck_mid = dz_trench + girder_d + 4.05
+    if z_deck_mid < min_deck_mid and (min_deck_mid - z_deck_mid) <= 1.25:
+        bump = min_deck_mid - z_deck_mid
+        dz_a += bump
+        dz_b += bump
 
-    # Add subterranean pier footings (-2.2m) so sloped streets never show floating overpass abutments!
-    hsx, hwy = span_x * 0.5, width_y * 0.5
-    kit.bucket("concrete", 0).add_box(-hsx, -hsx + pier_w, -hwy * 0.92, hwy * 0.92, -2.2, 0.15, uv_scale=0.2)
-    kit.bucket("concrete", 0).add_box(hsx - pier_w, hsx, -hwy * 0.92, hwy * 0.92, -2.2, 0.15, uv_scale=0.2)
+    def _deck_z(x: float) -> float:
+        if x <= -hs:
+            t = max(0.0, min(1.0, (x - (-hs - ramp_len)) / ramp_len))
+            return (dz_a - 0.09) + 0.09 * t
+        if x >= hs:
+            t = max(0.0, min(1.0, ((hs + ramp_len) - x) / ramp_len))
+            return (dz_b - 0.09) + 0.09 * t
+        t = (x + hs) / max(1.0, span)
+        return dz_a + (dz_b - dz_a) * t
 
-    # LOD1 simplified arch silhouette
-    kit.bucket(name, 1).add_box(-hsx, hsx, -hwy, hwy, clear_under_z, height_z)
-    kit.bucket("concrete", 1).add_box(-hsx, -hsx + pier_w, -hwy, hwy, -2.0, clear_under_z)
-    kit.bucket("concrete", 1).add_box(hsx - pier_w, hsx, -hwy, hwy, -2.0, clear_under_z)
+    # Discretize bridge + both flush approach ramps into clean linear segments
+    x_stops = [-hs - ramp_len, -hs]
+    n_span = max(2, min(8, int(math.ceil(span / 24.0))))
+    for i in range(1, n_span):
+        x_stops.append(-hs + span * (i / n_span))
+    x_stops.extend([hs, hs + ramp_len])
 
-    # SURGICAL 3-PIECE BVH COLLISION (100% CLEAR OPEN UNDERPASS IN THE MIDDLE!!)
-    cb = kit.col_bucket("concrete")
-    cb.add_box(-hsx, -hsx + pier_w, -hwy * 0.92, hwy * 0.92, -2.0, height_z)   # Left abutment pier ONLY
-    cb.add_box(hsx - pier_w, hsx, -hwy * 0.92, hwy * 0.92, -2.0, height_z)     # Right abutment pier ONLY
-    cb.add_box(-hsx, hsx, -hwy, hwy, clear_under_z, height_z)                   # Overhead bridge deck ONLY
+    parapet_w = 0.48 if not is_rail else 0.42
+    sidewalk_w = 1.55 if (not is_rail and 10.5 <= wid <= 26.0) else 0.0
+    road_hw = max(1.5, hw - parapet_w - sidewalk_w)
+
+    for i in range(len(x_stops) - 1):
+        x0, x1 = x_stops[i], x_stops[i + 1]
+        z0, z1 = _deck_z(x0), _deck_z(x1)
+        is_ramp = (i == 0) or (i == len(x_stops) - 2)
+
+        if is_rail:
+            # MTA Staten Island Railway steel plate-girder viaduct + timber/ballast bed + twin steel rails!
+            _add_sloped_box(kit.bucket("concrete", 0), x0, z0, x1, z1, -hw + 0.35, hw - 0.35, -0.75, 0.0, uv_scale=0.18)
+            _add_sloped_box(kit.bucket("steel_dark", 0), x0, z0, x1, z1, -hw, -hw + 0.40, -girder_d, 1.45, uv_scale=0.22)
+            _add_sloped_box(kit.bucket("steel_dark", 0), x0, z0, x1, z1, hw - 0.40, hw, -girder_d, 1.45, uv_scale=0.22)
+            _add_sloped_box(kit.bucket("steel_dark", 1), x0, z0, x1, z1, -hw, hw, -girder_d, 1.45, uv_scale=0.12)
+            # Twin steel rails per track
+            n_tracks = 2 if wid >= 7.0 else 1
+            t_offs = (-1.9, 1.9) if n_tracks == 2 else (0.0,)
+            for toff in t_offs:
+                for rg in (-0.72, 0.72):
+                    _add_sloped_box(kit.bucket("steel_grey", 0), x0, z0, x1, z1, toff + rg - 0.06, toff + rg + 0.06, 0.0, 0.16, uv_scale=0.5)
+            # Solid walkable/drivable deck + side girder collision!
+            _add_sloped_box(kit.col_bucket("concrete"), x0, z0, x1, z1, -hw, hw, -girder_d, 0.0)
+            _add_sloped_box(kit.col_bucket("steel_dark"), x0, z0, x1, z1, -hw, -hw + 0.42, 0.0, 1.45)
+            _add_sloped_box(kit.col_bucket("steel_dark"), x0, z0, x1, z1, hw - 0.42, hw, 0.0, 1.45)
+        else:
+            # NYC DOT Highway / Arterial Overpass!
+            slab_bot = -0.35 if is_ramp else -girder_d
+            # Main asphalt roadway deck
+            _add_sloped_box(kit.bucket("asphalt", 0), x0, z0, x1, z1, -road_hw, road_hw, slab_bot + 0.18, 0.0, uv_scale=0.14)
+            if not is_ramp:
+                # Underside concrete soffit + dark-steel fascia I-beam girders along BOTH sides!
+                _add_sloped_box(kit.bucket("concrete", 0), x0, z0, x1, z1, -hw + 0.18, hw - 0.18, -girder_d, -girder_d + 0.25, uv_scale=0.18)
+                for side in (-1.0, 1.0):
+                    gy0, gy1 = (side * (hw - 0.22), side * hw) if side > 0 else (side * hw, side * (hw - 0.22))
+                    _add_sloped_box(kit.bucket("steel_dark", 0), x0, z0, x1, z1, gy0, gy1, -girder_d - 0.08, 0.05, uv_scale=0.22)
+            # Raised 14cm concrete sidewalks on arterial bridges
+            if sidewalk_w > 0.0:
+                for side in (-1.0, 1.0):
+                    sy0 = side * road_hw
+                    sy1 = side * (hw - parapet_w)
+                    ya, yb = (sy0, sy1) if sy0 < sy1 else (sy1, sy0)
+                    _add_sloped_box(kit.bucket("concrete", 0), x0, z0, x1, z1, ya, yb, slab_bot + 0.18, 0.14, uv_scale=0.22)
+
+            # Crisp straight NYC DOT concrete Jersey parapets + dark-steel top safety handrail (skip outer 4m of flush ramp!)
+            if not is_ramp:
+                for side in (-1.0, 1.0):
+                    py0 = side * (hw - parapet_w)
+                    py1 = side * hw
+                    ya, yb = (py0, py1) if py0 < py1 else (py1, py0)
+                    _add_sloped_box(kit.bucket("concrete", 0), x0, z0, x1, z1, ya, yb, 0.0, 1.12, uv_scale=0.24)
+                    _add_sloped_box(kit.col_bucket("concrete"), x0, z0, x1, z1, ya, yb, 0.0, 1.35)
+                    # Sleek top steel rail bar + vertical stanchions
+                    ry = side * (hw - parapet_w * 0.45)
+                    _add_sloped_box(kit.bucket("steel_dark", 0), x0, z0, x1, z1, ry - 0.06, ry + 0.06, 1.72, 1.86, uv_scale=0.4)
+                    _add_sloped_box(kit.bucket("steel_dark", 0), x0, z0, x1, z1, ry - 0.05, ry + 0.05, 1.40, 1.48, uv_scale=0.4)
+                    px_m = 0.5 * (x0 + x1)
+                    pz_m = 0.5 * (z0 + z1)
+                    kit.bucket("steel_dark", 0).add_box(px_m - 0.06, px_m + 0.06, ry - 0.06, ry + 0.06, pz_m + 1.10, pz_m + 1.86)
+
+            # Center Jersey median on wide divided expressway bridges (wid >= 22m, e.g. I-278 over Clove Rd!)
+            if wid >= 22.0 and not is_ramp:
+                _add_sloped_box(kit.bucket("concrete", 0), x0, z0, x1, z1, -0.45, 0.45, 0.0, 1.02, uv_scale=0.25)
+                _add_sloped_box(kit.col_bucket("concrete"), x0, z0, x1, z1, -0.45, 0.45, 0.0, 1.15)
+                # Yellow median edge lines
+                for sy in (-0.82, 0.82):
+                    _add_sloped_box(kit.bucket("paint_yel", 0), x0, z0, x1, z1, sy - 0.08, sy + 0.08, 0.01, 0.032)
+            elif not is_ramp:
+                # Double-yellow centerline on two-way arterial overpasses
+                for sy in (-0.16, 0.16):
+                    _add_sloped_box(kit.bucket("paint_yel", 0), x0, z0, x1, z1, sy - 0.07, sy + 0.07, 0.01, 0.032)
+
+            # White outer shoulder edge lines
+            if not is_ramp:
+                for side in (-1.0, 1.0):
+                    wy_e = side * (road_hw - 0.35)
+                    _add_sloped_box(kit.bucket("paint_wht", 0), x0, z0, x1, z1, wy_e - 0.07, wy_e + 0.07, 0.01, 0.032)
+
+            # LOD1 clean deck silhouette
+            _add_sloped_box(kit.bucket("asphalt", 1), x0, z0, x1, z1, -hw, hw, slab_bot, 0.0, uv_scale=0.10)
+            # Drivable top deck BVH collision! (flush ramps have thin top slab so underpass stays 100% clear!)
+            _add_sloped_box(kit.col_bucket("asphalt"), x0, z0, x1, z1, -hw, hw, slab_bot, 0.0)
+
+    # Solid concrete bridge abutments tucked cleanly OUTSIDE the open underpass clearance (`+/- (hs + 0.5) .. +/- (hs + 4.8)`)
+    # going deep underground (`dz_trench - 4.0m`) so slopes never show floating gaps!
+    z_foot = dz_trench - 4.0
+    for sign, z_end in ((-1.0, dz_a), (1.0, dz_b)):
+        ax0 = sign * (hs + 0.4)
+        ax1 = sign * (hs + 4.6)
+        xa, xb = (ax0, ax1) if ax0 < ax1 else (ax1, ax0)
+        kit.bucket("concrete", 0).add_box(xa, xb, -hw + 0.15, hw - 0.15, z_foot, z_end - 0.35, uv_scale=0.16)
+        kit.bucket("concrete", 1).add_box(xa, xb, -hw + 0.15, hw - 0.15, z_foot, z_end - 0.35, uv_scale=0.10)
+        kit.col_bucket("concrete").add_box(xa, xb, -hw + 0.15, hw - 0.15, z_foot, z_end - 0.35)
+
+    # Intermediate structural concrete support columns ONLY on long viaducts (`span >= 58m`)
+    if span >= 58.0:
+        n_bents = max(1, int(span // 38.0))
+        for bi in range(1, n_bents + 1):
+            px = -hs + span * (bi / (n_bents + 1))
+            pz = _deck_z(px)
+            # Cap beam under girders
+            kit.bucket("concrete", 0).add_box(px - 0.9, px + 0.9, -hw + 0.8, hw - 0.8, pz - girder_d - 1.1, pz - girder_d + 0.05, uv_scale=0.18)
+            # Slim columns spaced every ~10m across width
+            n_cols = max(2, int(round(wid / 10.0)) + 1)
+            for ci in range(n_cols):
+                cy_c = -hw + 1.8 + (wid - 3.6) * (ci / max(1, n_cols - 1))
+                kit.bucket("concrete", 0).add_box(px - 0.65, px + 0.65, cy_c - 0.65, cy_c + 0.65, z_foot, pz - girder_d - 1.0, uv_scale=0.18)
+                kit.col_bucket("concrete").add_box(px - 0.65, px + 0.65, cy_c - 0.65, cy_c + 0.65, z_foot, pz - girder_d - 1.0)
+
     return kit
 
 
-def _find_real_overpass_placements() -> list[dict[str, Any]]:
-    """Locate authentic grade-separated expressway & viaduct overpass crossings across all of Staten Island."""
-    conn = sqlite3.connect(str(STREET_GPKG_PATH))
-    rows = conn.execute("SELECT full_street_name, rw_type, street_width_m, geom FROM street_segments").fetchall()
-    conn.close()
+def _find_planimetric_cad_overpasses() -> list[dict[str, Any]]:
+    """Extract ALL authentic grade-separated highway (`2300`) and rail (`2320`) bridges from official NYC Planimetric
+    photogrammetry (`nyc_planimetric_bridges_overpasses_si.geojson`) and empirically solve EACH bridge's exact
+    span axis & abutment elevations against the compiled V3.2 ground mesh (`clean_ground_ybn_meshes/*.npz`)."""
+    if not PLANIMETRIC_BRIDGES_GEOJSON.is_file():
+        raise FileNotFoundError(f"Missing Planimetric bridges cache: {PLANIMETRIC_BRIDGES_GEOJSON}")
 
-    highways = []
-    streets = []
-    for name, rwt, w_m, blob in rows:
-        g = from_gpkg_geom_blob(blob)
-        un = (name or "").strip().upper()
-        if any(k in un for k in ("VERRAZ", "BAYONNE", "GOETHALS", "OUTERBRIDGE")):
+    # Index compiled clean ground quadrant NPZ files by origin for fast exact Z sampling
+    tile_meta: list[tuple[Path, float, float]] = []
+    for f in CLEAN_GND_COL_CACHE.glob("*_gnd.npz"):
+        d = np.load(f)
+        o = d["origin"]
+        tile_meta.append((f, float(o[0]), float(o[1])))
+    tree_cache: dict[Path, tuple[cKDTree, np.ndarray]] = {}
+
+    def _sample_gnd_z(x: float, y: float) -> float | None:
+        near = [f for f, ox, oy in tile_meta if abs(ox - x) < 420.0 and abs(oy - y) < 420.0]
+        if not near:
+            return None
+        best_d = 999.0
+        best_z: float | None = None
+        for f in near:
+            if f not in tree_cache:
+                d = np.load(f)
+                v = d["verts"]
+                tree_cache[f] = (cKDTree(v[:, :2]), v[:, 2])
+            tr, zs = tree_cache[f]
+            dd, ii = tr.query([x, y], k=5)
+            if dd[0] < best_d:
+                best_d = float(dd[0])
+                best_z = float(np.median(zs[ii]))
+        return best_z if best_d < 12.0 else None
+
+    gj = json.loads(PLANIMETRIC_BRIDGES_GEOJSON.read_text(encoding="utf-8"))
+    bridges: list[dict[str, Any]] = []
+    for idx, feat in enumerate(gj.get("features", [])):
+        fc = str(feat.get("properties", {}).get("feat_code", ""))
+        # 2300 = Highway/Street Bridge/Overpass, 2320 = Rail Viaduct (2330 park footbridges use `atlk_clove_stone_bridge`!)
+        if fc not in ("2300", "2320"):
             continue
-        if rwt == "highway" or "STATEN ISLAND EXPY" in un or "WEST SHORE EXPY" in un or "M L KING JR EXPY" in un:
-            highways.append((un, rwt, float(w_m or 18.0), g))
-        elif rwt == "street" and "EXPY" not in un and "RAMP" not in un and "EN " not in un and "ET " not in un and "SERVICE RD" not in un:
-            streets.append((un, rwt, float(w_m or 10.0), g))
+        g = shape(feat["geometry"])
+        if g.is_empty:
+            continue
+        c = g.centroid
+        fx, fy, _ = epsg32118_to_fivem(*wgs84_to_epsg32118(c.y, c.x)[:2], 0.0)
+        # Exclude the 4 main interstate harbor bridges (handled as custom multi-section hero landmarks!)
+        if (
+            (fx > 7650 and fy > 2700)
+            or (650 < fx < 1200 and fy > 6620)
+            or (fx < -2650 and fy > 6100)
+            or (fx < -6650 and fy < -5100)
+        ):
+            continue
+        poly = max(g.geoms, key=lambda p: p.area) if g.geom_type == "MultiPolygon" else g
+        pts = [epsg32118_to_fivem(*wgs84_to_epsg32118(pt[1], pt[0])[:2], 0.0)[:2] for pt in poly.exterior.coords]
+        p_fm = Polygon(pts)
+        mrr = p_fm.minimum_rotated_rectangle
+        rc = list(mrr.exterior.coords)
+        e1 = math.hypot(rc[1][0] - rc[0][0], rc[1][1] - rc[0][1])
+        e2 = math.hypot(rc[2][0] - rc[1][0], rc[2][1] - rc[1][1])
+        yaw1 = math.degrees(math.atan2(rc[1][1] - rc[0][1], rc[1][0] - rc[0][0]))
+        yaw2 = math.degrees(math.atan2(rc[2][1] - rc[1][1], rc[2][0] - rc[1][0]))
 
-    st_geoms = [s[3] for s in streets]
-    tree = STRtree(st_geoms)
-    placed: list[dict[str, Any]] = []
+        zC = _sample_gnd_z(fx, fy)
+        if zC is None:
+            continue
 
-    for hname, hrwt, hw_m, hg in highways:
-        for idx in tree.query(hg):
-            sname, srwt, sw_m, sg = streets[int(idx)]
-            if sname == hname or not hg.intersects(sg):
+        # Empirically test BOTH orthogonal axes against real compiled ground Z so wide bridges
+        # (like 6-lane I-278 crossing Clove Rd!) NEVER get rotated 90 degrees backwards!
+        best = None
+        for span, wid, yaw in ((e1, e2, yaw1), (e2, e1, yaw2)):
+            if span < 10.0 or wid < 3.2 or span > 220.0 or wid > 90.0:
                 continue
-            pt = hg.intersection(sg)
-            if pt.is_empty:
+            ux, uy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            zAs = [_sample_gnd_z(fx - ux * (span * 0.5 + d), fy - uy * (span * 0.5 + d)) for d in (2.0, 6.0, 11.0)]
+            zBs = [_sample_gnd_z(fx + ux * (span * 0.5 + d), fy + uy * (span * 0.5 + d)) for d in (2.0, 6.0, 11.0)]
+            zAs = [z for z in zAs if z is not None]
+            zBs = [z for z in zBs if z is not None]
+            if not zAs or not zBs:
                 continue
-            c = pt.centroid
-            z_dem = _fast_sample_dem_m(c.x, c.y)
-            if z_dem is None or z_dem < 1.0:
-                continue
-            fx, fy, fz = epsg32118_to_fivem(c.x, c.y, float(z_dem))
-            # Avoid duplicates within 75m (twin highway carriageways share one overpass span!)
-            if any((fx - p["x"]) ** 2 + (fy - p["y"]) ** 2 < 75.0 ** 2 for p in placed):
-                continue
+            zA = max(zAs)
+            zB = max(zBs)
+            z_mids = [_sample_gnd_z(fx + ux * s, fy + uy * s) for s in (-span * 0.25, 0.0, span * 0.25)]
+            z_trench = min([z for z in z_mids if z is not None] or [zC])
+            drop = min(zA, zB) - z_trench
+            if best is None or drop > best[0]:
+                best = (drop, span, wid, yaw, zA, zB, z_trench)
 
-            # Compute exact local highway tangent so overpass span (+X) runs PARALLEL to the crossing highway
-            # and the open underpass runs cleanly along the lower street!
-            ln = hg if hg.geom_type == "LineString" else list(getattr(hg, "geoms", [hg]))[0]
-            if ln.length < 2.0:
-                continue
-            d_proj = ln.project(c)
-            p0 = ln.interpolate(max(0.0, d_proj - 3.0))
-            p1 = ln.interpolate(min(ln.length, d_proj + 3.0))
-            yaw_deg = math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x))
+        if not best or best[0] < 1.8:
+            continue
+        drop, span, wid, yaw, zA, zB, z_trench = best
+        # Skip duplicate overlapping Planimetric split-polygons within 14m of an already accepted span
+        if any((fx - b["x"]) ** 2 + (fy - b["y"]) ** 2 < 14.0 ** 2 for b in bridges):
+            continue
+        z_mid = 0.5 * (zA + zB)
+        is_rail = fc == "2320"
+        arch = f"atov_cad_{len(bridges):03d}"
+        bridges.append({
+            "archetype": arch,
+            "feat_code": fc,
+            "is_rail": is_rail,
+            "x": round(float(fx), 2),
+            "y": round(float(fy), 2),
+            "z": round(float(z_mid), 2),
+            "yaw_deg": round(float(yaw), 2),
+            "span": round(float(span), 2),
+            "wid": round(float(wid), 2),
+            "dz_a": round(float(zA - z_mid), 3),
+            "dz_b": round(float(zB - z_mid), 3),
+            "dz_trench": round(float(z_trench - z_mid), 3),
+            "drop_m": round(float(drop), 2),
+            "lod_dist": 520.0,
+        })
 
-            is_rail_style = ("RAIL" in hname or "PKWY" in hname or sw_m <= 10.5)
-            arch = "atov_rail_viaduct_overpass" if is_rail_style else "atov_highway_overpass"
-            placed.append({
-                "archetype": arch,
-                "label": f"{hname} over {sname}",
-                "x": round(float(fx), 2),
-                "y": round(float(fy), 2),
-                "z": round(float(fz), 2),
-                "yaw_deg": round(float(yaw_deg), 2),
-                "lod_dist": 480.0,
-            })
-
-    return placed
+    return bridges
 
 
 def build_bridges_and_overpasses(render_previews: bool = True) -> dict[str, Any]:
@@ -853,30 +991,40 @@ def build_bridges_and_overpasses(render_previews: bool = True) -> dict[str, Any]
             "heading_deg": hdg_deg,
         })
 
-    # 2. Compile BOTH Visually Isolated Meshy 3D Overpasses (with 100% open drive-through underpasses!)
-    ov_specs = [
-        ("atov_highway_overpass",      34.0, 18.0, 7.8, 5.2, 4.8),
-        ("atov_rail_viaduct_overpass", 24.0, 12.5, 7.2, 5.0, 3.8),
-    ]
-    for oname, sx, wy, hz, cu, pw in ov_specs:
-        kit = _build_meshy_overpass_kit(oname, mats, sx, wy, hz, cu, pw)
+    # Remove stale legacy overpass YDRs before emitting crisp Civil-CAD bridges
+    for old_f in stream_dir.glob("atov_*.ydr"):
+        old_f.unlink(missing_ok=True)
+
+    # 2. Build ALL NYC Planimetric Photogrammetric Grade-Separated Highway & Rail Overpasses (0.00m abutment step!)
+    overpass_placements = _find_planimetric_cad_overpasses()
+    clove_overpass_arch: str | None = None
+    for oi, op in enumerate(overpass_placements):
+        oname = op["archetype"]
+        kit = _build_cad_overpass_kit(
+            mats,
+            span=op["span"],
+            wid=op["wid"],
+            dz_a=op["dz_a"],
+            dz_b=op["dz_b"],
+            dz_trench=op["dz_trench"],
+            is_rail=bool(op["is_rail"]),
+        )
         meta = export_kit_drawable(
             oname,
             kit,
             stream_dir,
-            cwxml_dir=cwxml_dir,
-            glb_dir=glb_dir,
-            lod_thresholds=(220.0, 480.0, 700.0, 9998.0),
+            cwxml_dir=None,
+            glb_dir=None,
+            lod_thresholds=(260.0, 520.0, 780.0, 9998.0),
         )
-        meta["lod_dist"] = 480.0
-        meta["hd_texture_dist"] = 95.0
+        meta["lod_dist"] = op["lod_dist"]
+        meta["hd_texture_dist"] = 110.0
         archetypes_meta.append(meta)
-
-    overpass_placements = _find_real_overpass_placements()
-    for oi, op in enumerate(overpass_placements):
+        if abs(op["x"] - 4072.4) < 35.0 and abs(op["y"] - 4072.5) < 35.0:
+            clove_overpass_arch = oname
         ymap_entities.append({
-            "archetype": op["archetype"],
-            "guid": _det_guid(f"overpass_{oi}_{op['x']}_{op['y']}"),
+            "archetype": oname,
+            "guid": _det_guid(f"cad_overpass_{oi}_{op['x']}_{op['y']}"),
             "x": op["x"],
             "y": op["y"],
             "z": op["z"],
@@ -949,9 +1097,14 @@ def build_bridges_and_overpasses(render_previews: bool = True) -> dict[str, Any]
             "atbg_bayonne_s02",
             "atbg_goethals_s02",
             "atbg_outerbridge_s02",
-            "atov_highway_overpass",
-            "atov_rail_viaduct_overpass",
         ]
+        if clove_overpass_arch:
+            hero_previews.append(clove_overpass_arch)
+        elif overpass_placements:
+            hero_previews.append(overpass_placements[0]["archetype"])
+        rail_first = next((op["archetype"] for op in overpass_placements if op["is_rail"]), None)
+        if rail_first:
+            hero_previews.append(rail_first)
         by_name = {m["name"]: m for m in archetypes_meta}
         for pname in hero_previews:
             m = by_name.get(pname)

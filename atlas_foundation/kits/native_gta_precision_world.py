@@ -82,6 +82,13 @@ from atlas_foundation.coords import (  # noqa: E402
     wgs84_to_fivem,
     yaw_deg_to_gta_entity_quat,
 )
+from atlas_foundation.kits.a_plus_world_enhancements import (  # noqa: E402
+    CompiledGroundMaterialGrid,
+    OrthoCanopyForestGenerator,
+    generate_golf_nets_and_court_fences,
+    get_a_plus_hero_landmarks_and_footbridges,
+    load_guaranteed_visible_building_library,
+)
 from atlas_foundation.kits.island_landmarks_and_enclosures_placer import (  # noqa: E402
     ZONE1_MLO_BINS,
 )
@@ -612,42 +619,41 @@ def _choose_native_building_for_footprint(
         cands = all_usable
 
     # Score every candidate on exact footprint ratio + height fit (both 0 deg and +90 deg swap!)
-    # Add tiny deterministic jitter per NYC BIN so neighboring identical lots get rich visual variety of Rockstar houses!
+    # ALL candidates in the A+ building library are 100%-visible with built-in collision at strict 1.0 scale!
+    # Give permanent Rockstar `building_xrefs` (`lf_house_*`/`db_apart_*`) a strong residential priority bonus (-0.28)
+    # so GTA V's native AAA houses form the primary residential backbone while narrow lots/garages/commerce
+    # seamlessly use crisp 1.0-scale `atvn_*` and Meshy 3D `atlk_*` (ZERO invisible `si_v3_ref_*`!).
     bin_seed = str(b_rec["bin"])
     best = None
     best_score = 1e9
     for idx_c, a in enumerate(cands):
         aw, ad, ah = a["w"], a["d"], a["h"]
-        is_perm = a["is_permanent"]
+        tier = a.get("source_tier", "gta_perm_xref")
+        max_ratio = 1.82 if tier == "gta_perm_xref" else 1.58
+        min_ratio = 0.36 if tier == "gta_perm_xref" else 0.42
         for rot_off, (tw, td) in ((0.0, (w, d)), (90.0, (d, w))):
-            if is_perm:
-                sxy, sz = 1.0, 1.0
-                # Permanent building_xrefs cannot scale -> must fit naturally without overflowing road/neighbors!
-                if aw > tw * 1.48 or ad > td * 1.48 or aw < tw * 0.45 or ad < td * 0.45:
-                    continue
-                err = abs(math.log(max(0.1, aw / tw))) + abs(math.log(max(0.1, ad / td))) + 0.35 * abs(math.log(max(0.1, ah / h)))
-            else:
-                # Streamed si_v3_ref_* -> paired collision hull is baked with exact (sxy, sz)!
-                s_raw = math.sqrt((tw * td) / max(1.0, aw * ad))
-                sxy = max(0.72, min(1.15, s_raw))
-                sz = max(0.78, min(1.15, h / max(2.5, ah)))
-                eff_w, eff_d, eff_h = aw * sxy, ad * sxy, ah * sz
-                err = abs(math.log(max(0.1, eff_w / tw))) + abs(math.log(max(0.1, eff_d / td))) + 0.30 * abs(math.log(max(0.1, eff_h / h)))
-                # Slight preference for permanent building_xrefs on houses when error is comparable (zero extra YBN tris!)
-                err += 0.04
-            # Small deterministic variety jitter (0..0.14) so blocks have diverse GTA V houses/storefronts
+            if aw > tw * max_ratio or ad > td * max_ratio or aw < tw * min_ratio or ad < td * min_ratio:
+                continue
+            err = abs(math.log(max(0.1, aw / tw))) + abs(math.log(max(0.1, ad / td))) + 0.32 * abs(math.log(max(0.1, ah / h)))
+            if tier == "gta_perm_xref":
+                err -= 0.28  # Strongly prefer native Rockstar AAA `lf_house_*` & `db_apart_*` whenever footprint fits!
+            elif tier == "meshy_atlk":
+                err -= 0.12  # Prefer visually verified Meshy 3D hero commercial/civic landmarks!
             jit = (_det_hash_idx(f"{bin_seed}:{a['place_name']}", 100) / 100.0) * 0.14
             score = err + jit
             if score < best_score:
                 best_score = score
-                best = (a, ori + rot_off, round(sxy, 3), round(sz, 3))
+                best = (a, ori + rot_off, 1.0, 1.0)
 
     if best is None:
-        # Fallback: compact streamed garage/house/shed with paired collision!
-        fb = min(all_usable, key=lambda a: abs(a["w"] * a["d"] - area))
-        sxy = 1.0 if fb["is_permanent"] else max(0.72, min(1.15, math.sqrt(area / max(1.0, fb["w"] * fb["d"]))))
-        sz = 1.0 if fb["is_permanent"] else max(0.78, min(1.15, h / max(2.5, fb["h"])))
-        best = (fb, ori, round(sxy, 3), round(sz, 3))
+        # Clean strict 1.0-scale fallback matched closest to building footprint area & height!
+        fb = min(
+            all_usable,
+            key=lambda a: abs(math.log(max(1.0, a["w"] * a["d"]) / max(1.0, area)))
+            + 0.35 * abs(math.log(max(2.0, a["h"]) / max(2.0, h)))
+            - (0.18 if a.get("source_tier") == "gta_perm_xref" else 0.0),
+        )
+        best = (fb, ori, 1.0, 1.0)
     return best
 
 
@@ -812,15 +818,25 @@ def _compile_ghost_free_quadrant_ybn(
     return True, tris
 
 
-def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool = False) -> dict[str, Any]:
+def build_native_gta_precision_world(
+    rebuild_ybns: bool = True,
+    smart_ybns: bool = False,
+    tile_filter: set[tuple[int, int]] | None = None,
+) -> dict[str, Any]:
     t0 = time.time()
-    usable_bldgs, by_arch, by_cat = _load_native_building_library()
+    usable_bldgs, by_arch, by_cat = load_guaranteed_visible_building_library()
     pivots = _load_perm_prop_pivots()
     prot_bins, prot_polys = _load_protected_mlo_zones()
+    # Protect exact Stone House at Clove Lakes (BIN 5112425) & Silver Lake Golf Clubhouse (BIN 5156180)
+    # so generic non-MLO buildings NEVER stack over our custom hero Meshy landmarks!
+    prot_bins.update({"5112425", "5156180"})
+    prot_polys.append(Point(3847.78, 4893.08).buffer(18.0))
+    prot_polys.append(Point(4719.88, 5410.98).buffer(22.0))
     prot_tree = STRtree(prot_polys) if prot_polys else None
     gis = _load_planimetric_and_osm_layers()
     sector_ov = _load_all_sector_pinned_overrides()
     img_ref = StreetImageCrossReferencer()
+    gmat_grid = CompiledGroundMaterialGrid(res_m=1.0)
 
     road_tree, road_polys = gis["road_tree"], gis["road_polys"]
     int_tree, int_polys = gis["int_tree"], gis["int_polys"]
@@ -833,6 +849,8 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
     # 1. Discover exact V3.2 190-tile layout & quadrant origins (so every building & prop maps cleanly to its exact tile!)
     bldg_tile_map, prop_tile_map = _discover_v32_tiles()
     all_tiles = sorted(set(bldg_tile_map.keys()) | set(prop_tile_map.keys()))
+    active_tiles = [t for t in all_tiles if (tile_filter is None or t in tile_filter)]
+    active_tile_set = set(active_tiles)
 
     def _tile_for_fm(fx: float, fy: float) -> tuple[int, int]:
         e, n, _ = fivem_to_epsg32118(fx, fy, 0.0)
@@ -902,9 +920,10 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         tag: str = "prop",
         skip_bldg_check: bool = False,
         is_sector_override: bool = False,
+        pri: int | None = None,
     ) -> bool:
         tx, ty = _tile_for_fm(fx, fy)
-        if (tx, ty) not in prop_tile_map:
+        if (tx, ty) not in prop_tile_map or (tx, ty) not in active_tile_set:
             return False
         pt = Point(fx, fy)
         if (not is_sector_override) and _hits_tree(pt, prot_tree, prot_polys):
@@ -912,6 +931,9 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         if (not is_sector_override) and _hits_tree(pt, excl_tree, excl_polys):
             return False
         if _hits_tree(pt.buffer(allow_near_road_m) if allow_near_road_m > 0 else pt, road_tree, road_polys):
+            return False
+        # HARD COMPILED GROUND-MESH INVARIANT: ZERO hydrants/poles/signs/lamps/trees/fences on compiled road PH_TARMAC!
+        if (not allow_in_parking) and gmat_grid.is_on_tarmac_patch(fx, fy, pad_px=1):
             return False
         if (not allow_in_parking) and _hits_tree(pt, plot_tree, plot_polys):
             return False
@@ -938,7 +960,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         if fz is None:
             return False
         ent = _place_native_prop_centered(arch, fx, fy, fz, yaw, pivots, lod_override=lod_override)
-        ent["_pri"] = 1 if ("fnc" in arch or "tree" in arch) else 0
+        ent["_pri"] = pri if pri is not None else (1 if ("fnc" in arch or "tree" in arch) else 0)
         props_by_tile[(tx, ty)].append(ent)
         prop_grid[(gx, gy)].append((arch, fx, fy))
         prop_stats[tag] += 1
@@ -986,9 +1008,15 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
 
     # --- A. 1,087 OFFICIAL OSM WORKING TRAFFIC SIGNALS (native cycling prop_traffic_01a/02a/03a!) ---
     print("[NativeWorld] Placing surveyed NYC DEP Hydrants, OSM Signals, Stops, Bus Stops, Lamps, Fences, Cemeteries & Trees...", flush=True)
+    def _in_active(fx: float, fy: float) -> bool:
+        if tile_filter is None:
+            return True
+        return _tile_for_fm(fx, fy) in active_tile_set
+
     for sx, sy in gis["osm"]["signals"]:
+        if not _in_active(sx, sy):
+            continue
         yaw_t, ux, uy, hw, dx, dy, dist = _nearest_road_info(sx, sy)
-        # OSM traffic_signals nodes sit AT the intersection center -> step cleanly onto a real sidewalk corner!
         nx_r, ny_r = uy, -ux
         cands = [(sx, sy, dx, dy)] if dist >= hw + 1.1 else []
         for s_side in (1.0, -1.0):
@@ -997,39 +1025,62 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
                 cy = sy + s_side * ny_r * (hw + 1.35) + s_back * uy * (hw + 3.2)
                 cands.append((cx, cy, -s_side * nx_r, -s_side * ny_r))
         for cx, cy, cdx, cdy in cands:
-            if _add_surveyed_prop("prop_traffic_01a", cx, cy, _yaw_neg_x_toward(cdx, cdy), same_sep=18.0, any_sep=1.5, tag="osm_traffic_signals"):
+            snapped = gmat_grid.snap_off_road_to_sidewalk(cx, cy, cdx, cdy)
+            if snapped is None:
+                continue
+            if _add_surveyed_prop("prop_traffic_01a", snapped[0], snapped[1], _yaw_neg_x_toward(cdx, cdy), same_sep=18.0, any_sep=1.5, tag="osm_traffic_signals", pri=0):
                 break
 
-    # --- B. 14,846 OFFICIAL NYC DEP FIRE HYDRANTS (native breakable spraying prop_fire_hydrant_1/2!) ---
+    # --- B. 14,846 OFFICIAL NYC DEP FIRE HYDRANTS (snapped strictly onto sidewalk OFF compiled PH_TARMAC!) ---
     for idx_h, (hx, hy) in enumerate(gis["hydrants_fm"]):
+        if not _in_active(hx, hy):
+            continue
         yaw_t, ux, uy, hw, dx, dy, dist = _nearest_road_info(hx, hy)
-        if dist < hw + 1.05:
-            # DEP curbline GPS coordinate -> step gently onto sidewalk tree lawn (0.3m behind the 14cm curb)!
-            hx -= dx * (hw + 1.20 - dist)
-            hy -= dy * (hw + 1.20 - dist)
+        if dist < hw + 1.15:
+            hx -= dx * (hw + 1.30 - dist)
+            hy -= dy * (hw + 1.30 - dist)
+        snapped = gmat_grid.snap_off_road_to_sidewalk(hx, hy, dx, dy)
+        if snapped is None:
+            continue
         arch = "prop_fire_hydrant_1" if (idx_h % 2 == 0) else "prop_fire_hydrant_2"
-        _add_surveyed_prop(arch, hx, hy, _yaw_neg_y_toward(dx, dy), same_sep=14.0, any_sep=1.1, tag="nyc_dep_hydrants")
+        _add_surveyed_prop(arch, snapped[0], snapped[1], _yaw_neg_y_toward(dx, dy), same_sep=14.0, any_sep=1.1, tag="nyc_dep_hydrants", pri=0)
 
-    # --- C. 7,822 OFFICIAL OSM STOP SIGNS (native prop_sign_road_01a!) ---
+    # --- C. 7,822 OFFICIAL OSM STOP SIGNS (snapped strictly onto sidewalk OFF compiled PH_TARMAC!) ---
     for sx, sy in gis["osm"]["stops"]:
+        if not _in_active(sx, sy):
+            continue
         yaw_t, ux, uy, hw, dx, dy, dist = _nearest_road_info(sx, sy)
-        if dist < hw + 1.05:
+        if dist < hw + 1.15:
             nx_r, ny_r = uy, -ux
-            sx = sx + nx_r * (hw + 1.20)
-            sy = sy + ny_r * (hw + 1.20)
-        _add_surveyed_prop("prop_sign_road_01a", sx, sy, yaw_t + 90.0, same_sep=14.0, any_sep=1.1, tag="osm_stop_signs")
+            sx = sx + nx_r * (hw + 1.30)
+            sy = sy + ny_r * (hw + 1.30)
+            dx, dy = -nx_r, -ny_r
+        snapped = gmat_grid.snap_off_road_to_sidewalk(sx, sy, dx, dy)
+        if snapped is None:
+            continue
+        _add_surveyed_prop("prop_sign_road_01a", snapped[0], snapped[1], yaw_t + 90.0, same_sep=14.0, any_sep=1.1, tag="osm_stop_signs", pri=0)
 
-    # --- D. 1,047 OFFICIAL OSM MTA BUS STOPS (native prop_busstop_02/04!) ---
+    # --- D. 1,047 OFFICIAL OSM MTA BUS STOPS (snapped strictly onto sidewalk OFF compiled PH_TARMAC!) ---
     for idx_b, (bx, by) in enumerate(gis["osm"]["bus_stops"]):
+        if not _in_active(bx, by):
+            continue
         yaw_t, dx, dy, dist = _nearest_road_yaw_and_vec(bx, by)
+        snapped = gmat_grid.snap_off_road_to_sidewalk(bx, by, dx, dy)
+        if snapped is None:
+            continue
         arch = "prop_busstop_02" if (idx_b % 3 != 0) else "prop_busstop_04"
-        _add_surveyed_prop(arch, bx, by, _yaw_neg_y_toward(dx, dy), same_sep=35.0, any_sep=1.8, tag="osm_bus_stops")
+        _add_surveyed_prop(arch, snapped[0], snapped[1], _yaw_neg_y_toward(dx, dy), same_sep=35.0, any_sep=1.8, tag="osm_bus_stops", pri=0)
 
-    # --- E. 2,712 OFFICIAL OSM STREETLAMPS + CLEAN CURB ARTERIAL LAMPS (native GLOWING prop_streetlight_*) ---
+    # --- E. 2,712 OFFICIAL OSM STREETLAMPS + CLEAN CURB ARTERIAL LAMPS (snapped strictly OFF compiled PH_TARMAC!) ---
     for idx_l, (lx, ly) in enumerate(gis["osm"]["streetlamps"]):
+        if not _in_active(lx, ly):
+            continue
         yaw_t, dx, dy, dist = _nearest_road_yaw_and_vec(lx, ly)
+        snapped = gmat_grid.snap_off_road_to_sidewalk(lx, ly, dx, dy)
+        if snapped is None:
+            continue
         arch = "prop_streetlight_01b" if (idx_l % 2 == 0) else "prop_streetlight_01"
-        _add_surveyed_prop(arch, lx, ly, _yaw_neg_y_toward(dx, dy), same_sep=22.0, any_sep=1.4, tag="osm_streetlamps")
+        _add_surveyed_prop(arch, snapped[0], snapped[1], _yaw_neg_y_toward(dx, dy), same_sep=22.0, any_sep=1.4, tag="osm_streetlamps", pri=0)
 
     # Fill arterial/street lighting cleanly along real CSCL curbs where OSM had no lamp within 42m!
     for s_idx, rinfo in enumerate(gis["road_lines_info"]):
@@ -1040,7 +1091,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         L = ln.length
         if L < 28.0:
             continue
-        half_w = max(3.6, min(14.0, rinfo["width_m"] * 0.5)) + 1.35
+        half_w = max(3.6, min(14.0, rinfo["width_m"] * 0.5)) + 1.45
         step = 52.0 if rwt == "street" else 64.0
         n_l = max(1, int(L // step))
         lamp_arch = "prop_streetlight_06" if rinfo["wt"] in ("atlas-stgeorge", "atlas-curtis") else "prop_streetlight_01b"
@@ -1058,30 +1109,67 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
             side = 1.0 if ((s_idx + k) % 2 == 0) else -1.0
             lx = pt.x + side * nx_r * half_w
             ly = pt.y + side * ny_r * half_w
-            _add_surveyed_prop(lamp_arch, lx, ly, _yaw_neg_y_toward(-side * nx_r, -side * ny_r), same_sep=38.0, any_sep=1.5, tag="curb_streetlamps")
+            if not _in_active(lx, ly):
+                continue
+            snapped = gmat_grid.snap_off_road_to_sidewalk(lx, ly, -side * nx_r, -side * ny_r)
+            if snapped is None:
+                continue
+            _add_surveyed_prop(lamp_arch, snapped[0], snapped[1], _yaw_neg_y_toward(-side * nx_r, -side * ny_r), same_sep=38.0, any_sep=1.5, tag="curb_streetlamps", pri=0)
 
-    # --- F. OSM POWER POLES, BENCHES, TRASH BINS, MAILBOXES, BOLLARDS, GAS PUMPS! ---
+    # --- F. OSM POWER POLES, BENCHES, TRASH BINS, MAILBOXES, BOLLARDS & FULL 3D GAS STATIONS (ZERO ORPHAN PUMPS!) ---
     for px, py in gis["osm"]["power_poles"]:
-        yaw_t, _, _, _ = _nearest_road_yaw_and_vec(px, py)
-        _add_surveyed_prop("prop_telegraph_01b", px, py, yaw_t, same_sep=18.0, any_sep=1.4, tag="osm_power_poles")
+        if not _in_active(px, py):
+            continue
+        yaw_t, dx, dy, _ = _nearest_road_yaw_and_vec(px, py)
+        snapped = gmat_grid.snap_off_road_to_sidewalk(px, py, dx, dy)
+        if snapped is not None:
+            _add_surveyed_prop("prop_telegraph_01b", snapped[0], snapped[1], yaw_t, same_sep=18.0, any_sep=1.4, tag="osm_power_poles", pri=0)
     for idx_bn, (bx, by) in enumerate(gis["osm"]["benches"]):
+        if not _in_active(bx, by):
+            continue
         yaw_t, dx, dy, _ = _nearest_road_yaw_and_vec(bx, by)
-        _add_surveyed_prop("prop_bench_01a" if idx_bn % 2 == 0 else "prop_bench_02", bx, by, _yaw_neg_y_toward(dx, dy), same_sep=3.0, any_sep=0.9, tag="osm_benches")
+        snapped = gmat_grid.snap_off_road_to_sidewalk(bx, by, dx, dy)
+        if snapped is not None:
+            _add_surveyed_prop("prop_bench_01a" if idx_bn % 2 == 0 else "prop_bench_02", snapped[0], snapped[1], _yaw_neg_y_toward(dx, dy), same_sep=3.0, any_sep=0.9, tag="osm_benches", pri=0)
     for bx, by in gis["osm"]["bins"]:
-        _add_surveyed_prop("prop_bin_01a", bx, by, 0.0, same_sep=4.0, any_sep=0.9, tag="osm_bins")
+        if not _in_active(bx, by):
+            continue
+        yaw_t, dx, dy, _ = _nearest_road_yaw_and_vec(bx, by)
+        snapped = gmat_grid.snap_off_road_to_sidewalk(bx, by, dx, dy)
+        if snapped is not None:
+            _add_surveyed_prop("prop_bin_01a", snapped[0], snapped[1], 0.0, same_sep=4.0, any_sep=0.9, tag="osm_bins", pri=0)
     for mx, my in gis["osm"]["mailboxes"]:
+        if not _in_active(mx, my):
+            continue
         yaw_t, dx, dy, _ = _nearest_road_yaw_and_vec(mx, my)
-        _add_surveyed_prop("prop_postbox_01a", mx, my, _yaw_neg_y_toward(dx, dy), same_sep=8.0, any_sep=0.9, tag="osm_mailboxes")
+        snapped = gmat_grid.snap_off_road_to_sidewalk(mx, my, dx, dy)
+        if snapped is not None:
+            _add_surveyed_prop("prop_postbox_01a", snapped[0], snapped[1], _yaw_neg_y_toward(dx, dy), same_sep=8.0, any_sep=0.9, tag="osm_mailboxes", pri=0)
     for bx, by in gis["osm"]["bollards"]:
-        _add_surveyed_prop("prop_bollard_01a", bx, by, 0.0, same_sep=1.3, any_sep=0.7, tag="osm_bollards")
+        _add_surveyed_prop("prop_bollard_01a", bx, by, 0.0, same_sep=1.3, any_sep=0.7, tag="osm_bollards", pri=0)
+
+    # Full visually verified 3D Gas Station (`atlk_si_gas_station` — illuminated canopy + brick mart + pumps + drivable open collision!)
+    # Replaces naked orphan `prop_gas_pump_1a` everywhere AND clears generic buildings within 14.5m!
+    gas_station_excl_polys: list[Polygon] = []
     for gx, gy in gis["osm"]["gas_stations"]:
-        # Place 2 live interactive native gas pumps cleanly on open gas station apron!
-        yaw_t, _, _, _ = _nearest_road_yaw_and_vec(gx, gy)
-        rad = math.radians(yaw_t)
-        for off in (-3.2, 3.2):
-            px = gx + math.cos(rad) * off
-            py = gy + math.sin(rad) * off
-            _add_surveyed_prop("prop_gas_pump_1a", px, py, yaw_t, same_sep=2.6, any_sep=1.4, allow_in_parking=True, tag="osm_gas_pumps")
+        yaw_t, ux, uy, hw, dx, dy, dist = _nearest_road_info(gx, gy)
+        # Ensure full 24m x 16m gas station canopy sits cleanly set back off the street apron (`>= hw + 10.5m`)!
+        if dist < hw + 10.5:
+            gx -= dx * (hw + 10.5 - dist)
+            gy -= dy * (hw + 10.5 - dist)
+        fz = _dem_z_fivem(gx, gy)
+        if fz is None:
+            continue
+        # Local +Y of atlk_si_gas_station has the rear brick mart and -Y faces the open drive-in road canopy!
+        gs_yaw = _yaw_neg_y_toward(dx, dy)
+        if _add_surveyed_prop(
+            "atlk_si_gas_station", gx, gy, gs_yaw,
+            same_sep=32.0, any_sep=2.0, allow_in_parking=True, allow_near_road_m=0.0,
+            z_override=fz - 0.15, lod_override=380.0, tag="osm_gas_stations_full",
+            skip_bldg_check=True, pri=0,
+        ):
+            gas_station_excl_polys.append(Point(gx, gy).buffer(15.5))
+    gas_excl_tree = STRtree(gas_station_excl_polys) if gas_station_excl_polys else None
 
     # --- G. REAL SURVEYED OSM BARRIERS (987 Fences, 215 Walls, 215 Retaining Walls, 185 Guardrails, 105 Hedges!) ---
     #        Strictly respects ALL 1,362 OSM real gate coordinates (leaving 4.2m OPEN driveway/walkway gaps!)
@@ -1096,7 +1184,12 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         extra_gaps: list[tuple[float, float, float]] | None = None,
         allow_in_cemetery: bool = False,
         is_sector_override: bool = False,
+        pri: int | None = None,
     ) -> int:
+        # Upgrade legacy lollipop topiary `prop_bush_neat_02` everywhere to crisp rectangular NYC privet hedge wall!
+        if arch == "prop_bush_neat_02":
+            arch = "atlk_nyc_privet_hedge"
+            seg_len = 3.85
         placed = 0
         eg = extra_gaps or []
         for i in range(len(pts) - 1):
@@ -1125,6 +1218,8 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
                     arch, mx, my, yaw, same_sep=seg_len * 0.72, any_sep=0.75,
                     allow_in_cemetery=allow_in_cemetery, tag=tag,
                     is_sector_override=is_sector_override,
+                    lod_override=340.0 if arch == "atlk_golf_high_net" else None,
+                    pri=pri,
                 ):
                     placed += 1
         return placed
@@ -1149,7 +1244,20 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         _place_native_barrier_polyline(gpts, "atbr_guardrail_wbeam", 4.0, "osm_real_guardrails")
 
     for hpts in gis["osm"]["hedges"]:
-        _place_native_barrier_polyline(hpts, "prop_bush_neat_02", 1.8, "osm_real_hedges")
+        _place_native_barrier_polyline(hpts, "atlk_nyc_privet_hedge", 3.85, "osm_real_hedges")
+
+    # --- G2. ICONIC 36 FT GOLF COURSE ROADWAY SAFETY NETS + ATHLETIC COURT CHAIN-LINK FENCES (`pri=0`!) ---
+    golf_nets, court_fences = generate_golf_nets_and_court_fences(gis["road_lines_tree"], gis["road_lines_info"])
+    for gn in golf_nets:
+        _place_native_barrier_polyline(
+            gn["pts"], gn["arch"], gn["seg_len"], "golf_course_36ft_safety_net",
+            extra_gaps=gn.get("gap_points"), is_sector_override=True, pri=0,
+        )
+    for cf in court_fences:
+        _place_native_barrier_polyline(
+            cf["pts"], cf["arch"], cf["seg_len"], "parks_court_chainlink_fence",
+            extra_gaps=cf.get("gap_points"), is_sector_override=True, pri=0,
+        )
 
     # --- H. 33 EXACT OFFICIAL OSM CEMETERIES (STRICTLY INSCRIBED >=4.5m INSIDE REAL CEMETERY POLYGON -> ZERO GRAVES IN FRONT OF HOUSES!) ---
     GRAVE_ARCHS = [
@@ -1240,7 +1348,27 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
                 continue
             fx, fy, _ = wgs84_to_fivem(tla, tlo, 0.0)
             arch = STREET_TREES[idx_t % len(STREET_TREES)]
-            _add_surveyed_prop(arch, fx, fy, float((idx_t * 47) % 360), same_sep=10.0, any_sep=2.8, allow_near_road_m=0.6, tag="nyc_street_trees")
+            _add_surveyed_prop(arch, fx, fy, float((idx_t * 47) % 360), same_sep=10.0, any_sep=2.8, allow_near_road_m=0.6, tag="nyc_street_trees", pri=1)
+
+    # --- J2. ORTHO-VERIFIED PARK, GOLF ROUGH & WOODLAND EAST COAST FORESTS (967 woodlands + 160 NYC Parks!) ---
+    forest_gen = OrthoCanopyForestGenerator()
+    for f_arch, fx, fy, fyaw in forest_gen.generate_forest_trees(tile_filter=tile_filter):
+        _add_surveyed_prop(
+            f_arch, fx, fy, fyaw,
+            same_sep=9.5, any_sep=4.2, allow_near_road_m=1.2,
+            tag="ortho_park_woodland_forests", pri=2,
+        )
+
+    # --- J3. STONE HOUSE AT CLOVE LAKES LAKESIDE PATIO LAMPS & BENCHES ---
+    for px_s, py_s, pyaw_s, parch_s in [
+        (3836.0, 4906.0, 28.5, "prop_bench_01a"),
+        (3858.0, 4908.0, 208.5, "prop_bench_01a"),
+        (3831.0, 4899.0, 28.5, "prop_streetlight_06"),
+        (3862.0, 4898.0, 208.5, "prop_streetlight_06"),
+        (3844.0, 4912.0, 28.5, "prop_table_03b"),
+        (3852.0, 4915.0, 28.5, "prop_table_03b"),
+    ]:
+        _add_surveyed_prop(parch_s, px_s, py_s, pyaw_s, same_sep=2.0, any_sep=1.2, is_sector_override=True, skip_bldg_check=True, tag="stone_house_patio", pri=0)
 
     # --- K. SECTOR IMAGE-LAYERED 1-FOR-1 PINNED FEATURES (`config/atlas-foundation/sectors/*/pinned_1to1.json`) ---
     for pf in sector_ov["fences"]:
@@ -1252,10 +1380,14 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
             extra_gaps=[tuple(g) for g in pf.get("gap_points", [])],
             allow_in_cemetery=bool(pf.get("allow_in_cemetery", False)),
             is_sector_override=True,
+            pri=0,
         )
     for pp in sector_ov["props"]:
+        parch = str(pp["arch"])
+        if parch == "prop_bush_neat_02":
+            parch = "atlk_nyc_privet_hedge"
         _add_surveyed_prop(
-            str(pp["arch"]),
+            parch,
             float(pp["x"]), float(pp["y"]), float(pp.get("yaw", 0.0)),
             same_sep=float(pp.get("same_sep", 1.0)),
             any_sep=float(pp.get("any_sep", 0.6)),
@@ -1265,40 +1397,22 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
             tag=f"sector_prop_{pp.get('sector', 'custom')}",
             skip_bldg_check=bool(pp.get("skip_bldg_check", False)),
             is_sector_override=True,
+            pri=0,
         )
 
-    # 4. Write ALL 168 `_bldgs.ymap` + 190 `_props_0.ymap` AND Compile Ghost-Free Paired `col_si_v3_t*_q*_gnd.ybn`!
+    # 4. Write `_bldgs.ymap` + `_props_0.ymap` AND Pure Ground `col_si_v3_t*_q*_gnd.ybn` (ZERO detached building hulls!)
     world_dir = ATLAS_RESOURCES_DIR / WORLD_RES_NAME
     stream_dir = world_dir / "stream"
     stream_dir.mkdir(parents=True, exist_ok=True)
-    # Snapshot previous tile building signatures if smart_ybns=True so we ONLY recompile changed quadrants!
-    prev_bldg_sigs: dict[str, set[tuple[str, float, float, float, float, float]]] = {}
-    if smart_ybns and not rebuild_ybns:
-        for old_ym in stream_dir.glob("si_v3_t*_bldgs.ymap"):
-            try:
-                omd = gta5.MapData.import_rsc(str(old_ym)).result
-                prev_bldg_sigs[old_ym.stem] = {
-                    (
-                        str(e.archetype_name.string or "").lower(),
-                        round(float(e.position.x), 1),
-                        round(float(e.position.y), 1),
-                        round(float(e.position.z), 1),
-                        round(float(e.scale_xy), 2),
-                        round(float(e.scale_z), 2),
-                    )
-                    for e in omd.entities
-                    if str(e.archetype_name.string or "").lower().startswith("si_v3_ref_")
-                }
-            except Exception:
-                pass
-    for old in stream_dir.glob("*"):
-        if old.is_file():
-            old.unlink()
+    if tile_filter is None:
+        for old in stream_dir.glob("*"):
+            if old.is_file():
+                old.unlink()
 
     rm_stream = ATLAS_RESOURCES_DIR / ROAD_MARKINGS_RES / "stream"
     rm_stream.mkdir(parents=True, exist_ok=True)
 
-    # Map tile -> quadrant centers from clean ground cache so we bucket streamed building collision hulls to exact quadrant!
+    # Map tile -> quadrant centers from clean ground cache
     quad_origins: dict[tuple[int, int], list[tuple[str, float, float]]] = defaultdict(list)
     for npz_p in sorted(CLEAN_GND_COL_CACHE.glob("si_v3_t*_q*_gnd.npz")):
         stem = npz_p.stem  # si_v3_tXXX_YYY_q00_gnd
@@ -1315,24 +1429,22 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
     total_ybns = 0
     total_ybn_tris = 0
 
-    print(f"[NativeWorld] Writing all 168 native building YMAPs, 190 surveyed prop YMAPs & ghost-free YBNs across {len(all_tiles)} tiles...", flush=True)
-    for t_i, (tx, ty) in enumerate(all_tiles, 1):
-        streamed_by_quad: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        # A. Buildings
+    print(f"[NativeWorld] Writing 100%-visible building YMAPs, surveyed prop YMAPs & ZERO-ghost-wall YBNs across {len(active_tiles)} tiles...", flush=True)
+    for t_i, (tx, ty) in enumerate(active_tiles, 1):
+        # A. Buildings (100% built-in collision: Rockstar building_xrefs + Meshy atlk_* + NYC atvn_* | ZERO si_v3_ref_*!)
         if (tx, ty) in bldg_tile_map:
             tile_ents: list[dict[str, Any]] = []
             placed_polys: list[Polygon] = []
-            qlist = quad_origins.get((tx, ty), [])
 
             for br in bldgs_by_tile.get((tx, ty), []):
+                if gas_excl_tree is not None and _hits_tree(Point(br["x"], br["y"]), gas_excl_tree, gas_station_excl_polys):
+                    continue
                 pluto = gis["pluto_by_bbl"].get(br["bbl"])
                 asset, yaw, sxy, sz = _choose_native_building_for_footprint(br, pluto, by_cat, usable_bldgs)
                 eff_w = asset["w"] * sxy
                 eff_d = asset["d"] * sxy
                 fp = _rotated_rect_poly(br["x"], br["y"], eff_w * 0.88, eff_d * 0.88, yaw)
                 # 4-gate clearance: ZERO road, intersection, parking lot center, cemetery, or heavy neighbor overlap!
-                # Check parking lot at building center (not outer corner graze!) so apartments/storefronts next to
-                # their own courtyard parking lots (e.g. 966 Clove Rd, Sacred Heart, Forest Ave shops) render cleanly!
                 if _hits_tree(fp, road_tree, road_polys) or _hits_tree(fp, int_tree, int_polys):
                     continue
                 if _hits_tree(Point(br["x"], br["y"]), plot_tree, plot_polys) or _hits_tree(Point(br["x"], br["y"]), cem_tree, cem_polys):
@@ -1350,7 +1462,6 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
                     if z_s is not None:
                         zs.append(z_s)
                 low_z = min(zs) if zs else br["z"]
-                # Pivot compensation so visual center matches exact NYC building centroid!
                 px = br["x"] - (asset["cx"] * sxy * c - asset["cy"] * sxy * s)
                 py = br["y"] - (asset["cx"] * sxy * s + asset["cy"] * sxy * c)
                 pz = low_z + asset["z_off"] * sz - 0.18
@@ -1363,17 +1474,13 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
                     "y": round(float(py), 3),
                     "z": round(float(pz), 3),
                     "yaw": round(float(yaw), 2),
-                    "scale_xy": float(sxy),
-                    "scale_z": float(sz),
+                    "scale_xy": 1.0,
+                    "scale_z": 1.0,
                     "lod_dist": lod_d,
                 }
                 tile_ents.append(ent)
                 placed_polys.append(fp)
                 bldg_counts[asset["place_name"]] += 1
-
-                if (not asset["is_permanent"]) and qlist:
-                    best_q = min(qlist, key=lambda q: (px - q[1]) ** 2 + (py - q[2]) ** 2)[0]
-                    streamed_by_quad[best_q].append(ent)
 
             if len(tile_ents) > MAX_ENTITIES_PER_YMAP:
                 tile_ents = tile_ents[:MAX_ENTITIES_PER_YMAP]
@@ -1381,64 +1488,54 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
             ymap_paths.append(ym)
             total_bldgs += len(tile_ents)
 
-        # B. Ghost-free Paired Quadrant Ground + Native Building `.ybn`s!
-        do_ybn_this_tile = rebuild_ybns
-        if (not do_ybn_this_tile) and smart_ybns and (tx, ty) in bldg_tile_map:
-            bstem = bldg_tile_map[(tx, ty)].stem
-            cur_sig = {
-                (
-                    str(e["arch"]).lower(),
-                    round(float(e["x"]), 1),
-                    round(float(e["y"]), 1),
-                    round(float(e["z"]), 1),
-                    round(float(e["scale_xy"]), 2),
-                    round(float(e["scale_z"]), 2),
-                )
-                for q_list in streamed_by_quad.values()
-                for e in q_list
-            }
-            if cur_sig != prev_bldg_sigs.get(bstem):
-                do_ybn_this_tile = True
-        if do_ybn_this_tile:
+        # B. Pure Ghost-Free Quadrant Ground `.ybn`s (ZERO detached building collision hulls -> ZERO invisible walls!!)
+        if rebuild_ybns or smart_ybns:
             for qstem, _, _ in quad_origins.get((tx, ty), []):
-                ok_y, tris_y = _compile_ghost_free_quadrant_ybn(qstem, streamed_by_quad.get(qstem, []), hull_cache, rm_stream)
+                ok_y, tris_y = _compile_ghost_free_quadrant_ybn(qstem, [], hull_cache, rm_stream)
                 if ok_y:
                     total_ybns += 1
                     total_ybn_tris += tris_y
 
-        # C. Surveyed Native GTA V Props
+        # C. Surveyed Native GTA V Props + Golf Nets + Court Fences + Ortho Forests (priority-tiered cap <= 3,400!)
         if (tx, ty) in prop_tile_map:
             pents = props_by_tile.get((tx, ty), [])
             if len(pents) > MAX_ENTITIES_PER_YMAP:
-                hi = [e for e in pents if e.get("_pri", 0) == 0]
-                lo = [e for e in pents if e.get("_pri", 0) == 1]
-                budget = max(0, MAX_ENTITIES_PER_YMAP - len(hi))
-                if budget < len(lo) and budget > 0:
-                    stride = len(lo) / float(budget)
-                    lo = [lo[int(i * stride)] for i in range(budget)]
-                elif budget == 0:
-                    lo = []
-                pents = (hi + lo)[:MAX_ENTITIES_PER_YMAP]
+                p0 = [e for e in pents if e.get("_pri", 0) == 0]
+                p1 = [e for e in pents if e.get("_pri", 0) == 1]
+                p2 = [e for e in pents if e.get("_pri", 0) >= 2]
+                out_p = list(p0[:MAX_ENTITIES_PER_YMAP])
+                for tier_list in (p1, p2):
+                    rem = MAX_ENTITIES_PER_YMAP - len(out_p)
+                    if rem <= 0:
+                        break
+                    if len(tier_list) <= rem:
+                        out_p.extend(tier_list)
+                    else:
+                        stride = len(tier_list) / float(rem)
+                        out_p.extend(tier_list[int(i * stride)] for i in range(rem))
+                pents = out_p[:MAX_ENTITIES_PER_YMAP]
             ym = _write_ymap_verified(prop_tile_map[(tx, ty)].stem, pents, stream_dir, lod_pad=240.0)
             ymap_paths.append(ym)
             total_props += len(pents)
 
-        if t_i % 30 == 0 or t_i == len(all_tiles):
+        if t_i % 30 == 0 or t_i == len(active_tiles):
             print(
-                f"  [{t_i:3d}/{len(all_tiles)}] native_bldgs={total_bldgs:,} surveyed_props={total_props:,} "
-                f"clean_ybns={total_ybns} elapsed={time.time()-t0:.1f}s",
+                f"  [{t_i:3d}/{len(active_tiles)}] visible_bldgs={total_bldgs:,} surveyed_props={total_props:,} "
+                f"pure_ground_ybns={total_ybns} elapsed={time.time()-t0:.1f}s",
                 flush=True,
             )
 
-    # 5. Compile exact binary PSO `_manifest.ymf` declaring `si_v3_vanilla_refs`, `atlk_si_landmarks`, `atbr_nyc_barriers`!
+    # 5. Compile exact binary PSO `_manifest.ymf` declaring ONLY our custom YTYPs (`atlk_si_landmarks`,
+    #    `atvn_si_vernacular`, `atbr_nyc_barriers`) — ZERO `si_v3_vanilla_refs`, ZERO permanent `building_xrefs`/`v_*`!
     print("[NativeWorld] Compiling binary PSO _manifest.ymf...", flush=True)
+    all_ymaps_in_stream = sorted(stream_dir.glob("*.ymap"))
     with tempfile.TemporaryDirectory() as td:
         stg = Path(td) / "stream"
         stg.mkdir(parents=True, exist_ok=True)
-        for yp in ymap_paths:
+        for yp in all_ymaps_in_stream:
             shutil.copy2(yp, stg / yp.name)
-        shutil.copy2(V32_CLEAN_ROOT / "si_clean_vanilla_refs" / "stream" / "si_v3_vanilla_refs.ytyp", stg / "si_v3_vanilla_refs.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream" / "atlk_si_landmarks.ytyp", stg / "atlk_si_landmarks.ytyp")
+        shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "stream" / "atvn_si_vernacular.ytyp", stg / "atvn_si_vernacular.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_nyc_barriers" / "stream" / "atbr_nyc_barriers.ytyp", stg / "atbr_nyc_barriers.ytyp")
         ymf_res = generate_manifest_ymf(stg, gta5_exe=None)
         if not ymf_res.get("ok"):
@@ -1450,16 +1547,16 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         "game 'gta5'\n"
         "this_is_a_map 'yes'\n"
         "dependencies {\n"
-        "    'si_clean_vanilla_refs',\n"
         "    'atlas_si_landmarks_kit',\n"
+        "    'atlas_si_vernacular',\n"
         "    'atlas_nyc_barriers',\n"
         "}\n"
-        "description 'Project Atlas — 100% Native Rockstar GTA V Buildings, Surveyed Zero-Guesswork Streetscape & 1-for-1 Sector Overrides'\n",
+        "description 'Project Atlas — 100% Visible Rockstar GTA V + Meshy/Vernacular Buildings, Surveyed Streetscape & Ortho Forests'\n",
         encoding="utf-8",
     )
 
-    # 6. Also clean `atlas_si_landmarks_world` to contain ONLY unique iconic Zone 1 features GTA genuinely lacks
-    #    (NO non-MLO building boxes, NO unclipped graves!)
+    # 6. Build `atlas_si_landmarks_world` with ALL unique iconic landmarks (including Clove Condo Upper 9-Story Towers,
+    #    The Stone House at Clove Lakes, Silver Lake Golf Clubhouse, and ALL Planimetric Park Stone Arch Footbridges!)
     lw_dir = ATLAS_RESOURCES_DIR / LANDMARKS_WORLD_RES
     lw_stream = lw_dir / "stream"
     lw_stream.mkdir(parents=True, exist_ok=True)
@@ -1467,7 +1564,6 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         if old.is_file():
             old.unlink()
 
-    # Helper for perpendicular bridge-gantry alignment straight from real CSCL highway centerline!
     def _bridge_gantry_yaw(gx: float, gy: float) -> float:
         yaw_road, _, _, _, _, _, _ = _nearest_road_info(gx, gy)
         return round(yaw_road + 90.0, 2)
@@ -1484,7 +1580,6 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         {"arch": "atlk_zoo_farm_barn", "x": 3170.16, "y": 5736.65, "z": 48.16, "yaw": 26.3, "lod_dist": 260.0},
         # McDonald's Forest Ave & Broadway Illuminated Golden Arches Pylon Sign
         {"arch": "atlk_mcdonalds_pylon", "x": 3179.0, "y": 6168.5, "z": (_dem_z_fivem(3179.0, 6168.5) or 35.0), "yaw": 9.1, "lod_dist": 300.0},
-        # --- NEW SECTOR-VERIFIED ICONIC MESHY STREETSCAPE GAPS (ZERO GTA V EQUIVALENTS!) ---
         # Cashless E-ZPass Overhead Bridge Toll Gantries across ALL 4 Staten Island Bridges (open drive-under!)
         {"arch": "atlk_si_ezpass_toll_gantry", "x": 7698.0, "y": 3123.0, "z": (_dem_z_fivem(7698.0, 3123.0) or 28.0), "yaw": _bridge_gantry_yaw(7698.0, 3123.0), "lod_dist": 480.0},
         {"arch": "atlk_si_ezpass_toll_gantry", "x": -6968.0, "y": -5330.0, "z": (_dem_z_fivem(-6968.0, -5330.0) or 14.0), "yaw": _bridge_gantry_yaw(-6968.0, -5330.0), "lod_dist": 480.0},
@@ -1495,6 +1590,10 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
         # Historic "Welcome to Eltingville" Arched Neighborhood Gateway Sign (Amboy Rd & Richmond Ave!)
         {"arch": "atlk_si_eltingville_arch", "x": -902.0, "y": -3339.0, "z": (_dem_z_fivem(-902.0, -3339.0) or 22.0), "yaw": _bridge_gantry_yaw(-902.0, -3339.0), "lod_dist": 280.0},
     ]
+    # Append ALL A+ Hero Landmarks: 1000 & 1100 Clove Condo Upper Towers, The Stone House at Clove Lakes,
+    # Silver Lake Golf Clubhouse, and ALL Planimetric `2330` Clove Lakes Park Stone Arch Footbridges!
+    z1_unique.extend(get_a_plus_hero_landmarks_and_footbridges())
+
     lw_ym = _write_ymap_verified("atlw_zone1_unique_icons", z1_unique, lw_stream, lod_pad=300.0)
     with tempfile.TemporaryDirectory() as td:
         stg = Path(td) / "stream"
@@ -1507,7 +1606,8 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
 
     summary = {
         "world_resource": WORLD_RES_NAME,
-        "mode": "100%_native_gta_v_non_mlo_zero_guesswork",
+        "mode": "a_plus_100pct_visible_zero_invisible_walls",
+        "tiles_compiled": len(active_tiles),
         "total_ymaps_written": len(ymap_paths),
         "total_native_buildings": total_bldgs,
         "total_surveyed_props": total_props,
@@ -1521,16 +1621,27 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool
     (REPORTS_DIR / "native_gta_precision_world_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(
         f"\n[NativeWorld] COMPLETE in {summary['elapsed_s']}s: "
-        f"{total_bldgs:,} Native GTA V buildings | {total_props:,} surveyed native props | "
-        f"{total_ybns} ghost-free paired YBNs!",
+        f"{total_bldgs:,} 100%-VISIBLE buildings | {total_props:,} surveyed props/forests | "
+        f"{total_ybns} pure ground YBNs (0 invisible walls!)",
         flush=True,
     )
     return summary
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Compile 100% Native Rockstar GTA V Staten Island World & Ghost-Free YBNs")
-    ap.add_argument("--no-ybns", action="store_true", help="Reuse existing ghost-free quadrant .ybn files (fast YMAP recompile!)")
-    ap.add_argument("--smart-ybns", action="store_true", help="Rebuild .ybn ONLY for tiles whose si_v3_ref_* buildings changed")
+    ap = argparse.ArgumentParser(description="Compile 100%-Visible A+ Staten Island World & Pure Ground YBNs")
+    ap.add_argument("--no-ybns", action="store_true", help="Reuse existing quadrant .ybn files (fast YMAP recompile!)")
+    ap.add_argument("--smart-ybns", action="store_true", help="Rebuild .ybn for active tiles")
+    ap.add_argument("--tiles", nargs="*", default=None, help="Optional tile filter e.g. t012_014 t013_014")
     args = ap.parse_args()
-    build_native_gta_precision_world(rebuild_ybns=(not args.no_ybns and not args.smart_ybns), smart_ybns=args.smart_ybns)
+    tf: set[tuple[int, int]] | None = None
+    if args.tiles:
+        tf = set()
+        for t in args.tiles:
+            ps = t.replace("si_v3_", "").split("_")
+            tf.add((int(ps[0][1:]), int(ps[1])))
+    build_native_gta_precision_world(
+        rebuild_ybns=(not args.no_ybns and not args.smart_ybns),
+        smart_ybns=args.smart_ybns,
+        tile_filter=tf,
+    )

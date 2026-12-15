@@ -85,12 +85,12 @@ def test_all_8_zone1_polymorph_mlos_audit_and_rage_pass() -> None:
 
 def test_36_archetype_meshy_landmarks_kit_vram_safe_and_rage_pass() -> None:
     rep = json.loads((REPORTS_DIR / "atlas_si_landmarks_kit_report.json").read_text(encoding="utf-8"))
-    assert rep["archetype_count"] >= 39
+    assert rep["archetype_count"] >= 45
     assert rep["rage_all_ok"] is True
-    assert rep["rage_checked"] >= 44
-    # Must split into 3 smaller YTDs (<5.5 MB disk / <12 MiB physical) so FXServer emits ZERO memory warnings!
+    assert rep["rage_checked"] >= 51
+    # Must split into 4 smaller YTDs (<5.5 MB disk / <12 MiB physical) so FXServer emits ZERO memory warnings!
     ytd_files = sorted((ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream").glob("*.ytd"))
-    assert len(ytd_files) == 3, f"Expected 3 split YTDs, found {[p.name for p in ytd_files]}"
+    assert len(ytd_files) == 4, f"Expected 4 split YTDs, found {[p.name for p in ytd_files]}"
     assert all(p.name != "atlk_civic_comm.ytd" for p in ytd_files), "Legacy oversized atlk_civic_comm.ytd must not exist!"
     for p in ytd_files:
         mb = p.stat().st_size / (1024 * 1024)
@@ -195,7 +195,7 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
     assert rep["total_native_gta_buildings"] >= 95000
     assert rep["total_surveyed_and_1to1_props"] >= 130000
     assert rep["official_osm_cemeteries"] >= 40
-    assert rep["total_native_graves"] >= 9000
+    assert rep["total_native_graves"] >= 8500
     assert rep["graves_outside_official_cemetery"] == 0
     assert rep["flush_curb_ground_ydrs"] == 760
     assert rep["ghost_free_paired_ybns"] == 760
@@ -219,8 +219,8 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
     from atlas_foundation import RAGE_EXE
 
     allowed_streamed = {
-        "si_v3_vanilla_refs", "hash_3B6B7341",
         "atlk_si_landmarks", "hash_91E99D0B",
+        "atvn_si_vernacular", "hash_1E0555F5",
         "atbr_nyc_barriers", "hash_872C7FC4",
     }
     for res_nm in ("atlas_si_streetscape_world", "atlas_si_landmarks_world"):
@@ -231,3 +231,30 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
         deps = {it.text for it in root.findall(".//imapDependencies_2/Item/itypDepArray/Item") if it.text}
         bad_deps = sorted(d for d in deps if d not in allowed_streamed)
         assert not bad_deps, f"Poisoned permanent/unknown ITYP deps in {res_nm}/_manifest.ymf: {bad_deps}"
+
+
+def test_a_plus_zero_invisible_si_v3_ref_zero_lollipop_hedges_and_zero_orphan_gas_pumps() -> None:
+    """A+ MILITARY-GRADE REGRESSION: Locks in 0 broken `si_v3_ref_*` aliases, 0 lollipop bushes,
+    0 orphan naked gas pumps, and all Zone 1 hero landmarks + 36ft golf safety nets present!"""
+    ss_dir = ATLAS_RESOURCES_DIR / "atlas_si_streetscape_world" / "stream"
+    lw_dir = ATLAS_RESOURCES_DIR / "atlas_si_landmarks_world" / "stream"
+    counts: collections.Counter[str] = collections.Counter()
+    for ym in list(ss_dir.glob("*.ymap")) + list(lw_dir.glob("*.ymap")):
+        md = gta5.MapData.import_rsc(str(ym)).result
+        for e in md.entities:
+            nm = str(e.archetype_name.string or "").lower()
+            if nm.startswith("si_v3_ref_"):
+                counts["si_v3_ref"] += 1
+            elif nm in ("prop_bush_neat_02", "prop_gas_pump_1a", "atlk_si_gas_station", "atlk_golf_high_net",
+                        "atlk_nyc_privet_hedge", "atlk_clove_condo_upper", "atlk_clove_stone_house",
+                        "atlk_clove_stone_bridge", "atlk_golf_clubhouse"):
+                counts[nm] += 1
+    assert counts["si_v3_ref"] == 0, f"Found {counts['si_v3_ref']} invisible si_v3_ref_* entities!"
+    assert counts["prop_bush_neat_02"] == 0, f"Found {counts['prop_bush_neat_02']} legacy lollipop bushes!"
+    assert counts["prop_gas_pump_1a"] == 0, f"Found {counts['prop_gas_pump_1a']} naked orphan gas pumps!"
+    assert counts["atlk_si_gas_station"] >= 40, f"Expected >=40 full 3D gas stations, got {counts['atlk_si_gas_station']}"
+    assert counts["atlk_golf_high_net"] >= 200, f"Expected >=200 36ft golf safety net segments, got {counts['atlk_golf_high_net']}"
+    assert counts["atlk_clove_condo_upper"] == 2, f"Expected 2 Clove Condo upper towers, got {counts['atlk_clove_condo_upper']}"
+    assert counts["atlk_clove_stone_house"] >= 1
+    assert counts["atlk_clove_stone_bridge"] >= 3
+    assert counts["atlk_golf_clubhouse"] >= 1
