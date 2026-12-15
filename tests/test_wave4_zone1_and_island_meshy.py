@@ -59,7 +59,15 @@ def test_1_to_1_staten_island_minimap_resource() -> None:
         p = res / "html" / img_name
         assert p.is_file(), f"Missing {img_name}"
         with Image.open(p) as im:
-            assert im.size == (2560, 2052), f"Expected isotropic 2560x2052, got {im.size}"
+            assert im.size == (2560, 2246), f"Expected isotropic 2560x2246, got {im.size}"
+            # Verify ZERO jagged tile blocks or fake harbor-glare water blobs in open ocean patches!
+            import numpy as np
+            arr = np.asarray(im.convert("RGB"), dtype=np.float32)
+            # Sample open-ocean patches: NW corner, NE harbor, far SE ocean (off South Beach beyond Hoffman/Swinburne)
+            for (y0, y1, x0, x1) in ((60, 220, 60, 300), (60, 220, 2220, 2480), (1500, 1850, 2150, 2480)):
+                patch = arr[y0:y1, x0:x1]
+                ch_std = float(patch.std(axis=(0, 1)).max())
+                assert ch_std < 2.0, f"{img_name} has stray water artifact in patch ({x0},{y0}): max_ch_std={ch_std:.2f}"
     cfg = (STAGING_DIR / "staging_world_30132.cfg").read_text(encoding="utf-8")
     assert "ensure atlas_si_minimap" in cfg
 

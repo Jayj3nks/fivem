@@ -1,16 +1,20 @@
 {
   "resource_name": "atlas_si_minimap",
+  "version": "2.0.0",
+  "shoreline_source": "NYC DCP Borough Boundaries Clipped to Shoreline (gthc-hcne, 8,871 verts)",
+  "hydrography_source": "NYC Planimetric Database: Hydrography (pjs3-c3z5, 1,344 features)",
+  "supersampling": "2x (5120x4492 -> LANCZOS -> 2560x2246)",
   "world_bounds_fivem": {
-    "x_min": -9600.0,
-    "x_max": 11600.0,
-    "y_min": -7400.0,
-    "y_max": 9600.0
+    "x_min": -9800.0,
+    "x_max": 11400.0,
+    "y_min": -9300.0,
+    "y_max": 9300.0
   },
   "canvas_px": [
     2560,
-    2052
+    2246
   ],
-  "street_map_kb": 534.0,
-  "ortho_map_kb": 4967.1,
-  "elapsed_s": 81.3
+  "street_map_kb": 3608.9,
+  "ortho_map_kb": 4903.3,
+  "elapsed_s": 74.9
 }

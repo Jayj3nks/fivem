@@ -6,7 +6,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Segoe UI', Arial, sans-serif; }
   body { background: transparent; overflow: hidden; width: 100vw; height: 100vh; }
   #radar-wrap {
-    position: fixed; left: 22px; bottom: 24px; width: 252px;
+    position: fixed; left: 22px; bottom: 24px; width: 256px;
     background: rgba(10, 14, 20, 0.88); border: 2px solid rgba(255,255,255,0.22);
     border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,0.65); overflow: hidden;
   }
@@ -15,17 +15,17 @@
     padding: 4px 8px; background: rgba(12, 18, 28, 0.94); color: #dce9ff;
     font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
   }
-  #radar-street { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+  #radar-street { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 178px; }
   #radar-mode { color: #79d2ff; font-size: 10px; }
-  #radar-canvas { display: block; width: 252px; height: 174px; }
+  #radar-canvas { display: block; width: 256px; height: 176px; }
   #bars { display: flex; gap: 3px; padding: 4px; background: rgba(8, 12, 18, 0.96); }
   .bar-bg { flex: 1; height: 7px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; }
   #hp-fill { height: 100%; background: #4cd964; width: 100%; transition: width 0.1s; }
   #arm-fill { height: 100%; background: #4da6ff; width: 0%; transition: width 0.1s; }
 
   #fullmap-wrap {
-    display: none; position: fixed; inset: 34px; background: rgba(8, 14, 22, 0.96);
-    border: 2px solid rgba(120, 195, 255, 0.45); border-radius: 10px;
+    display: none; position: fixed; inset: 30px; background: rgba(10, 20, 32, 0.97);
+    border: 2px solid rgba(120, 195, 255, 0.42); border-radius: 10px;
     box-shadow: 0 12px 48px rgba(0,0,0,0.85); flex-direction: column; overflow: hidden;
   }
   #fullmap-bar {
@@ -52,7 +52,7 @@
       <span id="radar-street">STATEN ISLAND, NY</span>
       <span id="radar-mode">[M] MAP</span>
     </div>
-    <canvas id="radar-canvas" width="252" height="174"></canvas>
+    <canvas id="radar-canvas" width="256" height="176"></canvas>
     <div id="bars">
       <div class="bar-bg"><div id="hp-fill"></div></div>
       <div class="bar-bg"><div id="arm-fill"></div></div>
@@ -64,6 +64,7 @@
       <h2>PROJECT ATLAS — STATEN ISLAND 1:1 GPS MAP</h2>
       <div>
         <button class="btn" id="btn-layer">Switch to 2024 Satellite</button>
+        <button class="btn" id="btn-fit">Whole Island</button>
         <button class="btn" id="btn-center">Center on Me</button>
         <button class="btn" id="btn-close">Close [M / ESC]</button>
       </div>
@@ -76,13 +77,41 @@
   </div>
 
 <script>
-const MAP_X_MIN = -9600.0, MAP_X_MAX = 11600.0;
-const MAP_Y_MIN = -7400.0, MAP_Y_MAX = 9600.0;
-const MAP_W = 2560, MAP_H = 2052;
+const MAP_X_MIN = -9800.0, MAP_X_MAX = 11400.0;
+const MAP_Y_MIN = -9300.0, MAP_Y_MAX = 9300.0;
+const MAP_W = 2560, MAP_H = 2246;
 
 const imgStreet = new Image(); imgStreet.src = 'si_street_map.png';
 const imgOrtho  = new Image(); imgOrtho.src  = 'si_ortho_map.png';
 let useOrtho = false;
+
+const WATER_LABELS = [
+  { name: 'UPPER NEW YORK BAY', x: 8650, y: 7400 },
+  { name: 'THE NARROWS', x: 9250, y: 2650 },
+  { name: 'LOWER NEW YORK BAY', x: 6400, y: -3200 },
+  { name: 'RARITAN BAY', x: -1800, y: -7600 },
+  { name: 'ARTHUR KILL', x: -5600, y: 1200 },
+  { name: 'KILL VAN KULL', x: 2600, y: 8450 },
+  { name: 'GREAT KILLS HARBOR', x: 1180, y: -3650 },
+];
+
+const NEIGHBORHOODS = [
+  { name: 'ST. GEORGE', x: 6250, y: 7420 },
+  { name: 'STAPLETON', x: 6450, y: 5500 },
+  { name: 'WEST BRIGHTON', x: 3550, y: 6350 },
+  { name: 'PORT RICHMOND', x: 1250, y: 6450 },
+  { name: 'MARINERS HARBOR', x: -1350, y: 6150 },
+  { name: 'CASTLETON CORNERS', x: 2450, y: 4250 },
+  { name: 'TODT HILL', x: 4150, y: 2700 },
+  { name: 'SOUTH BEACH', x: 6750, y: 1650 },
+  { name: 'NEW DORP', x: 3650, y: -150 },
+  { name: 'NEW SPRINGVILLE', x: -1050, y: 1800 },
+  { name: 'GREAT KILLS', x: 650, y: -2350 },
+  { name: 'ELTINGVILLE', x: -1100, y: -3450 },
+  { name: 'ANNADALE', x: -2700, y: -4350 },
+  { name: 'CHARLESTON', x: -6400, y: -4500 },
+  { name: 'TOTTENVILLE', x: -7350, y: -7450 },
+];
 
 const LANDMARKS = [
   { name: 'St. George Ferry', x: 6812, y: 7799, col: '#50e3c2' },
@@ -98,10 +127,11 @@ const LANDMARKS = [
   { name: 'Con Ed Arthur Kill', x: -3910, y: 2042, col: '#ff9f1c' },
   { name: 'DEP Wastewater', x: 2612, y: 7133, col: '#4ea8de' },
   { name: 'Auto Row Dealership', x: 4855, y: 1132, col: '#ff5d8f' },
+  { name: 'Conference House Park', x: -8220, y: -8150, col: '#7ed321' },
 ];
 
 let state = { x: 3729.6, y: 5202.2, h: 0, camH: 0, speed: 0, hp: 100, arm: 0, street: 'CLOVE RD', fullOpen: false };
-let fullCam = { cx: 3729.6, cy: 5202.2, zoom: 1.6 };
+let fullCam = { cx: 3729.6, cy: 5202.2, zoom: 1.5 };
 let dragging = false, lastMouse = [0, 0];
 
 function worldToImg(wx, wy) {
@@ -124,15 +154,13 @@ const fCtx = fCanvas.getContext('2d');
 
 function drawRadar() {
   const img = useOrtho ? imgOrtho : imgStreet;
-  rCtx.fillStyle = '#182a3e';
+  rCtx.fillStyle = '#12263a';
   rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
   if (!img.complete || !img.naturalWidth) return;
 
   const [px, py] = worldToImg(state.x, state.y);
-  // Speed-adaptive zoom (closer on foot, wider when driving fast)
   const scale = Math.max(1.35, Math.min(3.6, 3.3 - state.speed * 0.045));
   const cx = rCanvas.width * 0.5, cy = rCanvas.height * 0.62;
-  // GTA heading: 0 = North, 90 = West (CCW), so rotate map clockwise by +camH deg to keep forward UP!
   const rotRad = (state.camH * Math.PI) / 180.0;
 
   rCtx.save();
@@ -141,7 +169,6 @@ function drawRadar() {
   rCtx.scale(scale, scale);
   rCtx.drawImage(img, -px, -py);
 
-  // Landmark dots on radar
   for (const lm of LANDMARKS) {
     const [lx, ly] = worldToImg(lm.x, lm.y);
     rCtx.fillStyle = lm.col;
@@ -151,7 +178,6 @@ function drawRadar() {
   }
   rCtx.restore();
 
-  // Player directional arrow (relative to camera heading)
   const relRad = ((state.camH - state.h) * Math.PI) / 180.0;
   rCtx.save();
   rCtx.translate(cx, cy);
@@ -160,16 +186,10 @@ function drawRadar() {
   rCtx.strokeStyle = '#08121c';
   rCtx.lineWidth = 2;
   rCtx.beginPath();
-  rCtx.moveTo(0, -8);
-  rCtx.lineTo(6, 7);
-  rCtx.lineTo(0, 3);
-  rCtx.lineTo(-6, 7);
-  rCtx.closePath();
-  rCtx.fill();
-  rCtx.stroke();
+  rCtx.moveTo(0, -8); rCtx.lineTo(6, 7); rCtx.lineTo(0, 3); rCtx.lineTo(-6, 7); rCtx.closePath();
+  rCtx.fill(); rCtx.stroke();
   rCtx.restore();
 
-  // Rotating North compass pip on rim
   const nAngle = rotRad - Math.PI / 2;
   const nx = cx + Math.cos(nAngle) * 76, ny = cy + Math.sin(nAngle) * 62;
   rCtx.fillStyle = '#0c131d';
@@ -186,7 +206,7 @@ function drawFullMap() {
     fCanvas.height = Math.floor(rect.height);
   }
   const img = useOrtho ? imgOrtho : imgStreet;
-  fCtx.fillStyle = '#122234';
+  fCtx.fillStyle = '#12263a';
   fCtx.fillRect(0, 0, fCanvas.width, fCanvas.height);
   if (!img.complete || !img.naturalWidth) return;
 
@@ -200,13 +220,36 @@ function drawFullMap() {
   fCtx.drawImage(img, -cix, -ciy);
   fCtx.restore();
 
-  // Draw labeled Staten Island Landmarks
+  // Subtle always-upright real-world Water Body labels
+  fCtx.font = 'italic 600 11px Segoe UI, sans-serif';
+  fCtx.textAlign = 'center';
+  fCtx.fillStyle = 'rgba(130, 178, 222, 0.55)';
+  for (const w of WATER_LABELS) {
+    const [wx, wy] = worldToImg(w.x, w.y);
+    const sx = w2 + (wx - cix) * z, sy = h2 + (wy - ciy) * z;
+    if (sx < -120 || sx > fCanvas.width + 120 || sy < -30 || sy > fCanvas.height + 30) continue;
+    fCtx.fillText(w.name, sx, sy);
+  }
+
+  // Crisp always-upright Staten Island Neighborhood labels
+  fCtx.font = '700 10px Segoe UI, sans-serif';
+  fCtx.textAlign = 'center';
+  for (const nb of NEIGHBORHOODS) {
+    const [nx, ny] = worldToImg(nb.x, nb.y);
+    const sx = w2 + (nx - cix) * z, sy = h2 + (ny - ciy) * z;
+    if (sx < -80 || sx > fCanvas.width + 80 || sy < -20 || sy > fCanvas.height + 20) continue;
+    fCtx.strokeStyle = 'rgba(10, 16, 24, 0.85)'; fCtx.lineWidth = 3;
+    fCtx.strokeText(nb.name, sx, sy);
+    fCtx.fillStyle = 'rgba(220, 232, 245, 0.82)';
+    fCtx.fillText(nb.name, sx, sy);
+  }
+
+  // Labeled Staten Island Landmarks
   fCtx.font = 'bold 11px Segoe UI, sans-serif';
   fCtx.textAlign = 'left';
   for (const lm of LANDMARKS) {
     const [lx, ly] = worldToImg(lm.x, lm.y);
-    const sx = w2 + (lx - cix) * z;
-    const sy = h2 + (ly - ciy) * z;
+    const sx = w2 + (lx - cix) * z, sy = h2 + (ly - ciy) * z;
     if (sx < -40 || sx > fCanvas.width + 40 || sy < -40 || sy > fCanvas.height + 40) continue;
     fCtx.fillStyle = lm.col;
     fCtx.beginPath(); fCtx.arc(sx, sy, 5, 0, Math.PI * 2); fCtx.fill();
@@ -218,7 +261,7 @@ function drawFullMap() {
     fCtx.fillText(lm.name, sx + 12, sy + 3);
   }
 
-  // Draw live player arrow
+  // Live player arrow
   const [pix, piy] = worldToImg(state.x, state.y);
   const psx = w2 + (pix - cix) * z, psy = h2 + (piy - ciy) * z;
   fCtx.save();
@@ -263,13 +306,19 @@ document.getElementById('btn-layer').onclick = () => {
   document.getElementById('btn-layer').textContent = useOrtho ? 'Switch to Street Map' : 'Switch to 2024 Satellite';
   drawRadar(); drawFullMap();
 };
-document.getElementById('btn-center').onclick = () => { fullCam.cx = state.x; fullCam.cy = state.y; drawFullMap(); };
+document.getElementById('btn-fit').onclick = () => {
+  const rect = fCanvas.getBoundingClientRect();
+  fullCam.cx = 400.0; fullCam.cy = -150.0;
+  fullCam.zoom = Math.min(rect.width / MAP_W, rect.height / MAP_H) * 0.96;
+  drawFullMap();
+};
+document.getElementById('btn-center').onclick = () => { fullCam.cx = state.x; fullCam.cy = state.y; fullCam.zoom = 1.8; drawFullMap(); };
 document.getElementById('btn-close').onclick = () => fetch(`https://${GetParentResourceName()}/closeMap`, { method: 'POST', body: '{}' });
 
 fCanvas.addEventListener('wheel', (ev) => {
   ev.preventDefault();
   const factor = ev.deltaY < 0 ? 1.18 : 0.85;
-  fullCam.zoom = Math.max(0.42, Math.min(9.0, fullCam.zoom * factor));
+  fullCam.zoom = Math.max(0.35, Math.min(9.0, fullCam.zoom * factor));
   drawFullMap();
 });
 fCanvas.addEventListener('mousedown', (ev) => { dragging = true; lastMouse = [ev.clientX, ev.clientY]; });
