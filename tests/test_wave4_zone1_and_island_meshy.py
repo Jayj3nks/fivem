@@ -80,8 +80,13 @@ def test_36_archetype_meshy_landmarks_kit_vram_safe_and_rage_pass() -> None:
     assert rep["archetype_count"] == 36
     assert rep["rage_all_ok"] is True
     assert rep["rage_checked"] >= 40
-    for ytd_name, mb in rep["ytd_sizes_mb"].items():
-        assert mb < 12.0, f"YTD {ytd_name} too large ({mb} MB >= 12 MB VRAM cap)"
+    # Must split into 3 smaller YTDs (<5.5 MB disk / <12 MiB physical) so FXServer emits ZERO memory warnings!
+    ytd_files = sorted((ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream").glob("*.ytd"))
+    assert len(ytd_files) == 3, f"Expected 3 split YTDs, found {[p.name for p in ytd_files]}"
+    assert all(p.name != "atlk_civic_comm.ytd" for p in ytd_files), "Legacy oversized atlk_civic_comm.ytd must not exist!"
+    for p in ytd_files:
+        mb = p.stat().st_size / (1024 * 1024)
+        assert mb < 5.5, f"YTD {p.name} too large ({mb:.2f} MB >= 5.5 MB -> risks >16 MiB FXServer warning)"
 
 
 def test_island_landmarks_world_unit_scale_and_rage_pass() -> None:
@@ -89,7 +94,7 @@ def test_island_landmarks_world_unit_scale_and_rage_pass() -> None:
     assert rep["rage_all_ok"] is True
     assert rep["ymap_slots"] == 4
     assert rep["zone1_entities"] >= 500
-    assert rep["replaced_hero_bins_count"] >= 700
+    assert rep["replaced_hero_bins_count"] >= 450
     stream_dir = ATLAS_RESOURCES_DIR / "atlas_si_landmarks_world" / "stream"
     assert (stream_dir / "_manifest.ymf").is_file()
     for ym in sorted(stream_dir.glob("*.ymap")):
@@ -97,6 +102,70 @@ def test_island_landmarks_world_unit_scale_and_rage_pass() -> None:
         assert len(md.entities) > 0
         for e in md.entities:
             assert abs(e.scale_xy - 1.0) < 1e-4 and abs(e.scale_z - 1.0) < 1e-4, f"Non-unit scale in {ym.name}!"
+
+
+def test_all_358_streetscape_ymaps_readable_zero_invalid_pointer() -> None:
+    """CRITICAL REGRESSION: Guarantees MAX_PROPS_PER_YMAP<=3400 prevents pymateria RSC7 multi-page null pointers!"""
+    ss_dir = ATLAS_RESOURCES_DIR / "atlas_si_streetscape_world" / "stream"
+    ymaps = sorted(ss_dir.glob("*.ymap"))
+    assert len(ymaps) == 358, f"Expected 358 streetscape YMAPs, found {len(ymaps)}"
+    for yp in ymaps:
+        md = gta5.MapData.import_rsc(str(yp)).result
+        assert len(md.entities) <= 3400, f"{yp.name} exceeds single-page cap ({len(md.entities)} > 3400)"
+
+
+def test_driveway_gates_have_open_bvh_walkthrough_corridor() -> None:
+    """CRITICAL REGRESSION: Guarantees all 919 industrial & civic driveway gates have open center BVH walkthroughs!"""
+    import numpy as np
+    import pymateria.gta5.gen8 as gta5_gen8
+
+    def _center_hits(ydr_path: Path, x_half: float) -> int:
+        dr = gta5_gen8.Drawable.import_rsc(str(ydr_path)).result
+        bounds = [ch.bound for ch in dr.bound.bounds] if hasattr(dr.bound, "bounds") else [dr.bound]
+        hits = 0
+        for b in bounds:
+            if not (hasattr(b, "primitives") and hasattr(b, "vertices")):
+                continue
+            verts = [np.array([v.position.x, v.position.y, v.position.z], dtype=np.float64) for v in b.vertices]
+            for pr in b.primitives:
+                idxs = [int(i.index) for i in pr.indices]
+                pts = np.array([verts[i] for i in idxs])
+                if pts[:, 0].max() >= -x_half and pts[:, 0].min() <= x_half and pts[:, 2].max() >= 0.3 and pts[:, 2].min() <= 2.0:
+                    hits += 1
+        return hits
+
+    bdir = ATLAS_RESOURCES_DIR / "atlas_nyc_barriers" / "stream"
+    assert _center_hits(bdir / "atbr_util_pole.ydr", 0.5) > 0, "Positive BVH sanity check failed on pole!"
+    assert _center_hits(bdir / "atbr_gate_chainlink.ydr", 1.2) == 0, "Chainlink gate center is blocked!"
+    assert _center_hits(bdir / "atbr_gate_iron_nyc.ydr", 1.0) == 0, "Iron NYC gate center is blocked!"
+
+
+def test_staging_zero_windows_max_path_violations_and_forensic_zero_defects() -> None:
+    """CRITICAL REGRESSION: Ensures NO staging file path hits Windows MAX_PATH (260 chars) & forensic audit is 0-defect!"""
+    for cat in STAGING_RES.iterdir():
+        if not cat.is_dir():
+            continue
+        for rdir in cat.iterdir():
+            if not rdir.is_dir():
+                continue
+            for p in rdir.rglob("*"):
+                assert len(str(p)) < 260, f"Windows MAX_PATH violation ({len(str(p))} >= 260): {p}"
+
+    rep_p = REPORTS_DIR / "final_forensic_audit_report.json"
+    assert rep_p.is_file(), "Missing final_forensic_audit_report.json"
+    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+    assert rep["audit_1_staging_ymaps"]["unreadable_ymaps_count"] == 0
+    assert rep["audit_1_staging_ymaps"]["non_unit_scale_entities"] == 0
+    assert rep["audit_1_staging_ymaps"]["duplicate_stream_filenames"] == 0
+    assert rep["audit_1_staging_ymaps"]["files_over_max_path_260"] == 0
+    assert rep["audit_2_bvh_and_ytds"]["corridor_failures"] == []
+    assert rep["audit_2_bvh_and_ytds"]["invisible_overhangs"] == []
+    assert rep["audit_2_bvh_and_ytds"]["landmarks_ytds_ok"] is True
+    assert rep["audit_3_spatial_and_parking"]["road_hits_count"] == 0
+    assert rep["audit_3_spatial_and_parking"]["intersection_hits_count"] == 0
+    assert rep["audit_3_spatial_and_parking"]["neighbor_bldg_overlaps_count"] == 0
+    assert rep["audit_3_spatial_and_parking"]["dem_z_drifts_count"] == 0
+    assert rep["audit_3_spatial_and_parking"]["island_park_paved_hits_count"] == 0
 
 
 def test_total_mapdatastore_slots_safely_below_12000_cap() -> None:

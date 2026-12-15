@@ -207,7 +207,7 @@
       <bsRadius value="14.946759" />
       <hdTextureDist value="65" />
       <name>atlk_si_gas_station</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_gas_station</assetName>
     </Item>
@@ -221,7 +221,7 @@
       <bsRadius value="14.316708" />
       <hdTextureDist value="65" />
       <name>atlk_si_mcdonalds</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_mcdonalds</assetName>
     </Item>
@@ -235,7 +235,7 @@
       <bsRadius value="11.407919" />
       <hdTextureDist value="65" />
       <name>atlk_si_fastfood</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_fastfood</assetName>
     </Item>
@@ -249,7 +249,7 @@
       <bsRadius value="14.060339" />
       <hdTextureDist value="65" />
       <name>atlk_si_diner</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_diner</assetName>
     </Item>
@@ -263,7 +263,7 @@
       <bsRadius value="26.604992" />
       <hdTextureDist value="65" />
       <name>atlk_si_supermarket</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_supermarket</assetName>
     </Item>
@@ -277,7 +277,7 @@
       <bsRadius value="14.398807" />
       <hdTextureDist value="65" />
       <name>atlk_si_bank_corner</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_bank_corner</assetName>
     </Item>
@@ -291,7 +291,7 @@
       <bsRadius value="17.488014" />
       <hdTextureDist value="65" />
       <name>atlk_si_pharmacy</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_pharmacy</assetName>
     </Item>
@@ -305,7 +305,7 @@
       <bsRadius value="11.547754" />
       <hdTextureDist value="65" />
       <name>atlk_si_pizzeria_deli</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_pizzeria_deli</assetName>
     </Item>
@@ -319,7 +319,7 @@
       <bsRadius value="13.6455345" />
       <hdTextureDist value="65" />
       <name>atlk_si_auto_repair</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_auto_repair</assetName>
     </Item>
@@ -333,7 +333,7 @@
       <bsRadius value="20.292871" />
       <hdTextureDist value="65" />
       <name>atlk_si_auto_dealer</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_auto_dealer</assetName>
     </Item>
@@ -347,7 +347,7 @@
       <bsRadius value="21.972837" />
       <hdTextureDist value="65" />
       <name>atlk_si_church</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_church</assetName>
     </Item>
@@ -361,7 +361,7 @@
       <bsRadius value="29.86345" />
       <hdTextureDist value="65" />
       <name>atlk_si_school</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_school</assetName>
     </Item>
@@ -375,7 +375,7 @@
       <bsRadius value="31.198969" />
       <hdTextureDist value="65" />
       <name>atlk_si_hospital</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_hospital</assetName>
     </Item>
@@ -389,7 +389,7 @@
       <bsRadius value="15.72341" />
       <hdTextureDist value="65" />
       <name>atlk_si_fdny_firehouse</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_fdny_firehouse</assetName>
     </Item>
@@ -403,7 +403,7 @@
       <bsRadius value="16.872334" />
       <hdTextureDist value="65" />
       <name>atlk_si_nypd_precinct</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_nypd_precinct</assetName>
     </Item>
@@ -417,7 +417,7 @@
       <bsRadius value="32.32879" />
       <hdTextureDist value="65" />
       <name>atlk_clove_condo</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_clove_condo</assetName>
     </Item>
@@ -431,7 +431,7 @@
       <bsRadius value="25.295862" />
       <hdTextureDist value="65" />
       <name>atlk_si_snug_harbor</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_snug_harbor</assetName>
     </Item>
@@ -445,7 +445,7 @@
       <bsRadius value="31.309753" />
       <hdTextureDist value="65" />
       <name>atlk_si_borough_hall</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_borough_hall</assetName>
     </Item>
@@ -459,7 +459,7 @@
       <bsRadius value="42.266426" />
       <hdTextureDist value="65" />
       <name>atlk_si_fort_wadsworth</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_fort_wadsworth</assetName>
     </Item>
@@ -473,7 +473,7 @@
       <bsRadius value="13.936037" />
       <hdTextureDist value="65" />
       <name>atlk_si_conference_house</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_conference_house</assetName>
     </Item>
@@ -487,7 +487,7 @@
       <bsRadius value="16.60273" />
       <hdTextureDist value="65" />
       <name>atlk_si_richmond_court</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_richmond_court</assetName>
     </Item>
@@ -501,7 +501,7 @@
       <bsRadius value="61.334538" />
       <hdTextureDist value="65" />
       <name>atlk_si_ballpark</name>
-      <textureDictionary>atlk_civic_comm</textureDictionary>
+      <textureDictionary>atlk_civic_heritage</textureDictionary>
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>atlk_si_ballpark</assetName>
     </Item>

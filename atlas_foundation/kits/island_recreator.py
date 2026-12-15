@@ -879,6 +879,8 @@ def build_full_island_world(
 
             ymap_stem = bldg_tile_map[(tx, ty)].stem
             yp = _export_tile_ymap(ymap_stem, tile_bldg_ents, stream_dir, tile_bounds, lod_pad=360.0)
+            _rt_b = gta5.MapData.import_rsc(str(yp)).result
+            assert len(_rt_b.entities) == len(tile_bldg_ents), f"RSC7 roundtrip mismatch on {ymap_stem}"
             ymap_paths.append(yp)
             total_bldgs_placed += len(tile_bldg_ents)
             max_bldgs_per_tile = max(max_bldgs_per_tile, len(tile_bldg_ents))
@@ -1237,6 +1239,8 @@ def build_full_island_world(
                     if "tree" not in aname and "olive" not in aname:
                         continue
                     we, wn, _ = fivem_to_epsg32118(ent.position.x, ent.position.y, ent.position.z)
+                    if img_ref.is_paved_driveway_or_apron(we, wn):
+                        continue
                     if _try_prop(
                         "atnp_tree_plane",
                         we,
@@ -1254,8 +1258,27 @@ def build_full_island_world(
             except Exception:
                 pass
 
+            # Strict single-page RSC7 safety cap (<= 3,400 entities/YMAP prevents pymateria >4,041-entity multi-page null pointer!)
+            MAX_PROPS_PER_YMAP = 3400
+            if len(tile_prop_ents) > MAX_PROPS_PER_YMAP:
+                # Preserve 100% of signals, lamps, signs, hydrants, bus stops, poles, wires, guardrails, walls, & street trees first;
+                # only thin excess mid-block side-street fences on the ~13 densest tiles!
+                _low_pri = {"atbr_fence_pvc_white", "atbr_fence_chainlink", "atbr_fence_wood_cedar", "atbr_fence_iron_nyc"}
+                high_pri = [e for e in tile_prop_ents if e["archetype"] not in _low_pri]
+                low_pri = [e for e in tile_prop_ents if e["archetype"] in _low_pri]
+                budget = max(0, MAX_PROPS_PER_YMAP - len(high_pri))
+                if budget < len(low_pri) and budget > 0:
+                    stride = len(low_pri) / float(budget)
+                    low_pri = [low_pri[int(i * stride)] for i in range(budget)]
+                elif budget == 0:
+                    low_pri = []
+                tile_prop_ents = (high_pri + low_pri)[:MAX_PROPS_PER_YMAP]
+
             ymap_stem = prop_tile_map[(tx, ty)].stem
             yp = _export_tile_ymap(ymap_stem, tile_prop_ents, stream_dir, tile_bounds, lod_pad=260.0)
+            # Mandatory binary round-trip verification: guarantees ZERO RSC7 null-pointer corruption!
+            _rt = gta5.MapData.import_rsc(str(yp)).result
+            assert len(_rt.entities) == len(tile_prop_ents), f"RSC7 roundtrip mismatch on {ymap_stem}"
             ymap_paths.append(yp)
             total_props_placed += len(tile_prop_ents)
             max_props_per_tile = max(max_props_per_tile, len(tile_prop_ents))

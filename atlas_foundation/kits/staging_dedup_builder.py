@@ -27,7 +27,7 @@ from atlas_foundation.blender_pipeline.sollumz_xml_bridge import generate_manife
 
 STAGING_ROOT = REPO_ROOT / "build" / "atlas-foundation" / "staging_world_30132"
 STAGING_RES = STAGING_ROOT / "resources"
-V32_STAGING_DIR = STAGING_RES / "[v32]"
+V32_STAGING_DIR = STAGING_RES / "[v]"
 
 SI_FIVEM_RES = Path(r"C:\Users\Shadow\staten-island-fivem\server\server-data\resources")
 V32_DISTRICTS = [

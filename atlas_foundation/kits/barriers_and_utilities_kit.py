@@ -288,7 +288,13 @@ def _build_meshy_barrier_kit(sp: BarrierSpec, mats: dict[str, MaterialSpec]) -> 
     # Tight embedded BVH collision matching visual bounds 1:1 (zero invisible walls!)
     ht_col = sp.col_thick * 0.5
     z_bot_col = -sp.footing_depth if sp.footing_depth > 0.0 else 0.0
-    kit.col_bucket(sp.name).add_box(-hl, hl, -ht_col, ht_col, z_bot_col, sp.height_m - sp.z_sink)
+    if "gate_" in sp.name:
+        # Open drivable/walkable driveway & park gates: collide ONLY the left & right gate posts (ZERO invisible wall!)
+        pw = 0.28
+        kit.col_bucket(sp.name).add_box(-hl, -hl + pw, -ht_col, ht_col, z_bot_col, sp.height_m - sp.z_sink)
+        kit.col_bucket(sp.name).add_box(hl - pw, hl, -ht_col, ht_col, z_bot_col, sp.height_m - sp.z_sink)
+    else:
+        kit.col_bucket(sp.name).add_box(-hl, hl, -ht_col, ht_col, z_bot_col, sp.height_m - sp.z_sink)
     return kit
 
 

@@ -3,13 +3,14 @@
   "archetype_count": 36,
   "ytd_sizes_mb": {
     "atlk_parks_props": 4.14,
-    "atlk_civic_comm": 6.45
+    "atlk_comm_shops": 2.7,
+    "atlk_civic_heritage": 3.81
   },
-  "total_stream_mb": 25.71,
-  "rage_checked": 40,
+  "total_stream_mb": 25.77,
+  "rage_checked": 41,
   "rage_all_ok": true,
   "contact_sheet": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\renders\\atlas_si_landmarks_kit\\atlas_si_landmarks_kit_contact_sheet.png",
-  "elapsed_s": 62.1,
+  "elapsed_s": 48.3,
   "archetypes": [
     "atlk_zoo_dome_pavilion",
     "atlk_zoo_farm_barn",

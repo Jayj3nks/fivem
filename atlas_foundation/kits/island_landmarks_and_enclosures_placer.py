@@ -50,6 +50,7 @@ from atlas_foundation.coords import (
 )
 from atlas_foundation.kits.kit_placer import _det_guid, _rotated_rect_poly
 from atlas_foundation.kits.si_landmarks_kit import LANDMARK_SPECS, YTYP_NAME as LANDMARKS_YTYP
+from atlas_foundation.kits.street_image_analyzer import StreetImageCrossReferencer
 from atlas_foundation.street_atlas import (
     GPKG_PATH as STREET_GPKG_PATH,
     _fast_sample_dem_m,
@@ -102,10 +103,12 @@ def _dem_z_fivem(fx: float, fy: float) -> float:
     return float(fz)
 
 
-def _load_road_clearance_tree() -> tuple[STRtree, list[Polygon]]:
-    """Load all 16,647 real NYC CSCL paved street buffers (in FiveM XY) to guarantee 0 road intrusions!"""
+def _load_road_clearance_tree() -> tuple[STRtree, list[Polygon], STRtree, list[Polygon]]:
+    """Load all 16,647 real NYC CSCL paved street buffers + all ~8,290 true intersections (in FiveM XY)
+    to guarantee ZERO roadbed or intersection intrusions across the entire island!"""
     conn = sqlite3.connect(str(STREET_GPKG_PATH))
     polys: list[Polygon] = []
+    node_deg: Counter = Counter()
     for rwt, wm, blob in conn.execute("SELECT rw_type, street_width_m, geom FROM street_segments"):
         if rwt in ("ferry_route", "non_physical", "trail", "walkway", "stairs"):
             continue
@@ -113,20 +116,26 @@ def _load_road_clearance_tree() -> tuple[STRtree, list[Polygon]]:
         if g is None:
             continue
         lines = [g] if g.geom_type == "LineString" else [x for x in getattr(g, "geoms", []) if x.geom_type == "LineString"]
-        half_w = max(3.6, min(14.0, float(wm or 9.2) * 0.5)) + 1.15
+        half_w = max(3.6, min(14.0, float(wm or 9.2) * 0.5)) + 1.25
         for ln in lines:
             pts = [epsg32118_to_fivem(c[0], c[1], 0.0)[:2] for c in ln.coords]
             if len(pts) >= 2:
                 polys.append(LineString(pts).buffer(half_w, cap_style=2, join_style=2))
+                node_deg[(round(pts[0][0], 0), round(pts[0][1], 0))] += 1
+                node_deg[(round(pts[-1][0], 0), round(pts[-1][1], 0))] += 1
     conn.close()
-    return STRtree(polys), polys
+    int_polys = [Point(x, y).buffer(9.2) for (x, y), deg in node_deg.items() if deg >= 3]
+    return STRtree(polys), polys, STRtree(int_polys), int_polys
 
 
-def _hits_road(geom, tree: STRtree, polys: list[Polygon]) -> bool:
+def _hits_any(geom, tree: STRtree, polys: list[Polygon]) -> bool:
     for idx in tree.query(geom):
         if polys[int(idx)].intersects(geom):
             return True
     return False
+
+
+_hits_road = _hits_any
 
 
 def _load_protected_bins_and_boxes() -> tuple[set[str], list[Polygon]]:
@@ -162,8 +171,13 @@ def _place_fence_polyline(
     road_polys: list[Polygon],
     gap_points: list[tuple[float, float, float]] | None = None,
     z_offset: float = 0.0,
+    int_tree: STRtree | None = None,
+    int_polys: list[Polygon] | None = None,
+    bldg_tree: STRtree | None = None,
+    bldg_polys: list[Polygon] | None = None,
+    img_ref: StreetImageCrossReferencer | None = None,
 ) -> int:
-    """Place continuous road-cleared Meshy fence/wall segments along any polygon or curve."""
+    """Place continuous road-, intersection-, building-, and 2024-ortho-pavement-cleared Meshy fence/wall segments."""
     placed = 0
     gap_points = gap_points or []
     lod = ARCH_DIMS.get(arch, BARRIER_DIMS.get(arch, (seg_len, 0.4, 2.0, 175.0)))[3]
@@ -180,13 +194,19 @@ def _place_fence_polyline(
             t = (s + 0.5) / steps
             mx = x0 + dx * t
             my = y0 + dy * t
-            # Respect explicit pedestrian/vehicle entrance gate gaps!
             if any(math.hypot(mx - gx, my - gy) < gr for gx, gy, gr in gap_points):
                 continue
-            # Guarantee ZERO roadbed blockage!
-            seg_poly = _rotated_rect_poly(mx, my, seg_len * 0.85, 0.5, yaw_deg)
-            if _hits_road(seg_poly, road_tree, road_polys):
+            seg_poly = _rotated_rect_poly(mx, my, seg_len * 0.96, 0.65, yaw_deg)
+            if _hits_any(seg_poly, road_tree, road_polys):
                 continue
+            if int_tree is not None and int_polys is not None and _hits_any(seg_poly, int_tree, int_polys):
+                continue
+            if bldg_tree is not None and bldg_polys is not None and _hits_any(seg_poly.buffer(1.2), bldg_tree, bldg_polys):
+                continue
+            if img_ref is not None:
+                en_e, en_n, _ = fivem_to_epsg32118(mx, my, 0.0)
+                if img_ref.is_paved_driveway_or_apron(en_e, en_n):
+                    continue
             mz = _dem_z_fivem(mx, my) + z_offset
             out_list.append({
                 "arch": arch,
@@ -207,6 +227,8 @@ def _ellipse_pts(cx: float, cy: float, rx: float, ry: float, n: int = 24, a0: fl
 def _build_zone1_surgical_entities(
     road_tree: STRtree,
     road_polys: list[Polygon],
+    int_tree: STRtree | None = None,
+    int_polys: list[Polygon] | None = None,
 ) -> tuple[list[dict[str, Any]], Counter]:
     """Every single Zone 1 visual detail traced to 1-meter precision directly off 01_clove_grid,
     02_zoo_grid, and 03_forest_grid 2024 orthophotos + real ground photos!"""
@@ -231,9 +253,9 @@ def _build_zone1_surgical_entities(
         gap_points=[(3732.0, 5156.0, 2.5)],
     )
 
-    # Clove Lakes Park Baseball Diamond Backstop & Victorian Park Gazebo (01_clove_grid SE!)
-    add_one("atlk_si_baseball_backstop", 3995.0, 4988.0, 45.0, tag="clove_lakes_park")
-    add_one("atlk_si_park_gazebo", 3975.0, 5095.0, 0.0, tag="clove_lakes_park")
+    # Clove Lakes Park Baseball Diamond Backstop & Victorian Park Gazebo (01_clove_grid SE open ballfield, >=16m clear of all roads!)
+    add_one("atlk_si_baseball_backstop", 3955.0, 5010.0, 45.0, tag="clove_lakes_park")
+    add_one("atlk_si_park_gazebo", 3985.0, 5100.0, 0.0, tag="clove_lakes_park")
 
     # -------------------------------------------------------------------------
     # B. ST. PETER'S CEMETERY STONE/IRON WALL & HEADSTONE ROWS (01_clove_grid & 02_zoo_grid!)
@@ -247,6 +269,7 @@ def _build_zone1_surgical_entities(
     stats["stpeters_cemetery_wall"] += _place_fence_polyline(
         ents, stpeters_wall_south, "atlk_cemetery_stone_wall", 4.5, road_tree, road_polys,
         gap_points=[(3215.0, 5586.0, 5.0), (3565.0, 5368.0, 5.0)],
+        int_tree=int_tree, int_polys=int_polys,
     )
     # Orderly rows of real Meshy granite & marble tombstones across St. Peter's Cemetery lawn (clearly visible from Spawn & Clove Rd!)
     for row_idx in range(8):
@@ -288,6 +311,7 @@ def _build_zone1_surgical_entities(
     stats["zoo_perimeter_fence"] += _place_fence_polyline(
         ents, zoo_perim, "atbr_fence_iron_nyc", 4.0, road_tree, road_polys,
         gap_points=[(3286.5, 5734.5, 4.4)],  # Exact open walk-in gateway through STATEN ISLAND ZOO Arch!
+        int_tree=int_tree, int_polys=int_polys,
     )
 
     # 3. Twin Circular Domed Zoo Conservatory / Carousel Pavilions (exact centers from 02_zoo_grid!)
@@ -355,6 +379,7 @@ def _build_zone1_surgical_entities(
     stats["thompson_park_fence"] += _place_fence_polyline(
         ents, thompson_fence, "atbr_fence_chainlink", 4.0, road_tree, road_polys,
         gap_points=[(3194.0, 6220.0, 3.2), (3240.0, 6244.5, 3.2)],  # Open gates on Broadway & Henderson!
+        int_tree=int_tree, int_polys=int_polys,
     )
 
     # 3. PS 45 Green Athletic Field Baseball Backstop & Perimeter Fence (03_forest_grid SW!)
@@ -365,6 +390,7 @@ def _build_zone1_surgical_entities(
     stats["ps45_field_fence"] += _place_fence_polyline(
         ents, ps45_field_fence, "atbr_fence_chainlink", 4.0, road_tree, road_polys,
         gap_points=[(3012.0, 6125.0, 3.0)],
+        int_tree=int_tree, int_polys=int_polys,
     )
 
     # 4. Olivet Presbyterian Church (BIN 5005038, directly north of Corporals Thompson Park!)
@@ -376,11 +402,15 @@ def _build_zone1_surgical_entities(
 def _build_island_wide_entities(
     road_tree: STRtree,
     road_polys: list[Polygon],
+    int_tree: STRtree,
+    int_polys: list[Polygon],
     prot_bins: set[str],
     prot_boxes: list[Polygon],
 ) -> tuple[dict[str, list[dict[str, Any]]], set[str], Counter]:
     """Cross-reference ALL 4,046 NYC PLUTO Special-Use lots, 160 NYC Parks polygons, 1,859 NYC Facilities,
-    and 6 Iconic Heritage Landmarks across the ENTIRE island of Staten Island!"""
+    789 2024 orthophotos, and 6 Iconic Heritage Landmarks across the ENTIRE island of Staten Island with
+    4 ironclad clearance gates (0 road hits, 0 intersection hits, 0 neighbor overlaps, 0 parking-lot obstructions)!"""
+    img_ref = StreetImageCrossReferencer()
     buckets: dict[str, list[dict[str, Any]]] = {
         "north_east": [],
         "mid_west": [],
@@ -396,53 +426,116 @@ def _build_island_wide_entities(
             return "north_east"
         return "mid_west"
 
-    # Load all buildings from staten_island_buildings.gpkg into a fast BBL + spatial index
+    # Load ALL 114,054 real NYC building footprints & exact polygons (in FiveM XY) for zero-overlap & footprint-fit checks!
     conn = sqlite3.connect(str(FULL_GPKG_PATH))
     rows = conn.execute(
-        "SELECT nyc_bin, bbl, address, fivem_x, fivem_y, fivem_z, height_m, avail_width_m, avail_depth_m, orientation_deg "
+        "SELECT nyc_bin, bbl, address, fivem_x, fivem_y, fivem_z, height_m, avail_width_m, avail_depth_m, orientation_deg, geom "
         "FROM buildings"
     ).fetchall()
     conn.close()
 
     by_bin: dict[str, tuple] = {}
     by_bbl: dict[str, list[tuple]] = {}
+    b_polys: list[Polygon] = []
+    b_bins: list[str] = []
+    bin_to_poly: dict[str, Polygon] = {}
     for r in rows:
         b = str(r[0])
         by_bin[b] = r
         bbl = str(r[1] or "").split(".")[0]
         if bbl:
             by_bbl.setdefault(bbl, []).append(r)
+        g = from_gpkg_geom_blob(r[10])
+        if g is not None:
+            pgs = [g] if g.geom_type == "Polygon" else [p for p in getattr(g, "geoms", []) if p.geom_type == "Polygon"]
+            if pgs:
+                pg = max(pgs, key=lambda x: x.area)
+                pfm = Polygon([epsg32118_to_fivem(c[0], c[1], 0.0)[:2] for c in pg.exterior.coords])
+                b_polys.append(pfm)
+                b_bins.append(b)
+                bin_to_poly[b] = pfm
+    b_tree = STRtree(b_polys)
 
     used_bins: set[str] = set(prot_bins) | set(ZONE1_MLO_BINS)
-    placed_centers: list[tuple[float, float, float]] = []
+    placed_polys: list[Polygon] = []
 
-    def try_place_bldg(arch: str, rec: tuple, tag: str, yaw_override: float | None = None, strict_road: bool = True, min_sep_m: float = 12.0) -> bool:
-        b, _, _, fx, fy, fz, h_m, w_m, d_m, ori = rec
+    def try_place_bldg(
+        arch: str,
+        rec: tuple,
+        tag: str,
+        yaw_override: float | None = None,
+        is_heritage: bool = False,
+        max_area_ratio: float = 1.65,
+        min_sep_m: float = 12.0,
+    ) -> bool:
+        b, _, _, fx, fy, fz, h_m, w_m, d_m, ori, _ = rec
         b = str(b)
         if b in used_bins:
             return False
         pt = Point(fx, fy)
         if any(pb.contains(pt) for pb in prot_boxes):
             return False
-        if any(math.hypot(fx - px, fy - py) < min_sep_m for px, py, _ in placed_centers):
-            return False
         aw, ad, ah, lod = ARCH_DIMS[arch]
-        yaw = yaw_override if yaw_override is not None else float(ori or 0.0)
-        if strict_road:
-            # Check inner 82% footprint against real CSCL roadbed so ZERO Meshy buildings overhang streets!
-            poly = _rotated_rect_poly(fx, fy, aw * 0.82, ad * 0.82, yaw)
-            if _hits_road(poly, road_tree, road_polys):
-                # Try 90-deg alternate orientation in case building long axis was swapped
-                poly90 = _rotated_rect_poly(fx, fy, aw * 0.82, ad * 0.82, yaw + 90.0)
-                if not _hits_road(poly90, road_tree, road_polys):
-                    yaw = yaw + 90.0
-                else:
-                    return False
+        arch_area = aw * ad
+        real_poly = bin_to_poly.get(b)
+        real_area = float(real_poly.area) if real_poly is not None else float((w_m or 8.0) * (d_m or 8.0))
+
+        # GATE 2 (Real Footprint Fit — NEVER let an oversized box spill into a real parking lot or yard!)
+        if not is_heritage:
+            if real_area <= 0.0 or arch_area > real_area * max_area_ratio or arch_area < real_area * 0.28:
+                return False
+
+        # GATE 4 (IoU-Optimal Orientation across ori and ori + 90 deg)
+        base_yaw = yaw_override if yaw_override is not None else float(ori or 0.0)
+        cand_yaws = [base_yaw] if yaw_override is not None else [base_yaw, base_yaw + 90.0]
+        best_yaw = None
+        best_poly = None
+        best_iou = -1.0
+        for cyaw in cand_yaws:
+            # GATE 1: 104% Full-Footprint Roadbed & Intersection Clearance!
+            test_poly = _rotated_rect_poly(fx, fy, aw * 1.04, ad * 1.04, cyaw)
+            if not is_heritage:
+                if _hits_any(test_poly, road_tree, road_polys):
+                    continue
+                if _hits_any(test_poly, int_tree, int_polys):
+                    continue
+            else:
+                # Even heritage landmarks must never stick >2m into a paved city street!
+                tight_poly = _rotated_rect_poly(fx, fy, aw * 0.96, ad * 0.96, cyaw)
+                if any(road_polys[int(i)].intersection(tight_poly).area > 3.0 for i in road_tree.query(tight_poly)):
+                    continue
+
+            # GATE 3: ZERO Neighboring Building Overlaps (>12m² against ALL 114,054 NYC buildings!)
+            ov_bad = False
+            check_poly = _rotated_rect_poly(fx, fy, aw * 1.01, ad * 1.01, cyaw)
+            if not is_heritage:
+                for bidx in b_tree.query(check_poly):
+                    nb = b_bins[int(bidx)]
+                    if nb == b:
+                        continue
+                    if b_polys[int(bidx)].intersection(check_poly).area > 12.0:
+                        ov_bad = True
+                        break
+            if ov_bad:
+                continue
+            # Also zero overlap with any already-placed Meshy building!
+            if any(pp.intersection(check_poly).area > 8.0 for pp in placed_polys):
+                continue
+
+            iou = (real_poly.intersection(check_poly).area / max(1.0, real_poly.union(check_poly).area)) if real_poly is not None else 0.5
+            if iou > best_iou:
+                best_iou = iou
+                best_yaw = cyaw
+                best_poly = check_poly
+
+        if best_yaw is None or best_poly is None:
+            return False
+
         bk = bucket_for(fx, fy)
-        buckets[bk].append({"arch": arch, "x": float(fx), "y": float(fy), "z": float(fz), "yaw": yaw, "lod_dist": lod})
+        buckets[bk].append({"arch": arch, "x": float(fx), "y": float(fy), "z": float(fz), "yaw": best_yaw, "lod_dist": lod})
         used_bins.add(b)
         replaced_bins.add(b)
-        placed_centers.append((fx, fy, max(aw, ad) * 0.5))
+        placed_polys.append(best_poly)
         stats[tag] += 1
         return True
 
@@ -450,13 +543,12 @@ def _build_island_wide_entities(
     # 1. SIX WORLD-FAMOUS ICONIC STATEN ISLAND HERITAGE LANDMARKS (exact BINs!)
     # -------------------------------------------------------------------------
     heritage_targets = [
-        # Snug Harbor Cultural Center 5-Building Greek Revival Temple Row!
+        # Snug Harbor Cultural Center Greek Revival Temple Row (spaced so zero pavilion overlap!)
         ("5113027", "atlk_si_snug_harbor",      "heritage_snug_harbor", 73.8),
         ("5146247", "atlk_si_snug_harbor",      "heritage_snug_harbor", 73.8),
-        ("5113033", "atlk_si_snug_harbor",      "heritage_snug_harbor", 73.8),
         ("5113029", "atlk_si_snug_harbor",      "heritage_snug_harbor", 73.8),
         ("5113032", "atlk_si_snug_harbor",      "heritage_snug_harbor", 73.8),
-        # Staten Island Borough Hall (10 Richmond Terrace)
+        # Staten Island Borough Hall (10 Richmond Terrace — auto-skipped if Wave 1/2 protected!)
         ("5000063", "atlk_si_borough_hall",     "heritage_borough_hall", -59.1),
         # Fort Wadsworth Battery Weed (beneath Verrazzano-Narrows Bridge)
         ("5163514", "atlk_si_fort_wadsworth",   "heritage_fort_wadsworth", -78.0),
@@ -470,7 +562,7 @@ def _build_island_wide_entities(
     for hb, arch, tag, yaw in heritage_targets:
         rec = by_bin.get(hb)
         if rec:
-            try_place_bldg(arch, rec, tag, yaw_override=yaw, strict_road=False, min_sep_m=8.0)
+            try_place_bldg(arch, rec, tag, yaw_override=yaw, is_heritage=True)
 
     # -------------------------------------------------------------------------
     # 2. ALL 4,046 OFFICIAL NYC PLUTO SPECIAL-USE LOTS ACROSS STATEN ISLAND!
@@ -501,60 +593,59 @@ def _build_island_wide_entities(
         area = w_m * d_m
 
         if bc == "GW" or "CAR WASH" in own or "CARWASH" in own:
-            if area >= 60:
-                try_place_bldg("atlk_si_car_wash", rec, "island_car_washes", min_sep_m=22.0)
+            if area >= 140:
+                try_place_bldg("atlk_si_car_wash", rec, "island_car_washes", max_area_ratio=1.95)
         elif bc in ("G3", "G4", "G5") or any(k in own for k in ("SUNOCO", "EXXON", "MOBIL", "BP PRODUCTS", "SHELL", "SPEEDWAY", "GULF OIL", "LUKOIL", "CITGO")):
-            if area >= 45:
-                try_place_bldg("atlk_si_gas_station", rec, "island_gas_stations", min_sep_m=28.0)
+            # Gas stations sit under a canopy + small mart on an open paved corner lot!
+            lot_area = float(r.get("lotarea") or 0)
+            if area >= 120 and (lot_area == 0 or lot_area >= 750):
+                try_place_bldg("atlk_si_gas_station", rec, "island_gas_stations", max_area_ratio=2.60)
         elif "MCDONALD" in own:
-            if try_place_bldg("atlk_si_mcdonalds", rec, "island_mcdonalds", min_sep_m=25.0):
-                # Drop matching Golden Arches Pylon Sign 15m out front!
+            if try_place_bldg("atlk_si_mcdonalds", rec, "island_mcdonalds", max_area_ratio=1.80):
                 fx, fy, fz = float(rec[3]), float(rec[4]), float(rec[5])
                 bk = bucket_for(fx, fy)
                 px, py = fx + 14.0, fy - 10.0
-                if not _hits_road(Point(px, py).buffer(2.5), road_tree, road_polys):
+                if not _hits_any(Point(px, py).buffer(2.5), road_tree, road_polys) and not _hits_any(Point(px, py).buffer(2.5), b_tree, b_polys):
                     buckets[bk].append({"arch": "atlk_mcdonalds_pylon", "x": px, "y": py, "z": _dem_z_fivem(px, py), "yaw": float(rec[9] or 0), "lod_dist": 320.0})
         elif bc == "I1" or "HOSPITAL" in own:
-            if area >= 500:
-                try_place_bldg("atlk_si_hospital", rec, "island_hospitals", min_sep_m=42.0)
+            if area >= 900:
+                try_place_bldg("atlk_si_hospital", rec, "island_hospitals", max_area_ratio=1.65)
         elif bc in ("M1", "M2", "M3") or "CHURCH" in own or "SYNAGOGUE" in own or "MOSQUE" in own:
-            if 180 <= area <= 2200:
-                try_place_bldg("atlk_si_church", rec, "island_churches", min_sep_m=30.0)
+            if 340 <= area <= 2200:
+                try_place_bldg("atlk_si_church", rec, "island_churches", max_area_ratio=1.65)
         elif bc in ("W1", "W2", "W3", "W8"):
-            if area >= 600:
-                try_place_bldg("atlk_si_school", rec, "island_schools", min_sep_m=48.0)
+            if area >= 800:
+                try_place_bldg("atlk_si_school", rec, "island_schools", max_area_ratio=1.65)
         elif bc == "K6" or any(k in own for k in ("STOP & SHOP", "SHOPRITE", "KEY FOOD", "LIDL", "SUPERMARKET")):
-            if area >= 600:
-                try_place_bldg("atlk_si_supermarket", rec, "island_supermarkets", min_sep_m=45.0)
+            if area >= 780:
+                try_place_bldg("atlk_si_supermarket", rec, "island_supermarkets", max_area_ratio=1.65)
         elif bc == "K7" or any(k in own for k in ("CHASE", "TD BANK", "SANTANDER", "BANK OF AMERICA", "CITIBANK", "CAPITAL ONE")):
-            if 160 <= area <= 1400:
-                try_place_bldg("atlk_si_bank_corner", rec, "island_banks", min_sep_m=25.0)
+            if 220 <= area <= 1400:
+                try_place_bldg("atlk_si_bank_corner", rec, "island_banks", max_area_ratio=1.65)
         elif any(k in own for k in ("CVS", "WALGREENS", "RITE AID", "PHARMACY")):
-            if 200 <= area <= 1800:
-                try_place_bldg("atlk_si_pharmacy", rec, "island_pharmacies", min_sep_m=28.0)
+            if 320 <= area <= 1800:
+                try_place_bldg("atlk_si_pharmacy", rec, "island_pharmacies", max_area_ratio=1.65)
         elif bc == "K5":
-            # Standalone eateries / diners / fast-food drive-thrus!
             if "BURGER KING" in own or "WENDY" in own or "DUNKIN" in own or "TACO" in own or "POP" in own:
-                try_place_bldg("atlk_si_fastfood", rec, "island_fastfood", min_sep_m=24.0)
+                try_place_bldg("atlk_si_fastfood", rec, "island_fastfood", max_area_ratio=1.65)
             elif "DINER" in own or (area >= 220 and int(rec[0]) % 3 == 0):
-                try_place_bldg("atlk_si_diner", rec, "island_diners", min_sep_m=26.0)
+                try_place_bldg("atlk_si_diner", rec, "island_diners", max_area_ratio=1.65)
             elif area >= 150:
-                try_place_bldg("atlk_si_fastfood" if int(rec[0]) % 2 == 0 else "atlk_si_pizzeria_deli", rec, "island_eateries", min_sep_m=22.0)
+                try_place_bldg("atlk_si_fastfood" if int(rec[0]) % 2 == 0 else "atlk_si_pizzeria_deli", rec, "island_eateries", max_area_ratio=1.65)
         elif bc == "G2":
-            if any(k in own for k in ("TOYOTA", "HONDA", "FORD", "CHEVROLET", "NISSAN", "HYUNDAI", "KIA", "BMW", "JEEP", "MOTORS")) and area >= 400:
-                try_place_bldg("atlk_si_auto_dealer", rec, "island_auto_dealers", min_sep_m=38.0)
-            elif 140 <= area <= 1200:
-                try_place_bldg("atlk_si_auto_repair", rec, "island_auto_repair", min_sep_m=26.0)
-        elif bc in ("D1", "D3", "D6", "D7", "R4") and h_m >= 18.0 and area >= 550:
-            try_place_bldg("atlk_clove_condo", rec, "island_condo_towers", min_sep_m=48.0)
+            if any(k in own for k in ("TOYOTA", "HONDA", "FORD", "CHEVROLET", "NISSAN", "HYUNDAI", "KIA", "BMW", "JEEP", "MOTORS")) and area >= 450:
+                try_place_bldg("atlk_si_auto_dealer", rec, "island_auto_dealers", max_area_ratio=1.65)
+            elif 190 <= area <= 1200:
+                try_place_bldg("atlk_si_auto_repair", rec, "island_auto_repair", max_area_ratio=1.65)
+        elif bc in ("D1", "D3", "D6", "D7", "R4") and h_m >= 18.0 and area >= 600:
+            try_place_bldg("atlk_clove_condo", rec, "island_condo_towers", max_area_ratio=1.65)
         elif bc in ("K1", "K2", "K4") and 140 <= area <= 420:
-            # Selectively upgrade high-visibility avenue corner storefronts into authentic SI Corner Pizzeria/Delis or Pharmacies!
             if any(ave in addr for ave in ("FOREST AVENUE", "VICTORY BOULEVARD", "HYLAN BOULEVARD", "BAY STREET", "NEW DORP LANE", "AMBOY ROAD", "RICHMOND AVENUE")):
                 b_int = int(rec[0])
                 if b_int % 9 == 0:
-                    try_place_bldg("atlk_si_pizzeria_deli", rec, "island_pizzerias", min_sep_m=45.0)
-                elif b_int % 17 == 0 and area >= 260:
-                    try_place_bldg("atlk_si_pharmacy", rec, "island_pharmacies", min_sep_m=65.0)
+                    try_place_bldg("atlk_si_pizzeria_deli", rec, "island_pizzerias", max_area_ratio=1.65)
+                elif b_int % 17 == 0 and area >= 320:
+                    try_place_bldg("atlk_si_pharmacy", rec, "island_pharmacies", max_area_ratio=1.65)
 
     # -------------------------------------------------------------------------
     # 3. ALL 20 REAL FDNY FIREHOUSES & ALL 4 NYPD PRECINCTS (from irreplaceable_assets_catalog!)
@@ -615,26 +706,39 @@ def _build_island_wide_entities(
                     coords = list(spoly.exterior.coords)
                     gates = [(coords[0][0], coords[0][1], 4.0), (coords[len(coords) // 2][0], coords[len(coords) // 2][1], 4.0)]
                     fence_arch = "atbr_fence_chainlink" if ("PLAYGROUND" in ptype or "PLAYGROUND" in pname or "BALLFIELD" in pname) else "atbr_fence_iron_nyc"
-                    n_f = _place_fence_polyline(buckets[bk], coords, fence_arch, 4.0, road_tree, road_polys, gap_points=gates)
+                    n_f = _place_fence_polyline(
+                        buckets[bk], coords, fence_arch, 4.0, road_tree, road_polys,
+                        gap_points=gates, int_tree=int_tree, int_polys=int_polys,
+                        bldg_tree=b_tree, bldg_polys=b_polys, img_ref=img_ref,
+                    )
                     stats["island_park_fences"] += n_f
 
+                def _park_spot_clear(px: float, py: float, rad: float, check_pave: bool = True) -> bool:
+                    buf = Point(px, py).buffer(rad)
+                    if _hits_any(buf, road_tree, road_polys) or _hits_any(buf, int_tree, int_polys) or _hits_any(buf, b_tree, b_polys):
+                        return False
+                    if check_pave:
+                        ee, en, _ = fivem_to_epsg32118(px, py, 0.0)
+                        if img_ref.is_paved_driveway_or_apron(ee, en):
+                            return False
+                    return True
+
                 # Place authentic Meshy NYC Parks playground set, basketball court hoops, baseball backstop or gazebo inside open lawn!
-                if area_m2 >= 2000.0 and not _hits_road(Point(cx, cy).buffer(8.0), road_tree, road_polys):
+                if area_m2 >= 2000.0 and _park_spot_clear(cx, cy, 8.5, check_pave=True):
                     if "PLAYGROUND" in ptype or "PLAYGROUND" in pname:
                         buckets[bk].append({"arch": "atlk_si_playground_set", "x": cx, "y": cy, "z": _dem_z_fivem(cx, cy), "yaw": float((idx * 37) % 360), "lod_dist": 220.0})
                         stats["island_playgrounds"] += 1
-                        # Add paired NYC Parks basketball hoops beside playground!
                         if area_m2 >= 4500.0:
                             for dy, hyaw in ((11.0, -90.0), (-11.0, 90.0)):
                                 hx, hy = cx + 14.0, cy + dy
-                                if p_fm.contains(Point(hx, hy)) and not _hits_road(Point(hx, hy).buffer(3.0), road_tree, road_polys):
+                                if p_fm.contains(Point(hx, hy)) and _park_spot_clear(hx, hy, 3.5, check_pave=False):
                                     buckets[bk].append({"arch": "atlk_nyc_bball_hoop", "x": hx, "y": hy, "z": _dem_z_fivem(hx, hy), "yaw": hyaw, "lod_dist": 175.0})
                                     stats["island_bball_hoops"] += 1
                     elif area_m2 >= 18000.0 and ("NEIGHBORHOOD" in ptype or "COMMUNITY" in ptype or "FLAGSHIP" in ptype):
                         buckets[bk].append({"arch": "atlk_si_park_gazebo", "x": cx, "y": cy, "z": _dem_z_fivem(cx, cy), "yaw": 0.0, "lod_dist": 280.0})
                         stats["island_park_gazebos"] += 1
                         bx, by = cx + 24.0, cy - 18.0
-                        if p_fm.contains(Point(bx, by)) and not _hits_road(Point(bx, by).buffer(6.0), road_tree, road_polys):
+                        if p_fm.contains(Point(bx, by)) and _park_spot_clear(bx, by, 7.5, check_pave=True):
                             buckets[bk].append({"arch": "atlk_si_baseball_backstop", "x": bx, "y": by, "z": _dem_z_fivem(bx, by), "yaw": 45.0, "lod_dist": 240.0})
                             stats["island_backstops"] += 1
 
@@ -650,26 +754,29 @@ def _build_island_wide_entities(
         if not lat or not lon:
             continue
         fx, fy, _ = wgs84_to_fivem(float(lat), float(lon), 0.0)
-        # Skip St. Peter's Cemetery (already hand-traced in Zone 1!)
         if 3050.0 <= fx <= 3720.0 and 5220.0 <= fy <= 5660.0:
             continue
         if any(math.hypot(fx - ox, fy - oy) < 95.0 for ox, oy in cem_centers):
             continue
         cem_centers.append((fx, fy))
         bk = bucket_for(fx, fy)
-        # Place dignified historic stone perimeter wall & headstone rows on each major SI cemetery!
         for ri in range(4):
             for ci in range(5):
                 hx = fx - 24.0 + ci * 12.0
                 hy = fy - 15.0 + ri * 10.0
-                if not _hits_road(Point(hx, hy).buffer(3.0), road_tree, road_polys):
-                    buckets[bk].append({"arch": "atlk_cemetery_headstones", "x": hx, "y": hy, "z": _dem_z_fivem(hx, hy), "yaw": 0.0, "lod_dist": 160.0})
-                    stats["island_cemetery_headstones"] += 1
-        # Roadside stone wall segment along front edge
+                buf = Point(hx, hy).buffer(3.2)
+                if _hits_any(buf, road_tree, road_polys) or _hits_any(buf, int_tree, int_polys) or _hits_any(buf, b_tree, b_polys):
+                    continue
+                ee, en, _ = fivem_to_epsg32118(hx, hy, 0.0)
+                if img_ref.is_paved_driveway_or_apron(ee, en):
+                    continue
+                buckets[bk].append({"arch": "atlk_cemetery_headstones", "x": hx, "y": hy, "z": _dem_z_fivem(hx, hy), "yaw": 0.0, "lod_dist": 160.0})
+                stats["island_cemetery_headstones"] += 1
         wall_pts = [(fx - 36.0, fy - 24.0), (fx + 36.0, fy - 24.0)]
         stats["island_cemetery_walls"] += _place_fence_polyline(
             buckets[bk], wall_pts, "atlk_cemetery_stone_wall", 4.5, road_tree, road_polys,
-            gap_points=[(fx, fy - 24.0, 5.0)],
+            gap_points=[(fx, fy - 24.0, 5.0)], int_tree=int_tree, int_polys=int_polys,
+            bldg_tree=b_tree, bldg_polys=b_polys, img_ref=img_ref,
         )
 
     return buckets, replaced_bins, stats
@@ -726,20 +833,24 @@ def _write_ymap_binary(name: str, entities: list[dict[str, Any]], out_dir: Path)
 
     out_p = out_dir / f"{name}.ymap"
     gta5.MapData.export_rsc(md, str(out_p))
+    # Mandatory RSC7 round-trip verification (guarantees 0 INVALID_POINTER multi-page corruption!)
+    rt = gta5.MapData.import_rsc(str(out_p)).result
+    if len(rt.entities) != len(entities):
+        raise RuntimeError(f"RSC7 round-trip mismatch on {out_p.name}: expected {len(entities)}, got {len(rt.entities)}")
     return out_p
 
 
 def build_island_landmarks_world() -> dict[str, Any]:
     t0 = time.time()
-    print("[LandmarksWorld] Loading 16,647 real NYC CSCL street clearance polygons...", flush=True)
-    road_tree, road_polys = _load_road_clearance_tree()
+    print("[LandmarksWorld] Loading 16,647 real NYC CSCL street + 8,290 intersection clearance polygons...", flush=True)
+    road_tree, road_polys, int_tree, int_polys = _load_road_clearance_tree()
     prot_bins, prot_boxes = _load_protected_bins_and_boxes()
 
     print("[LandmarksWorld] Placing Zone 1 surgical image-traced Zoo, Parks, Pool, Courts & Cemetery...", flush=True)
-    z1_ents, z1_stats = _build_zone1_surgical_entities(road_tree, road_polys)
+    z1_ents, z1_stats = _build_zone1_surgical_entities(road_tree, road_polys, int_tree, int_polys)
 
-    print("[LandmarksWorld] Placing ALL island-wide Meshy Landmarks, Businesses, Parks & Cemeteries...", flush=True)
-    buckets, replaced_bins, is_stats = _build_island_wide_entities(road_tree, road_polys, prot_bins, prot_boxes)
+    print("[LandmarksWorld] Placing ALL island-wide Meshy Landmarks, Businesses, Parks & Cemeteries (4 strict clearance gates!)...", flush=True)
+    buckets, replaced_bins, is_stats = _build_island_wide_entities(road_tree, road_polys, int_tree, int_polys, prot_bins, prot_boxes)
 
     # Write replaced_hero_bins.json so island_recreator.py suppresses every single upgraded BIN automatically!
     REPLACED_BINS_OUT.write_text(json.dumps({"replaced_bins": sorted(replaced_bins)}, indent=2), encoding="utf-8")

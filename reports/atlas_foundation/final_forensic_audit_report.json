@@ -1,0 +1,146 @@
+{
+  "elapsed_s": 40.8,
+  "audit_1_staging_ymaps": {
+    "total_ymaps_checked": 11784,
+    "unreadable_ymaps_count": 0,
+    "unreadable_ymaps": [],
+    "total_entities_parsed": 483522,
+    "non_unit_scale_entities": 0,
+    "duplicate_stream_filenames": 0,
+    "duplicates_sample": [],
+    "max_path_len": 258,
+    "files_over_max_path_260": 0
+  },
+  "audit_2_bvh_and_ytds": {
+    "corridor_results": {
+      "SANITY_POLE_MUST_HIT": {
+        "tris_total": 12,
+        "hits": 8,
+        "expect_hit": true,
+        "ok": true
+      },
+      "GATE_CHAINLINK_OPEN": {
+        "tris_total": 24,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "GATE_IRON_NYC_OPEN": {
+        "tris_total": 24,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "ZOO_ARCH_WALKTHROUGH": {
+        "tris_total": 36,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "GAS_STATION_CANOPY": {
+        "tris_total": 48,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "CONDO_POOL_WALKABLE": {
+        "tris_total": 12,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "PARK_GAZEBO_OPEN": {
+        "tris_total": 12,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "HWY_OVERPASS_TUNNEL": {
+        "tris_total": 36,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      },
+      "RAIL_VIADUCT_TUNNEL": {
+        "tris_total": 36,
+        "hits": 0,
+        "expect_hit": false,
+        "ok": true
+      }
+    },
+    "corridor_failures": [],
+    "kit_ydrs_checked": 125,
+    "invisible_overhangs": [],
+    "landmarks_ytds_mb": {
+      "atlk_civic_heritage.ytd": 3.81,
+      "atlk_comm_shops.ytd": 2.7,
+      "atlk_parks_props.ytd": 4.14
+    },
+    "landmarks_ytds_ok": true
+  },
+  "audit_3_spatial_and_parking": {
+    "landmarks_total_entities": 4257,
+    "road_hits_count": 0,
+    "road_hits_sample": [],
+    "intersection_hits_count": 0,
+    "intersection_hits_sample": [],
+    "neighbor_bldg_overlaps_count": 0,
+    "neighbor_bldg_overlaps_sample": [],
+    "dem_z_drifts_count": 0,
+    "dem_z_drifts_sample": [],
+    "island_park_paved_hits_count": 0,
+    "island_park_paved_hits_sample": [],
+    "parking_lot_obstructions": {
+      "zone1_1100_clove_lot": {
+        "count": 0,
+        "items": []
+      },
+      "zone1_is27_lot": {
+        "count": 0,
+        "items": []
+      },
+      "zone1_stpeters_lot": {
+        "count": 4,
+        "items": [
+          "landmarks:atlk_cemetery_headstones",
+          "landmarks:atlk_cemetery_headstones",
+          "landmarks:atlk_cemetery_headstones",
+          "landmarks:atlk_cemetery_headstones"
+        ]
+      },
+      "victory_blvd_plaza_lot": {
+        "count": 25,
+        "items": [
+          "streetscape:atnp_lamp_cobra",
+          "streetscape:atbr_util_pole",
+          "streetscape:atbr_util_pole",
+          "streetscape:atnp_tree_plane",
+          "streetscape:atnp_tree_plane",
+          "streetscape:atnp_tree_plane",
+          "streetscape:atbr_fence_pvc_white",
+          "streetscape:atbr_fence_pvc_white"
+        ]
+      },
+      "si_mall_west_parking": {
+        "count": 0,
+        "items": []
+      },
+      "si_mall_north_parking": {
+        "count": 0,
+        "items": []
+      },
+      "si_mall_east_parking": {
+        "count": 0,
+        "items": []
+      }
+    }
+  },
+  "audit_4_visual_proofs": [
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_01_zone1_clove_zoo_forest.png",
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_02_stgeorge_stapleton_snug.png",
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_03_victory_portrichmond.png",
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_04_hylan_newdorp_southbeach.png",
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_05_mall_richmondtown.png",
+    "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\final_audit_06_tottenville_greatkills.png"
+  ]
+}

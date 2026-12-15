@@ -44,7 +44,8 @@ from atlas_foundation.kits.mesh_kit_core import (
 RESOURCE_NAME = "atlas_si_landmarks_kit"
 YTYP_NAME = "atlk_si_landmarks"
 YTD_PARKS = "atlk_parks_props"
-YTD_CIVIC = "atlk_civic_comm"
+YTD_COMM  = "atlk_comm_shops"
+YTD_CIVIC = "atlk_civic_heritage"
 
 CACHE_Z1 = Path(r"C:\Users\Shadow\atlas-gis-cache\meshy_zone1")
 CACHE_IS = Path(r"C:\Users\Shadow\atlas-gis-cache\meshy_island")
@@ -85,17 +86,19 @@ LANDMARK_SPECS: list[LandmarkSpec] = [
     LandmarkSpec("atlk_si_park_gazebo",      CACHE_IS / "atp_si_park_gazebo.glb",          CACHE_IS / "atp_si_park_gazebo_textures",          YTD_PARKS,  9.0,  9.0,  7.5, PH_WOOD,     280.0, "flat_deck",   skirt_m=1.2, z_sink=0.06),
     LandmarkSpec("atlk_si_car_wash",         CACHE_Z1 / "hero_si_car_wash.glb",            CACHE_Z1 / "hero_si_car_wash_textures",            YTD_PARKS, 16.0, 21.0,  5.6, PH_CONCRETE, 420.0, "box",         skirt_m=2.5),
 
-    # --- GROUP B: Island-Wide Commercial, Civic & Iconic Heritage Landmarks (22 -> atlk_civic_comm.ytd) ---
-    LandmarkSpec("atlk_si_gas_station",      CACHE_Z1 / "hero_si_gas_station.glb",         CACHE_Z1 / "hero_si_gas_station_textures",         YTD_CIVIC, 24.0, 16.0,  6.4, PH_METAL,    460.0, "canopy_open", skirt_m=1.5),
-    LandmarkSpec("atlk_si_mcdonalds",        CACHE_H3 / "hero_mcdonalds_si" / "hero_mcdonalds_si.glb", CACHE_H3 / "hero_mcdonalds_si" / "hero_mcdonalds_si_textures", YTD_CIVIC, 24.0, 13.5, 5.4, PH_CONCRETE, 460.0, "box", skirt_m=2.5),
-    LandmarkSpec("atlk_si_fastfood",         CACHE_IS / "hero_si_fastfood_drivethru.glb",  CACHE_IS / "hero_si_fastfood_drivethru_textures",  YTD_CIVIC, 18.0, 12.0,  4.8, PH_CONCRETE, 420.0, "box",         skirt_m=2.5),
-    LandmarkSpec("atlk_si_diner",            CACHE_IS / "hero_si_diner_classic.glb",       CACHE_IS / "hero_si_diner_classic_textures",       YTD_CIVIC, 24.0, 12.5,  5.2, PH_METAL,    440.0, "box",         skirt_m=2.5),
-    LandmarkSpec("atlk_si_supermarket",      CACHE_IS / "hero_si_supermarket.glb",         CACHE_IS / "hero_si_supermarket_textures",         YTD_CIVIC, 44.0, 28.0,  7.4, PH_CONCRETE, 560.0, "box",         skirt_m=3.2),
-    LandmarkSpec("atlk_si_bank_corner",      CACHE_IS / "hero_si_bank_corner.glb",         CACHE_IS / "hero_si_bank_corner_textures",         YTD_CIVIC, 22.0, 16.0,  7.0, PH_CONCRETE, 460.0, "box",         skirt_m=2.5),
-    LandmarkSpec("atlk_si_pharmacy",         CACHE_IS / "hero_si_cvs_walgreens.glb",       CACHE_IS / "hero_si_cvs_walgreens_textures",       YTD_CIVIC, 28.0, 19.0,  6.4, PH_CONCRETE, 480.0, "box",         skirt_m=2.5),
-    LandmarkSpec("atlk_si_pizzeria_deli",    CACHE_IS / "hero_si_pizzeria_deli_corner.glb",CACHE_IS / "hero_si_pizzeria_deli_corner_textures",YTD_CIVIC, 16.0, 12.0,  8.8, PH_CONCRETE, 420.0, "box",         skirt_m=2.8),
-    LandmarkSpec("atlk_si_auto_repair",      CACHE_IS / "hero_si_auto_repair_bay.glb",     CACHE_IS / "hero_si_auto_repair_bay_textures",     YTD_CIVIC, 22.0, 14.0,  5.6, PH_CONCRETE, 440.0, "box",         skirt_m=2.5),
-    LandmarkSpec("atlk_si_auto_dealer",      CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership.glb", CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership_textures", YTD_CIVIC, 34.0, 20.0, 6.8, PH_CONCRETE, 520.0, "box", skirt_m=2.8),
+    # --- GROUP B: Island-Wide Commercial & Automotive Shops (10 -> atlk_comm_shops.ytd, < 9 MiB physical!) ---
+    LandmarkSpec("atlk_si_gas_station",      CACHE_Z1 / "hero_si_gas_station.glb",         CACHE_Z1 / "hero_si_gas_station_textures",         YTD_COMM, 24.0, 16.0,  6.4, PH_METAL,    460.0, "canopy_open", skirt_m=1.5),
+    LandmarkSpec("atlk_si_mcdonalds",        CACHE_H3 / "hero_mcdonalds_si" / "hero_mcdonalds_si.glb", CACHE_H3 / "hero_mcdonalds_si" / "hero_mcdonalds_si_textures", YTD_COMM, 24.0, 13.5, 5.4, PH_CONCRETE, 460.0, "box", skirt_m=2.5),
+    LandmarkSpec("atlk_si_fastfood",         CACHE_IS / "hero_si_fastfood_drivethru.glb",  CACHE_IS / "hero_si_fastfood_drivethru_textures",  YTD_COMM, 18.0, 12.0,  4.8, PH_CONCRETE, 420.0, "box",         skirt_m=2.5),
+    LandmarkSpec("atlk_si_diner",            CACHE_IS / "hero_si_diner_classic.glb",       CACHE_IS / "hero_si_diner_classic_textures",       YTD_COMM, 24.0, 12.5,  5.2, PH_METAL,    440.0, "box",         skirt_m=2.5),
+    LandmarkSpec("atlk_si_supermarket",      CACHE_IS / "hero_si_supermarket.glb",         CACHE_IS / "hero_si_supermarket_textures",         YTD_COMM, 44.0, 28.0,  7.4, PH_CONCRETE, 560.0, "box",         skirt_m=3.2),
+    LandmarkSpec("atlk_si_bank_corner",      CACHE_IS / "hero_si_bank_corner.glb",         CACHE_IS / "hero_si_bank_corner_textures",         YTD_COMM, 22.0, 16.0,  7.0, PH_CONCRETE, 460.0, "box",         skirt_m=2.5),
+    LandmarkSpec("atlk_si_pharmacy",         CACHE_IS / "hero_si_cvs_walgreens.glb",       CACHE_IS / "hero_si_cvs_walgreens_textures",       YTD_COMM, 28.0, 19.0,  6.4, PH_CONCRETE, 480.0, "box",         skirt_m=2.5),
+    LandmarkSpec("atlk_si_pizzeria_deli",    CACHE_IS / "hero_si_pizzeria_deli_corner.glb",CACHE_IS / "hero_si_pizzeria_deli_corner_textures",YTD_COMM, 16.0, 12.0,  8.8, PH_CONCRETE, 420.0, "box",         skirt_m=2.8),
+    LandmarkSpec("atlk_si_auto_repair",      CACHE_IS / "hero_si_auto_repair_bay.glb",     CACHE_IS / "hero_si_auto_repair_bay_textures",     YTD_COMM, 22.0, 14.0,  5.6, PH_CONCRETE, 440.0, "box",         skirt_m=2.5),
+    LandmarkSpec("atlk_si_auto_dealer",      CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership.glb", CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership_textures", YTD_COMM, 34.0, 20.0, 6.8, PH_CONCRETE, 520.0, "box", skirt_m=2.8),
+
+    # --- GROUP C: Island-Wide Civic, Institutional & Heritage Landmarks (12 -> atlk_civic_heritage.ytd, < 10 MiB physical!) ---
     LandmarkSpec("atlk_si_church",           CACHE_IS / "hero_si_church_steeple.glb",      CACHE_IS / "hero_si_church_steeple_textures",      YTD_CIVIC, 32.0, 18.0, 21.0, PH_CONCRETE, 600.0, "box",         skirt_m=3.2),
     LandmarkSpec("atlk_si_school",           CACHE_Z1 / "hero_nyc_public_school.glb",      CACHE_Z1 / "hero_nyc_public_school_textures",      YTD_CIVIC, 52.0, 24.0, 13.5, PH_CONCRETE, 620.0, "box",         skirt_m=3.5),
     LandmarkSpec("atlk_si_hospital",         CACHE_IS / "hero_si_hospital_wing.glb",       CACHE_IS / "hero_si_hospital_wing_textures",       YTD_CIVIC, 46.0, 32.0, 24.0, PH_CONCRETE, 720.0, "box",         skirt_m=3.5),
@@ -114,6 +117,7 @@ LANDMARK_SPECS: list[LandmarkSpec] = [
 def _build_materials() -> dict[str, MaterialSpec]:
     mats: dict[str, MaterialSpec] = {
         "skirt_stone_p": MaterialSpec("skirt_stone_p", "atlk_skirt_p_d", "atlk_skirt_p_n", "atlk_skirt_p_s", PH_CONCRETE, 0.75, 0.14, 14.0, (112, 108, 102, 255)),
+        "skirt_stone_m": MaterialSpec("skirt_stone_m", "atlk_skirt_m_d", "atlk_skirt_m_n", "atlk_skirt_m_s", PH_CONCRETE, 0.75, 0.14, 14.0, (112, 108, 102, 255)),
         "skirt_stone_c": MaterialSpec("skirt_stone_c", "atlk_skirt_c_d", "atlk_skirt_c_n", "atlk_skirt_c_s", PH_CONCRETE, 0.75, 0.14, 14.0, (112, 108, 102, 255)),
     }
     for sp in LANDMARK_SPECS:
@@ -133,7 +137,7 @@ def _build_materials() -> dict[str, MaterialSpec]:
 
 
 def _generate_textures_by_ytd() -> dict[str, dict[str, tuple[Image.Image, str]]]:
-    groups: dict[str, dict[str, tuple[Image.Image, str]]] = {YTD_PARKS: {}, YTD_CIVIC: {}}
+    groups: dict[str, dict[str, tuple[Image.Image, str]]] = {YTD_PARKS: {}, YTD_COMM: {}, YTD_CIVIC: {}}
     foot_im = load_cc0_texture("sidewalk_concrete", "diffuse", 256, (114, 110, 104))
     foot_arr = np.asarray(foot_im, dtype=np.float32) * 0.70
     foot_d = Image.fromarray(np.clip(foot_arr, 0, 255).astype(np.uint8), "RGB")
@@ -143,6 +147,9 @@ def _generate_textures_by_ytd() -> dict[str, dict[str, tuple[Image.Image, str]]]
     groups[YTD_PARKS]["atlk_skirt_p_d"] = (foot_d, "BC1_UNORM")
     groups[YTD_PARKS]["atlk_skirt_p_n"] = (foot_n, "BC1_UNORM")
     groups[YTD_PARKS]["atlk_skirt_p_s"] = (foot_s, "BC1_UNORM")
+    groups[YTD_COMM]["atlk_skirt_m_d"] = (foot_d, "BC1_UNORM")
+    groups[YTD_COMM]["atlk_skirt_m_n"] = (foot_n, "BC1_UNORM")
+    groups[YTD_COMM]["atlk_skirt_m_s"] = (foot_s, "BC1_UNORM")
     groups[YTD_CIVIC]["atlk_skirt_c_d"] = (foot_d, "BC1_UNORM")
     groups[YTD_CIVIC]["atlk_skirt_c_n"] = (foot_n, "BC1_UNORM")
     groups[YTD_CIVIC]["atlk_skirt_c_s"] = (foot_s, "BC1_UNORM")
@@ -201,7 +208,7 @@ def _build_landmark_kit_mesh(sp: LandmarkSpec, mats: dict[str, MaterialSpec]) ->
 
     # Add solid hillside foundation skirt so buildings NEVER float on Staten Island slopes!
     if sp.skirt_m > 0.0:
-        sk_mat = "skirt_stone_p" if sp.ytd_group == YTD_PARKS else "skirt_stone_c"
+        sk_mat = "skirt_stone_p" if sp.ytd_group == YTD_PARKS else ("skirt_stone_m" if sp.ytd_group == YTD_COMM else "skirt_stone_c")
         km.bucket(sk_mat, lod=0).add_box(
             -sp.w_m * 0.49,
             sp.w_m * 0.49,
@@ -260,6 +267,9 @@ def build_si_landmarks_kit() -> dict[str, Any]:
     res_dir = ATLAS_RESOURCES_DIR / RESOURCE_NAME
     stream_dir = res_dir / "stream"
     stream_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any old obsolete .ytd files (e.g. old atlk_civic_comm.ytd)
+    for old_ytd in stream_dir.glob("*.ytd"):
+        old_ytd.unlink()
     render_dir = REPORTS_DIR / "renders" / RESOURCE_NAME
     render_dir.mkdir(parents=True, exist_ok=True)
     cwxml_dir = res_dir / "cwxml"

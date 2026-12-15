@@ -45,13 +45,13 @@
         <RenderBucket value="0" />
         <Parameters>
           <Item name="DiffuseSampler" type="Texture">
-            <Name>atlk_skirt_c_d</Name>
+            <Name>atlk_skirt_m_d</Name>
           </Item>
           <Item name="BumpSampler" type="Texture">
-            <Name>atlk_skirt_c_n</Name>
+            <Name>atlk_skirt_m_n</Name>
           </Item>
           <Item name="SpecSampler" type="Texture">
-            <Name>atlk_skirt_c_s</Name>
+            <Name>atlk_skirt_m_s</Name>
           </Item>
           <Item name="HardAlphaBlend" type="Vector" x="1.0" y="0.0" z="0.0" w="0.0" />
           <Item name="useTessellation" type="Vector" x="0.0" y="0.0" z="0.0" w="0.0" />
