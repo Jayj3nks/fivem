@@ -1,0 +1,908 @@
+{
+  "sector": "sector_03_portrichmond_mariners",
+  "sheets_audited": [
+    "03a_port_richmond_ave.png",
+    "03b_forest_ave_west_plaza.png",
+    "03c_bayonne_bridge_entry.png",
+    "03d_mariners_goethals.png"
+  ],
+  "fences": [
+    {
+      "name": "veterans_park_wrought_iron_perimeter",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [1801.0, 7054.5],
+        [1825.5, 7103.5],
+        [1895.0, 7064.5],
+        [1869.0, 7012.0],
+        [1837.5, 7027.0],
+        [1824.5, 7041.5],
+        [1801.0, 7054.5]
+      ],
+      "gap_points": [
+        [1825.5, 7103.5, 5.0],
+        [1895.0, 7064.5, 5.0],
+        [1869.0, 7012.0, 5.0],
+        [1804.0, 7060.0, 4.0]
+      ],
+      "note": "Veterans Park (Port Richmond Park at Park Ave / Bennett St / Heberton Ave / Vreeland St) black wrought-iron perimeter fence inset cleanly along grass curb with 4 open walkway entrances."
+    },
+    {
+      "name": "ps20_schoolyard_vreeland_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [1835.0, 7024.0],
+        [1815.0, 6992.0]
+      ],
+      "gap_points": [
+        [1825.0, 7008.0, 3.5]
+      ],
+      "note": "PS 20 schoolyard tall athletic chain-link fence bordering Vreeland St beside Veterans Park."
+    },
+    {
+      "name": "cyo_center_park_ave_iron_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [1644.0, 6819.5],
+        [1660.0, 6849.5],
+        [1675.0, 6878.5]
+      ],
+      "gap_points": [
+        [1652.0, 6834.5, 4.0]
+      ],
+      "note": "Black wrought-iron picket fence along front plaza edge of CYO Center steps (verified in ground photo PARK AVE 1650, 6809)."
+    },
+    {
+      "name": "port_richmond_north_auto_yard_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1471.5, 6842.0],
+        [1472.5, 6866.5],
+        [1485.0, 6876.5],
+        [1508.0, 6887.5],
+        [1522.0, 6887.5]
+      ],
+      "gap_points": [
+        [1515.0, 6887.5, 5.0]
+      ],
+      "note": "Commercial/auto lot perimeter chain-link fence separating lot from residential blocks west of Port Richmond Ave."
+    },
+    {
+      "name": "port_richmond_castleton_north_lot_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1487.0, 6802.0],
+        [1441.0, 6806.0],
+        [1441.0, 6774.0],
+        [1416.0, 6763.0],
+        [1416.0, 6741.0],
+        [1437.0, 6732.0]
+      ],
+      "gap_points": [
+        [1464.0, 6804.0, 5.0]
+      ],
+      "note": "Commercial/municipal L-lot north of Castleton Ave perimeter chain-link fence with open driveway gap."
+    },
+    {
+      "name": "port_richmond_castleton_auto_lot_perimeter",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1400.0, 6674.0],
+        [1422.5, 6726.0],
+        [1474.0, 6699.5],
+        [1443.5, 6640.5],
+        [1400.0, 6674.0]
+      ],
+      "gap_points": [
+        [1459.0, 6670.0, 6.0],
+        [1448.0, 6713.0, 5.5],
+        [1421.5, 6657.0, 5.5]
+      ],
+      "note": "Large Port Richmond Ave & Castleton Ave auto/commercial parking lot chain-link perimeter with 3 open driveway entrances."
+    },
+    {
+      "name": "port_richmond_east_retail_auto_rear_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1447.0, 6536.0],
+        [1475.0, 6572.0],
+        [1499.0, 6582.0],
+        [1476.0, 6604.0]
+      ],
+      "gap_points": [
+        [1460.0, 6554.0, 5.0]
+      ],
+      "note": "Rear chain-link fence separating Port Richmond Ave retail parking lot & east auto repair yard from residential side streets."
+    },
+    {
+      "name": "port_richmond_west_mid_lot_rear_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1358.0, 6590.0],
+        [1336.5, 6564.0],
+        [1366.0, 6543.0]
+      ],
+      "gap_points": [
+        [1350.0, 6554.0, 4.0]
+      ],
+      "note": "Commercial parking lot west of Port Richmond Ave rear chain-link fence."
+    },
+    {
+      "name": "port_richmond_west_south_lot1_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1308.0, 6532.0],
+        [1295.0, 6512.0],
+        [1326.0, 6495.5]
+      ],
+      "gap_points": [],
+      "note": "Mid-block commercial lot west of Port Richmond Ave rear chain-link fence."
+    },
+    {
+      "name": "port_richmond_west_south_lot2_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1330.0, 6416.0],
+        [1361.5, 6456.0]
+      ],
+      "gap_points": [
+        [1345.0, 6436.0, 4.5]
+      ],
+      "note": "South Port Richmond Ave commercial lot rear SE chain-link fence with open driveway gap."
+    },
+    {
+      "name": "port_richmond_se_school_bus_lot_fence",
+      "sheet": "03a_port_richmond_ave.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1600.0, 6399.0],
+        [1632.0, 6434.5],
+        [1673.0, 6393.0]
+      ],
+      "gap_points": [
+        [1653.0, 6413.0, 5.5]
+      ],
+      "note": "Schoolyard/school-bus parking lot perimeter chain-link fence at SE corner of Sheet 03A with open gate."
+    },
+    {
+      "name": "forest_shoprite_plaza_rear_perimeter",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1522.0, 5948.0],
+        [1555.0, 5947.0],
+        [1583.0, 5968.5],
+        [1621.0, 5938.5],
+        [1653.0, 5907.5],
+        [1655.0, 5914.0],
+        [1675.0, 5915.5],
+        [1688.5, 5868.5]
+      ],
+      "gap_points": [
+        [1653.5, 5910.0, 5.0],
+        [1681.5, 5891.0, 5.0]
+      ],
+      "note": "Forest Ave West ShopRite mega-plaza rear chain-link fence separating parking lot from contractor yard and residential lots."
+    },
+    {
+      "name": "forest_contractor_yard_rear_fence",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1610.0, 5990.0],
+        [1640.0, 6021.0],
+        [1679.0, 6013.0],
+        [1685.0, 5968.0]
+      ],
+      "gap_points": [
+        [1624.0, 6004.0, 5.0]
+      ],
+      "note": "Industrial/contractor equipment yard north of ShopRite plaza perimeter chain-link fence."
+    },
+    {
+      "name": "strip_forest_plaza_rear_perimeter",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [1756.5, 5902.0],
+        [1764.5, 5950.5],
+        [1799.5, 5943.0],
+        [1821.0, 5931.0],
+        [1815.5, 5917.5],
+        [1898.5, 5910.5],
+        [1889.0, 5865.5]
+      ],
+      "gap_points": [
+        [1893.5, 5887.0, 6.0],
+        [1810.0, 5937.0, 4.5]
+      ],
+      "note": "Rear commercial chain-link perimeter separating strip_forest MLO shopping plaza & adjacent fast-food lot from Hamlin Pl / Haughwout Ave residential backyards with open Jewett Ave driveway gap."
+    },
+    {
+      "name": "forest_jewett_ne_plaza_privacy_fence",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fncwood_16a",
+      "seg_len": 2.15,
+      "pts": [
+        [1950.0, 5921.5],
+        [1971.0, 5921.5],
+        [1971.0, 5871.0]
+      ],
+      "gap_points": [
+        [1971.0, 5896.0, 4.5]
+      ],
+      "note": "Wood privacy fence along rear North & East border of NE Forest Ave & Jewett Ave commercial plaza parking lot."
+    },
+    {
+      "name": "forest_east_south_plaza_privacy_fence",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fncwood_16a",
+      "seg_len": 2.15,
+      "pts": [
+        [2014.0, 5798.5],
+        [2068.0, 5809.5]
+      ],
+      "gap_points": [],
+      "note": "Wood privacy fence behind East Forest Ave south retail strip separating commercial rear alley from residential backyards."
+    },
+    {
+      "name": "forest_east_north_plaza_rear_fence",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [2067.5, 5922.5],
+        [2067.5, 5906.0]
+      ],
+      "gap_points": [],
+      "note": "East perimeter chain-link fence separating East Forest Ave north commercial parking lot from residential side yard."
+    },
+    {
+      "name": "forest_sw_commercial_lot_privacy_fence",
+      "sheet": "03b_forest_ave_west_plaza.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fncwood_16a",
+      "seg_len": 2.15,
+      "pts": [
+        [1650.0, 5774.0],
+        [1674.0, 5800.0],
+        [1699.0, 5776.0]
+      ],
+      "gap_points": [
+        [1686.5, 5788.0, 4.5]
+      ],
+      "note": "Rear wood privacy fence separating SW Forest Ave commercial lot from residential houses."
+    },
+    {
+      "name": "mlk_sb_morningstar_offramp_guardrail",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [666.0, 6582.0],
+        [660.0, 6545.0],
+        [652.0, 6510.0],
+        [642.0, 6486.0],
+        [624.0, 6475.0],
+        [609.0, 6479.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along SB MLK Expy to Morningstar Rd off-ramp embankment."
+    },
+    {
+      "name": "mlk_nb_morningstar_onramp_guardrail",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [621.0, 6452.0],
+        [636.5, 6434.0],
+        [643.5, 6406.0],
+        [646.5, 6386.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along embankment shoulder of Morningstar Rd to NB MLK Expy on-ramp."
+    },
+    {
+      "name": "bayonne_entrance_ramp_south_guardrail",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [691.0, 6364.0],
+        [696.0, 6423.0],
+        [704.0, 6454.0],
+        [717.0, 6469.0],
+        [742.0, 6478.0],
+        [778.0, 6478.0],
+        [820.0, 6466.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along south wooded embankment of Bayonne Bridge Entrance ramp & MLK Expy tie-in."
+    },
+    {
+      "name": "bayonne_exit_ramp_north_jersey_barrier",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [720.0, 6606.0],
+        [719.0, 6575.0],
+        [724.5, 6550.0],
+        [740.0, 6536.0],
+        [766.5, 6525.0],
+        [802.0, 6516.5],
+        [834.0, 6508.0]
+      ],
+      "gap_points": [],
+      "note": "Concrete Jersey barrier along north outer shoulder of Bayonne Bridge exit ramp to Port Richmond."
+    },
+    {
+      "name": "bayonne_interchange_gore_jersey_barrier",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [706.0, 6534.0],
+        [723.0, 6515.0],
+        [754.0, 6503.0],
+        [788.0, 6497.0]
+      ],
+      "gap_points": [],
+      "note": "Concrete Jersey barrier delineating central ramp gore between Bayonne Bridge entrance and exit ramps."
+    },
+    {
+      "name": "mlk_south_west_shoulder_jersey_barrier",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [658.0, 6352.0],
+        [654.0, 6304.0]
+      ],
+      "gap_points": [],
+      "note": "Concrete Jersey barrier along MLK Expy west shoulder south of Walker St overpass."
+    },
+    {
+      "name": "mlk_south_east_shoulder_guardrail",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [684.0, 6352.0],
+        [681.0, 6304.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along MLK Expy east shoulder bordering cemetery embankment."
+    },
+    {
+      "name": "prhs_tennis_courts_perimeter_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [898.0, 6862.0],
+        [907.0, 6896.0],
+        [994.0, 6873.0],
+        [985.0, 6843.0],
+        [898.0, 6862.0]
+      ],
+      "gap_points": [
+        [944.0, 6851.0, 3.2]
+      ],
+      "note": "Port Richmond High School 5-court tennis complex tall 3.3m athletic chain-link perimeter fence with open walk-in gate."
+    },
+    {
+      "name": "prhs_football_stadium_perimeter_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [1020.0, 6844.0],
+        [1082.0, 6830.5],
+        [1096.5, 6868.0]
+      ],
+      "gap_points": [
+        [1044.0, 6838.5, 4.5]
+      ],
+      "note": "Port Richmond High School red-turf football stadium & track south/SE athletic chain-link perimeter fence."
+    },
+    {
+      "name": "prhs_schoolyard_west_perimeter_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [894.0, 6861.0],
+        [876.0, 6798.0],
+        [857.5, 6722.0],
+        [895.0, 6710.0]
+      ],
+      "gap_points": [],
+      "note": "Port Richmond High School west parking & schoolyard boundary chain-link fence."
+    },
+    {
+      "name": "prhs_innis_front_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [916.0, 6705.0],
+        [968.0, 6691.0]
+      ],
+      "gap_points": [
+        [942.0, 6698.0, 5.0]
+      ],
+      "note": "Port Richmond High School front yard fence along Innis St with open main entrance."
+    },
+    {
+      "name": "bayonne_south_playground_bball_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [760.0, 6356.0],
+        [777.0, 6424.0],
+        [809.0, 6416.0],
+        [792.0, 6348.0],
+        [760.0, 6356.0]
+      ],
+      "gap_points": [
+        [776.0, 6352.0, 3.5],
+        [798.0, 6419.0, 3.5]
+      ],
+      "note": "Tall athletic chain-link perimeter fence enclosing painted basketball/playground court east of MLK Expy."
+    },
+    {
+      "name": "morningstar_nw_truck_yard_fence",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [519.0, 6897.0],
+        [581.0, 6879.0],
+        [565.5, 6783.0],
+        [526.0, 6769.0]
+      ],
+      "gap_points": [
+        [552.0, 6887.5, 6.0]
+      ],
+      "note": "NW industrial contractor truck yard perimeter chain-link fence along north, east & south sides with wide open driveway gate."
+    },
+    {
+      "name": "goethals_gulf_ave_south_marsh_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2506.0, 6023.0],
+        [-2447.0, 5982.5],
+        [-2382.0, 5935.5],
+        [-2320.0, 5887.5],
+        [-2264.0, 5841.5],
+        [-2220.0, 5801.5],
+        [-2194.5, 5770.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam highway guardrail lining south embankment of Gulf Ave / I-278 EB above Old Place Creek tidal marsh."
+    },
+    {
+      "name": "goethals_eb_gulf_divider_west_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2481.5, 6040.5],
+        [-2423.5, 5998.5]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail on vegetated embankment dividing I-278 EB from Gulf Ave service road (west of skybridge)."
+    },
+    {
+      "name": "goethals_eb_gulf_divider_east_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2374.0, 5958.5],
+        [-2318.0, 5914.5],
+        [-2260.0, 5866.5]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail on vegetated embankment dividing I-278 EB from Gulf Ave service road (east of skybridge)."
+    },
+    {
+      "name": "i278_exit4_ramp_west_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2181.5, 5804.0],
+        [-2166.5, 5778.0],
+        [-2163.5, 5752.0],
+        [-2159.5, 5720.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along Exit 4 Gulf Ave ramp embankment (visible in ground photo SI EXPWY EB EXIT 4 GULF AVE)."
+    },
+    {
+      "name": "goethals_wb_north_west_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2500.0, 6164.0],
+        [-2446.0, 6126.0],
+        [-2402.0, 6092.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along north shoulder embankment of Goethals Bridge WB approach west of Port Authority plaza."
+    },
+    {
+      "name": "i278_wb_north_mariners_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2279.0, 5977.5],
+        [-2227.0, 5939.5],
+        [-2173.0, 5895.5],
+        [-2117.0, 5851.5],
+        [-2073.0, 5815.5]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along highway embankment separating I-278 WB from Mariners Harbor frontage road."
+    },
+    {
+      "name": "i278_wb_exit4_south_guardrail",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.00,
+      "pts": [
+        [-2064.5, 5786.5],
+        [-2033.0, 5768.5],
+        [-2014.5, 5751.0]
+      ],
+      "gap_points": [],
+      "note": "W-beam guardrail along curved WB Exit 4 / Forest Ave ramp embankment."
+    },
+    {
+      "name": "goethals_median_island_jersey_barrier",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-2386.8, 6015.6],
+        [-2324.8, 5969.6]
+      ],
+      "gap_points": [],
+      "note": "Concrete Jersey barrier along wide central median island between I-278 EB and WB east of Goethals skybridge."
+    },
+    {
+      "name": "goethals_port_authority_security_fence",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-2412.5, 6099.0],
+        [-2373.5, 6153.5],
+        [-2402.0, 6167.0],
+        [-2402.0, 6192.0],
+        [-2374.0, 6196.0],
+        [-2353.0, 6176.0],
+        [-2351.0, 6151.0],
+        [-2324.0, 6145.0],
+        [-2264.0, 6086.0],
+        [-2295.0, 6044.0],
+        [-2264.0, 6024.0],
+        [-2281.5, 5995.5]
+      ],
+      "gap_points": [
+        [-2396.0, 6082.0, 5.5],
+        [-2288.0, 6008.0, 5.5]
+      ],
+      "note": "Port Authority Goethals Bridge Administration Complex, helipad, and maintenance yard 3.3m security chain-link perimeter fence with open driveway gates."
+    },
+    {
+      "name": "mariners_warehouse_lot_security_fence",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-1999.0, 5836.0],
+        [-1977.5, 5898.5],
+        [-2026.0, 5917.5],
+        [-2087.0, 5935.5],
+        [-2100.0, 5856.0],
+        [-2070.0, 5844.5]
+      ],
+      "gap_points": [
+        [-2082.0, 5849.5, 5.5]
+      ],
+      "note": "Mariners Harbor industrial warehouse & commercial truck parking lot 3.3m security chain-link perimeter fence with open driveway gate."
+    },
+    {
+      "name": "goethals_west_industrial_yard_fence",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-2525.5, 5958.0],
+        [-2492.5, 6026.0]
+      ],
+      "gap_points": [
+        [-2504.0, 6002.0, 6.0]
+      ],
+      "note": "West industrial warehouse & equipment yard east security chain-link fence south of Goethals Bridge with open gate."
+    },
+    {
+      "name": "gulf_ave_south_warehouse_yard_fence",
+      "sheet": "03d_mariners_goethals.png",
+      "sector": "sector_03_portrichmond_mariners",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-2281.5, 5743.5],
+        [-2205.5, 5792.0],
+        [-2178.0, 5762.0]
+      ],
+      "gap_points": [
+        [-2226.0, 5778.0, 6.0]
+      ],
+      "note": "Gulf Ave south industrial warehouse & truck yard security chain-link fence with wide open driveway gate."
+    }
+  ],
+  "props": [
+    {"name": "veterans_park_gazebo", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_gazebo_02", "x": 1848.0, "y": 7066.0, "yaw": 28.0},
+    {"name": "veterans_park_bench_1", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1814.0, "y": 7054.0, "yaw": 180.0},
+    {"name": "veterans_park_bench_2", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1827.0, "y": 7057.0, "yaw": 180.0},
+    {"name": "veterans_park_bench_3", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1866.0, "y": 7059.0, "yaw": 180.0},
+    {"name": "veterans_park_bench_4", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1884.0, "y": 7061.0, "yaw": 180.0},
+    {"name": "veterans_park_bench_5", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1834.0, "y": 7084.0, "yaw": 121.5},
+    {"name": "veterans_park_bench_6", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1840.0, "y": 7072.0, "yaw": 121.5},
+    {"name": "veterans_park_bench_7", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1855.0, "y": 7046.0, "yaw": 121.5},
+    {"name": "veterans_park_bench_8", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bench_01a", "x": 1863.0, "y": 7030.0, "yaw": 121.5},
+    {"name": "veterans_park_lamp_1", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1828.0, "y": 7099.0, "yaw": 30.5},
+    {"name": "veterans_park_lamp_2", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1844.0, "y": 7063.0, "yaw": 90.0},
+    {"name": "veterans_park_lamp_3", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1876.0, "y": 7064.0, "yaw": 0.0},
+    {"name": "veterans_park_lamp_4", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1859.0, "y": 7036.0, "yaw": -58.5},
+    {"name": "veterans_park_lamp_5", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1811.0, "y": 7058.0, "yaw": 0.0},
+    {"name": "veterans_park_lamp_6", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_streetlight_06", "x": 1865.0, "y": 7082.0, "yaw": -30.5},
+    {"name": "veterans_park_bin_1", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bin_01a", "x": 1826.0, "y": 7104.0, "yaw": 0.0},
+    {"name": "veterans_park_bin_2", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bin_01a", "x": 1893.0, "y": 7065.0, "yaw": 0.0},
+    {"name": "veterans_park_bin_3", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bin_01a", "x": 1868.0, "y": 7015.0, "yaw": 0.0},
+    {"name": "ps20_bball_hoop_ne", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "atlk_nyc_bball_hoop", "x": 1825.0, "y": 7031.0, "yaw": 212.0},
+    {"name": "ps20_bball_hoop_sw", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "atlk_nyc_bball_hoop", "x": 1814.0, "y": 7013.0, "yaw": 32.0},
+
+    {"name": "pole_pra_01", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1310.9, "y": 6441.1, "yaw": 56.0},
+    {"name": "pole_pra_02", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1352.0, "y": 6486.0, "yaw": 56.0},
+    {"name": "pole_pra_03", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1386.0, "y": 6534.0, "yaw": 56.0},
+    {"name": "pole_pra_04", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1422.0, "y": 6584.0, "yaw": 58.0},
+    {"name": "pole_pra_05", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1457.5, "y": 6634.0, "yaw": 60.0},
+    {"name": "pole_pra_06", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1484.0, "y": 6684.0, "yaw": 62.0},
+    {"name": "pole_pra_07", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1512.0, "y": 6736.0, "yaw": 64.0},
+    {"name": "pole_pra_08", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1541.0, "y": 6794.0, "yaw": 65.0},
+    {"name": "pole_pra_09", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1570.8, "y": 6855.3, "yaw": 66.0},
+    {"name": "pole_pra_10", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1600.0, "y": 6916.0, "yaw": 66.0},
+    {"name": "pole_pra_11", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1612.0, "y": 6969.8, "yaw": 66.0},
+    {"name": "pole_castleton_01", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1258.0, "y": 6809.0, "yaw": 0.0},
+    {"name": "pole_castleton_02", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1320.0, "y": 6810.0, "yaw": 0.0},
+    {"name": "pole_castleton_03", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1382.0, "y": 6810.0, "yaw": 0.0},
+    {"name": "pole_castleton_04", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1442.8, "y": 6807.8, "yaw": -5.0},
+    {"name": "pole_castleton_05", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1506.5, "y": 6808.3, "yaw": -25.0},
+    {"name": "pole_castleton_06", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1564.6, "y": 6775.5, "yaw": -32.0},
+    {"name": "pole_castleton_07", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1623.0, "y": 6742.0, "yaw": -32.0},
+    {"name": "pole_castleton_08", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1682.0, "y": 6706.0, "yaw": -32.0},
+    {"name": "pole_castleton_09", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1744.5, "y": 6668.5, "yaw": -32.0},
+    {"name": "pole_castleton_10", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1796.0, "y": 6628.0, "yaw": -32.0},
+    {"name": "pole_heberton_post_01", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1659.3, "y": 6584.7, "yaw": 62.0},
+    {"name": "pole_heberton_post_02", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1700.0, "y": 6550.0, "yaw": -35.0},
+    {"name": "pole_heberton_post_03", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1747.7, "y": 6515.0, "yaw": -35.0},
+    {"name": "pole_heberton_04", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1703.8, "y": 6674.2, "yaw": 62.0},
+    {"name": "pole_heberton_05", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1758.0, "y": 6754.0, "yaw": 62.0},
+    {"name": "pra_retail_dumpster_1", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1436.0, "y": 6588.0, "yaw": 56.0, "allow_in_parking": true},
+    {"name": "pra_retail_dumpster_2", "sheet": "03a_port_richmond_ave.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1462.0, "y": 6562.0, "yaw": 146.0, "allow_in_parking": true},
+
+    {"name": "dumpster_shoprite_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1546.0, "y": 5912.0, "yaw": 135.0, "allow_in_parking": true},
+    {"name": "dumpster_shoprite_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1602.0, "y": 5852.0, "yaw": 135.0, "allow_in_parking": true},
+    {"name": "dumpster_shoprite_3", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1608.0, "y": 5810.0, "yaw": 42.0, "allow_in_parking": true},
+    {"name": "dumpster_wendys_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1788.0, "y": 5934.0, "yaw": -15.0, "allow_in_parking": true},
+    {"name": "dumpster_wendys_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1794.0, "y": 5932.0, "yaw": -15.0, "allow_in_parking": true},
+    {"name": "dumpster_strip_forest_w", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1816.0, "y": 5906.0, "yaw": -8.0, "allow_in_parking": true},
+    {"name": "dumpster_strip_forest_e", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1884.0, "y": 5901.0, "yaw": -8.0, "allow_in_parking": true},
+    {"name": "dumpster_forest_jewett_ne_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1942.0, "y": 5904.0, "yaw": -10.0, "allow_in_parking": true},
+    {"name": "dumpster_forest_jewett_ne_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1964.0, "y": 5916.0, "yaw": 0.0, "allow_in_parking": true},
+    {"name": "dumpster_forest_east_s_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 2018.0, "y": 5828.0, "yaw": 10.0, "allow_in_parking": true},
+    {"name": "dumpster_forest_east_s_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 2062.0, "y": 5836.0, "yaw": 10.0, "allow_in_parking": true},
+    {"name": "dumpster_forest_sw_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": 1624.0, "y": 5754.0, "yaw": 42.0, "allow_in_parking": true},
+
+    {"name": "bollard_strip_forest_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1822.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_strip_forest_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1830.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_strip_forest_3", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1838.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_strip_forest_4", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1856.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_strip_forest_5", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1864.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_strip_forest_6", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1872.0, "y": 5884.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_shoprite_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1562.0, "y": 5884.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_shoprite_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1572.0, "y": 5874.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_shoprite_3", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1582.0, "y": 5864.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_shoprite_4", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1592.0, "y": 5854.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_jewett_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1933.5, "y": 5871.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_jewett_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1940.0, "y": 5870.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_jewett_3", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 1946.5, "y": 5870.5, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_east_1", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 2015.5, "y": 5852.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_east_2", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 2032.0, "y": 5854.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+    {"name": "bollard_forest_east_3", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bollard_01a", "x": 2050.0, "y": 5856.0, "yaw": 0.0, "allow_in_parking": true, "same_sep": 1.2},
+
+    {"name": "pole_forest_01", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1554.0, "y": 5764.0, "yaw": 42.0},
+    {"name": "pole_forest_02", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1588.5, "y": 5794.1, "yaw": 42.0},
+    {"name": "pole_forest_03", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1624.0, "y": 5826.0, "yaw": 40.0},
+    {"name": "pole_forest_04", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1664.0, "y": 5854.0, "yaw": 26.0},
+    {"name": "pole_forest_05", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1712.8, "y": 5866.9, "yaw": 0.0},
+    {"name": "pole_forest_06", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1756.8, "y": 5865.3, "yaw": 0.0},
+    {"name": "pole_forest_07", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1802.0, "y": 5863.0, "yaw": 0.0},
+    {"name": "pole_forest_08", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1848.0, "y": 5862.0, "yaw": 0.0},
+    {"name": "pole_forest_09", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1916.0, "y": 5862.0, "yaw": 4.0},
+    {"name": "pole_forest_10", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1963.5, "y": 5866.0, "yaw": 6.0},
+    {"name": "pole_forest_11", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 2012.8, "y": 5872.9, "yaw": 8.0},
+    {"name": "pole_forest_12", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 2058.1, "y": 5881.7, "yaw": 8.0},
+    {"name": "pole_forest_13", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 2094.4, "y": 5873.2, "yaw": 8.0},
+    {"name": "pole_jewett_01", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1853.5, "y": 5690.0, "yaw": 78.0},
+    {"name": "pole_jewett_02", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1867.0, "y": 5740.0, "yaw": 78.0},
+    {"name": "pole_jewett_03", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1868.5, "y": 5792.0, "yaw": 78.0},
+    {"name": "pole_jewett_04", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1904.9, "y": 5941.1, "yaw": 78.0},
+    {"name": "pole_jewett_05", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1918.2, "y": 5997.8, "yaw": 78.0},
+    {"name": "pole_haughwout_01", "sheet": "03b_forest_ave_west_plaza.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 1799.0, "y": 6006.2, "yaw": 78.0},
+
+    {"name": "prhs_stadium_bleachers_s", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bleachers_01", "x": 1078.0, "y": 6878.0, "yaw": -106.3},
+    {"name": "prhs_stadium_bleachers_n", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_bleachers_01", "x": 1089.0, "y": 6916.0, "yaw": -106.3},
+    {"name": "pole_morningstar_01", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 595.0, "y": 6462.0, "yaw": 78.0},
+    {"name": "pole_morningstar_02", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 608.0, "y": 6518.0, "yaw": 78.0},
+    {"name": "pole_morningstar_03", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 623.0, "y": 6582.0, "yaw": 78.0},
+    {"name": "pole_morningstar_04", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 640.0, "y": 6654.0, "yaw": 78.0},
+    {"name": "pole_morningstar_05", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 646.5, "y": 6727.5, "yaw": 78.0},
+    {"name": "pole_morningstar_06", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 662.2, "y": 6795.8, "yaw": 78.0},
+    {"name": "pole_morningstar_07", "sheet": "03c_bayonne_bridge_entry.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_telegraph_01b", "x": 674.9, "y": 6847.1, "yaw": 78.0},
+
+    {"name": "dumpster_mariners_wh_1", "sheet": "03d_mariners_goethals.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": -2072.0, "y": 5858.0, "yaw": 76.0, "allow_in_parking": true},
+    {"name": "dumpster_mariners_wh_2", "sheet": "03d_mariners_goethals.png", "sector": "sector_03_portrichmond_mariners", "arch": "prop_dumpster_01a", "x": -2022.0, "y": 5892.0, "yaw": 76.0, "allow_in_parking": true}
+  ],
+  "exclude_zones": [
+    {"name": "excl_03c_bridge_deck_tree_1", "sheet": "03c_bayonne_bridge_entry.png", "x0": 707.0, "y0": 6721.0, "x1": 719.0, "y1": 6733.0, "reason": "Stray tree in middle of elevated Bayonne Bridge concrete deck"},
+    {"name": "excl_03c_bridge_deck_tree_2", "sheet": "03c_bayonne_bridge_entry.png", "x0": 685.0, "y0": 6651.0, "x1": 695.0, "y1": 6661.0, "reason": "Stray tree on west edge of Bayonne Bridge concrete deck"},
+    {"name": "excl_03c_bridge_deck_tree_3", "sheet": "03c_bayonne_bridge_entry.png", "x0": 723.0, "y0": 6858.0, "x1": 734.0, "y1": 6870.0, "reason": "Stray tree on west parapet edge of elevated Bayonne Bridge deck"},
+    {"name": "excl_03c_sb_offramp_trees", "sheet": "03c_bayonne_bridge_entry.png", "x0": 660.0, "y0": 6502.0, "x1": 672.0, "y1": 6524.0, "reason": "Two stray trees on paved SB Morningstar Rd off-ramp"},
+    {"name": "excl_03c_mlk_sb_shoulder_tree", "sheet": "03c_bayonne_bridge_entry.png", "x0": 696.0, "y0": 6534.0, "x1": 708.0, "y1": 6546.0, "reason": "Stray tree on paved SB MLK Expy shoulder"},
+    {"name": "excl_03c_gore_island_tree", "sheet": "03c_bayonne_bridge_entry.png", "x0": 698.0, "y0": 6493.0, "x1": 708.0, "y1": 6504.0, "reason": "Stray tree on paved hatched concrete gore island"},
+    {"name": "excl_03c_exit_ramp_tree_1", "sheet": "03c_bayonne_bridge_entry.png", "x0": 732.0, "y0": 6525.0, "x1": 740.0, "y1": 6533.0, "reason": "Stray tree on paved Bayonne Bridge exit ramp"},
+    {"name": "excl_03c_exit_ramp_tree_2", "sheet": "03c_bayonne_bridge_entry.png", "x0": 758.0, "y0": 6514.0, "x1": 766.0, "y1": 6522.0, "reason": "Stray tree on paved Bayonne Bridge exit ramp"},
+    {"name": "excl_03c_entrance_rd_tree", "sheet": "03c_bayonne_bridge_entry.png", "x0": 808.0, "y0": 6481.0, "x1": 820.0, "y1": 6493.0, "reason": "Stray tree in middle of paved Bayonne Bridge Entrance roadway"},
+
+    {"name": "excl_03d_i278_eb_lane_1", "sheet": "03d_mariners_goethals.png", "x0": -2462.0, "y0": 6066.0, "x1": -2450.0, "y1": 6078.0, "reason": "Stray tree in middle of paved I-278 EB travel lanes"},
+    {"name": "excl_03d_i278_wb_apron", "sheet": "03d_mariners_goethals.png", "x0": -2500.0, "y0": 6133.0, "x1": -2488.0, "y1": 6145.0, "reason": "Stray tree on paved I-278 WB service lane edge"},
+    {"name": "excl_03d_toll_plaza_apron", "sheet": "03d_mariners_goethals.png", "x0": -2362.0, "y0": 6047.0, "x1": -2350.0, "y1": 6059.0, "reason": "Stray tree on paved Port Authority toll plaza apron"},
+    {"name": "excl_03d_gulf_ave_curb_1", "sheet": "03d_mariners_goethals.png", "x0": -2456.0, "y0": 6010.0, "x1": -2448.0, "y1": 6018.0, "reason": "Stray tree on paved Gulf Ave EB edge"},
+    {"name": "excl_03d_i278_median_tree", "sheet": "03d_mariners_goethals.png", "x0": -2348.0, "y0": 5984.0, "x1": -2336.0, "y1": 5996.0, "reason": "Stray tree in paved concrete median between I-278 EB and WB"},
+    {"name": "excl_03d_gulf_ave_eb_tree", "sheet": "03d_mariners_goethals.png", "x0": -2372.0, "y0": 5931.0, "x1": -2364.0, "y1": 5939.0, "reason": "Stray tree on paved Gulf Ave EB service road"},
+    {"name": "excl_03d_i278_wb_gore_1", "sheet": "03d_mariners_goethals.png", "x0": -2266.0, "y0": 5942.0, "x1": -2254.0, "y1": 5954.0, "reason": "Stray tree on paved gore between I-278 WB and service road"},
+    {"name": "excl_03d_i278_chevron_gore", "sheet": "03d_mariners_goethals.png", "x0": -2264.0, "y0": 5907.0, "x1": -2252.0, "y1": 5919.0, "reason": "Stray tree on painted chevron gore in middle of I-278"},
+    {"name": "excl_03d_i278_wb_shoulder", "sheet": "03d_mariners_goethals.png", "x0": -2218.0, "y0": 5907.0, "x1": -2206.0, "y1": 5919.0, "reason": "Stray tree on paved I-278 WB right shoulder"},
+    {"name": "excl_03d_i278_eb_lane_2", "sheet": "03d_mariners_goethals.png", "x0": -2244.0, "y0": 5862.0, "x1": -2232.0, "y1": 5874.0, "reason": "Stray tree in middle of paved I-278 EB travel lanes"},
+    {"name": "excl_03d_gulf_ave_eb_line", "sheet": "03d_mariners_goethals.png", "x0": -2280.0, "y0": 5858.0, "x1": -2272.0, "y1": 5866.0, "reason": "Stray tree on paved Gulf Ave EB edge"},
+    {"name": "excl_03d_i278_eb_shoulder", "sheet": "03d_mariners_goethals.png", "x0": -2231.0, "y0": 5827.0, "x1": -2219.0, "y1": 5839.0, "reason": "Stray tree on paved shoulder between I-278 EB and Gulf Ave"},
+    {"name": "excl_03d_gulf_exit_ramp", "sheet": "03d_mariners_goethals.png", "x0": -2200.0, "y0": 5778.0, "x1": -2192.0, "y1": 5786.0, "reason": "Stray tree on paved Gulf Ave EB Exit 4 ramp"},
+    {"name": "excl_03d_i278_wb_exit4_trees", "sheet": "03d_mariners_goethals.png", "x0": -2144.0, "y0": 5841.0, "x1": -2122.0, "y1": 5856.0, "reason": "Two stray trees on paved I-278 WB shoulder and Exit 4 ramp"},
+    {"name": "excl_03d_i278_wb_lane_1", "sheet": "03d_mariners_goethals.png", "x0": -2110.0, "y0": 5807.0, "x1": -2098.0, "y1": 5819.0, "reason": "Stray tree in middle of paved I-278 WB travel lanes"},
+    {"name": "excl_03d_i278_wb_lane_2", "sheet": "03d_mariners_goethals.png", "x0": -2082.0, "y0": 5780.0, "x1": -2070.0, "y1": 5792.0, "reason": "Stray tree on paved I-278 median and WB lanes"},
+    {"name": "excl_03d_exit4_eb_gore", "sheet": "03d_mariners_goethals.png", "x0": -2140.0, "y0": 5746.0, "x1": -2128.0, "y1": 5758.0, "reason": "Stray tree on paved gore between I-278 EB and Exit 4 ramp"},
+    {"name": "excl_03d_i278_eb_lane_3", "sheet": "03d_mariners_goethals.png", "x0": -2100.0, "y0": 5726.0, "x1": -2088.0, "y1": 5738.0, "reason": "Stray tree in middle of paved I-278 EB travel lanes"},
+    {"name": "excl_03d_exit4_forest_gore", "sheet": "03d_mariners_goethals.png", "x0": -2056.0, "y0": 5791.0, "x1": -2044.0, "y1": 5803.0, "reason": "Stray tree on paved Exit 4 ramp gore"},
+    {"name": "excl_03d_forest_gulf_int", "sheet": "03d_mariners_goethals.png", "x0": -1960.0, "y0": 5750.0, "x1": -1948.0, "y1": 5762.0, "reason": "Stray tree in middle of paved Forest Ave / Gulf Ave intersection"}
+  ],
+  "missing_meshy_requests": [
+    {
+      "id": "s3_cyo_center_port_richmond_courthouse",
+      "sheet": "03a_port_richmond_ave.png",
+      "x": 1645.0,
+      "y": 6855.0,
+      "priority": "high",
+      "description": "Historic neoclassical Greek Revival limestone temple building ('C.Y.O. CENTER' / former Port Richmond Courthouse, visible in ground photo PARK AVE 1650, 6809) featuring four fluted Ionic columns, carved pediment, and wide stone entry steps."
+    },
+    {
+      "id": "s3_veterans_park_war_memorial_monument",
+      "sheet": "03a_port_richmond_ave.png",
+      "x": 1848.0,
+      "y": 7066.0,
+      "priority": "medium",
+      "description": "Port Richmond / Veterans Park granite war memorial obelisk & monument centerpiece."
+    },
+    {
+      "id": "s3_bayonne_bridge_ped_bike_cage_and_gantry",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "x": 710.0,
+      "y": 6732.0,
+      "priority": "high",
+      "description": "Bayonne Bridge elevated concrete approach viaduct tall curved galvanized-steel pedestrian/bike safety cage railing (visible in ground photo BAYONNE BR PED AND BIKE PATH 720, 6650) and steel overhead highway sign truss gantry."
+    },
+    {
+      "id": "s3_port_richmond_hs_stadium_pressbox_scoreboard",
+      "sheet": "03c_bayonne_bridge_entry.png",
+      "x": 1072.0,
+      "y": 6895.0,
+      "priority": "medium",
+      "description": "Port Richmond High School red-turf football stadium press box, bleachers canopy, and Raiders scoreboard."
+    },
+    {
+      "id": "s3_goethals_port_authority_skybridge_gantry",
+      "sheet": "03d_mariners_goethals.png",
+      "x": -2395.0,
+      "y": 6015.0,
+      "priority": "high",
+      "description": "Port Authority Goethals Bridge cashless toll & enclosed glass-and-concrete pedestrian skybridge administration gantry spanning I-278 EB/WB (visible in ground photo STATEN ISLAND EXPY -2305, 5967) plus I-278 Exit 4 overhead green highway sign gantries."
+    }
+  ]
+}

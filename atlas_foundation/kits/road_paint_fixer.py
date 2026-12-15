@@ -42,11 +42,16 @@ from shapely.ops import substring
 import pymateria.gta5 as gta5
 import pymateria.gta5.gen8 as gta
 
-from atlas_foundation import ATLAS_RESOURCES_DIR, REPORTS_DIR
+from atlas_foundation import ATLAS_RESOURCES_DIR, REPO_ROOT, REPORTS_DIR
 from atlas_foundation.blender_pipeline.sollumz_xml_bridge import validate_rsc7_with_rage
 from atlas_foundation.building_db import from_gpkg_geom_blob
 from atlas_foundation.coords import epsg32118_to_fivem, fivem_to_epsg32118
 from atlas_foundation.street_atlas import GPKG_PATH as STREET_GPKG_PATH, ORTHO_DIR
+
+CLEAN_GND_COL_CACHE = REPO_ROOT / "build" / "atlas-foundation" / "clean_ground_ybn_meshes"
+PH_GRASS = 47
+PH_TARMAC = 4
+PH_CONCRETE_PAVEMENT = 174
 
 V32_CLEAN_ROOT = Path(r"C:\Users\Shadow\staten-island-fivem\server\server-data\resources\[clean]")
 V32_DISTRICTS = [
@@ -573,9 +578,217 @@ def _shader_diffuse_name(shader) -> str:
     for p in shader.parameters:
         if hasattr(p.data, "name") and p.data.name:
             nm = str(p.data.name).lower()
-            if "marking" in nm or "asphalt_diff" in nm:
+            if any(k in nm for k in ("marking", "asphalt_diff", "asphalt_worn_diff", "sidewalk_diff", "curb_diff", "grass_diff")):
                 return nm
     return ""
+
+
+def _fix_sidewalks_and_curbs(
+    terrain_g,
+    asphalt_g,
+    sidewalk_g,
+    curb_g,
+    ex: float,
+    ey: float,
+    ez: float,
+    cws_in_q: list[dict[str, Any]],
+) -> dict[str, int]:
+    """Surgically fix V3.2's protruding 0.62m-1.07m curbs and hillside sidewalk ledges!
+
+    1. Road-facing sidewalk edge (<= 0.70m from asphalt) -> exact 0.135m NYC curb height above asphalt
+       (depressed smoothly to 0.025m at ADA crosswalk curb ramps!).
+    2. Rear yard/driveway sidewalk edge (> 0.70m from asphalt) -> flush with terrain (+0.035m),
+       eliminating 100% of 0.65m-1.07m protruding concrete sidewalk ledges on hills!
+    3. Curb geometry (`si_curb_diff`): DELETE 100% of rear yard-facing skirt walls (> 0.75m from asphalt),
+       and clamp remaining road-facing granite curbs cleanly to [asphalt_z - 0.06m, fixed_sidewalk_z]
+       (total curb height <= 0.21m, cleanly exposed 0.135m above asphalt!).
+    """
+    stats = {"curb_tris_old": 0, "curb_tris_new": 0, "rear_curb_tris_deleted": 0, "sw_verts_adjusted": 0}
+    if sidewalk_g is None and curb_g is None:
+        return stats
+    if asphalt_g is None or len(asphalt_g.vb.buffer) < 3:
+        return stats
+
+    apos = asphalt_g.vb.buffer["POSITION"].astype(np.float64)
+    asp_xy = apos[:, :2]
+    asp_z = apos[:, 2]
+    asp_tree = cKDTree(asp_xy)
+
+    terr_tree = None
+    terr_z = None
+    if terrain_g is not None and len(terrain_g.vb.buffer) >= 3:
+        tpos = terrain_g.vb.buffer["POSITION"].astype(np.float64)
+        terr_tree = cKDTree(tpos[:, :2])
+        terr_z = tpos[:, 2]
+
+    cw_xy = np.array([[cw["x"] - ex, cw["y"] - ey] for cw in cws_in_q], dtype=np.float64) if cws_in_q else np.zeros((0, 2), dtype=np.float64)
+    cw_tree = cKDTree(cw_xy) if len(cw_xy) > 0 else None
+
+    # 1. Fix Sidewalk vertices (`si_sidewalk_diff`)
+    sw_tree = None
+    sw_fixed_z = None
+    if sidewalk_g is not None and len(sidewalk_g.vb.buffer) >= 3:
+        sw_buf = sidewalk_g.vb.buffer.copy()
+        spos = sw_buf["POSITION"].astype(np.float64)
+        s_xy = spos[:, :2]
+        orig_z = spos[:, 2].copy()
+
+        # Interpolate nearest asphalt Z (k=3 IDW)
+        k_a = min(3, len(asp_xy))
+        da, ia = asp_tree.query(s_xy, k=k_a)
+        if k_a == 1:
+            da, ia = da[:, None], ia[:, None]
+        w_a = 1.0 / np.maximum(da, 0.05)
+        z_asp_est = (w_a * asp_z[ia]).sum(axis=1) / w_a.sum(axis=1)
+        d_asp_min = da[:, 0]
+
+        # Interpolate nearest terrain Z (k=3 IDW)
+        if terr_tree is not None and terr_z is not None:
+            k_t = min(3, len(terr_z))
+            dt_d, it_i = terr_tree.query(s_xy, k=k_t)
+            if k_t == 1:
+                dt_d, it_i = dt_d[:, None], it_i[:, None]
+            w_t = 1.0 / np.maximum(dt_d, 0.15)
+            z_terr_est = (w_t * terr_z[it_i]).sum(axis=1) / w_t.sum(axis=1)
+        else:
+            z_terr_est = orig_z
+
+        new_z = orig_z.copy()
+        # Road-facing curb lip: exact 0.135m NYC curb step above asphalt (ADA ramp 0.025m near crosswalks!)
+        road_edge = d_asp_min <= 0.72
+        curb_h = np.full(len(spos), 0.135, dtype=np.float64)
+        if cw_tree is not None:
+            dcw, _ = cw_tree.query(s_xy)
+            # Smooth ADA ramp within 3.2m of crosswalk center
+            ramp_t = np.clip((dcw - 1.4) / 1.8, 0.0, 1.0)
+            curb_h = 0.025 + 0.110 * ramp_t
+
+        new_z[road_edge] = z_asp_est[road_edge] + curb_h[road_edge]
+
+        # Rear / yard / hillside edge (> 0.72m from asphalt): smoothly blend flush with terrain (+0.035m)
+        # while avoiding deep roadbed depression holes (never drop >0.18m below nearest asphalt)!
+        rear_edge = ~road_edge
+        if np.any(rear_edge):
+            flush_target = np.clip(z_terr_est[rear_edge] + 0.035, z_asp_est[rear_edge] - 0.18, z_asp_est[rear_edge] + 0.22)
+            # Smoothly blend from road-edge height (at 0.72m) to flush terrain (at 2.0m+)
+            blend = np.clip((d_asp_min[rear_edge] - 0.72) / 1.25, 0.0, 1.0)
+            road_ref = z_asp_est[rear_edge] + curb_h[rear_edge]
+            new_z[rear_edge] = (1.0 - blend) * road_ref + blend * flush_target
+
+        stats["sw_verts_adjusted"] = int(np.sum(np.abs(new_z - orig_z) > 0.02))
+        sw_buf["POSITION"][:, 2] = new_z.astype(np.float32)
+        sidewalk_g.vb.buffer[:] = sw_buf
+        sw_tree = cKDTree(s_xy)
+        sw_fixed_z = new_z
+
+    # 2. Fix Curb geometry (`si_curb_diff`): DELETE rear yard skirt walls + clamp road curb strictly to 0.135m!
+    if curb_g is not None and len(curb_g.vb.buffer) >= 3 and len(curb_g.ib.indices) >= 3:
+        c_buf = curb_g.vb.buffer.copy()
+        c_idx = np.asarray(curb_g.ib.indices, dtype=np.int32).reshape(-1, 3)
+        stats["curb_tris_old"] = len(c_idx)
+        cpos = c_buf["POSITION"].astype(np.float64)
+
+        # Compute each curb triangle's centroid XY and distance to asphalt
+        tri_pts = cpos[c_idx]  # (T, 3, 3)
+        tri_mid_xy = tri_pts[:, :, :2].mean(axis=1)
+        d_tri_asp, i_tri_asp = asp_tree.query(tri_mid_xy)
+        keep_mask = d_tri_asp <= 0.80
+        stats["rear_curb_tris_deleted"] = int(np.sum(~keep_mask))
+
+        kept_idx = c_idx[keep_mask]
+        if len(kept_idx) == 0:
+            # Safe degenerate zero-area triangle tucked underground
+            dt = curb_g.vb.buffer.dtype
+            nvb = np.zeros(3, dtype=dt)
+            nvb["POSITION"] = [(0.0, 0.0, -50.0)] * 3
+            nvb["NORMAL"] = [(0.0, 0.0, 1.0)] * 3
+            curb_g.vb.resize(3)
+            curb_g.vb.buffer[:] = nvb
+            curb_g.ib.indices = np.array([0, 1, 2], dtype=np.uint16)
+            stats["curb_tris_new"] = 0
+        else:
+            # Classify every curb vertex as TOP vs BOTTOM relative to its triangle median Z!
+            tri_z = tri_pts[keep_mask, :, 2]  # (K, 3)
+            tri_z_mid = 0.5 * (tri_z.max(axis=1, keepdims=True) + tri_z.min(axis=1, keepdims=True))
+            is_top_tri = tri_z >= tri_z_mid
+
+            # Compact vertex buffer strictly to kept triangles (splitting top/bottom cleanly so NO shared vert conflicts!)
+            flat_v = kept_idx.reshape(-1)
+            flat_top = is_top_tri.reshape(-1)
+            # Re-index unique (orig_vid, is_top) pairs
+            keys = flat_v * 2 + flat_top.astype(np.int32)
+            uniq_keys, inv = np.unique(keys, return_inverse=True)
+            orig_vids = uniq_keys // 2
+            uniq_is_top = (uniq_keys % 2) == 1
+
+            new_vb = c_buf[orig_vids].copy()
+            nv_xy = new_vb["POSITION"][:, :2].astype(np.float64)
+
+            # Query nearest asphalt Z for bottom, and fixed sidewalk Z for top!
+            k_a = min(3, len(asp_xy))
+            da, ia = asp_tree.query(nv_xy, k=k_a)
+            if k_a == 1:
+                da, ia = da[:, None], ia[:, None]
+            w_a = 1.0 / np.maximum(da, 0.05)
+            nv_asp_z = (w_a * asp_z[ia]).sum(axis=1) / w_a.sum(axis=1)
+
+            if sw_tree is not None and sw_fixed_z is not None:
+                _, isw = sw_tree.query(nv_xy)
+                nv_top_z = sw_fixed_z[isw]
+            else:
+                nv_top_z = nv_asp_z + 0.135
+            # Guard top Z tightly to [asp_z + 0.02, asp_z + 0.15] (NEVER protruding!)
+            nv_top_z = np.clip(nv_top_z, nv_asp_z + 0.02, nv_asp_z + 0.15)
+            nv_bot_z = nv_asp_z - 0.06  # Clean 6cm subterranean toe under asphalt -> total curb height <= 0.21m!
+
+            new_vb["POSITION"][uniq_is_top, 2] = nv_top_z[uniq_is_top].astype(np.float32)
+            new_vb["POSITION"][~uniq_is_top, 2] = nv_bot_z[~uniq_is_top].astype(np.float32)
+
+            new_ib = inv.astype(np.uint16 if len(new_vb) < 65535 else np.uint32)
+            curb_g.vb.resize(len(new_vb))
+            curb_g.vb.buffer[:] = new_vb
+            curb_g.ib.indices = new_ib
+            stats["curb_tris_new"] = len(kept_idx)
+
+    return stats
+
+
+def _save_clean_ground_collision_cache(
+    tile_quad_stem: str,
+    ex: float,
+    ey: float,
+    ez: float,
+    geoms_by_mat: list[tuple[Any, int]],
+) -> None:
+    """Save exact world-space clean ground collision triangles (terrain+asphalt+parking+fixed sidewalk+0.14m curb,
+    ZERO ghost V3.2 building hulls!) so Module 2 merges them cleanly with ONLY actual placed native GTA buildings!"""
+    CLEAN_GND_COL_CACHE.mkdir(parents=True, exist_ok=True)
+    vs_list, fs_list, ms_list = [], [], []
+    v_off = 0
+    origin = np.array([ex, ey, ez], dtype=np.float32)
+    for g, mat_id in geoms_by_mat:
+        if g is None or len(g.vb.buffer) < 3 or len(g.ib.indices) < 3:
+            continue
+        pos = g.vb.buffer["POSITION"].astype(np.float32)
+        idx = np.asarray(g.ib.indices, dtype=np.int32).reshape(-1, 3)
+        # Skip underground dummy triangles (z < -40 local)
+        valid = pos[idx][:, :, 2].max(axis=1) > -35.0
+        idx = idx[valid]
+        if len(idx) == 0:
+            continue
+        vs_list.append(pos + origin)
+        fs_list.append(idx + v_off)
+        ms_list.append(np.full(len(idx), mat_id, dtype=np.uint8))
+        v_off += len(pos)
+    if not vs_list:
+        return
+    np.savez_compressed(
+        CLEAN_GND_COL_CACHE / f"{tile_quad_stem}.npz",
+        verts=np.concatenate(vs_list, axis=0),
+        faces=np.concatenate(fs_list, axis=0),
+        mats=np.concatenate(ms_list, axis=0),
+        origin=origin,
+    )
 
 
 def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
@@ -645,19 +858,31 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                     continue
                 model = dr.lods[gta5.LodType.HIGH].models[0]
 
+                terrain_g = None
                 asphalt_g = None
+                parking_g = None
+                sidewalk_g = None
+                curb_g = None
                 yellow_g = None
                 white_g = None
                 for g in model.geometries:
                     dname = _shader_diffuse_name(g.shader)
-                    if dname == "si_asphalt_diff":
+                    if dname == "si_grass_diff":
+                        terrain_g = g
+                    elif dname == "si_asphalt_diff":
                         asphalt_g = g
+                    elif dname == "si_asphalt_worn_diff":
+                        parking_g = g
+                    elif dname == "si_sidewalk_diff":
+                        sidewalk_g = g
+                    elif dname == "si_curb_diff":
+                        curb_g = g
                     elif dname == "si_col_marking_yellow":
                         yellow_g = g
                     elif dname == "si_col_marking_white":
                         white_g = g
 
-                if yellow_g is None and white_g is None:
+                if yellow_g is None and white_g is None and sidewalk_g is None and curb_g is None and terrain_g is None:
                     continue
 
                 if yellow_g is not None:
@@ -665,6 +890,7 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                 if white_g is not None:
                     total_white_tris_old += len(white_g.ib.indices) // 3
 
+                cws_in_q: list[dict[str, Any]] = []
                 if asphalt_g is None or len(asphalt_g.vb.buffer) < 3:
                     # No asphalt in this quadrant -> zero out any stray markings!
                     asphalt_pts_xy = np.zeros((0, 2), dtype=np.float64)
@@ -690,6 +916,24 @@ def build_all_road_markings(sample_validate_n: int = 30) -> dict[str, Any]:
                     segs_in_q = [segs[i] for i in seg_ids]
                     cws_in_q = [crosswalks[i] for i in cw_ids]
                     y_quads, w_quads = _generate_quadrant_markings(qb, segs_in_q, cws_in_q)
+
+                # Surgically fix protruding 0.62m-1.07m curbs & hillside sidewalk ledges!
+                _fix_sidewalks_and_curbs(terrain_g, asphalt_g, sidewalk_g, curb_g, ex, ey, ez, cws_in_q)
+
+                # Save exact ghost-free clean ground collision triangles for paired YBN compilation!
+                _save_clean_ground_collision_cache(
+                    ydr_p.stem,
+                    ex,
+                    ey,
+                    ez,
+                    [
+                        (terrain_g, PH_GRASS),
+                        (asphalt_g, PH_TARMAC),
+                        (parking_g, PH_TARMAC),
+                        (sidewalk_g, PH_CONCRETE_PAVEMENT),
+                        (curb_g, PH_CONCRETE_PAVEMENT),
+                    ],
+                )
 
                 asphalt_tree = cKDTree(asphalt_pts_xy) if len(asphalt_pts_xy) > 0 else None
 

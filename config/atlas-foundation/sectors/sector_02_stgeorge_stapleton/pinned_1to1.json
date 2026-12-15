@@ -1,0 +1,681 @@
+{
+  "sector": "sector_02_stgeorge_stapleton",
+  "sheets_audited": [
+    "02a_stgeorge_ferry_ballpark.png",
+    "02b_jersey_st_brighton.png",
+    "02c_stapleton_bay_st.png",
+    "02d_snug_harbor_campus.png"
+  ],
+  "fences": [
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_ballpark_nw_seawall_railing",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6542.0, 8080.0],
+        [6558.0, 8075.0],
+        [6574.0, 8066.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_911_memorial_ballpark_east_seawall_railing",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6610.0, 8043.0],
+        [6619.0, 8032.0],
+        [6628.0, 8019.0],
+        [6637.0, 8004.0],
+        [6647.0, 7988.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_ferry_promenade_east_seawall_extension",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6729.0, 7911.0],
+        [6737.0, 7909.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_lighthouse_museum_waterfront_esplanade_railing",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6808.0, 7574.0],
+        [6806.0, 7548.0],
+        [6804.0, 7522.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_ballpark_empire_outlets_rail_ramp_security_fence",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [6522.0, 7864.0],
+        [6560.0, 7888.0],
+        [6598.0, 7912.0],
+        [6634.0, 7934.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02a_borough_hall_front_terrace_wrought_iron_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6579.0, 7673.0],
+        [6599.0, 7639.0]
+      ],
+      "gap_points": [
+        [6589.0, 7656.0, 6.5]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_curtis_hs_warriors_stadium_perimeter_fence",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [6020.0, 8012.0],
+        [5965.0, 8018.0],
+        [5912.0, 8024.0],
+        [5904.0, 7992.0],
+        [5896.0, 7960.0],
+        [5940.0, 7941.0],
+        [5984.0, 7922.0],
+        [6018.0, 7908.0]
+      ],
+      "gap_points": [
+        [5914.0, 7952.0, 5.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_curtis_hs_hamilton_ave_front_iron_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [5800.0, 7985.0],
+        [5845.0, 7966.0],
+        [5888.0, 7948.0]
+      ],
+      "gap_points": [
+        [5844.0, 7966.0, 7.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_nycha_richmond_terrace_north_jersey_frontage",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [5624.0, 7902.0],
+        [5655.0, 7850.0],
+        [5678.0, 7808.0]
+      ],
+      "gap_points": [
+        [5642.0, 7872.0, 5.0],
+        [5668.0, 7826.0, 5.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_nycha_richmond_terrace_north_rear_chainlink",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [5682.0, 7806.0],
+        [5715.0, 7796.0],
+        [5728.0, 7815.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_nycha_south_west_courtyard_iron_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [5664.0, 7655.0],
+        [5658.0, 7605.0],
+        [5652.0, 7555.0]
+      ],
+      "gap_points": [
+        [5661.0, 7628.0, 5.0],
+        [5656.0, 7580.0, 5.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_nycha_south_east_courtyard_iron_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [5678.0, 7645.0],
+        [5672.0, 7600.0],
+        [5665.0, 7548.0]
+      ],
+      "gap_points": [
+        [5674.0, 7612.0, 5.5]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_mahoney_playground_ballfield_perimeter_fence",
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [5704.0, 7756.0],
+        [5697.0, 7730.0],
+        [5696.0, 7690.0],
+        [5700.0, 7674.0],
+        [5744.0, 7692.0],
+        [5792.0, 7712.0],
+        [5776.0, 7754.0],
+        [5764.0, 7786.0],
+        [5736.0, 7772.0],
+        [5704.0, 7756.0]
+      ],
+      "gap_points": [
+        [5697.0, 7710.0, 6.0],
+        [5698.0, 7682.0, 5.0],
+        [5732.0, 7687.0, 6.0],
+        [5768.0, 7702.0, 5.0],
+        [5742.0, 7776.0, 5.5]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_ps31_schoolyard_perimeter_chainlink",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [5726.0, 7545.0],
+        [5768.0, 7551.0],
+        [5808.0, 7557.0],
+        [5803.0, 7612.0],
+        [5797.0, 7656.0],
+        [5752.0, 7654.0],
+        [5714.0, 7650.0],
+        [5718.0, 7610.0],
+        [5722.0, 7582.0]
+      ],
+      "gap_points": [
+        [5765.0, 7551.0, 7.0],
+        [5752.0, 7654.0, 5.5]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02b_jersey_st_north_industrial_yard_fence",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [5610.0, 7962.0],
+        [5645.0, 7938.0],
+        [5688.0, 7952.0]
+      ],
+      "gap_points": [
+        [5628.0, 7950.0, 7.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_tappen_park_wrought_iron_perimeter_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6430.0, 5875.0],
+        [6480.0, 5879.0],
+        [6530.0, 5884.0],
+        [6578.0, 5889.0],
+        [6570.0, 5915.0],
+        [6561.0, 5942.0],
+        [6505.0, 5936.0],
+        [6450.0, 5930.0],
+        [6430.0, 5926.0],
+        [6430.0, 5900.0],
+        [6430.0, 5875.0]
+      ],
+      "gap_points": [
+        [6570.0, 5914.0, 7.0],
+        [6518.0, 5883.0, 6.0],
+        [6468.0, 5878.0, 6.0],
+        [6506.0, 5936.0, 6.0],
+        [6460.0, 5931.0, 6.0],
+        [6430.0, 5904.0, 6.0],
+        [6576.0, 5890.0, 5.0],
+        [6562.0, 5940.0, 5.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_stapleton_waterfront_south_esplanade_railing",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6851.0, 5800.0],
+        [6858.0, 5770.0],
+        [6863.0, 5740.0],
+        [6869.0, 5700.0],
+        [6878.0, 5660.0],
+        [6888.0, 5620.0],
+        [6894.0, 5595.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_construction_site_mlo_corrugated_hoarding",
+      "arch": "prop_fnccorgm_02a",
+      "seg_len": 5.01,
+      "pts": [
+        [6724.0, 5862.0],
+        [6726.0, 5816.0],
+        [6668.0, 5810.0],
+        [6664.0, 5858.0],
+        [6724.0, 5862.0]
+      ],
+      "gap_points": [
+        [6725.0, 5836.0, 8.0],
+        [6700.0, 5813.0, 8.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_construction_site_front_st_jersey_barriers_north",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [6727.5, 5856.0],
+        [6728.0, 5844.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_construction_site_front_st_jersey_barriers_south",
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [6728.0, 5828.0],
+        [6728.5, 5817.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_sir_rail_west_corridor_chainlink",
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [6692.0, 5742.0],
+        [6673.0, 5785.0],
+        [6660.0, 5830.0],
+        [6652.0, 5875.0],
+        [6644.0, 5920.0]
+      ],
+      "gap_points": [
+        [6663.0, 5816.0, 8.0]
+      ],
+      "allow_in_cemetery": false
+    },
+    {
+      "sector": "sector_02_stgeorge_stapleton",
+      "label": "02c_bayley_seton_hospital_bay_st_iron_fence",
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [6709.0, 5592.0],
+        [6744.0, 5548.0],
+        [6785.0, 5498.0],
+        [6822.0, 5452.0]
+      ],
+      "gap_points": [
+        [6732.0, 5563.0, 8.0],
+        [6798.0, 5482.0, 8.0]
+      ],
+      "allow_in_cemetery": false
+    }
+  ],
+  "props": [
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_nw_01", "arch": "prop_streetlight_06", "x": 6556.0, "y": 8073.0, "yaw": 145.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_nw_02", "arch": "prop_streetlight_06", "x": 6573.0, "y": 8063.0, "yaw": 140.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_e_01", "arch": "prop_streetlight_06", "x": 6612.0, "y": 8039.0, "yaw": 125.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_e_02", "arch": "prop_streetlight_06", "x": 6624.0, "y": 8022.0, "yaw": 125.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_e_03", "arch": "prop_streetlight_06", "x": 6635.0, "y": 8004.0, "yaw": 125.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_e_04", "arch": "prop_streetlight_06", "x": 6645.0, "y": 7986.0, "yaw": 125.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_pier_05", "arch": "prop_streetlight_06", "x": 6664.0, "y": 7964.0, "yaw": 140.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_ferry_06", "arch": "prop_streetlight_06", "x": 6676.0, "y": 7940.0, "yaw": 150.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_ferry_07", "arch": "prop_streetlight_06", "x": 6694.0, "y": 7929.0, "yaw": 150.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_ferry_08", "arch": "prop_streetlight_06", "x": 6714.0, "y": 7919.0, "yaw": 150.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_lamp_ferry_09", "arch": "prop_streetlight_06", "x": 6732.0, "y": 7912.0, "yaw": 155.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_esplanade_lamp_01", "arch": "prop_streetlight_06", "x": 6803.0, "y": 7568.0, "yaw": 90.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_esplanade_lamp_02", "arch": "prop_streetlight_06", "x": 6801.0, "y": 7545.0, "yaw": 90.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_esplanade_lamp_03", "arch": "prop_streetlight_06", "x": 6799.0, "y": 7524.0, "yaw": 90.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_lamp_n", "arch": "prop_streetlight_06", "x": 6581.0, "y": 7674.0, "yaw": 120.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_lamp_steps_n", "arch": "prop_streetlight_06", "x": 6585.0, "y": 7664.0, "yaw": 120.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_lamp_steps_s", "arch": "prop_streetlight_06", "x": 6594.0, "y": 7649.0, "yaw": 120.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_lamp_s", "arch": "prop_streetlight_06", "x": 6601.0, "y": 7638.0, "yaw": 120.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_st_george_theatre_lamp_w", "arch": "prop_streetlight_06", "x": 6458.0, "y": 7599.0, "yaw": 30.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_st_george_theatre_lamp_e", "arch": "prop_streetlight_06", "x": 6480.0, "y": 7610.0, "yaw": 30.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_courthouse_plaza_lamp_01", "arch": "prop_streetlight_06", "x": 6454.0, "y": 7560.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_courthouse_plaza_lamp_02", "arch": "prop_streetlight_06", "x": 6462.0, "y": 7536.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_nw_01", "arch": "prop_bench_01a", "x": 6553.0, "y": 8071.0, "yaw": 145.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_nw_02", "arch": "prop_bench_01a", "x": 6568.0, "y": 8063.0, "yaw": 140.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_e_01", "arch": "prop_bench_01a", "x": 6614.0, "y": 8034.0, "yaw": 125.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_e_02", "arch": "prop_bench_01a", "x": 6622.0, "y": 8021.0, "yaw": 125.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_e_03", "arch": "prop_bench_01a", "x": 6631.0, "y": 8007.0, "yaw": 125.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_e_04", "arch": "prop_bench_01a", "x": 6639.0, "y": 7993.0, "yaw": 125.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_ferry_05", "arch": "prop_bench_01a", "x": 6672.0, "y": 7937.0, "yaw": 150.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_ferry_06", "arch": "prop_bench_01a", "x": 6686.0, "y": 7929.0, "yaw": 150.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_ferry_07", "arch": "prop_bench_01a", "x": 6702.0, "y": 7921.0, "yaw": 150.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_harbor_bench_ferry_08", "arch": "prop_bench_01a", "x": 6718.0, "y": 7914.0, "yaw": 150.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_bench_01", "arch": "prop_bench_01a", "x": 6801.0, "y": 7560.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_bench_02", "arch": "prop_bench_01a", "x": 6800.0, "y": 7538.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bench_01", "arch": "prop_bench_01a", "x": 6582.0, "y": 7666.0, "yaw": 120.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bench_02", "arch": "prop_bench_01a", "x": 6594.0, "y": 7645.0, "yaw": 120.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_courthouse_plaza_bench_01", "arch": "prop_bench_01a", "x": 6450.0, "y": 7552.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_courthouse_plaza_bench_02", "arch": "prop_bench_01a", "x": 6466.0, "y": 7546.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_01", "arch": "prop_bollard_01a", "x": 6614.0, "y": 7702.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_02", "arch": "prop_bollard_01a", "x": 6618.0, "y": 7697.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_03", "arch": "prop_bollard_01a", "x": 6622.0, "y": 7692.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_04", "arch": "prop_bollard_01a", "x": 6627.0, "y": 7691.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_05", "arch": "prop_bollard_01a", "x": 6633.0, "y": 7694.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bollard_06", "arch": "prop_bollard_01a", "x": 6638.0, "y": 7698.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bollard_01", "arch": "prop_bollard_01a", "x": 6587.0, "y": 7671.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bollard_02", "arch": "prop_bollard_01a", "x": 6591.0, "y": 7664.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bollard_03", "arch": "prop_bollard_01a", "x": 6595.0, "y": 7657.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bollard_04", "arch": "prop_bollard_01a", "x": 6599.0, "y": 7650.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bollard_05", "arch": "prop_bollard_01a", "x": 6603.0, "y": 7643.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_ballpark_esplanade_bollard_01", "arch": "prop_bollard_01a", "x": 6634.0, "y": 7956.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_ballpark_esplanade_bollard_02", "arch": "prop_bollard_01a", "x": 6639.0, "y": 7953.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_ballpark_esplanade_bollard_03", "arch": "prop_bollard_01a", "x": 6644.0, "y": 7950.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_ballpark_esplanade_bollard_04", "arch": "prop_bollard_01a", "x": 6649.0, "y": 7947.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_nypd120_curb_bollard_01", "arch": "prop_bollard_01a", "x": 6483.0, "y": 7872.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_nypd120_curb_bollard_02", "arch": "prop_bollard_01a", "x": 6486.0, "y": 7866.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_nypd120_curb_bollard_03", "arch": "prop_bollard_01a", "x": 6489.0, "y": 7860.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_01", "arch": "prop_bin_01a", "x": 6564.0, "y": 8065.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_02", "arch": "prop_bin_01a", "x": 6617.0, "y": 8030.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_03", "arch": "prop_bin_01a", "x": 6636.0, "y": 7999.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_04", "arch": "prop_bin_01a", "x": 6654.0, "y": 7974.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_05", "arch": "prop_bin_01a", "x": 6682.0, "y": 7932.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_esplanade_bin_06", "arch": "prop_bin_01a", "x": 6710.0, "y": 7918.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_lighthouse_bin_07", "arch": "prop_bin_01a", "x": 6802.0, "y": 7552.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bin_01", "arch": "prop_bin_01a", "x": 6592.0, "y": 7652.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_bin_02", "arch": "prop_bin_01a", "x": 6584.0, "y": 7668.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bin_01", "arch": "prop_bin_01a", "x": 6626.0, "y": 7696.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_terminal_plaza_bin_02", "arch": "prop_bin_01a", "x": 6642.0, "y": 7706.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_st_george_theatre_bin", "arch": "prop_bin_01a", "x": 6470.0, "y": 7603.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_courthouse_plaza_bin", "arch": "prop_bin_01a", "x": 6458.0, "y": 7548.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_richmond_ter_busstop_courthouse", "arch": "prop_busstop_02", "x": 6568.0, "y": 7718.0, "yaw": 60.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02a_borough_hall_postbox", "arch": "prop_postbox_01a", "x": 6564.0, "y": 7676.0, "yaw": 120.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_01", "arch": "prop_telegraph_01b", "x": 5562.0, "y": 7996.0, "yaw": 122.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_02", "arch": "prop_telegraph_01b", "x": 5588.0, "y": 7956.0, "yaw": 122.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_03", "arch": "prop_telegraph_01b", "x": 5614.0, "y": 7916.0, "yaw": 122.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_04", "arch": "prop_telegraph_01b", "x": 5638.0, "y": 7874.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_05", "arch": "prop_telegraph_01b", "x": 5662.0, "y": 7830.0, "yaw": 115.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_06", "arch": "prop_telegraph_01b", "x": 5680.0, "y": 7786.0, "yaw": 100.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_07", "arch": "prop_telegraph_01b", "x": 5688.0, "y": 7742.0, "yaw": 92.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_08", "arch": "prop_telegraph_01b", "x": 5690.0, "y": 7698.0, "yaw": 88.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_09", "arch": "prop_telegraph_01b", "x": 5682.0, "y": 7652.0, "yaw": 78.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_10", "arch": "prop_telegraph_01b", "x": 5676.0, "y": 7606.0, "yaw": 78.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_11", "arch": "prop_telegraph_01b", "x": 5666.0, "y": 7560.0, "yaw": 78.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_pole_12", "arch": "prop_telegraph_01b", "x": 5656.0, "y": 7514.0, "yaw": 78.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_01", "arch": "prop_telegraph_01b", "x": 5740.0, "y": 7990.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_02", "arch": "prop_telegraph_01b", "x": 5764.0, "y": 7950.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_03", "arch": "prop_telegraph_01b", "x": 5792.0, "y": 7900.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_04", "arch": "prop_telegraph_01b", "x": 5822.0, "y": 7850.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_05", "arch": "prop_telegraph_01b", "x": 5854.0, "y": 7800.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_06", "arch": "prop_telegraph_01b", "x": 5884.0, "y": 7750.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_07", "arch": "prop_telegraph_01b", "x": 5912.0, "y": 7700.0, "yaw": 120.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_08", "arch": "prop_telegraph_01b", "x": 5938.0, "y": 7650.0, "yaw": 115.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_09", "arch": "prop_telegraph_01b", "x": 5954.0, "y": 7600.0, "yaw": 100.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_westervelt_pole_10", "arch": "prop_telegraph_01b", "x": 5960.0, "y": 7550.0, "yaw": 100.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_hamilton_ave_pole_01", "arch": "prop_telegraph_01b", "x": 5828.0, "y": 7970.0, "yaw": 156.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_hamilton_ave_pole_02", "arch": "prop_telegraph_01b", "x": 5868.0, "y": 7952.0, "yaw": 156.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_hamilton_ave_pole_03", "arch": "prop_telegraph_01b", "x": 5908.0, "y": 7934.0, "yaw": 156.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_hamilton_ave_pole_04", "arch": "prop_telegraph_01b", "x": 5948.0, "y": 7916.0, "yaw": 156.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_hamilton_ave_pole_05", "arch": "prop_telegraph_01b", "x": 5988.0, "y": 7898.0, "yaw": 156.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_castleton_ave_pole_01", "arch": "prop_telegraph_01b", "x": 5716.0, "y": 7676.0, "yaw": 22.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_castleton_ave_pole_02", "arch": "prop_telegraph_01b", "x": 5758.0, "y": 7694.0, "yaw": 22.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_castleton_ave_pole_03", "arch": "prop_telegraph_01b", "x": 5798.0, "y": 7710.0, "yaw": 22.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_curtis_stadium_bleachers_w", "arch": "prop_bleachers_01", "x": 5962.0, "y": 8009.0, "yaw": 353.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_curtis_stadium_bleachers_e", "arch": "prop_bleachers_01", "x": 5990.0, "y": 8006.0, "yaw": 353.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_turf_bleachers_w", "arch": "prop_bleachers_01", "x": 5714.0, "y": 7742.0, "yaw": 65.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_turf_bleachers_e", "arch": "prop_bleachers_01", "x": 5774.0, "y": 7738.0, "yaw": 245.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bench_01", "arch": "prop_bench_01a", "x": 5708.0, "y": 7732.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bench_02", "arch": "prop_bench_01a", "x": 5722.0, "y": 7718.0, "yaw": 155.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bench_03", "arch": "prop_bench_01a", "x": 5756.0, "y": 7704.0, "yaw": 155.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bench_04", "arch": "prop_bench_01a", "x": 5744.0, "y": 7768.0, "yaw": 335.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_courtyard_bench_01", "arch": "prop_bench_01a", "x": 5676.0, "y": 7856.0, "yaw": 230.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_courtyard_bench_02", "arch": "prop_bench_01a", "x": 5696.0, "y": 7830.0, "yaw": 230.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_courtyard_bench_03", "arch": "prop_bench_01a", "x": 5634.0, "y": 7605.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_courtyard_bench_04", "arch": "prop_bench_01a", "x": 5694.0, "y": 7598.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_busstop_n", "arch": "prop_busstop_02", "x": 5610.0, "y": 7922.0, "yaw": 240.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_busstop_mid", "arch": "prop_busstop_02", "x": 5688.0, "y": 7730.0, "yaw": 270.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_busstop_s", "arch": "prop_busstop_04", "x": 5676.0, "y": 7590.0, "yaw": 280.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_dumpster_01", "arch": "prop_dumpster_01a", "x": 5635.0, "y": 7908.0, "yaw": 120.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_dumpster_02", "arch": "prop_dumpster_01a", "x": 5668.0, "y": 7886.0, "yaw": 130.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_nycha_dumpster_03", "arch": "prop_dumpster_01a", "x": 5722.0, "y": 7854.0, "yaw": 140.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_commercial_dumpster_01", "arch": "prop_dumpster_01a", "x": 5598.0, "y": 7956.0, "yaw": 122.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_commercial_dumpster_02", "arch": "prop_dumpster_01a", "x": 5688.0, "y": 7672.0, "yaw": 85.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_commercial_dumpster_03", "arch": "prop_dumpster_01a", "x": 5678.0, "y": 7532.0, "yaw": 78.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bin_01", "arch": "prop_bin_01a", "x": 5704.0, "y": 7712.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_mahoney_park_bin_02", "arch": "prop_bin_01a", "x": 5736.0, "y": 7692.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_bin_01", "arch": "prop_bin_01a", "x": 5686.0, "y": 7678.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_jersey_st_bin_02", "arch": "prop_bin_01a", "x": 5666.0, "y": 7538.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02b_castleton_bin_03", "arch": "prop_bin_01a", "x": 5804.0, "y": 7714.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_central_pavilion_gazebo", "arch": "prop_gazebo_02", "x": 6509.0, "y": 5911.0, "yaw": 0.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_nw", "arch": "prop_streetlight_06", "x": 6498.0, "y": 5918.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_ne", "arch": "prop_streetlight_06", "x": 6520.0, "y": 5918.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_se", "arch": "prop_streetlight_06", "x": 6520.0, "y": 5902.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_sw", "arch": "prop_streetlight_06", "x": 6498.0, "y": 5902.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_plaza_n", "arch": "prop_streetlight_06", "x": 6540.0, "y": 5920.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_plaza_s", "arch": "prop_streetlight_06", "x": 6540.0, "y": 5904.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_w_n", "arch": "prop_streetlight_06", "x": 6474.0, "y": 5916.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_lamp_w_s", "arch": "prop_streetlight_06", "x": 6474.0, "y": 5892.0, "yaw": 0.0, "same_sep": 6.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_w", "arch": "prop_bench_01a", "x": 6500.0, "y": 5912.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_e", "arch": "prop_bench_01a", "x": 6518.0, "y": 5912.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_n", "arch": "prop_bench_01a", "x": 6509.0, "y": 5921.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_s", "arch": "prop_bench_01a", "x": 6509.0, "y": 5901.0, "yaw": 180.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_plaza_n", "arch": "prop_bench_01a", "x": 6545.0, "y": 5922.0, "yaw": 350.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_plaza_s", "arch": "prop_bench_01a", "x": 6545.0, "y": 5902.0, "yaw": 170.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_w_01", "arch": "prop_bench_01a", "x": 6482.0, "y": 5912.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bench_w_02", "arch": "prop_bench_01a", "x": 6482.0, "y": 5890.0, "yaw": 180.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bin_bay", "arch": "prop_bin_01a", "x": 6564.0, "y": 5914.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bin_canal", "arch": "prop_bin_01a", "x": 6518.0, "y": 5888.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bin_water", "arch": "prop_bin_01a", "x": 6506.0, "y": 5930.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bin_center", "arch": "prop_bin_01a", "x": 6494.0, "y": 5910.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_tappen_park_bin_plaza", "arch": "prop_bin_01a", "x": 6536.0, "y": 5912.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_01", "arch": "prop_streetlight_06", "x": 6848.0, "y": 5855.0, "yaw": 82.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_02", "arch": "prop_streetlight_06", "x": 6851.0, "y": 5820.0, "yaw": 82.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_03", "arch": "prop_streetlight_06", "x": 6857.0, "y": 5780.0, "yaw": 80.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_04", "arch": "prop_streetlight_06", "x": 6864.0, "y": 5735.0, "yaw": 80.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_05", "arch": "prop_streetlight_06", "x": 6872.0, "y": 5690.0, "yaw": 78.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_06", "arch": "prop_streetlight_06", "x": 6881.0, "y": 5645.0, "yaw": 78.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_lamp_07", "arch": "prop_streetlight_06", "x": 6890.0, "y": 5605.0, "yaw": 75.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_01", "arch": "prop_bench_01a", "x": 6846.0, "y": 5868.0, "yaw": 82.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_02", "arch": "prop_bench_01a", "x": 6848.0, "y": 5835.0, "yaw": 82.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_03", "arch": "prop_bench_01a", "x": 6854.0, "y": 5790.0, "yaw": 80.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_04", "arch": "prop_bench_01a", "x": 6860.0, "y": 5750.0, "yaw": 80.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_05", "arch": "prop_bench_01a", "x": 6868.0, "y": 5710.0, "yaw": 78.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_06", "arch": "prop_bench_01a", "x": 6876.0, "y": 5670.0, "yaw": 78.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bench_07", "arch": "prop_bench_01a", "x": 6885.0, "y": 5630.0, "yaw": 78.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_cove_bench_01", "arch": "prop_bench_01a", "x": 6814.0, "y": 5908.0, "yaw": 165.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_cove_bench_02", "arch": "prop_bench_01a", "x": 6826.0, "y": 5908.0, "yaw": 165.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bin_01", "arch": "prop_bin_01a", "x": 6847.0, "y": 5845.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bin_02", "arch": "prop_bin_01a", "x": 6858.0, "y": 5762.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bin_03", "arch": "prop_bin_01a", "x": 6870.0, "y": 5698.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_waterfront_bin_04", "arch": "prop_bin_01a", "x": 6884.0, "y": 5636.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_construction_site_dumpster", "arch": "prop_dumpster_01a", "x": 6720.0, "y": 5822.0, "yaw": 90.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_01", "arch": "prop_telegraph_01b", "x": 6584.0, "y": 5922.0, "yaw": 108.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_02", "arch": "prop_telegraph_01b", "x": 6598.0, "y": 5882.0, "yaw": 108.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_03", "arch": "prop_telegraph_01b", "x": 6612.0, "y": 5842.0, "yaw": 108.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_04", "arch": "prop_telegraph_01b", "x": 6626.0, "y": 5802.0, "yaw": 110.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_05", "arch": "prop_telegraph_01b", "x": 6642.0, "y": 5762.0, "yaw": 110.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_06", "arch": "prop_telegraph_01b", "x": 6658.0, "y": 5722.0, "yaw": 112.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_07", "arch": "prop_telegraph_01b", "x": 6674.0, "y": 5682.0, "yaw": 112.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_08", "arch": "prop_telegraph_01b", "x": 6692.0, "y": 5642.0, "yaw": 115.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_09", "arch": "prop_telegraph_01b", "x": 6714.0, "y": 5604.0, "yaw": 122.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_10", "arch": "prop_telegraph_01b", "x": 6748.0, "y": 5562.0, "yaw": 128.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_11", "arch": "prop_telegraph_01b", "x": 6778.0, "y": 5525.0, "yaw": 128.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_12", "arch": "prop_telegraph_01b", "x": 6808.0, "y": 5488.0, "yaw": 128.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_13", "arch": "prop_telegraph_01b", "x": 6836.0, "y": 5450.0, "yaw": 128.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_pole_14", "arch": "prop_telegraph_01b", "x": 6862.0, "y": 5412.0, "yaw": 125.0, "same_sep": 18.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_busstop_tappen", "arch": "prop_busstop_02", "x": 6574.0, "y": 5902.0, "yaw": 72.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_busstop_wave", "arch": "prop_busstop_04", "x": 6616.0, "y": 5832.0, "yaw": 250.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_busstop_prospect", "arch": "prop_busstop_02", "x": 6644.0, "y": 5736.0, "yaw": 68.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_busstop_hospital", "arch": "prop_busstop_02", "x": 6708.0, "y": 5626.0, "yaw": 238.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_busstop_vanderbilt", "arch": "prop_busstop_04", "x": 6814.0, "y": 5466.0, "yaw": 52.0, "same_sep": 20.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_01", "arch": "prop_bin_01a", "x": 6594.0, "y": 5884.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_02", "arch": "prop_bin_01a", "x": 6618.0, "y": 5818.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_03", "arch": "prop_bin_01a", "x": 6644.0, "y": 5752.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_04", "arch": "prop_bin_01a", "x": 6672.0, "y": 5686.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_05", "arch": "prop_bin_01a", "x": 6722.0, "y": 5586.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_bay_st_bin_06", "arch": "prop_bin_01a", "x": 6810.0, "y": 5472.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_commercial_dumpster_canal_01", "arch": "prop_dumpster_01a", "x": 6488.0, "y": 5856.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_commercial_dumpster_canal_02", "arch": "prop_dumpster_01a", "x": 6546.0, "y": 5862.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_commercial_dumpster_bay_03", "arch": "prop_dumpster_01a", "x": 6640.0, "y": 5844.0, "yaw": 108.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02c_commercial_dumpster_bay_04", "arch": "prop_dumpster_01a", "x": 6714.0, "y": 5678.0, "yaw": 112.0, "same_sep": 4.0, "any_sep": 1.0, "allow_in_parking": true},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_gazebo_nw_monument_pad", "arch": "prop_gazebo_02", "x": 4258.0, "y": 7907.0, "yaw": 0.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_gazebo_east_pond_lawn", "arch": "prop_gazebo_02", "x": 4516.0, "y": 7854.0, "yaw": 25.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_gazebo_south_botanical_meadow", "arch": "prop_gazebo_02", "x": 4426.0, "y": 7658.0, "yaw": 0.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_gazebo_west_allee_meadow", "arch": "prop_gazebo_02", "x": 4268.0, "y": 7618.0, "yaw": 15.0, "same_sep": 10.0, "any_sep": 1.5, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_mainhall_01", "arch": "prop_streetlight_06", "x": 4296.0, "y": 7924.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_mainhall_02", "arch": "prop_streetlight_06", "x": 4322.0, "y": 7916.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_mainhall_03", "arch": "prop_streetlight_06", "x": 4352.0, "y": 7906.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_mainhall_04", "arch": "prop_streetlight_06", "x": 4382.0, "y": 7896.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_mainhall_05", "arch": "prop_streetlight_06", "x": 4412.0, "y": 7886.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_pond_nw", "arch": "prop_streetlight_06", "x": 4456.0, "y": 7856.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_pond_ne", "arch": "prop_streetlight_06", "x": 4496.0, "y": 7856.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_pond_se", "arch": "prop_streetlight_06", "x": 4496.0, "y": 7824.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_pond_sw", "arch": "prop_streetlight_06", "x": 4458.0, "y": 7820.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_01", "arch": "prop_streetlight_06", "x": 4334.0, "y": 7782.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_02", "arch": "prop_streetlight_06", "x": 4364.0, "y": 7774.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_03", "arch": "prop_streetlight_06", "x": 4396.0, "y": 7752.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_04", "arch": "prop_streetlight_06", "x": 4434.0, "y": 7736.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_05", "arch": "prop_streetlight_06", "x": 4366.0, "y": 7732.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_quad_06", "arch": "prop_streetlight_06", "x": 4322.0, "y": 7758.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_promenade_01", "arch": "prop_streetlight_06", "x": 4254.0, "y": 7750.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_promenade_02", "arch": "prop_streetlight_06", "x": 4256.0, "y": 7726.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_promenade_03", "arch": "prop_streetlight_06", "x": 4258.0, "y": 7702.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_cottage_01", "arch": "prop_streetlight_06", "x": 4214.0, "y": 7742.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_cottage_02", "arch": "prop_streetlight_06", "x": 4218.0, "y": 7708.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_south_01", "arch": "prop_streetlight_06", "x": 4346.0, "y": 7676.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_south_02", "arch": "prop_streetlight_06", "x": 4356.0, "y": 7640.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_south_03", "arch": "prop_streetlight_06", "x": 4358.0, "y": 7602.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_south_04", "arch": "prop_streetlight_06", "x": 4362.0, "y": 7566.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_botanical_01", "arch": "prop_streetlight_06", "x": 4404.0, "y": 7674.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_botanical_02", "arch": "prop_streetlight_06", "x": 4446.0, "y": 7666.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_botanical_03", "arch": "prop_streetlight_06", "x": 4470.0, "y": 7636.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_tuscan_drive_01", "arch": "prop_streetlight_06", "x": 4424.0, "y": 7560.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_lamp_tuscan_drive_02", "arch": "prop_streetlight_06", "x": 4462.0, "y": 7564.0, "yaw": 0.0, "same_sep": 8.0, "any_sep": 0.9, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_pond_w", "arch": "prop_bench_02", "x": 4460.0, "y": 7842.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_pond_e", "arch": "prop_bench_02", "x": 4492.0, "y": 7842.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_pond_n", "arch": "prop_bench_02", "x": 4476.0, "y": 7857.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_pond_s", "arch": "prop_bench_02", "x": 4476.0, "y": 7825.0, "yaw": 180.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_mainhall_01", "arch": "prop_bench_02", "x": 4328.0, "y": 7908.0, "yaw": 162.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_mainhall_02", "arch": "prop_bench_02", "x": 4366.0, "y": 7896.0, "yaw": 162.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_mainhall_03", "arch": "prop_bench_02", "x": 4404.0, "y": 7884.0, "yaw": 162.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_quad_01", "arch": "prop_bench_02", "x": 4382.0, "y": 7768.0, "yaw": 20.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_quad_02", "arch": "prop_bench_02", "x": 4424.0, "y": 7744.0, "yaw": 200.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_quad_03", "arch": "prop_bench_02", "x": 4334.0, "y": 7742.0, "yaw": 110.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_promenade_w", "arch": "prop_bench_02", "x": 4251.0, "y": 7738.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_promenade_e", "arch": "prop_bench_02", "x": 4262.0, "y": 7714.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_allee_01", "arch": "prop_bench_02", "x": 4252.0, "y": 7636.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_allee_02", "arch": "prop_bench_02", "x": 4282.0, "y": 7634.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_meadow_01", "arch": "prop_bench_02", "x": 4412.0, "y": 7668.0, "yaw": 15.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_meadow_02", "arch": "prop_bench_02", "x": 4440.0, "y": 7664.0, "yaw": 345.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_tuscan_n1", "arch": "prop_bench_02", "x": 4418.0, "y": 7614.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_tuscan_n2", "arch": "prop_bench_02", "x": 4444.0, "y": 7614.0, "yaw": 0.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_tuscan_inner_w", "arch": "prop_bench_02", "x": 4418.0, "y": 7586.0, "yaw": 90.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bench_tuscan_inner_e", "arch": "prop_bench_02", "x": 4438.0, "y": 7586.0, "yaw": 270.0, "same_sep": 3.0, "any_sep": 0.9, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_east_01", "arch": "prop_table_03", "x": 4508.0, "y": 7866.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_east_02", "arch": "prop_table_03", "x": 4524.0, "y": 7864.0, "yaw": 12.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_east_03", "arch": "prop_table_03", "x": 4516.0, "y": 7834.0, "yaw": 350.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_east_04", "arch": "prop_table_03", "x": 4528.0, "y": 7824.0, "yaw": 5.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_nw_01", "arch": "prop_table_03", "x": 4236.0, "y": 7924.0, "yaw": 10.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_nw_02", "arch": "prop_table_03", "x": 4252.0, "y": 7924.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_nw_03", "arch": "prop_table_03", "x": 4274.0, "y": 7920.0, "yaw": 350.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_south_01", "arch": "prop_table_03", "x": 4410.0, "y": 7644.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_south_02", "arch": "prop_table_03", "x": 4428.0, "y": 7638.0, "yaw": 15.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_south_03", "arch": "prop_table_03", "x": 4444.0, "y": 7642.0, "yaw": 345.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_west_01", "arch": "prop_table_03", "x": 4250.0, "y": 7600.0, "yaw": 0.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_west_02", "arch": "prop_table_03", "x": 4270.0, "y": 7598.0, "yaw": 5.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_picnic_west_03", "arch": "prop_table_03", "x": 4286.0, "y": 7602.0, "yaw": 355.0, "same_sep": 4.0, "any_sep": 1.2, "allow_in_parking": false},
+
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_mainhall", "arch": "prop_bin_01a", "x": 4290.0, "y": 7920.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_pond_n", "arch": "prop_bin_01a", "x": 4470.0, "y": 7860.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_east_lawn", "arch": "prop_bin_01a", "x": 4512.0, "y": 7850.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_quad", "arch": "prop_bin_01a", "x": 4360.0, "y": 7736.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_promenade", "arch": "prop_bin_01a", "x": 4256.0, "y": 7708.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_conservatory", "arch": "prop_bin_01a", "x": 4364.0, "y": 7606.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_meadow", "arch": "prop_bin_01a", "x": 4422.0, "y": 7652.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_bin_tuscan_drive", "arch": "prop_bin_01a", "x": 4468.0, "y": 7570.0, "yaw": 0.0, "same_sep": 2.0, "any_sep": 0.8, "allow_in_parking": false},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_visitor_lot_bollard_01", "arch": "prop_bollard_01a", "x": 4484.0, "y": 7572.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_visitor_lot_bollard_02", "arch": "prop_bollard_01a", "x": 4484.0, "y": 7568.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": true},
+    {"sector": "sector_02_stgeorge_stapleton", "label": "02d_snug_visitor_lot_bollard_03", "arch": "prop_bollard_01a", "x": 4484.0, "y": 7564.0, "yaw": 0.0, "same_sep": 1.3, "any_sep": 0.7, "allow_in_parking": true}
+  ],
+  "exclude_zones": [
+    {"x0": 6498.0, "y0": 7936.0, "x1": 6590.0, "y1": 8055.0, "reason": "02a: Clear stray auto-placed baseball backstop icon (6525, 7967) and keep St. George Ballpark playing field 100% free of props/trees"},
+    {"x0": 6660.0, "y0": 7981.0, "x1": 6670.0, "y1": 7989.0, "reason": "02a: Clear stray orange infra prop sitting in harbor water south of Ballpark pier base"},
+    {"x0": 6785.0, "y0": 7955.0, "x1": 6838.0, "y1": 8008.0, "reason": "02a: Clear stray OSM fence segments floating over submerged pier pilings and open harbor water east of St. George Ferry slips"},
+    {"x0": 6818.0, "y0": 7490.0, "x1": 6846.0, "y1": 7560.0, "reason": "02a: Clear stray OSM fence segments and infra props floating over derelict pilings and harbor water east/south of Lighthouse Museum esplanade"},
+    {"x0": 6880.0, "y0": 7468.0, "x1": 6900.0, "y1": 7484.0, "reason": "02a: Clear stray orange infra prop floating in open harbor water at (6888, 7476)"},
+    {"x0": 6680.0, "y0": 7718.0, "x1": 6692.0, "y1": 7732.0, "reason": "02a: Clear stray tree inside St. George Ferry Terminal concrete bus concourse apron"},
+    {"x0": 6696.0, "y0": 7656.0, "x1": 6706.0, "y1": 7668.0, "reason": "02a: Clear stray tree on St. George Terminal viaduct concrete roadway deck"},
+    {"x0": 5950.0, "y0": 7982.0, "x1": 5964.0, "y1": 7998.0, "reason": "02b: Clear stray auto-placed atlk sport icon on 20-yard line of Curtis High School Warriors football turf"},
+    {"x0": 5995.0, "y0": 7936.0, "x1": 6008.0, "y1": 7949.0, "reason": "02b: Clear stray auto-placed atlk sport icon inside Curtis High School Warriors stadium south apron"},
+    {"x0": 4144.0, "y0": 7942.0, "x1": 4160.0, "y1": 7956.0, "reason": "02d: Open Snug Harbor West Gate main vehicular driveway entrance off Richmond Terrace blocked by continuous OSM fence"},
+    {"x0": 4284.0, "y0": 7955.0, "x1": 4295.0, "y1": 7964.0, "reason": "02d: Open Snug Harbor North Main Gate historic pedestrian entrance to Main Hall lawn blocked by OSM fence"},
+    {"x0": 4224.0, "y0": 7757.0, "x1": 4234.0, "y1": 7767.0, "reason": "02d: Clear stray tree and OSM fence blocking paved north-south formal garden promenade walkway at (4229, 7762)"},
+    {"x0": 4204.0, "y0": 7556.0, "x1": 4218.0, "y1": 7567.0, "reason": "02d: Clear stray OSM fence line crossing paved Snug Harbor Rd south campus drive at (4212, 7562)"},
+    {"x0": 4399.0, "y0": 7578.0, "x1": 4407.0, "y1": 7588.0, "reason": "02d: Open Tuscan Garden west arched doorway sealed by OSM wall so players can walk into the formal garden"},
+    {"x0": 4378.0, "y0": 7629.0, "x1": 4388.0, "y1": 7639.0, "reason": "02d: Clear stray auto-placed atlk icon sitting beside Snug Harbor Glass House conservatory courtyard"}
+  ],
+  "missing_meshy_requests": []
+}

@@ -1,14 +1,9 @@
 fx_version 'cerulean'
 game 'gta5'
-
-author 'Project Atlas Foundation — Staten Island Street-Atlas Compiler'
-description 'Full 190-Tile Staten Island Procedural Vernacular Buildings & NYC Streetscape Override (0 Net New MapDataStore Slots, Scale 1.0, 0 Roadbed Intrusions)'
-version '1.0.0'
-
 this_is_a_map 'yes'
-
 dependencies {
-    'atlas_nyc_props',
+    'si_clean_vanilla_refs',
+    'atlas_si_landmarks_kit',
     'atlas_nyc_barriers',
-    'atlas_si_vernacular',
 }
+description 'Project Atlas — 100% Native Rockstar GTA V Buildings, Surveyed Zero-Guesswork Streetscape & 1-for-1 Sector Overrides'

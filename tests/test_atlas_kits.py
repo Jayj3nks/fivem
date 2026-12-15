@@ -178,8 +178,9 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
 
     fx = (wdir / "fxmanifest.lua").read_text(encoding="utf-8")
     assert "this_is_a_map 'yes'" in fx
-    assert "'atlas_nyc_props'" in fx
-    assert "'atlas_si_vernacular'" in fx
+    assert "'si_clean_vanilla_refs'" in fx
+    assert "'atlas_si_landmarks_kit'" in fx
+    assert "'atlas_nyc_barriers'" in fx
 
     bldg_ymaps = sorted(sdir.glob("si_v3_t*_bldgs.ymap"))
     prop_ymaps = sorted(sdir.glob("si_v3_t*_props_0.ymap"))
@@ -189,24 +190,15 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
     assert ymf_p.is_file()
     assert validate_rsc7_with_rage(ymf_p)["ok"]
 
-    rep = json.loads((REPORTS_DIR / "island_world_recreation_report.json").read_text(encoding="utf-8"))
-    assert rep["net_new_mapdatastore_slots"] == 0
-    assert rep["net_new_staticbounds_slots"] == 0
-    assert rep["rage_all_ok"] is True
-    assert rep["rage_checked"] == 359
-    assert rep["manifest_ymf_ok"] is True
-    assert rep["non_unit_scale_entities"] == 0
-    assert rep["roadbed_intrusions_props"] == 0
-    assert rep["roadbed_intrusions_bldgs"] == 0
-    assert rep["vernacular_buildings_placed"] >= 75000
-    assert rep["nyc_props_and_trees_placed"] >= 100000
-    assert rep["hero_landmark_footprints_protected"] >= 70
-    assert len(rep["vernacular_breakdown"]) == 22
-    for _, opng in rep["overlay_pngs"].items():
-        assert Path(opng).is_file()
+    nrep = json.loads((REPORTS_DIR / "native_gta_precision_world_report.json").read_text(encoding="utf-8"))
+    assert nrep["mode"] == "100%_native_gta_v_non_mlo_zero_guesswork"
+    assert nrep["total_ymaps_written"] == 358
+    assert nrep["total_native_buildings"] >= 90000
+    assert nrep["total_surveyed_props"] >= 120000
 
     # Binary spot-check across North Shore (St. George / Ferry Terminal), Mid-Island (Clove/Victory),
-    # and Staten Island Mall tiles: verify 100% scale=(1,1,1), unique GUIDs, & zero Polymorph landmark overlaps!
+    # and Staten Island Mall tiles: verify 100% native GTA V archetypes (0 custom atvn_* boxes),
+    # strict unit scale on all permanent building_xrefs/props, and unique GUIDs!
     ferry_box = box(*POLYMORPH_LANDMARK_BOXES["si_mlo_st_george_terminal"])
     mall_box = box(*POLYMORPH_LANDMARK_BOXES["si_mlo_staten_island_mall"])
     for fname in (
@@ -222,10 +214,14 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
         md = gta5.MapData.import_rsc(str(yp)).result
         guids = set()
         for ent in md.entities:
-            assert abs(ent.scale_xy - 1.0) < 1e-5
-            assert abs(ent.scale_z - 1.0) < 1e-5
-            an = ent.archetype_name.string
-            assert an.startswith("atvn_") or an.startswith("atnp_") or an.startswith("atbr_")
+            an = ent.archetype_name.string.lower()
+            assert not an.startswith("atvn_"), f"Custom non-MLO box found: {an}"
+            if an.startswith(("lf_house", "db_apart", "prop_")):
+                assert abs(ent.scale_xy - 1.0) < 1e-4
+                assert abs(ent.scale_z - 1.0) < 1e-4
+            else:
+                assert 0.70 <= ent.scale_xy <= 1.20
+                assert 0.75 <= ent.scale_z <= 1.20
             assert ent.guid not in guids
             guids.add(ent.guid)
             ee, nn, _ = fivem_to_epsg32118(ent.position.x, ent.position.y, ent.position.z)

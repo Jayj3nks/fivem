@@ -1,7 +1,7 @@
 {
   "resource_name": "atlas_si_road_markings",
   "ydrs_processed": 760,
-  "ydrs_written": 625,
+  "ydrs_written": 760,
   "true_intersections_trimmed": 7772,
   "nyc_crosswalks_placed": 15826,
   "yellow_tris_old": 1829696,
@@ -9,8 +9,8 @@
   "white_tris_old": 332984,
   "white_tris_new": 179488,
   "net_new_mapdatastore_slots": 0,
-  "rage_checked": 32,
+  "rage_checked": 31,
   "rage_all_ok": true,
   "rage_failures": [],
-  "elapsed_s": 44.7
+  "elapsed_s": 116.7
 }

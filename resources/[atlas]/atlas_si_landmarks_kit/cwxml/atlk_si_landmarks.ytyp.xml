@@ -338,6 +338,48 @@
       <assetName>atlk_si_auto_dealer</assetName>
     </Item>
     <Item type="CBaseArchetypeDef">
+      <lodDist value="520" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-12.0" y="-1.4" z="-0.08" />
+      <bbMax x="12.0" y="1.4" z="9.12" />
+      <bsCentre x="0.0" y="0.0" z="4.52" />
+      <bsRadius value="12.92749" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_ezpass_toll_gantry</name>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_ezpass_toll_gantry</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="320" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-5.5" y="-1.1" z="-0.08" />
+      <bbMax x="5.5" y="1.1" z="6.12" />
+      <bsCentre x="0.0" y="0.0" z="3.02" />
+      <bsRadius value="6.408588" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_moravian_stone_gate</name>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_moravian_stone_gate</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <lodDist value="280" />
+      <flags value="32" />
+      <specialAttribute value="0" />
+      <bbMin x="-4.1" y="-0.7" z="-0.08" />
+      <bbMax x="4.1" y="0.7" z="5.12" />
+      <bsCentre x="0.0" y="0.0" z="2.52" />
+      <bsRadius value="4.9050994" />
+      <hdTextureDist value="65" />
+      <name>atlk_si_eltingville_arch</name>
+      <textureDictionary>atlk_comm_shops</textureDictionary>
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>atlk_si_eltingville_arch</assetName>
+    </Item>
+    <Item type="CBaseArchetypeDef">
       <lodDist value="600" />
       <flags value="32" />
       <specialAttribute value="0" />

@@ -85,9 +85,9 @@ def test_all_8_zone1_polymorph_mlos_audit_and_rage_pass() -> None:
 
 def test_36_archetype_meshy_landmarks_kit_vram_safe_and_rage_pass() -> None:
     rep = json.loads((REPORTS_DIR / "atlas_si_landmarks_kit_report.json").read_text(encoding="utf-8"))
-    assert rep["archetype_count"] == 36
+    assert rep["archetype_count"] >= 39
     assert rep["rage_all_ok"] is True
-    assert rep["rage_checked"] >= 40
+    assert rep["rage_checked"] >= 44
     # Must split into 3 smaller YTDs (<5.5 MB disk / <12 MiB physical) so FXServer emits ZERO memory warnings!
     ytd_files = sorted((ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream").glob("*.ytd"))
     assert len(ytd_files) == 3, f"Expected 3 split YTDs, found {[p.name for p in ytd_files]}"
@@ -181,3 +181,33 @@ def test_total_mapdatastore_slots_safely_below_12000_cap() -> None:
     # Total MapDataStore slots (including si_world_clear's vanilla overrides + all Staten Island tiles & MLOs)
     # must stay strictly below FiveM's 12,000 hard pool cap with >= 100 slots headroom!
     assert len(ymaps) <= 11900, f"Too many total YMAPs ({len(ymaps)}) risking 12,000 MapDataStore cap!"
+
+
+def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_sectors() -> None:
+    """Locks in our 100% Native GTA V non-MLO world, 760 flush curbs + ghost-free YBNs, 0 cemetery spill & 8 sectors."""
+    rep_p = REPORTS_DIR / "native_world_forensic_audit_report.json"
+    assert rep_p.is_file(), "Missing native_world_forensic_audit_report.json"
+    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+    assert rep["unreadable_ymaps"] == 0
+    assert rep["over_3400_ymaps"] == 0
+    assert rep["custom_non_mlo_bldg_boxes"] == 0
+    assert rep["perm_non_unit_scale_entities"] == 0
+    assert rep["total_native_gta_buildings"] >= 95000
+    assert rep["total_surveyed_and_1to1_props"] >= 130000
+    assert rep["official_osm_cemeteries"] >= 40
+    assert rep["total_native_graves"] >= 9000
+    assert rep["graves_outside_official_cemetery"] == 0
+    assert rep["flush_curb_ground_ydrs"] == 760
+    assert rep["ghost_free_paired_ybns"] == 760
+    assert rep["staging_duplicate_stream_files"] == 0
+    assert rep["staging_files_over_max_path_260"] == 0
+    assert rep["landmarks_ytds_over_5_5mb"] == []
+    assert rep["gantry_drive_under_center_bvh_hits"] == 0
+    assert rep["moravian_gate_drive_through_center_bvh_hits"] == 0
+    assert rep["eltingville_arch_walk_under_center_bvh_hits"] == 0
+
+    sector_jsons = sorted((REPO_ROOT / "config" / "atlas-foundation" / "sectors").rglob("pinned_1to1.json"))
+    assert len(sector_jsons) == 8, f"Expected all 8 sector pinned_1to1.json files, found {len(sector_jsons)}"
+    for sj in sector_jsons:
+        d = json.loads(sj.read_text(encoding="utf-8"))
+        assert len(d.get("fences", [])) + len(d.get("props", [])) >= 100, f"Sparse sector tracing in {sj}"

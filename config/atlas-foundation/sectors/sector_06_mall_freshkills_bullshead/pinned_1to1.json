@@ -1,0 +1,855 @@
+{
+  "sector": "sector_06_mall_freshkills_bullshead",
+  "sheets_audited": [
+    "06a_staten_island_mall.png",
+    "06b_richmond_ave_bullshead.png",
+    "06c_coned_westshore.png",
+    "06d_new_springville_lots.png"
+  ],
+  "fences": [
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1277.0, 1086.0],
+        [-1271.0, 1140.0],
+        [-1262.0, 1200.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06a: Staten Island Mall NW Richmond Ave frontage landscaped hedge strip outside yellow lot"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1300.0, 882.0],
+        [-1307.0, 816.0],
+        [-1314.0, 750.0]
+      ],
+      "gap_points": [
+        [-1309.0, 796.0, 6.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06a: Staten Island Mall SW Richmond Ave frontage landscaped hedge strip (outside PROT_POLY & roadbed)"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-912.0, 3894.0],
+        [-844.0, 3878.0],
+        [-772.0, 3861.0]
+      ],
+      "gap_points": [
+        [-844.0, 3878.0, 6.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head NW Plaza rear loading alley chain-link fence separating from school/athletic campus"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-934.0, 3814.0],
+        [-865.0, 3797.0],
+        [-864.0, 3752.0]
+      ],
+      "gap_points": [
+        [-864.5, 3772.0, 5.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head NW Plaza SW rear perimeter chain-link fence separating commercial lot from residential homes"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-578.0, 3824.0],
+        [-572.0, 3844.0],
+        [-564.0, 3864.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head NE Plaza east rear perimeter chain-link fence bordering residential yards"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-716.0, 3658.0],
+        [-694.0, 3658.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head SE commercial strip south rear perimeter chain-link fence west leg"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-544.0, 4028.0],
+        [-484.0, 4006.0]
+      ],
+      "gap_points": [
+        [-514.0, 4017.0, 6.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Richmond Ave East commercial depot south rear perimeter chain-link fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-631.0, 4070.0],
+        [-628.0, 4096.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Richmond Ave North commercial lot west rear perimeter fence separating from residential homes east of Merrill Cemetery"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-754.0, 3808.0],
+        [-748.0, 3836.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head NW Plaza Richmond Ave frontage perimeter hedge"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-662.0, 3733.0],
+        [-642.0, 3736.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06b: Bulls Head SE commercial plaza Victory Blvd frontage hedge"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3968.0, 2116.0],
+        [-3934.0, 2140.0],
+        [-3896.0, 2148.0],
+        [-3864.0, 2134.0],
+        [-3832.0, 2104.0],
+        [-3798.0, 2070.0],
+        [-3822.0, 2040.0],
+        [-3846.0, 2012.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill Generating Station north & NE high-security perimeter chain-link fence around oil tank apron"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3846.0, 2012.0],
+        [-3855.0, 1986.0],
+        [-3848.0, 1962.0],
+        [-3816.0, 1966.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill east yard perimeter high-security chain-link fence outside east lot"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3824.0, 1948.0],
+        [-3840.0, 1916.0],
+        [-3850.0, 1878.0],
+        [-3904.0, 1910.0]
+      ],
+      "gap_points": [
+        [-3912.0, 1918.0, 9.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill SE perimeter high-security chain-link fence with main plant gate cleanly OPEN"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-4062.0, 1936.0],
+        [-3996.0, 1886.0],
+        [-3976.0, 1896.0],
+        [-3962.0, 1884.0],
+        [-3944.0, 1894.0],
+        [-3924.0, 1894.0]
+      ],
+      "gap_points": [
+        [-3926.0, 1900.0, 9.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill SW employee lot outer high-security chain-link fence with main entry road gate OPEN"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3890.0, 1896.0],
+        [-3832.0, 1852.0],
+        [-3798.0, 1826.0]
+      ],
+      "gap_points": [
+        [-3848.0, 1864.0, 6.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill main access road NE side high-security perimeter fence"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3916.0, 1892.0],
+        [-3858.0, 1846.0],
+        [-3822.0, 1818.0]
+      ],
+      "gap_points": [
+        [-3886.0, 1868.0, 7.5],
+        [-3844.0, 1835.0, 7.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill main access road SW side security fence with open side-yard driveway gates"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-3774.0, 1720.0],
+        [-3734.0, 1776.0],
+        [-3690.0, 1838.0],
+        [-3646.0, 1900.0],
+        [-3618.0, 1882.0],
+        [-3628.0, 1864.0],
+        [-3570.0, 1824.0]
+      ],
+      "gap_points": [
+        [-3756.0, 1745.0, 8.0],
+        [-3686.0, 1844.0, 7.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Fresh Kills High-Voltage Substation high-security perimeter fence east of Victory Blvd with gates OPEN"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [-4046.0, 1802.0],
+        [-4014.0, 1846.0],
+        [-3990.0, 1844.0],
+        [-3954.0, 1816.0],
+        [-3892.0, 1774.0]
+      ],
+      "gap_points": [
+        [-3998.0, 1845.0, 10.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: West Shore industrial recycling yard northern perimeter chain-link fence with open main entry gate"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-4092.0, 2036.0],
+        [-4070.0, 2070.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill waterfront bulkhead concrete jersey barriers south dock"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-4042.0, 2110.0],
+        [-4026.0, 2134.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed Arthur Kill waterfront bulkhead concrete jersey barriers north dock"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-3908.0, 2126.0],
+        [-3882.0, 2132.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed north oil tank containment concrete highway barriers"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-3860.0, 2112.0],
+        [-3834.0, 2090.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed NE industrial apron concrete jersey barriers"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-3930.0, 1898.0],
+        [-3918.0, 1889.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed main security gatehouse west concrete protection barrier"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [-3898.0, 1904.0],
+        [-3886.0, 1895.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Con Ed main security gatehouse east concrete protection barrier"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [-3774.0, 1824.0],
+        [-3728.0, 1882.0],
+        [-3682.0, 1938.0],
+        [-3636.0, 1994.0],
+        [-3590.0, 2050.0],
+        [-3568.0, 2078.0]
+      ],
+      "gap_points": [
+        [-3788.0, 1812.0, 12.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Victory Blvd / West Shore industrial corridor west shoulder W-beam guardrail north of Con Ed entrance"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [-3632.0, 1924.0],
+        [-3594.0, 1978.0],
+        [-3564.0, 2022.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Victory Blvd / West Shore corridor east shoulder W-beam guardrail north of substation"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [-3814.0, 1712.0],
+        [-3792.0, 1744.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Victory Blvd west shoulder W-beam guardrail south of Con Ed entrance"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [-4230.0, 1810.0],
+        [-4178.0, 1797.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06c: Arthur Kill industrial access road north shoulder W-beam guardrail"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1162.0, 1720.0],
+        [-1110.0, 1788.0]
+      ],
+      "gap_points": [
+        [-1134.0, 1756.0, 7.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville Central Big-Box Plaza Richmond Ave south frontage hedge"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1082.0, 1812.0],
+        [-1052.0, 1852.0]
+      ],
+      "gap_points": [
+        [-1065.0, 1831.0, 7.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville Central Big-Box Plaza Richmond Ave north frontage hedge"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-996.0, 1906.0],
+        [-942.0, 1960.0]
+      ],
+      "gap_points": [
+        [-970.0, 1933.0, 6.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville North Strip Plaza Richmond Ave south frontage hedge"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-924.0, 1978.0],
+        [-880.0, 2015.0]
+      ],
+      "gap_points": [
+        [-898.0, 2000.0, 7.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville North Strip Plaza Richmond Ave north frontage hedge"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1137.0, 1685.0],
+        [-1104.0, 1659.0]
+      ],
+      "gap_points": [
+        [-1118.0, 1670.0, 7.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville Central Plaza Nome Ave frontage hedge west"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1068.0, 1630.0],
+        [-1052.0, 1617.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: New Springville Central Plaza Nome Ave frontage hedge east"
+    },
+    {
+      "arch": "prop_bush_neat_02",
+      "seg_len": 1.45,
+      "pts": [
+        [-1002.0, 1869.0],
+        [-970.0, 1842.0],
+        [-932.0, 1811.0]
+      ],
+      "gap_points": [
+        [-958.0, 1831.0, 8.0]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: Heartland Village Plaza NE cross-street frontage hedge"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-922.0, 1888.0],
+        [-878.0, 1932.0],
+        [-852.0, 1958.0]
+      ],
+      "gap_points": [
+        [-868.0, 1942.0, 6.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: North Strip Plaza rear loading dock chain-link fence separating from Heartland Village residential street"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-964.0, 1600.0],
+        [-948.0, 1624.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: Central Plaza SE rear loading dock chain-link fence separating from Heartland Village townhouses"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-884.0, 1714.0],
+        [-912.0, 1756.0]
+      ],
+      "gap_points": [
+        [-896.0, 1736.0, 6.5]
+      ],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: Central Plaza east rear perimeter chain-link fence separating lot from Heartland Village residential street"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [-1332.0, 1662.0],
+        [-1324.0, 1708.0],
+        [-1298.0, 1724.0]
+      ],
+      "gap_points": [],
+      "allow_in_cemetery": false,
+      "sector": "sector_06_mall_freshkills_bullshead",
+      "note": "06d: West Pad Plaza rear perimeter chain-link fence bordering Freshkills marshland"
+    }
+  ],
+  "props": [
+    {"arch": "prop_streetlight_01b", "x": -1255.0, "y": 1110.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot west island light"},
+    {"arch": "prop_streetlight_01b", "x": -1248.0, "y": 1152.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot west island light"},
+    {"arch": "prop_streetlight_01b", "x": -1240.0, "y": 1196.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot west island light"},
+    {"arch": "prop_streetlight_01b", "x": -1232.0, "y": 1236.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot north island light"},
+    {"arch": "prop_streetlight_01b", "x": -1226.0, "y": 1085.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot center island light"},
+    {"arch": "prop_streetlight_01b", "x": -1218.0, "y": 1138.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot center island light"},
+    {"arch": "prop_streetlight_01b", "x": -1212.0, "y": 1182.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot center island light"},
+    {"arch": "prop_streetlight_01b", "x": -1204.0, "y": 1226.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot north-center island light"},
+    {"arch": "prop_streetlight_01b", "x": -1205.0, "y": 1068.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -1196.0, "y": 1115.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -1188.0, "y": 1162.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -1180.0, "y": 1205.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW lot east island light"},
+
+    {"arch": "prop_streetlight_01b", "x": -1120.0, "y": 1188.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1088.0, "y": 1178.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1056.0, "y": 1168.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1112.0, "y": 1224.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot upper island light"},
+    {"arch": "prop_streetlight_01b", "x": -1080.0, "y": 1214.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot upper island light"},
+    {"arch": "prop_streetlight_01b", "x": -1048.0, "y": 1204.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall North lot upper island light"},
+    {"arch": "prop_streetlight_01b", "x": -996.0, "y": 1246.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Far North lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -962.0, "y": 1236.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Far North lot island light"},
+
+    {"arch": "prop_streetlight_01b", "x": -915.0, "y": 960.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot west-aisle island light"},
+    {"arch": "prop_streetlight_01b", "x": -906.0, "y": 1015.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot west-aisle island light"},
+    {"arch": "prop_streetlight_01b", "x": -898.0, "y": 1070.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot west-aisle island light"},
+    {"arch": "prop_streetlight_01b", "x": -890.0, "y": 1125.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot west-aisle island light"},
+    {"arch": "prop_streetlight_01b", "x": -880.0, "y": 1180.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot west-aisle island light"},
+    {"arch": "prop_streetlight_01b", "x": -875.0, "y": 950.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -865.0, "y": 1005.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -856.0, "y": 1060.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -846.0, "y": 1115.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -836.0, "y": 1170.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -834.0, "y": 946.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot landscaped median island light"},
+    {"arch": "prop_streetlight_01b", "x": -826.0, "y": 996.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot landscaped median island light"},
+    {"arch": "prop_streetlight_01b", "x": -820.0, "y": 1044.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot landscaped median island light"},
+    {"arch": "prop_streetlight_01b", "x": -812.0, "y": 1105.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -800.0, "y": 1158.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East massive lot east island light"},
+
+    {"arch": "prop_streetlight_01b", "x": -1288.0, "y": 868.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW outer lot island light along Richmond Ave"},
+    {"arch": "prop_streetlight_01b", "x": -1294.0, "y": 822.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW outer lot island light along Richmond Ave"},
+    {"arch": "prop_streetlight_01b", "x": -1300.0, "y": 775.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW outer lot island light along Richmond Ave"},
+    {"arch": "prop_streetlight_01b", "x": -1302.0, "y": 725.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW outer lot island light along Richmond Ave"},
+    {"arch": "prop_streetlight_01b", "x": -1298.0, "y": 675.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW outer lot island light along Richmond Ave"},
+    {"arch": "prop_streetlight_01b", "x": -1225.0, "y": 862.0, "yaw": 180.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW inner lot north island light"},
+    {"arch": "prop_streetlight_01b", "x": -1238.0, "y": 800.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW inner lot central divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -1202.0, "y": 788.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW inner lot central divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -1244.0, "y": 766.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW inner lot south divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -1208.0, "y": 756.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW inner lot south divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -1224.0, "y": 706.0, "yaw": 210.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SW triangle lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1148.0, "y": 686.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall South lot west island light"},
+    {"arch": "prop_streetlight_01b", "x": -1108.0, "y": 674.0, "yaw": 15.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall South lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -1014.0, "y": 774.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot upper island light"},
+    {"arch": "prop_streetlight_01b", "x": -978.0, "y": 752.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot center-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -942.0, "y": 730.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot center-east island light"},
+    {"arch": "prop_streetlight_01b", "x": -906.0, "y": 708.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot east island light"},
+    {"arch": "prop_streetlight_01b", "x": -996.0, "y": 718.0, "yaw": 315.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot lower-west island light"},
+    {"arch": "prop_streetlight_01b", "x": -952.0, "y": 686.0, "yaw": 315.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE lot lower-east island light"},
+    {"arch": "prop_streetlight_01b", "x": -1026.0, "y": 650.0, "yaw": 200.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall southernmost lot west island light"},
+    {"arch": "prop_streetlight_01b", "x": -986.0, "y": 636.0, "yaw": 200.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall southernmost lot east island light"},
+
+    {"arch": "prop_streetlight_01b", "x": -1258.0, "y": 768.0, "yaw": 265.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road West curb light"},
+    {"arch": "prop_streetlight_01b", "x": -1238.0, "y": 844.0, "yaw": 265.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road West curb light"},
+    {"arch": "prop_streetlight_01b", "x": -1206.0, "y": 1034.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road West curb light"},
+    {"arch": "prop_streetlight_01b", "x": -1182.0, "y": 1112.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road West curb light"},
+    {"arch": "prop_streetlight_01b", "x": -1160.0, "y": 1190.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road West curb light"},
+    {"arch": "prop_streetlight_01b", "x": -846.0, "y": 754.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -824.0, "y": 826.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -802.0, "y": 898.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -782.0, "y": 970.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -780.0, "y": 1044.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -768.0, "y": 1118.0, "yaw": 105.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Ring Road East curb light"},
+    {"arch": "prop_streetlight_01b", "x": -742.0, "y": 1094.0, "yaw": 285.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Marsh Ave east side lot island light (outside PROT_POLY)"},
+
+    {"arch": "prop_bollard_01a", "x": -964.0, "y": 825.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main plaza entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -958.0, "y": 823.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main plaza entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -952.0, "y": 821.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main plaza entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -946.0, "y": 819.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main plaza entrance bollard"},
+    {"arch": "prop_bench_01a", "x": -966.0, "y": 828.0, "yaw": 162.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main courtyard plaza bench"},
+    {"arch": "prop_bench_02", "x": -954.0, "y": 826.0, "yaw": 162.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main courtyard plaza bench"},
+    {"arch": "prop_bench_01a", "x": -942.0, "y": 822.0, "yaw": 162.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main courtyard plaza bench"},
+    {"arch": "prop_bin_01a", "x": -961.0, "y": 826.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main courtyard plaza bin"},
+    {"arch": "prop_bin_01a", "x": -945.0, "y": 821.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall SE main courtyard plaza bin"},
+
+    {"arch": "prop_bollard_01a", "x": -942.0, "y": 1026.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance drop-off bollard"},
+    {"arch": "prop_bollard_01a", "x": -942.0, "y": 1032.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance drop-off bollard"},
+    {"arch": "prop_bollard_01a", "x": -941.0, "y": 1038.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance drop-off bollard"},
+    {"arch": "prop_bollard_01a", "x": -940.0, "y": 1044.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance drop-off bollard"},
+    {"arch": "prop_bench_01a", "x": -940.0, "y": 1029.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance plaza bench"},
+    {"arch": "prop_bench_01a", "x": -938.0, "y": 1041.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance plaza bench"},
+    {"arch": "prop_bin_01a", "x": -941.0, "y": 1023.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance plaza bin"},
+    {"arch": "prop_bin_01a", "x": -939.0, "y": 1047.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall East entrance plaza bin"},
+
+    {"arch": "prop_bollard_01a", "x": -1168.0, "y": 906.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1167.0, "y": 912.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1166.0, "y": 918.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1165.0, "y": 924.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance bollard"},
+    {"arch": "prop_bench_02", "x": -1170.0, "y": 910.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance plaza bench"},
+    {"arch": "prop_bench_02", "x": -1168.0, "y": 922.0, "yaw": 280.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance plaza bench"},
+    {"arch": "prop_bin_01a", "x": -1169.0, "y": 904.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance plaza bin"},
+    {"arch": "prop_bin_01a", "x": -1166.0, "y": 926.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall West entrance plaza bin"},
+
+    {"arch": "prop_bollard_01a", "x": -1112.0, "y": 1022.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW dining/cinema entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1104.0, "y": 1020.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW dining/cinema entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1096.0, "y": 1018.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW dining/cinema entrance bollard"},
+    {"arch": "prop_bench_01a", "x": -1108.0, "y": 1024.0, "yaw": 195.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW dining terrace bench"},
+    {"arch": "prop_bin_01a", "x": -1100.0, "y": 1022.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall NW dining terrace bin"},
+
+    {"arch": "prop_busstop_04", "x": -1249.0, "y": 730.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Staten Island Mall Ring Road MTA Transit Hub main bus shelter beside parked bus bay"},
+    {"arch": "prop_busstop_04", "x": -1244.0, "y": 748.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Staten Island Mall Ring Road MTA Transit Hub north bus shelter"},
+    {"arch": "prop_bench_01a", "x": -1239.0, "y": 736.0, "yaw": 260.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Transit Hub waiting bench"},
+    {"arch": "prop_bin_01a", "x": -1248.0, "y": 725.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Mall Transit Hub trash bin"},
+    {"arch": "prop_busstop_04", "x": -1298.0, "y": 904.0, "yaw": 276.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Richmond Ave at Mall main entrance northbound MTA bus shelter (outside PROT_POLY)"},
+    {"arch": "prop_busstop_04", "x": -862.0, "y": 774.0, "yaw": 106.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06a: Marsh Ave / Ring Road East Mall transit stop shelter"},
+
+    {"arch": "prop_telegraph_01b", "x": -1022.0, "y": 3699.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -982.0, "y": 3709.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -942.0, "y": 3714.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -902.0, "y": 3719.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -862.0, "y": 3724.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -822.0, "y": 3729.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -782.0, "y": 3733.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -993.0, "y": 3716.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -958.0, "y": 3726.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -912.0, "y": 3727.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -878.0, "y": 3738.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -709.0, "y": 3724.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -680.0, "y": 3731.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -640.0, "y": 3737.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -604.0, "y": 3744.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -560.0, "y": 3751.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -518.0, "y": 3757.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -476.0, "y": 3768.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave south curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -618.0, "y": 3771.0, "yaw": 7.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -578.0, "y": 3776.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -538.0, "y": 3782.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave north curb wooden utility pole"},
+    {"arch": "prop_telegraph_01b", "x": -496.0, "y": 3792.0, "yaw": 8.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Victory Blvd east of Richmond Ave north curb wooden utility pole"},
+
+    {"arch": "prop_dumpster_01a", "x": -908.0, "y": 3893.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza rear loading alley dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -872.0, "y": 3885.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza rear loading alley dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -820.0, "y": 3873.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza rear loading alley dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -778.0, "y": 3862.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza rear loading alley dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -858.0, "y": 3784.0, "yaw": 88.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza west strip rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -857.0, "y": 3762.0, "yaw": 88.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza west strip rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -654.0, "y": 3832.0, "yaw": 35.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NE Plaza rear service dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -636.0, "y": 3788.0, "yaw": 98.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NE Plaza south rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -673.0, "y": 3682.0, "yaw": 8.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE commercial rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -654.0, "y": 3692.0, "yaw": 8.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE commercial rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -626.0, "y": 3712.0, "yaw": 95.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE commercial east strip dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -626.0, "y": 4076.0, "yaw": 74.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Richmond Ave North commercial lot rear dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -620.0, "y": 4100.0, "yaw": 74.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Richmond Ave North commercial lot rear dumpster"},
+
+    {"arch": "prop_bollard_01a", "x": -886.0, "y": 3846.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza storefront bollard"},
+    {"arch": "prop_bollard_01a", "x": -878.0, "y": 3844.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza storefront bollard"},
+    {"arch": "prop_bollard_01a", "x": -850.0, "y": 3838.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza storefront bollard"},
+    {"arch": "prop_bollard_01a", "x": -842.0, "y": 3836.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza storefront bollard"},
+    {"arch": "prop_bollard_01a", "x": -788.0, "y": 3784.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW corner pad bollard"},
+    {"arch": "prop_bollard_01a", "x": -782.0, "y": 3784.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW corner pad bollard"},
+    {"arch": "prop_bollard_01a", "x": -712.0, "y": 3718.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE corner gas/retail bollard"},
+    {"arch": "prop_bollard_01a", "x": -706.0, "y": 3718.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE corner gas/retail bollard"},
+    {"arch": "prop_bollard_01a", "x": -664.0, "y": 3726.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE commercial pad bollard"},
+
+    {"arch": "prop_streetlight_01b", "x": -898.0, "y": 3826.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza parking island light"},
+    {"arch": "prop_streetlight_01b", "x": -866.0, "y": 3818.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza parking island light"},
+    {"arch": "prop_streetlight_01b", "x": -832.0, "y": 3810.0, "yaw": 348.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza parking island light"},
+    {"arch": "prop_streetlight_01b", "x": -826.0, "y": 3774.0, "yaw": 88.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NW Plaza south arm parking light"},
+    {"arch": "prop_streetlight_01b", "x": -628.0, "y": 3844.0, "yaw": 215.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head NE Plaza parking island light"},
+    {"arch": "prop_streetlight_01b", "x": -618.0, "y": 3684.0, "yaw": 270.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06b: Bulls Head SE commercial parking lot light"},
+
+    {"arch": "prop_streetlight_01b", "x": -4044.0, "y": 1954.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW employee parking lot light"},
+    {"arch": "prop_streetlight_01b", "x": -4016.0, "y": 1934.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW employee parking lot light"},
+    {"arch": "prop_streetlight_01b", "x": -3988.0, "y": 1916.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW employee parking lot light"},
+    {"arch": "prop_streetlight_01b", "x": -3954.0, "y": 1912.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW lot east light"},
+    {"arch": "prop_streetlight_01b", "x": -4026.0, "y": 1974.0, "yaw": 216.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW lot north light"},
+    {"arch": "prop_streetlight_01b", "x": -3992.0, "y": 1954.0, "yaw": 216.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SW lot north light"},
+    {"arch": "prop_streetlight_01b", "x": -4076.0, "y": 2046.0, "yaw": 124.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill waterfront dock yard floodlight"},
+    {"arch": "prop_streetlight_01b", "x": -4034.0, "y": 2070.0, "yaw": 124.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill waterfront dock yard floodlight"},
+    {"arch": "prop_streetlight_01b", "x": -4022.0, "y": 2118.0, "yaw": 124.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill waterfront dock north yard floodlight"},
+    {"arch": "prop_streetlight_01b", "x": -4044.0, "y": 2034.0, "yaw": 304.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill west yard light"},
+    {"arch": "prop_streetlight_01b", "x": -4012.0, "y": 2076.0, "yaw": 304.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill NW yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3942.0, "y": 2124.0, "yaw": 145.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill north service loop light"},
+    {"arch": "prop_streetlight_01b", "x": -3904.0, "y": 2138.0, "yaw": 180.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill north tank farm light"},
+    {"arch": "prop_streetlight_01b", "x": -3862.0, "y": 2116.0, "yaw": 225.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill NE tank farm light"},
+    {"arch": "prop_streetlight_01b", "x": -3824.0, "y": 2076.0, "yaw": 225.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill NE apron light"},
+    {"arch": "prop_streetlight_01b", "x": -3834.0, "y": 2036.0, "yaw": 310.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill east service road light"},
+    {"arch": "prop_streetlight_01b", "x": -3856.0, "y": 2002.0, "yaw": 290.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill east yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3878.0, "y": 1982.0, "yaw": 120.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill east switchgear yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3860.0, "y": 1940.0, "yaw": 290.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SE yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3884.0, "y": 1916.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Arthur Kill SE parking lot light"},
+    {"arch": "prop_streetlight_01b", "x": -3916.0, "y": 1918.0, "yaw": 216.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed main security gatehouse floodlight"},
+    {"arch": "prop_streetlight_01b", "x": -3892.0, "y": 1898.0, "yaw": 216.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed access road streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3862.0, "y": 1874.0, "yaw": 216.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed access road streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3832.0, "y": 1850.0, "yaw": 216.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed access road streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3804.0, "y": 1828.0, "yaw": 216.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed access road entry streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3734.0, "y": 1796.0, "yaw": 124.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3706.0, "y": 1834.0, "yaw": 124.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3670.0, "y": 1864.0, "yaw": 215.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation north yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3676.0, "y": 1806.0, "yaw": 304.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation center yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3642.0, "y": 1776.0, "yaw": 304.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation east yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3714.0, "y": 1754.0, "yaw": 35.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed Fresh Kills Substation south yard light"},
+    {"arch": "prop_streetlight_01b", "x": -3786.0, "y": 1750.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3764.0, "y": 1800.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3734.0, "y": 1844.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3704.0, "y": 1888.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3674.0, "y": 1932.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3644.0, "y": 1976.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3614.0, "y": 2020.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_streetlight_01b", "x": -3584.0, "y": 2064.0, "yaw": 126.0, "allow_in_parking": false, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Victory Blvd West Shore corridor streetlight"},
+    {"arch": "prop_bollard_01a", "x": -3922.0, "y": 1909.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed main gatehouse west security bollard"},
+    {"arch": "prop_bollard_01a", "x": -3924.0, "y": 1910.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed main gatehouse west security bollard"},
+    {"arch": "prop_bollard_01a", "x": -3916.0, "y": 1910.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed main gatehouse east security bollard"},
+    {"arch": "prop_bollard_01a", "x": -3914.0, "y": 1908.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed main gatehouse east security bollard"},
+    {"arch": "prop_dumpster_01a", "x": -3896.0, "y": 1932.0, "yaw": 36.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed plant south maintenance bay dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -3848.0, "y": 2070.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: Con Ed north maintenance apron dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -4152.0, "y": 1798.0, "yaw": 345.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06c: West Shore SW industrial facility dumpster"},
+
+    {"arch": "prop_dumpster_01a", "x": -942.0, "y": 1874.0, "yaw": 45.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: New Springville North Strip Plaza rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -918.0, "y": 1898.0, "yaw": 45.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: New Springville North Strip Plaza rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -896.0, "y": 1920.0, "yaw": 45.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: New Springville North Strip Plaza rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -872.0, "y": 1944.0, "yaw": 45.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: New Springville North Strip Plaza rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -1061.0, "y": 1678.0, "yaw": 52.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box anchor rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -1046.0, "y": 1694.0, "yaw": 52.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box anchor rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -1096.0, "y": 1662.0, "yaw": 322.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box anchor SW loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -1004.0, "y": 1758.0, "yaw": 52.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza tan anchor rear service dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -990.0, "y": 1774.0, "yaw": 52.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza tan anchor rear service dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -971.0, "y": 1791.0, "yaw": 322.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Heartland Village NE strip rear service dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -950.0, "y": 1776.0, "yaw": 322.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Heartland Village NE strip rear service dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -980.0, "y": 1592.0, "yaw": 54.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Heartland Village SE strip rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -952.0, "y": 1618.0, "yaw": 54.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Heartland Village SE strip rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -936.0, "y": 1644.0, "yaw": 54.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Heartland Village SE strip rear loading dock dumpster"},
+    {"arch": "prop_dumpster_01a", "x": -1324.0, "y": 1682.0, "yaw": 78.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: New Springville West Pad Plaza dumpster enclosure"},
+
+    {"arch": "prop_streetlight_01b", "x": -1142.0, "y": 1718.0, "yaw": 128.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza west lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1120.0, "y": 1746.0, "yaw": 128.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza west lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1098.0, "y": 1776.0, "yaw": 128.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza west lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1056.0, "y": 1824.0, "yaw": 128.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza north lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1034.0, "y": 1850.0, "yaw": 128.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza north lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1012.0, "y": 1838.0, "yaw": 308.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza NE lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -994.0, "y": 1764.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza east lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -966.0, "y": 1744.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza east lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -940.0, "y": 1726.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza east lot landscaped island light"},
+    {"arch": "prop_streetlight_01b", "x": -1024.0, "y": 1722.0, "yaw": 38.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza mid lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1012.0, "y": 1704.0, "yaw": 38.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza mid lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -962.0, "y": 1714.0, "yaw": 38.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza SE lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1044.0, "y": 1678.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza south-central lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1016.0, "y": 1654.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza south-central lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -986.0, "y": 1638.0, "yaw": 218.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza SE lot lower island light"},
+    {"arch": "prop_streetlight_01b", "x": -988.0, "y": 1916.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: North Strip Plaza center divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -962.0, "y": 1942.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: North Strip Plaza center divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -936.0, "y": 1968.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: North Strip Plaza center divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -904.0, "y": 1986.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: North Strip Plaza center divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -878.0, "y": 2012.0, "yaw": 135.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: North Strip Plaza center divider island light"},
+    {"arch": "prop_streetlight_01b", "x": -1260.0, "y": 1698.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: West Pad Plaza north island light"},
+    {"arch": "prop_streetlight_01b", "x": -1256.0, "y": 1664.0, "yaw": 100.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: West Pad Plaza south island light"},
+    {"arch": "prop_streetlight_01b", "x": -1182.0, "y": 1592.0, "yaw": 120.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: South-Central Plaza west lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1160.0, "y": 1568.0, "yaw": 120.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: South-Central Plaza SW lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1108.0, "y": 1598.0, "yaw": 38.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: South-Central Plaza center lot island light"},
+    {"arch": "prop_streetlight_01b", "x": -1078.0, "y": 1574.0, "yaw": 38.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: South-Central Plaza east lot island light"},
+
+    {"arch": "prop_bollard_01a", "x": -1112.0, "y": 1732.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box storefront entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1104.0, "y": 1742.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box storefront entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1096.0, "y": 1752.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box storefront entrance bollard"},
+    {"arch": "prop_bench_01a", "x": -1108.0, "y": 1736.0, "yaw": 308.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box storefront plaza bench"},
+    {"arch": "prop_bin_01a", "x": -1100.0, "y": 1746.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Big-Box storefront plaza bin"},
+    {"arch": "prop_bollard_01a", "x": -1061.0, "y": 1808.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza tan anchor entrance bollard"},
+    {"arch": "prop_bollard_01a", "x": -1053.0, "y": 1816.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza tan anchor entrance bollard"},
+    {"arch": "prop_bin_01a", "x": -1057.0, "y": 1812.0, "yaw": 0.0, "allow_in_parking": true, "sector": "sector_06_mall_freshkills_bullshead", "note": "06d: Central Plaza tan anchor entrance bin"}
+  ],
+  "exclude_zones": [],
+  "missing_meshy_requests": [
+    {
+      "id": "si_mall_monument_pylon_sign",
+      "sheet": "06a_staten_island_mall.png",
+      "x": -1286.0,
+      "y": 996.0,
+      "description": "Staten Island Mall illuminated monument pylon sign at Richmond Ave & Mall Ring Road West entrance"
+    },
+    {
+      "id": "coned_arthur_kill_smokestacks_and_intake",
+      "sheet": "06c_coned_westshore.png",
+      "x": -3948.0,
+      "y": 1978.0,
+      "description": "Con Ed Arthur Kill Generating Station tall twin industrial exhaust stacks and Arthur Kill shoreline intake screenhouse"
+    },
+    {
+      "id": "coned_fresh_kills_substation_gantry",
+      "sheet": "06c_coned_westshore.png",
+      "x": -3692.0,
+      "y": 1802.0,
+      "description": "Con Ed Fresh Kills high-voltage steel lattice gantry towers and step-up transformer bays east of Victory Blvd"
+    },
+    {
+      "id": "heartland_village_plaza_pylon_sign",
+      "sheet": "06d_new_springville_lots.png",
+      "x": -1166.0,
+      "y": 1712.0,
+      "description": "New Springville / Heartland Village multi-tenant retail plaza pylon sign at Richmond Ave & Nome Ave corner"
+    }
+  ]
+}

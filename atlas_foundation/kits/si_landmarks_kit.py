@@ -97,6 +97,10 @@ LANDMARK_SPECS: list[LandmarkSpec] = [
     LandmarkSpec("atlk_si_pizzeria_deli",    CACHE_IS / "hero_si_pizzeria_deli_corner.glb",CACHE_IS / "hero_si_pizzeria_deli_corner_textures",YTD_COMM, 16.0, 12.0,  8.8, PH_CONCRETE, 420.0, "box",         skirt_m=2.8),
     LandmarkSpec("atlk_si_auto_repair",      CACHE_IS / "hero_si_auto_repair_bay.glb",     CACHE_IS / "hero_si_auto_repair_bay_textures",     YTD_COMM, 22.0, 14.0,  5.6, PH_CONCRETE, 440.0, "box",         skirt_m=2.5),
     LandmarkSpec("atlk_si_auto_dealer",      CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership.glb", CACHE_H3 / "hero_auto_dealership" / "hero_auto_dealership_textures", YTD_COMM, 34.0, 20.0, 6.8, PH_CONCRETE, 520.0, "box", skirt_m=2.8),
+    # --- Iconic Staten Island Bridge, Cemetery & Neighborhood Gateways (Genuine GTA V Streetscape Gaps!) ---
+    LandmarkSpec("atlk_si_ezpass_toll_gantry", CACHE_IS / "atp_si_ezpass_toll_gantry.glb", CACHE_IS / "atp_si_ezpass_toll_gantry_textures", YTD_COMM, 24.0, 2.8, 9.2, PH_METAL,    520.0, "gantry_open", z_sink=0.08),
+    LandmarkSpec("atlk_si_moravian_stone_gate",CACHE_IS / "atp_si_moravian_stone_gate.glb",CACHE_IS / "atp_si_moravian_stone_gate_textures",YTD_COMM, 11.0, 2.2, 6.2, PH_CONCRETE, 320.0, "gate_piers",  z_sink=0.08),
+    LandmarkSpec("atlk_si_eltingville_arch",   CACHE_IS / "atp_si_eltingville_arch.glb",   CACHE_IS / "atp_si_eltingville_arch_textures",   YTD_COMM,  8.2, 1.4, 5.2, PH_METAL,    280.0, "gate_piers",  z_sink=0.08),
 
     # --- GROUP C: Island-Wide Civic, Institutional & Heritage Landmarks (12 -> atlk_civic_heritage.ytd, < 10 MiB physical!) ---
     LandmarkSpec("atlk_si_church",           CACHE_IS / "hero_si_church_steeple.glb",      CACHE_IS / "hero_si_church_steeple_textures",      YTD_CIVIC, 32.0, 18.0, 21.0, PH_CONCRETE, 600.0, "box",         skirt_m=3.2),
@@ -200,6 +204,14 @@ def _build_landmark_kit_mesh(sp: LandmarkSpec, mats: dict[str, MaterialSpec]) ->
     # Flip OpenGL V -> DirectX V for native RAGE YDR!
     uv_dx = np.column_stack([uv_trimesh[:, 0], 1.0 - uv_trimesh[:, 1]])
 
+    # For overhead highway cashless E-ZPass toll gantry, strip any generated ground slab / middle lane kiosks
+    # so all 4 highway lanes underneath are 100% visually & physically unobstructed!
+    if sp.col_mode == "gantry_open":
+        f_centers = v[faces].mean(axis=1)
+        keep_f = (np.abs(f_centers[:, 0]) > sp.w_m * 0.36) | (f_centers[:, 2] > sp.h_m * 0.60)
+        if np.any(keep_f):
+            faces = faces[keep_f]
+
     km = KitMeshSet(mats)
     b0 = km.bucket(sp.name, lod=0)
     b0.verts = [(float(p[0]), float(p[1]), float(p[2])) for p in v]
@@ -233,7 +245,13 @@ def _build_landmark_kit_mesh(sp: LandmarkSpec, mats: dict[str, MaterialSpec]) ->
     # Tight, smart, obstacle-free BVH collision tailored to asset type!
     hw, hd = sp.w_m * 0.48, sp.d_m * 0.48
     cb = km.col_bucket(sp.name)
-    if sp.col_mode == "gate_piers":
+    if sp.col_mode == "gantry_open":
+        # Full-width highway open drive-under bridge gantry: slim outer steel legs + high 6.6m+ overhead truss!
+        pw = 1.15
+        cb.add_box(-hw, -hw + pw, -hd, hd, -0.4, sp.h_m)
+        cb.add_box(hw - pw, hw, -hd, hd, -0.4, sp.h_m)
+        cb.add_box(-hw, hw, -hd * 0.45, hd * 0.45, sp.h_m * 0.72, sp.h_m)
+    elif sp.col_mode == "gate_piers":
         # Open walkthrough center between left and right brick gate piers!
         pw = max(0.85, sp.w_m * 0.16)
         cb.add_box(-hw, -hw + pw, -hd, hd, -0.3, sp.h_m)

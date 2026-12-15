@@ -1,0 +1,21 @@
+{
+  "unreadable_ymaps": 0,
+  "over_3400_ymaps": 0,
+  "custom_non_mlo_bldg_boxes": 0,
+  "perm_non_unit_scale_entities": 0,
+  "total_native_gta_buildings": 98388,
+  "total_surveyed_and_1to1_props": 135371,
+  "official_osm_cemeteries": 44,
+  "total_native_graves": 9750,
+  "graves_outside_official_cemetery": 0,
+  "flush_curb_ground_ydrs": 760,
+  "ghost_free_paired_ybns": 760,
+  "staging_total_ymaps_mapdatastore": 11781,
+  "staging_duplicate_stream_files": 0,
+  "staging_max_path_len": 258,
+  "staging_files_over_max_path_260": 0,
+  "landmarks_ytds_over_5_5mb": [],
+  "gantry_drive_under_center_bvh_hits": 0,
+  "moravian_gate_drive_through_center_bvh_hits": 0,
+  "eltingville_arch_walk_under_center_bvh_hits": 0
+}

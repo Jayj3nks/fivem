@@ -1,0 +1,3844 @@
+{
+  "sector": "sector_04_southbeach_fortwadsworth",
+  "sheets_audited": [
+    "04a_fort_wadsworth_vnb.png",
+    "04b_south_beach_boardwalk.png",
+    "04c_midland_beach_hylan.png",
+    "04d_rosebank_bay_st.png"
+  ],
+  "fences": [
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7312.0,
+          3330.0
+        ],
+        [
+          7308.0,
+          3355.0
+        ],
+        [
+          7312.0,
+          3380.0
+        ],
+        [
+          7324.0,
+          3402.0
+        ],
+        [
+          7344.0,
+          3417.0
+        ],
+        [
+          7368.0,
+          3423.0
+        ],
+        [
+          7390.0,
+          3417.0
+        ],
+        [
+          7405.0,
+          3402.0
+        ],
+        [
+          7413.0,
+          3384.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_nw_loop_ramp_outer_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7324.0,
+          3334.0
+        ],
+        [
+          7320.0,
+          3356.0
+        ],
+        [
+          7325.0,
+          3377.0
+        ],
+        [
+          7336.0,
+          3394.0
+        ],
+        [
+          7352.0,
+          3405.0
+        ],
+        [
+          7370.0,
+          3409.0
+        ],
+        [
+          7386.0,
+          3403.0
+        ],
+        [
+          7396.0,
+          3390.0
+        ],
+        [
+          7403.0,
+          3375.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_nw_loop_ramp_inner_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7665.0,
+          3254.0
+        ],
+        [
+          7625.0,
+          3267.0
+        ],
+        [
+          7585.0,
+          3281.0
+        ],
+        [
+          7548.0,
+          3299.0
+        ],
+        [
+          7515.0,
+          3321.0
+        ],
+        [
+          7488.0,
+          3347.0
+        ],
+        [
+          7468.0,
+          3377.0
+        ],
+        [
+          7456.0,
+          3407.0
+        ],
+        [
+          7452.0,
+          3427.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_wb_exit_ramp_north_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7572.0,
+          3264.0
+        ],
+        [
+          7540.0,
+          3285.0
+        ],
+        [
+          7510.0,
+          3307.0
+        ],
+        [
+          7482.0,
+          3335.0
+        ],
+        [
+          7462.0,
+          3363.0
+        ],
+        [
+          7454.0,
+          3386.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_wb_exit_ramp_south_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7452.0,
+          3058.0
+        ],
+        [
+          7420.0,
+          3060.0
+        ],
+        [
+          7390.0,
+          3070.0
+        ],
+        [
+          7364.0,
+          3088.0
+        ],
+        [
+          7344.0,
+          3114.0
+        ],
+        [
+          7332.0,
+          3144.0
+        ],
+        [
+          7328.0,
+          3172.0
+        ],
+        [
+          7336.0,
+          3196.0
+        ],
+        [
+          7354.0,
+          3214.0
+        ],
+        [
+          7378.0,
+          3222.0
+        ],
+        [
+          7404.0,
+          3218.0
+        ],
+        [
+          7434.0,
+          3206.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_sw_loop_ramp_outer_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7448.0,
+          3071.0
+        ],
+        [
+          7418.0,
+          3073.0
+        ],
+        [
+          7392.0,
+          3082.0
+        ],
+        [
+          7370.0,
+          3098.0
+        ],
+        [
+          7354.0,
+          3120.0
+        ],
+        [
+          7344.0,
+          3148.0
+        ],
+        [
+          7342.0,
+          3172.0
+        ],
+        [
+          7350.0,
+          3192.0
+        ],
+        [
+          7366.0,
+          3204.0
+        ],
+        [
+          7388.0,
+          3208.0
+        ],
+        [
+          7412.0,
+          3202.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_sw_loop_ramp_inner_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7510.0,
+          3032.0
+        ],
+        [
+          7500.0,
+          3064.0
+        ],
+        [
+          7496.0,
+          3092.0
+        ],
+        [
+          7504.0,
+          3112.0
+        ],
+        [
+          7520.0,
+          3126.0
+        ],
+        [
+          7544.0,
+          3134.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_se_eb_entrance_ramp_outer_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7524.0,
+          3042.0
+        ],
+        [
+          7515.0,
+          3070.0
+        ],
+        [
+          7513.0,
+          3092.0
+        ],
+        [
+          7521.0,
+          3106.0
+        ],
+        [
+          7536.0,
+          3116.0
+        ],
+        [
+          7554.0,
+          3122.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_se_eb_entrance_ramp_inner_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7312.0,
+          3318.0
+        ],
+        [
+          7342.0,
+          3304.0
+        ],
+        [
+          7374.0,
+          3294.0
+        ],
+        [
+          7408.0,
+          3284.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_si_expy_wb_north_edge_west_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7464.0,
+          3272.0
+        ],
+        [
+          7502.0,
+          3260.0
+        ],
+        [
+          7544.0,
+          3246.0
+        ],
+        [
+          7586.0,
+          3234.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_si_expy_wb_north_edge_mid_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7658.0,
+          3212.0
+        ],
+        [
+          7695.0,
+          3200.0
+        ],
+        [
+          7735.0,
+          3190.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_wb_north_embankment_west_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7785.0,
+          3182.0
+        ],
+        [
+          7830.0,
+          3172.0
+        ],
+        [
+          7875.0,
+          3164.0
+        ],
+        [
+          7920.0,
+          3160.0
+        ],
+        [
+          7960.0,
+          3162.0
+        ],
+        [
+          7988.0,
+          3168.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_wb_north_embankment_east_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7312.0,
+          3254.0
+        ],
+        [
+          7350.0,
+          3238.0
+        ],
+        [
+          7388.0,
+          3222.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_si_expy_eb_south_edge_west_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7582.0,
+          3112.0
+        ],
+        [
+          7625.0,
+          3100.0
+        ],
+        [
+          7665.0,
+          3088.0
+        ],
+        [
+          7686.0,
+          3082.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_eb_south_shoulder_west_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7716.0,
+          3082.0
+        ],
+        [
+          7758.0,
+          3076.0
+        ],
+        [
+          7802.0,
+          3074.0
+        ],
+        [
+          7848.0,
+          3075.0
+        ],
+        [
+          7892.0,
+          3078.0
+        ],
+        [
+          7936.0,
+          3086.0
+        ],
+        [
+          7972.0,
+          3096.0
+        ],
+        [
+          7988.0,
+          3102.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_eb_south_shoulder_east_guardrail"
+    },
+    {
+      "arch": "atbr_guardrail_wbeam",
+      "seg_len": 4.0,
+      "pts": [
+        [
+          7772.0,
+          3222.0
+        ],
+        [
+          7810.0,
+          3205.0
+        ],
+        [
+          7852.0,
+          3190.0
+        ],
+        [
+          7895.0,
+          3180.0
+        ],
+        [
+          7942.0,
+          3178.0
+        ],
+        [
+          7986.0,
+          3182.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_wadsworth_school_rd_bluff_guardrail"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7421.0,
+          3310.0
+        ],
+        [
+          7432.0,
+          3260.0
+        ],
+        [
+          7443.0,
+          3212.0
+        ],
+        [
+          7449.0,
+          3186.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_lily_pond_overpass_west_concrete_parapet"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7448.0,
+          3310.0
+        ],
+        [
+          7460.0,
+          3262.0
+        ],
+        [
+          7472.0,
+          3214.0
+        ],
+        [
+          7478.0,
+          3184.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_lily_pond_overpass_east_concrete_parapet"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7312.0,
+          3282.0
+        ],
+        [
+          7350.0,
+          3266.0
+        ],
+        [
+          7388.0,
+          3251.0
+        ],
+        [
+          7420.0,
+          3239.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_si_expy_median_west_jersey_barrier"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7474.0,
+          3222.0
+        ],
+        [
+          7515.0,
+          3207.0
+        ],
+        [
+          7558.0,
+          3193.0
+        ],
+        [
+          7602.0,
+          3180.0
+        ],
+        [
+          7645.0,
+          3169.0
+        ],
+        [
+          7680.0,
+          3161.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_si_expy_median_east_jersey_barrier"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7730.0,
+          3166.0
+        ],
+        [
+          7775.0,
+          3156.0
+        ],
+        [
+          7822.0,
+          3148.0
+        ],
+        [
+          7868.0,
+          3142.0
+        ],
+        [
+          7915.0,
+          3140.0
+        ],
+        [
+          7956.0,
+          3143.0
+        ],
+        [
+          7988.0,
+          3149.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_upper_median_divider_jersey_barrier"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7760.0,
+          3113.0
+        ],
+        [
+          7805.0,
+          3110.0
+        ],
+        [
+          7852.0,
+          3109.0
+        ],
+        [
+          7898.0,
+          3109.0
+        ],
+        [
+          7942.0,
+          3115.0
+        ],
+        [
+          7988.0,
+          3126.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_vnb_eb_upper_lower_split_jersey_barrier"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7482.0,
+          3167.0
+        ],
+        [
+          7512.0,
+          3155.0
+        ],
+        [
+          7542.0,
+          3144.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_sw_ramp_overpass_south_concrete_parapet"
+    },
+    {
+      "arch": "prop_barier_conc_02a",
+      "seg_len": 4.15,
+      "pts": [
+        [
+          7486.0,
+          3183.0
+        ],
+        [
+          7518.0,
+          3171.0
+        ],
+        [
+          7550.0,
+          3158.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_sw_ramp_overpass_north_concrete_parapet"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7800.0,
+          3242.0
+        ],
+        [
+          7834.0,
+          3260.0
+        ],
+        [
+          7870.0,
+          3278.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_wadsworth_west_bluff_overlook_railing",
+      "gap_points": [
+        [
+          7834.0,
+          3260.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7904.0,
+          3226.0
+        ],
+        [
+          7946.0,
+          3253.0
+        ],
+        [
+          7988.0,
+          3280.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_wadsworth_east_vnb_overlook_railing",
+      "gap_points": [
+        [
+          7946.0,
+          3253.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7684.0,
+          3266.0
+        ],
+        [
+          7714.0,
+          3274.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_wadsworth_mont_sec_overlook_railing"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7768.0,
+          3043.0
+        ],
+        [
+          7846.0,
+          3051.0
+        ],
+        [
+          7926.0,
+          3063.0
+        ],
+        [
+          7942.0,
+          3032.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_mta_vnb_maintenance_yard_north_security_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          7518.0,
+          3062.0
+        ],
+        [
+          7534.0,
+          3094.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_mta_west_lot_ramp_edge_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          7532.0,
+          3034.0
+        ],
+        [
+          7582.0,
+          3016.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_mta_west_lot_south_perimeter_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7099.5,
+          1332.0
+        ],
+        [
+          7297.5,
+          1596.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_ocean_side_railing",
+      "gap_points": [
+        [
+          7146.0,
+          1394.0,
+          5.5
+        ],
+        [
+          7194.0,
+          1458.0,
+          5.0
+        ],
+        [
+          7246.5,
+          1528.0,
+          5.5
+        ],
+        [
+          7284.0,
+          1578.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7087.0,
+          1332.0
+        ],
+        [
+          7297.0,
+          1612.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_land_side_promenade_railing",
+      "gap_points": [
+        [
+          7136.5,
+          1398.0,
+          6.0
+        ],
+        [
+          7184.5,
+          1462.0,
+          6.0
+        ],
+        [
+          7237.0,
+          1532.0,
+          6.0
+        ],
+        [
+          7274.5,
+          1582.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7023.0,
+          1335.0
+        ],
+        [
+          7053.0,
+          1385.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_south_lot_frontage_railing"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7091.0,
+          1457.0
+        ],
+        [
+          7135.0,
+          1527.0
+        ],
+        [
+          7175.0,
+          1589.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_main_lot_frontage_railing",
+      "gap_points": [
+        [
+          7137.0,
+          1531.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4794.0,
+          1102.0
+        ],
+        [
+          4846.0,
+          1058.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_auto_dealership_sw_side_fence",
+      "gap_points": [
+        [
+          4824.0,
+          1078.0,
+          7.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4904.0,
+          1218.0
+        ],
+        [
+          4962.0,
+          1174.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_auto_dealership_ne_side_fence",
+      "gap_points": [
+        [
+          4934.0,
+          1196.0,
+          7.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          4792.0,
+          1106.0
+        ],
+        [
+          4846.0,
+          1166.0
+        ],
+        [
+          4900.0,
+          1220.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_auto_dealership_nw_rear_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4746.0,
+          1051.0
+        ],
+        [
+          4783.0,
+          1089.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_sw_comm_nw_fence",
+      "gap_points": [
+        [
+          4764.0,
+          1070.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4785.0,
+          1089.0
+        ],
+        [
+          4836.0,
+          1044.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_sw_comm_ne_fence",
+      "gap_points": [
+        [
+          4810.0,
+          1066.0,
+          6.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          4939.0,
+          1211.0
+        ],
+        [
+          4972.0,
+          1246.0
+        ],
+        [
+          5005.0,
+          1218.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_comm_lot_rear_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          5040.0,
+          1330.0
+        ],
+        [
+          5064.0,
+          1365.0
+        ],
+        [
+          5086.0,
+          1352.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_plaza_rear_buffer_west_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          5098.0,
+          1372.0
+        ],
+        [
+          5114.0,
+          1392.0
+        ],
+        [
+          5128.0,
+          1384.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_plaza_rear_buffer_east_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          5132.0,
+          1408.0
+        ],
+        [
+          5154.0,
+          1448.0
+        ],
+        [
+          5184.0,
+          1430.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_north_plaza_rear_fence",
+      "gap_points": [
+        [
+          5168.0,
+          1439.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4882.0,
+          1034.0
+        ],
+        [
+          4888.0,
+          1029.0
+        ],
+        [
+          4912.0,
+          1062.0
+        ],
+        [
+          4922.0,
+          1054.0
+        ],
+        [
+          4944.0,
+          1082.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_comm_lot_opposite_dealer_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          5046.0,
+          1188.0
+        ],
+        [
+          5064.0,
+          1172.0
+        ],
+        [
+          5082.0,
+          1190.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_mid_comm_rear_fence_1"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          5076.0,
+          1212.0
+        ],
+        [
+          5096.0,
+          1198.0
+        ],
+        [
+          5114.0,
+          1222.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_mid_comm_rear_fence_2"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          5106.0,
+          1284.0
+        ],
+        [
+          5132.0,
+          1260.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_shopping_plaza_sw_fence",
+      "gap_points": [
+        [
+          5118.0,
+          1272.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          5182.0,
+          1356.0
+        ],
+        [
+          5214.0,
+          1326.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_shopping_plaza_ne_fence",
+      "gap_points": [
+        [
+          5198.0,
+          1341.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          4836.0,
+          1254.0
+        ],
+        [
+          4866.0,
+          1234.0
+        ],
+        [
+          4892.0,
+          1214.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfields_ne_fence",
+      "gap_points": [
+        [
+          4865.0,
+          1234.0,
+          4.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          4834.0,
+          1254.0
+        ],
+        [
+          4802.0,
+          1222.0
+        ],
+        [
+          4768.0,
+          1188.0
+        ],
+        [
+          4728.0,
+          1148.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfields_nw_fence",
+      "gap_points": [
+        [
+          4784.0,
+          1204.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          4728.0,
+          1148.0
+        ],
+        [
+          4756.0,
+          1130.0
+        ],
+        [
+          4782.0,
+          1112.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfields_sw_fence"
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          4716.0,
+          1134.0
+        ],
+        [
+          4760.0,
+          1098.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_lower_diamond_ne_fence",
+      "gap_points": [
+        [
+          4738.0,
+          1116.0,
+          4.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          4760.0,
+          1096.0
+        ],
+        [
+          4748.0,
+          1074.0
+        ],
+        [
+          4726.0,
+          1064.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_lower_diamond_outfield_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          4768.0,
+          978.0
+        ],
+        [
+          4782.0,
+          992.0
+        ],
+        [
+          4796.0,
+          1006.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_bluebelt_pond_nw_overlook_railing"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7142.0,
+          4454.0
+        ],
+        [
+          7188.0,
+          4482.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_nw_chainlink",
+      "gap_points": [
+        [
+          7166.0,
+          4468.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7188.0,
+          4482.0
+        ],
+        [
+          7240.0,
+          4398.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_ne_chainlink",
+      "gap_points": [
+        [
+          7214.0,
+          4440.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7078.0,
+          4414.0
+        ],
+        [
+          7142.0,
+          4454.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_west_track_nw_chainlink",
+      "gap_points": [
+        [
+          7106.0,
+          4432.0,
+          3.8
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7078.0,
+          4414.0
+        ],
+        [
+          7092.0,
+          4392.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_west_track_sw_chainlink"
+    },
+    {
+      "arch": "prop_fnclink_03b",
+      "seg_len": 2.88,
+      "pts": [
+        [
+          7240.0,
+          4398.0
+        ],
+        [
+          7196.0,
+          4369.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_east_track_se_chainlink",
+      "gap_points": [
+        [
+          7218.0,
+          4383.0,
+          3.8
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7094.0,
+          4388.0
+        ],
+        [
+          7132.0,
+          4326.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_school_sw_iron_fence",
+      "gap_points": [
+        [
+          7113.0,
+          4357.0,
+          4.8
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7132.0,
+          4326.0
+        ],
+        [
+          7194.0,
+          4367.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_school_se_iron_fence",
+      "gap_points": [
+        [
+          7163.0,
+          4346.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          6916.0,
+          4264.0
+        ],
+        [
+          6974.0,
+          4302.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_west_plaza_nw_buffer_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          6942.0,
+          4208.0
+        ],
+        [
+          6986.0,
+          4236.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_west_plaza_se_frontage_fence",
+      "gap_points": [
+        [
+          6964.0,
+          4222.0,
+          7.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          6992.0,
+          4240.0
+        ],
+        [
+          6984.0,
+          4294.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_west_plaza_bay_frontage_fence",
+      "gap_points": [
+        [
+          6988.0,
+          4267.0,
+          7.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          6972.0,
+          4326.0
+        ],
+        [
+          6990.0,
+          4334.0
+        ],
+        [
+          7004.0,
+          4318.0
+        ],
+        [
+          7032.0,
+          4342.0
+        ],
+        [
+          7049.0,
+          4312.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_east_comm_rear_buffer_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7016.0,
+          4244.0
+        ],
+        [
+          7044.0,
+          4262.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_east_corner_lot_se_fence",
+      "gap_points": [
+        [
+          7030.0,
+          4253.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          6912.0,
+          4321.0
+        ],
+        [
+          6956.0,
+          4347.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_nw_comm_se_fence",
+      "gap_points": [
+        [
+          6934.0,
+          4334.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          7062.0,
+          4078.0
+        ],
+        [
+          7122.0,
+          4118.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_south_comm_se_buffer_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7332.0,
+          4522.0
+        ],
+        [
+          7346.0,
+          4488.0
+        ],
+        [
+          7368.0,
+          4466.0
+        ],
+        [
+          7396.0,
+          4486.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_ne_comm_lot_perimeter_fence",
+      "gap_points": [
+        [
+          7382.0,
+          4476.0,
+          5.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7404.0,
+          4080.0
+        ],
+        [
+          7456.0,
+          4112.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_lawn_iron_fence",
+      "gap_points": [
+        [
+          7430.0,
+          4096.0,
+          4.5
+        ]
+      ]
+    },
+    {
+      "arch": "prop_fnclink_02a",
+      "seg_len": 4.18,
+      "pts": [
+        [
+          7210.0,
+          4246.0
+        ],
+        [
+          7228.0,
+          4209.0
+        ],
+        [
+          7252.0,
+          4221.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_mid_l_lot_perimeter_fence"
+    },
+    {
+      "arch": "prop_fncsec_02a",
+      "seg_len": 2.02,
+      "pts": [
+        [
+          7156.0,
+          4193.0
+        ],
+        [
+          7176.0,
+          4204.0
+        ]
+      ],
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_pocket_lot_se_fence"
+    }
+  ],
+  "props": [
+    {
+      "arch": "prop_bench_01a",
+      "x": 7810.0,
+      "y": 3250.0,
+      "yaw": 32.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_w1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7824.0,
+      "y": 3258.0,
+      "yaw": 32.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_w2"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7850.0,
+      "y": 3271.0,
+      "yaw": 32.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_w3"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7912.0,
+      "y": 3234.0,
+      "yaw": 33.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_e1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7930.0,
+      "y": 3246.0,
+      "yaw": 33.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_e2"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7960.0,
+      "y": 3265.0,
+      "yaw": 33.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_e3"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7976.0,
+      "y": 3275.0,
+      "yaw": 33.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bench_e4"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7785.0,
+      "y": 3305.0,
+      "yaw": 30.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_visitor_plaza_bench_1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7818.0,
+      "y": 3322.0,
+      "yaw": 30.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_visitor_plaza_bench_2"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7866.0,
+      "y": 3350.0,
+      "yaw": 30.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_courtyard_walk_bench_3"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7886.0,
+      "y": 3495.0,
+      "yaw": -60.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_parade_lawn_bench_1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7905.0,
+      "y": 3505.0,
+      "yaw": -60.0,
+      "same_sep": 2.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_parade_lawn_bench_2"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7806.0,
+      "y": 3248.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bin_w1"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7854.0,
+      "y": 3273.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bin_w2"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7908.0,
+      "y": 3232.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bin_e1"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7964.0,
+      "y": 3268.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_bin_e2"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7781.0,
+      "y": 3303.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_visitor_plaza_bin"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7862.0,
+      "y": 3348.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_courtyard_walk_bin"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7882.0,
+      "y": 3493.0,
+      "yaw": 0.0,
+      "same_sep": 3.0,
+      "any_sep": 0.8,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_parade_lawn_bin"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7817.0,
+      "y": 3254.0,
+      "yaw": 32.0,
+      "same_sep": 12.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_lamp_1"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7844.0,
+      "y": 3268.0,
+      "yaw": 32.0,
+      "same_sep": 12.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_lamp_2"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7921.0,
+      "y": 3240.0,
+      "yaw": 33.0,
+      "same_sep": 12.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_lamp_3"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7952.0,
+      "y": 3260.0,
+      "yaw": 33.0,
+      "same_sep": 12.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_lamp_4"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7981.0,
+      "y": 3278.0,
+      "yaw": 33.0,
+      "same_sep": 12.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04a_fort_overlook_lamp_5"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7101.2,
+      "y": 1346.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1348"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7119.2,
+      "y": 1370.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1372"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7152.2,
+      "y": 1414.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1416"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7170.2,
+      "y": 1438.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1440"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7200.2,
+      "y": 1478.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1480"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7219.7,
+      "y": 1504.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1506"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7252.7,
+      "y": 1548.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1550"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7264.7,
+      "y": 1564.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1566"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7287.2,
+      "y": 1594.4,
+      "yaw": 53.1,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bench_y1596"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7094.2,
+      "y": 1339.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1340"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7122.7,
+      "y": 1377.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1378"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7148.2,
+      "y": 1411.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1412"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7173.7,
+      "y": 1445.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1446"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7203.7,
+      "y": 1485.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1486"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7227.7,
+      "y": 1517.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1518"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7256.2,
+      "y": 1555.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1556"
+    },
+    {
+      "arch": "prop_streetlight_06",
+      "x": 7283.2,
+      "y": 1591.1,
+      "yaw": 53.1,
+      "same_sep": 14.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_lamp_y1592"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7104.0,
+      "y": 1350.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1352"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7132.5,
+      "y": 1388.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1390"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7154.2,
+      "y": 1417.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1419"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7180.5,
+      "y": 1452.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1454"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7203.0,
+      "y": 1482.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1484"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7233.0,
+      "y": 1522.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1524"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7255.5,
+      "y": 1552.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1554"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7281.0,
+      "y": 1586.5,
+      "yaw": 53.1,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_fdr_boardwalk_bin_y1588"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7132.4,
+      "y": 1395.1,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp1_bollard_s"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7138.2,
+      "y": 1402.7,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp1_bollard_n"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7180.4,
+      "y": 1459.1,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp2_bollard_s"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7186.2,
+      "y": 1466.7,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp2_bollard_n"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7232.9,
+      "y": 1529.1,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp3_bollard_s"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7238.7,
+      "y": 1536.7,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp3_bollard_n"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7270.4,
+      "y": 1579.1,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp4_bollard_s"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 7276.2,
+      "y": 1586.7,
+      "yaw": 53.1,
+      "same_sep": 1.4,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_ramp4_bollard_n"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7122.0,
+      "y": 1395.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_picnic_table_1"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7128.0,
+      "y": 1403.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_boardwalk_picnic_table_2"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7234.0,
+      "y": 1588.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_southbeach_park_picnic_1"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7246.0,
+      "y": 1598.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_southbeach_park_picnic_2"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7242.0,
+      "y": 1578.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_southbeach_ballfield_picnic_1"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7254.0,
+      "y": 1590.0,
+      "yaw": 53.1,
+      "same_sep": 3.5,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_southbeach_ballfield_picnic_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7016.0,
+      "y": 1384.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_1"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7044.0,
+      "y": 1428.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7074.0,
+      "y": 1474.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_3"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7104.0,
+      "y": 1518.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_4"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7134.0,
+      "y": 1564.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_5"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7166.0,
+      "y": 1612.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_6"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7198.0,
+      "y": 1660.0,
+      "yaw": 56.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_pole_7"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 7066.0,
+      "y": 1456.0,
+      "yaw": 56.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_busstop_south"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 7152.0,
+      "y": 1592.0,
+      "yaw": 56.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_busstop_north"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 7148.0,
+      "y": 1586.0,
+      "yaw": 56.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04b_capodanno_stop_bench"
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4856.0,
+      "y": 1066.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_1",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4861.0,
+      "y": 1071.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_2",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4886.0,
+      "y": 1096.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_3",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4893.0,
+      "y": 1103.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_4",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4900.0,
+      "y": 1110.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_5",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4907.0,
+      "y": 1117.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_6",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4914.0,
+      "y": 1124.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_7",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4942.0,
+      "y": 1152.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_8",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4949.0,
+      "y": 1159.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_9",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4956.0,
+      "y": 1166.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_dealer_front_bollard_10",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4906.0,
+      "y": 1082.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_comm_front_bollard_1",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 4924.0,
+      "y": 1097.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_comm_front_bollard_2",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 5114.0,
+      "y": 1286.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_plaza_front_bollard_1",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 5132.0,
+      "y": 1304.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_plaza_front_bollard_2",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 5154.0,
+      "y": 1326.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_plaza_front_bollard_3",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bollard_01a",
+      "x": 5172.0,
+      "y": 1344.0,
+      "yaw": 45.0,
+      "same_sep": 1.5,
+      "any_sep": 0.7,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_se_plaza_front_bollard_4",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 4808.0,
+      "y": 1116.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_auto_dealership_rear_dumpster_sw",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 4868.0,
+      "y": 1180.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_auto_dealership_rear_dumpster_nw",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 4756.0,
+      "y": 1052.0,
+      "yaw": 135.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_sw_comm_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 4956.0,
+      "y": 1226.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_comm_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5056.0,
+      "y": 1352.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_plaza_dumpster_1",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5112.0,
+      "y": 1378.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_plaza_dumpster_2",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5152.0,
+      "y": 1434.0,
+      "yaw": 35.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_north_plaza_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5092.0,
+      "y": 1206.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_mid_comm_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5162.0,
+      "y": 1282.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_plaza_dumpster_1",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 5186.0,
+      "y": 1304.0,
+      "yaw": 45.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_plaza_dumpster_2",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_bleachers_01",
+      "x": 4808.0,
+      "y": 1180.0,
+      "yaw": -135.0,
+      "same_sep": 5.0,
+      "any_sep": 1.5,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfield_bleachers_n"
+    },
+    {
+      "arch": "prop_bleachers_01",
+      "x": 4772.0,
+      "y": 1158.0,
+      "yaw": 45.0,
+      "same_sep": 5.0,
+      "any_sep": 1.5,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfield_bleachers_w"
+    },
+    {
+      "arch": "prop_bleachers_01",
+      "x": 4738.0,
+      "y": 1112.0,
+      "yaw": 45.0,
+      "same_sep": 5.0,
+      "any_sep": 1.5,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfield_bleachers_s"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 4818.0,
+      "y": 1188.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfield_bin_n"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 4742.0,
+      "y": 1116.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_midland_ballfield_bin_s"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4708.0,
+      "y": 916.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_1"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4746.0,
+      "y": 954.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4814.0,
+      "y": 1022.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_3"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4868.0,
+      "y": 1076.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_4"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4918.0,
+      "y": 1126.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_5"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4974.0,
+      "y": 1182.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_6"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5022.0,
+      "y": 1236.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_7"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5068.0,
+      "y": 1286.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_8"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5114.0,
+      "y": 1334.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_9"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5160.0,
+      "y": 1384.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_10"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5204.0,
+      "y": 1432.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_nw_pole_11"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4726.0,
+      "y": 896.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_1"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4774.0,
+      "y": 944.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4884.0,
+      "y": 1054.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_3"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 4952.0,
+      "y": 1122.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_4"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5008.0,
+      "y": 1178.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_5"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5058.0,
+      "y": 1232.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_6"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5110.0,
+      "y": 1274.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_7"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5154.0,
+      "y": 1334.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_8"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 5200.0,
+      "y": 1388.0,
+      "yaw": 45.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_se_pole_9"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 4862.0,
+      "y": 1068.0,
+      "yaw": 135.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_busstop_dealer_nw"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 4992.0,
+      "y": 1192.0,
+      "yaw": 135.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_busstop_mid_nw"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 5094.0,
+      "y": 1272.0,
+      "yaw": -45.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_busstop_plaza_se"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 5178.0,
+      "y": 1368.0,
+      "yaw": -45.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_busstop_north_se"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 4858.0,
+      "y": 1064.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_bin_dealer_nw"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 5090.0,
+      "y": 1268.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_bin_plaza_se"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 5148.0,
+      "y": 1326.0,
+      "yaw": -45.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04c_hylan_plaza_bench_se"
+    },
+    {
+      "arch": "atlk_nyc_bball_hoop",
+      "x": 7166.0,
+      "y": 4452.0,
+      "yaw": 148.0,
+      "same_sep": 6.0,
+      "any_sep": 1.5,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bball_hoop_w"
+    },
+    {
+      "arch": "atlk_nyc_bball_hoop",
+      "x": 7184.0,
+      "y": 4440.0,
+      "yaw": -32.0,
+      "same_sep": 6.0,
+      "any_sep": 1.5,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bball_hoop_e"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7154.0,
+      "y": 4456.0,
+      "yaw": 148.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bench_1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7176.0,
+      "y": 4469.0,
+      "yaw": 148.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bench_2"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7206.0,
+      "y": 4432.0,
+      "yaw": -122.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bench_3"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7224.0,
+      "y": 4402.0,
+      "yaw": -122.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bench_4"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7150.0,
+      "y": 4454.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bin_1"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7210.0,
+      "y": 4428.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_schoolyard_bin_2"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7418.0,
+      "y": 4082.0,
+      "yaw": 148.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_bench_1"
+    },
+    {
+      "arch": "prop_bench_01a",
+      "x": 7442.0,
+      "y": 4096.0,
+      "yaw": 148.0,
+      "same_sep": 2.5,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_bench_2"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7424.0,
+      "y": 4066.0,
+      "yaw": 32.0,
+      "same_sep": 4.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_picnic_1"
+    },
+    {
+      "arch": "prop_table_03",
+      "x": 7444.0,
+      "y": 4074.0,
+      "yaw": 32.0,
+      "same_sep": 4.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_picnic_2"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7434.0,
+      "y": 4090.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_se_park_bin"
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 6928.0,
+      "y": 4268.0,
+      "yaw": 32.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_west_plaza_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 7026.0,
+      "y": 4328.0,
+      "yaw": 122.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_east_comm_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_dumpster_01a",
+      "x": 7346.0,
+      "y": 4504.0,
+      "yaw": 120.0,
+      "same_sep": 3.0,
+      "any_sep": 1.0,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_ne_comm_dumpster",
+      "allow_in_parking": true
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6922.0,
+      "y": 4424.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_1"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6948.0,
+      "y": 4374.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6972.0,
+      "y": 4324.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_3"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6994.0,
+      "y": 4276.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_4"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7002.0,
+      "y": 4192.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_5"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7028.0,
+      "y": 4142.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_6"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7054.0,
+      "y": 4092.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_7"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7082.0,
+      "y": 4042.0,
+      "yaw": -62.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_pole_8"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6926.0,
+      "y": 4186.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_1"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 6972.0,
+      "y": 4216.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_2"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7054.0,
+      "y": 4268.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_3"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7104.0,
+      "y": 4300.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_4"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7178.0,
+      "y": 4346.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_5"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7236.0,
+      "y": 4382.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_6"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7294.0,
+      "y": 4418.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_7"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7352.0,
+      "y": 4454.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_8"
+    },
+    {
+      "arch": "prop_telegraph_01b",
+      "x": 7410.0,
+      "y": 4490.0,
+      "yaw": 32.0,
+      "same_sep": 18.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_pole_9"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 6982.0,
+      "y": 4224.0,
+      "yaw": 122.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_corner_bench_1"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 7014.0,
+      "y": 4254.0,
+      "yaw": -58.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_corner_bench_2"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 7044.0,
+      "y": 4158.0,
+      "yaw": 28.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_south_bench"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 7134.0,
+      "y": 4316.0,
+      "yaw": -58.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_school_arterial_bench"
+    },
+    {
+      "arch": "prop_bench_02",
+      "x": 7260.0,
+      "y": 4396.0,
+      "yaw": -58.0,
+      "same_sep": 3.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_mid_arterial_bench"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 6974.0,
+      "y": 4218.0,
+      "yaw": 122.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_busstop_sw"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 7020.0,
+      "y": 4260.0,
+      "yaw": -58.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_busstop_ne"
+    },
+    {
+      "arch": "prop_busstop_02",
+      "x": 7254.0,
+      "y": 4392.0,
+      "yaw": -58.0,
+      "same_sep": 20.0,
+      "any_sep": 1.2,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_busstop"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 6978.0,
+      "y": 4221.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_bin_1"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7018.0,
+      "y": 4257.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_bin_2"
+    },
+    {
+      "arch": "prop_bin_01a",
+      "x": 7250.0,
+      "y": 4389.0,
+      "yaw": 0.0,
+      "same_sep": 4.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_rosebank_arterial_bin"
+    },
+    {
+      "arch": "prop_postbox_01a",
+      "x": 7004.0,
+      "y": 4246.0,
+      "yaw": -58.0,
+      "same_sep": 8.0,
+      "any_sep": 0.9,
+      "sector": "sector_04_southbeach_fortwadsworth",
+      "label": "04d_bay_st_usps_mailbox"
+    }
+  ],
+  "exclude_zones": [
+    {
+      "x0": 7425.5,
+      "y0": 3229.5,
+      "x1": 7432.5,
+      "y1": 3236.5,
+      "label": "04a_excl_stray_tree_si_expy_eb_west"
+    },
+    {
+      "x0": 7488.5,
+      "y0": 3183.5,
+      "x1": 7495.5,
+      "y1": 3190.5,
+      "label": "04a_excl_stray_tree_si_expy_eb_ramp"
+    },
+    {
+      "x0": 7516.5,
+      "y0": 3227.5,
+      "x1": 7523.5,
+      "y1": 3234.5,
+      "label": "04a_excl_stray_tree_si_expy_wb_lane"
+    },
+    {
+      "x0": 7543.5,
+      "y0": 3146.5,
+      "x1": 7550.5,
+      "y1": 3153.5,
+      "label": "04a_excl_stray_tree_eb_ramp_merge"
+    },
+    {
+      "x0": 7568.5,
+      "y0": 3175.5,
+      "x1": 7575.5,
+      "y1": 3182.5,
+      "label": "04a_excl_stray_tree_si_expy_eb_mid1"
+    },
+    {
+      "x0": 7603.5,
+      "y0": 3157.5,
+      "x1": 7610.5,
+      "y1": 3164.5,
+      "label": "04a_excl_stray_tree_si_expy_eb_mid2"
+    },
+    {
+      "x0": 7626.5,
+      "y0": 3195.5,
+      "x1": 7633.5,
+      "y1": 3202.5,
+      "label": "04a_excl_stray_tree_si_expy_wb_east"
+    },
+    {
+      "x0": 7628.0,
+      "y0": 3103.5,
+      "x1": 7634.0,
+      "y1": 3109.5,
+      "label": "04a_excl_stray_tree_eb_outer_lane"
+    },
+    {
+      "x0": 7661.5,
+      "y0": 3129.5,
+      "x1": 7668.5,
+      "y1": 3136.5,
+      "label": "04a_excl_stray_tree_vnb_eb_approach1"
+    },
+    {
+      "x0": 7712.5,
+      "y0": 3198.0,
+      "x1": 7718.0,
+      "y1": 3203.0,
+      "label": "04a_excl_stray_tree_vnb_wb_shoulder"
+    },
+    {
+      "x0": 7723.5,
+      "y0": 3134.5,
+      "x1": 7730.5,
+      "y1": 3141.5,
+      "label": "04a_excl_stray_tree_vnb_eb_upper1"
+    },
+    {
+      "x0": 7725.5,
+      "y0": 3088.5,
+      "x1": 7732.5,
+      "y1": 3095.5,
+      "label": "04a_excl_stray_tree_vnb_eb_lower1"
+    },
+    {
+      "x0": 7774.5,
+      "y0": 3116.5,
+      "x1": 7781.5,
+      "y1": 3123.5,
+      "label": "04a_excl_stray_tree_vnb_eb_mid"
+    },
+    {
+      "x0": 7841.5,
+      "y0": 3130.5,
+      "x1": 7848.5,
+      "y1": 3137.5,
+      "label": "04a_excl_stray_tree_vnb_eb_upper2"
+    },
+    {
+      "x0": 7902.5,
+      "y0": 3111.5,
+      "x1": 7908.0,
+      "y1": 3116.5,
+      "label": "04a_excl_stray_tree_vnb_eb_split"
+    },
+    {
+      "x0": 7136.5,
+      "y0": 1330.0,
+      "x1": 7300.0,
+      "y1": 1370.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1330_1370"
+    },
+    {
+      "x0": 7166.5,
+      "y0": 1370.0,
+      "x1": 7300.0,
+      "y1": 1410.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1370_1410"
+    },
+    {
+      "x0": 7196.5,
+      "y0": 1410.0,
+      "x1": 7300.0,
+      "y1": 1450.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1410_1450"
+    },
+    {
+      "x0": 7226.5,
+      "y0": 1450.0,
+      "x1": 7300.0,
+      "y1": 1490.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1450_1490"
+    },
+    {
+      "x0": 7256.5,
+      "y0": 1490.0,
+      "x1": 7300.0,
+      "y1": 1530.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1490_1530"
+    },
+    {
+      "x0": 7290.2,
+      "y0": 1530.0,
+      "x1": 7300.0,
+      "y1": 1575.0,
+      "label": "04b_excl_south_beach_sand_ocean_y1530_1575"
+    }
+  ],
+  "missing_meshy_requests": [
+    {
+      "id": "s4_vnb_overhead_cashless_toll_gantry",
+      "name": "Verrazzano-Narrows Bridge Cashless Tolling & Highway Sign Gantry",
+      "sheet": "04a_fort_wadsworth_vnb.png",
+      "x": 7612.0,
+      "y": 3158.0,
+      "reason": "Multi-lane steel overhead E-ZPass cashless tolling and highway direction gantries spanning the VNB approach at (7345,3295), (7495,3195), (7612,3158), and (7698,3160); no exact native NYC steel overhead toll gantry in verified list."
+    },
+    {
+      "id": "s4_fort_wadsworth_nps_overlook_monument",
+      "name": "Fort Wadsworth Gateway NRA Overlook Interpretive Sign & Historic Cannon/Monument",
+      "sheet": "04a_fort_wadsworth_vnb.png",
+      "x": 7932.0,
+      "y": 3248.0,
+      "reason": "National Park Service Gateway National Recreation Area historic harbor overlook signage and viewing binoculars along the Fort Wadsworth bluff promenade overlooking the Verrazzano-Narrows Bridge."
+    },
+    {
+      "id": "s4_fdr_boardwalk_lifeguard_pavilion",
+      "name": "South Beach FDR Boardwalk Lifeguard Shack & Ocean Breeze Promenade Pavilion",
+      "sheet": "04b_south_beach_boardwalk.png",
+      "x": 7188.0,
+      "y": 1460.0,
+      "reason": "Distinctive NYC Parks coastal wooden boardwalk ramp pavilion, beach access shower post, and lifeguard tower along the FDR Boardwalk / South Beach promenade."
+    },
+    {
+      "id": "s4_hylan_auto_row_dealership_pylon_sign",
+      "name": "Hylan Blvd Auto Row Dealership Illuminated Pylon Sign",
+      "sheet": "04c_midland_beach_hylan.png",
+      "x": 4896.0,
+      "y": 1106.0,
+      "reason": "Commercial dealership street-front monument pylon sign at the Hylan Blvd entrance to the auto_dealership MLO (~4852, 1134)."
+    }
+  ]
+}

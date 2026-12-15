@@ -77,8 +77,9 @@ reports/**/_rage_*/
 **/_rage_*/
 *.gpkg-shm
 *.gpkg-wal
-# Regenerable large ground-override YDR copies & verbose bridge XML intermediates (built via road_paint_fixer.py / bridges_and_overpasses_kit.py)
+# Regenerable large ground-override YDR/YBN copies & verbose bridge XML intermediates (built via road_paint_fixer.py / native_gta_precision_world.py / bridges_and_overpasses_kit.py)
 resources/\[atlas\]/atlas_si_road_markings/stream/*.ydr
+resources/\[atlas\]/atlas_si_road_markings/stream/*.ybn
 resources/\[atlas\]/atlas_si_bridges/cwxml/
 resources/\[atlas\]/atlas_si_bridges/glb/
 resources/\[atlas\]/atlas_nyc_barriers/cwxml/
