@@ -86,9 +86,16 @@ def validate_rsc7_with_rage(asset_path: Path, rage_exe: Path = RAGE_EXE) -> dict
 def generate_manifest_ymf(
     stream_dir: Path,
     rage_exe: Path = RAGE_EXE,
-    gta5_exe: Path | None = Path(r"C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy\GTA5.exe"),
+    gta5_exe: Path | None = None,
 ) -> dict[str, Any]:
-    """Generate `_manifest.ymf` inside a FiveM resource `stream/` directory via `rage-cli`."""
+    """Generate `_manifest.ymf` inside a FiveM resource `stream/` directory via `rage-cli`.
+
+    CRITICAL FIVEM INVARIANT: `gta5_exe` MUST default to `None`! Passing `--exe GTA5.exe` makes
+    `rage manifest generate` inject GTA V `PERMANENT_ITYP_FILE`s (`building_xrefs` = `hash_BEEBC74E`,
+    `v_trees`, `v_fences`, `v_utility`, etc.) into `<imapDependencies_2>`, which stalls `CMapDataStore`
+    streaming in FiveM and causes ~77% of building YMAPs to become invisible! Only custom/streamed
+    `.ytyp` files staged inside `stream_dir` belong in `<imapDependencies_2>`.
+    """
     if not rage_exe.exists():
         return {"ok": False, "error": f"rage.exe not found at {rage_exe}"}
     out_ymf = stream_dir / "_manifest.ymf"

@@ -720,8 +720,8 @@ def _write_ymap_verified(name: str, entities: list[dict[str, Any]], out_dir: Pat
         min_x, max_x, min_y, max_y, min_z, max_z = 0.0, 10.0, 0.0, 10.0, 0.0, 10.0
     md.entities_extents_min = Vector3f(min_x, min_y, min_z)
     md.entities_extents_max = Vector3f(max_x, max_y, max_z)
-    md.streaming_extents_min = Vector3f(min_x - lod_pad, min_y - lod_pad, min_z - 100.0)
-    md.streaming_extents_max = Vector3f(max_x + lod_pad, max_y + lod_pad, max_z + 200.0)
+    md.streaming_extents_min = Vector3f(min_x - lod_pad, min_y - lod_pad, min(-500.0, min_z - 100.0))
+    md.streaming_extents_max = Vector3f(max_x + lod_pad, max_y + lod_pad, max(1000.0, max_z + 200.0))
 
     out_p = out_dir / f"{name}.ymap"
     gta5.MapData.export_rsc(md, str(out_p))
@@ -812,7 +812,7 @@ def _compile_ghost_free_quadrant_ybn(
     return True, tris
 
 
-def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any]:
+def build_native_gta_precision_world(rebuild_ybns: bool = True, smart_ybns: bool = False) -> dict[str, Any]:
     t0 = time.time()
     usable_bldgs, by_arch, by_cat = _load_native_building_library()
     pivots = _load_perm_prop_pivots()
@@ -1271,6 +1271,26 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
     world_dir = ATLAS_RESOURCES_DIR / WORLD_RES_NAME
     stream_dir = world_dir / "stream"
     stream_dir.mkdir(parents=True, exist_ok=True)
+    # Snapshot previous tile building signatures if smart_ybns=True so we ONLY recompile changed quadrants!
+    prev_bldg_sigs: dict[str, set[tuple[str, float, float, float, float, float]]] = {}
+    if smart_ybns and not rebuild_ybns:
+        for old_ym in stream_dir.glob("si_v3_t*_bldgs.ymap"):
+            try:
+                omd = gta5.MapData.import_rsc(str(old_ym)).result
+                prev_bldg_sigs[old_ym.stem] = {
+                    (
+                        str(e.archetype_name.string or "").lower(),
+                        round(float(e.position.x), 1),
+                        round(float(e.position.y), 1),
+                        round(float(e.position.z), 1),
+                        round(float(e.scale_xy), 2),
+                        round(float(e.scale_z), 2),
+                    )
+                    for e in omd.entities
+                    if str(e.archetype_name.string or "").lower().startswith("si_v3_ref_")
+                }
+            except Exception:
+                pass
     for old in stream_dir.glob("*"):
         if old.is_file():
             old.unlink()
@@ -1309,13 +1329,15 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
                 asset, yaw, sxy, sz = _choose_native_building_for_footprint(br, pluto, by_cat, usable_bldgs)
                 eff_w = asset["w"] * sxy
                 eff_d = asset["d"] * sxy
-                fp = _rotated_rect_poly(br["x"], br["y"], eff_w * 0.94, eff_d * 0.94, yaw)
-                # 4-gate clearance: ZERO road, intersection, parking lot, cemetery, or heavy neighbor overlap!
+                fp = _rotated_rect_poly(br["x"], br["y"], eff_w * 0.88, eff_d * 0.88, yaw)
+                # 4-gate clearance: ZERO road, intersection, parking lot center, cemetery, or heavy neighbor overlap!
+                # Check parking lot at building center (not outer corner graze!) so apartments/storefronts next to
+                # their own courtyard parking lots (e.g. 966 Clove Rd, Sacred Heart, Forest Ave shops) render cleanly!
                 if _hits_tree(fp, road_tree, road_polys) or _hits_tree(fp, int_tree, int_polys):
                     continue
-                if _hits_tree(fp, plot_tree, plot_polys) or _hits_tree(fp, cem_tree, cem_polys):
+                if _hits_tree(Point(br["x"], br["y"]), plot_tree, plot_polys) or _hits_tree(Point(br["x"], br["y"]), cem_tree, cem_polys):
                     continue
-                if any(pp.intersection(fp).area > 18.0 for pp in placed_polys):
+                if any(pp.intersection(fp).area > 34.0 for pp in placed_polys):
                     continue
 
                 # 5-corner downhill DEM Z-snapping so ZERO buildings float on Staten Island hills!
@@ -1333,7 +1355,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
                 py = br["y"] - (asset["cx"] * sxy * s + asset["cy"] * sxy * c)
                 pz = low_z + asset["z_off"] * sz - 0.18
 
-                lod_d = 420.0 if asset["category"] in ("apartment_highrise", "civic_courthouse", "church", "hospital_medical", "school_civic") else 300.0
+                lod_d = 460.0 if asset["category"] in ("apartment_highrise", "civic_courthouse", "church", "hospital_medical", "school_civic") else 420.0
                 ent = {
                     "arch": asset["place_name"],
                     "base_name": asset["base_name"],
@@ -1360,7 +1382,24 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
             total_bldgs += len(tile_ents)
 
         # B. Ghost-free Paired Quadrant Ground + Native Building `.ybn`s!
-        if rebuild_ybns:
+        do_ybn_this_tile = rebuild_ybns
+        if (not do_ybn_this_tile) and smart_ybns and (tx, ty) in bldg_tile_map:
+            bstem = bldg_tile_map[(tx, ty)].stem
+            cur_sig = {
+                (
+                    str(e["arch"]).lower(),
+                    round(float(e["x"]), 1),
+                    round(float(e["y"]), 1),
+                    round(float(e["z"]), 1),
+                    round(float(e["scale_xy"]), 2),
+                    round(float(e["scale_z"]), 2),
+                )
+                for q_list in streamed_by_quad.values()
+                for e in q_list
+            }
+            if cur_sig != prev_bldg_sigs.get(bstem):
+                do_ybn_this_tile = True
+        if do_ybn_this_tile:
             for qstem, _, _ in quad_origins.get((tx, ty), []):
                 ok_y, tris_y = _compile_ghost_free_quadrant_ybn(qstem, streamed_by_quad.get(qstem, []), hull_cache, rm_stream)
                 if ok_y:
@@ -1401,7 +1440,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
         shutil.copy2(V32_CLEAN_ROOT / "si_clean_vanilla_refs" / "stream" / "si_v3_vanilla_refs.ytyp", stg / "si_v3_vanilla_refs.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream" / "atlk_si_landmarks.ytyp", stg / "atlk_si_landmarks.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_nyc_barriers" / "stream" / "atbr_nyc_barriers.ytyp", stg / "atbr_nyc_barriers.ytyp")
-        ymf_res = generate_manifest_ymf(stg)
+        ymf_res = generate_manifest_ymf(stg, gta5_exe=None)
         if not ymf_res.get("ok"):
             raise RuntimeError(f"Failed to compile _manifest.ymf: {ymf_res}")
         shutil.copy2(stg / "_manifest.ymf", stream_dir / "_manifest.ymf")
@@ -1462,7 +1501,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
         stg.mkdir(parents=True, exist_ok=True)
         shutil.copy2(lw_ym, stg / lw_ym.name)
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream" / "atlk_si_landmarks.ytyp", stg / "atlk_si_landmarks.ytyp")
-        ymf_lw = generate_manifest_ymf(stg)
+        ymf_lw = generate_manifest_ymf(stg, gta5_exe=None)
         if ymf_lw.get("ok"):
             shutil.copy2(stg / "_manifest.ymf", lw_stream / "_manifest.ymf")
 
@@ -1491,6 +1530,7 @@ def build_native_gta_precision_world(rebuild_ybns: bool = True) -> dict[str, Any
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Compile 100% Native Rockstar GTA V Staten Island World & Ghost-Free YBNs")
-    ap.add_argument("--no-ybns", action="store_true", help="Reuse existing ghost-free quadrant .ybn files (fast ~35s YMAP recompile!)")
+    ap.add_argument("--no-ybns", action="store_true", help="Reuse existing ghost-free quadrant .ybn files (fast YMAP recompile!)")
+    ap.add_argument("--smart-ybns", action="store_true", help="Rebuild .ybn ONLY for tiles whose si_v3_ref_* buildings changed")
     args = ap.parse_args()
-    build_native_gta_precision_world(rebuild_ybns=not args.no_ybns)
+    build_native_gta_precision_world(rebuild_ybns=(not args.no_ybns and not args.smart_ybns), smart_ybns=args.smart_ybns)

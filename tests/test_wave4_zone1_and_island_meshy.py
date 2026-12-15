@@ -211,3 +211,23 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
     for sj in sector_jsons:
         d = json.loads(sj.read_text(encoding="utf-8"))
         assert len(d.get("fences", [])) + len(d.get("props", [])) >= 100, f"Sparse sector tracing in {sj}"
+
+    # CRITICAL VISIBILITY REGRESSION: _manifest.ymf MUST NEVER list GTA V permanent ITYPs
+    # (building_xrefs=hash_BEEBC74E, v_trees, v_fences, v_utility, etc.), which stall CMapDataStore!
+    import subprocess
+    import xml.etree.ElementTree as ET
+    from atlas_foundation import RAGE_EXE
+
+    allowed_streamed = {
+        "si_v3_vanilla_refs", "hash_3B6B7341",
+        "atlk_si_landmarks", "hash_91E99D0B",
+        "atbr_nyc_barriers", "hash_872C7FC4",
+    }
+    for res_nm in ("atlas_si_streetscape_world", "atlas_si_landmarks_world"):
+        ymf_p = ATLAS_RESOURCES_DIR / res_nm / "stream" / "_manifest.ymf"
+        r = subprocess.run([str(RAGE_EXE), "--no-update-check", "resource", "dump", str(ymf_p)], capture_output=True, text=True)
+        assert r.returncode == 0, f"rage dump failed on {ymf_p}: {r.stderr}"
+        root = ET.fromstring(r.stdout)
+        deps = {it.text for it in root.findall(".//imapDependencies_2/Item/itypDepArray/Item") if it.text}
+        bad_deps = sorted(d for d in deps if d not in allowed_streamed)
+        assert not bad_deps, f"Poisoned permanent/unknown ITYP deps in {res_nm}/_manifest.ymf: {bad_deps}"
