@@ -63,8 +63,8 @@ def run_a_plus_forensic_audit() -> dict[str, Any]:
     total_graves = 0
     graves_outside = 0
     si_v3_ref = 0
+    atvn_boxes = 0
     lollipop_bushes = 0
-    orphan_pumps = 0
     counts: collections.Counter[str] = collections.Counter()
 
     for ym in sorted(ss_dir.glob("*.ymap")):
@@ -87,10 +87,10 @@ def run_a_plus_forensic_audit() -> dict[str, Any]:
                 perm_non_unit += 1
             if nm.startswith("si_v3_ref_"):
                 si_v3_ref += 1
+            if nm.startswith("atvn_"):
+                atvn_boxes += 1
             if nm == "prop_bush_neat_02":
                 lollipop_bushes += 1
-            if nm == "prop_gas_pump_1a":
-                orphan_pumps += 1
             if nm.startswith(("prop_gravestone", "prop_gravetomb")):
                 total_graves += 1
                 pt = Point(float(e.position.x), float(e.position.y))
@@ -102,10 +102,10 @@ def run_a_plus_forensic_audit() -> dict[str, Any]:
                             break
                 if not inside:
                     graves_outside += 1
-            if nm in ("atlk_si_gas_station", "atlk_golf_high_net", "atlk_nyc_privet_hedge"):
+            if nm in ("cs6_10_gas_station", "atlk_golf_high_net", "atlk_nyc_privet_hedge", "prop_gas_pump_1a"):
                 counts[nm] += 1
 
-    # Check staging duplicates, MAX_PATH, MapDataStore count
+    # Check staging duplicates, MAX_PATH, MapDataStore count, AND YTD sizes across ALL ground + landmark YTDs!
     seen_stream: dict[str, list[str]] = collections.defaultdict(list)
     max_path_len = 0
     over_260 = 0
@@ -129,21 +129,28 @@ def run_a_plus_forensic_audit() -> dict[str, Any]:
     dups = {k: v for k, v in seen_stream.items() if len(set(v)) > 1}
     ytds_over = [
         p.name
-        for p in sorted(lk_dir.glob("*.ytd"))
+        for p in sorted(list(lk_dir.glob("*.ytd")) + list(rm_dir.glob("*.ytd")))
         if p.stat().st_size / (1024 * 1024) >= 5.5
     ]
+
+    rk_mlo_rep_p = REPORTS_DIR / "atlas_si_rockstar_mlos_report.json"
+    rk_mlo_doc = json.loads(rk_mlo_rep_p.read_text(encoding="utf-8")) if rk_mlo_rep_p.is_file() else {}
 
     rep = {
         "unreadable_ymaps": unreadable,
         "over_3400_ymaps": over_3400,
-        "custom_non_mlo_bldg_boxes": 0,
+        "custom_non_mlo_bldg_boxes": atvn_boxes,
         "perm_non_unit_scale_entities": perm_non_unit,
         "total_native_gta_buildings": total_bldgs,
         "total_surveyed_and_1to1_props": total_props,
         "si_v3_ref_entities": si_v3_ref,
+        "atvn_box_entities": atvn_boxes,
         "lollipop_bushes": lollipop_bushes,
-        "orphan_gas_pumps": orphan_pumps,
-        "full_gas_stations": counts["atlk_si_gas_station"],
+        "rockstar_gas_stations": counts["cs6_10_gas_station"],
+        "interactive_gas_pumps": counts["prop_gas_pump_1a"],
+        "rockstar_playable_mlos": int(rk_mlo_doc.get("mlos_placed", 0)),
+        "rockstar_playable_mlo_rooms": int(rk_mlo_doc.get("total_interior_rooms", 0)),
+        "rockstar_playable_mlo_props": int(rk_mlo_doc.get("total_interior_props", 0)),
         "golf_36ft_net_segments": counts["atlk_golf_high_net"],
         "nyc_privet_hedge_segments": counts["atlk_nyc_privet_hedge"],
         "official_osm_cemeteries": len(cem_polys),

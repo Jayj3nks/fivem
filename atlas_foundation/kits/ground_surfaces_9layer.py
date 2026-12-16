@@ -792,6 +792,24 @@ def apply_9_surfaces_to_quadrant(
                         diff[vi, 0] = min(255, int(diff[vi, 0]) + 18)
                         diff[vi, 2] = min(255, int(diff[vi, 2]) + 16)
                         stats["fairway_verts"] += 1
+
+        # Depress terrain vertices cleanly -0.14m strictly inside paved parking lots & sports courts
+        # so 4m terrain triangles NEVER poke green grass bumps through hillside parking lots or courts!
+        dep_polys = []
+        for lk_dep in ("asphalt_worn", "court_green", "rubber_blue", "track_red"):
+            p_ids: set[int] = set()
+            for gx in range(gx0, gx1 + 1):
+                for gy in range(gy0, gy1 + 1):
+                    p_ids.update(surf_idx.grid_polys.get((lk_dep, gx, gy), ()))
+            for pid in p_ids:
+                poly = surf_idx.layers[lk_dep][pid]
+                if poly.intersects(clip_box):
+                    dep_polys.append(poly)
+        if dep_polys:
+            dep_u = prep(unary_union(dep_polys))
+            for vi in range(len(twx)):
+                if dep_u.contains(Point(float(twx[vi]), float(twy[vi]))):
+                    t_copy["POSITION"][vi, 2] -= np.float32(0.14)
         terrain_g.vb.buffer[:] = t_copy
 
     # Locate template shaders in this quadrant drawable (`normal_spec` from asphalt_g, `default` from white_g!)
@@ -816,7 +834,7 @@ def apply_9_surfaces_to_quadrant(
             "asphalt_worn",
             True,
             {"si_asphalt_diff": "si_asphalt_worn_diff", "si_asphalt_nrm": "si_asphalt_worn_nrm", "si_asphalt_spec": "si_asphalt_worn_spec"},
-            0.048,
+            0.095,
             0.14,
             DAYLIGHT_DIFFUSE,
             4,  # PH_TARMAC
@@ -825,7 +843,7 @@ def apply_9_surfaces_to_quadrant(
             "dirt_clay",
             True,
             {"si_asphalt_diff": "si_dirt_diff", "si_asphalt_nrm": "si_dirt_nrm", "si_asphalt_spec": "si_dirt_spec"},
-            0.054,
+            0.098,
             0.14,
             DAYLIGHT_DIFFUSE,
             None,
@@ -834,16 +852,16 @@ def apply_9_surfaces_to_quadrant(
             "golf_bunker",
             True,
             {"si_asphalt_diff": "si_dirt_diff", "si_asphalt_nrm": "si_dirt_nrm", "si_asphalt_spec": "si_dirt_spec"},
-            0.060,
+            0.102,
             0.22,
             SAND_DIFFUSE,
             None,
         ),
-        ("rubber_blue", False, {"si_col_marking_white": "si_col_rubber_blue", "si_col_marking_yellow": "si_col_rubber_blue"}, 0.054, 0.25, DAYLIGHT_DIFFUSE, 174),
-        ("track_red", False, {"si_col_marking_white": "si_col_track_red", "si_col_marking_yellow": "si_col_track_red"}, 0.056, 0.25, DAYLIGHT_DIFFUSE, 174),
-        ("court_green", False, {"si_col_marking_white": "si_col_court_green", "si_col_marking_yellow": "si_col_court_green"}, 0.064, 0.25, DAYLIGHT_DIFFUSE, 174),
-        ("court_blue", False, {"si_col_marking_white": "si_col_court_blue", "si_col_marking_yellow": "si_col_court_blue"}, 0.072, 0.25, DAYLIGHT_DIFFUSE, None),
-        ("playground_orange", False, {"si_col_marking_white": "si_col_playground_orange", "si_col_marking_yellow": "si_col_playground_orange"}, 0.070, 0.25, DAYLIGHT_DIFFUSE, None),
+        ("rubber_blue", False, {"si_col_marking_white": "si_col_rubber_blue", "si_col_marking_yellow": "si_col_rubber_blue"}, 0.100, 0.25, DAYLIGHT_DIFFUSE, 174),
+        ("track_red", False, {"si_col_marking_white": "si_col_track_red", "si_col_marking_yellow": "si_col_track_red"}, 0.104, 0.25, DAYLIGHT_DIFFUSE, 174),
+        ("court_green", False, {"si_col_marking_white": "si_col_court_green", "si_col_marking_yellow": "si_col_court_green"}, 0.112, 0.25, DAYLIGHT_DIFFUSE, 174),
+        ("court_blue", False, {"si_col_marking_white": "si_col_court_blue", "si_col_marking_yellow": "si_col_court_blue"}, 0.120, 0.25, DAYLIGHT_DIFFUSE, None),
+        ("playground_orange", False, {"si_col_marking_white": "si_col_playground_orange", "si_col_marking_yellow": "si_col_playground_orange"}, 0.118, 0.25, DAYLIGHT_DIFFUSE, None),
     ]
 
     for lkey, use_nrm, tmap, z_lift, uvs, rgba, ph_mid in surface_specs:

@@ -1,10 +1,12 @@
 {
-  "views_rendered": 8,
+  "views_rendered": 12,
   "sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\qa_zone1_all_8_views_sheet.png",
-  "zone1_entities_loaded": 10028,
+  "mlo_sheet_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\brain\\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\\showcase\\qa_rockstar_mlos_streetfront_sheet.png",
+  "zone1_entities_loaded": 13924,
   "si_v3_ref_entities_remaining": 0,
-  "hydrants_checked_zone1": 488,
+  "atvn_box_entities_remaining": 0,
+  "hydrants_checked_zone1": 684,
   "hydrants_on_road_tarmac": 0,
-  "gas_stations_full_zone1": 2,
-  "elapsed_s": 33.5
+  "gas_stations_full_zone1": 4,
+  "elapsed_s": 38.1
 }

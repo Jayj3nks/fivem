@@ -179,8 +179,8 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
     fx = (wdir / "fxmanifest.lua").read_text(encoding="utf-8")
     assert "this_is_a_map 'yes'" in fx
     assert "'si_clean_vanilla_refs'" not in fx
+    assert "'atlas_si_vernacular'" not in fx
     assert "'atlas_si_landmarks_kit'" in fx
-    assert "'atlas_si_vernacular'" in fx
     assert "'atlas_nyc_barriers'" in fx
 
     bldg_ymaps = sorted(sdir.glob("si_v3_t*_bldgs.ymap"))
@@ -217,6 +217,7 @@ def test_full_190_tile_island_override_world_integrity_and_scale_one():
         for ent in md.entities:
             an = ent.archetype_name.string.lower()
             assert not an.startswith("si_v3_ref_"), f"Invisible si_v3_ref_* alias found: {an}"
+            assert not an.startswith("atvn_"), f"Retired procedural box atvn_* found in GTA V Expansion world: {an}"
             assert abs(ent.scale_xy - 1.0) < 1e-4
             assert abs(ent.scale_z - 1.0) < 1e-4
             assert ent.guid not in guids

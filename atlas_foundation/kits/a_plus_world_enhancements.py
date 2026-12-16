@@ -235,161 +235,79 @@ class CompiledGroundMaterialGrid:
 
 
 def load_guaranteed_visible_building_library() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
-    """Build 100% GUARANTEED-VISIBLE, 100% BUILT-IN-COLLISION building library (ZERO `si_v3_ref_*` aliases!).
+    """Build 100% REAL ROCKSTAR GAMES AAA BUILDING LIBRARY (ZERO `atvn_*` boxes, ZERO `si_v3_ref_*` aliases, ZERO AI-melted Meshy buildings!).
 
     Tiers:
       1. 24 Permanent Rockstar `building_xrefs` (`15` `lf_house_*` + `9` `db_apart_*`):
-         Empirically proven 100% visible in FiveM b3258 with built-in native collision!
-      2. 20 Visually Verified 3D Meshy Commercial/Civic/High-Rise Buildings (`atlk_*` from `atlas_si_landmarks_kit`):
-         100% custom-streamed with built-in BVH collision at strict `1.0` scale!
-      3. 22 NYC Staten Island Vernacular Buildings (`atvn_*` from `atlas_si_vernacular`):
-         Covers narrow NYC rowhouses, duplexes, detached garages, corner bodegas, strip plazas & warehouses
-         at strict `1.0` scale with 100% built-in BVH collision!
+         Built-in Rockstar native physics (`os_lfhse_baked` / `os_db_buildb`), strict `1.0` scale!
+      2. 114 Visually Audited Clean Standalone Streamed Rockstar AAA Buildings (exact original Rockstar names:
+         `dt1_23_build1/2`, `kt1_09_building1`, `sm_01_tower1/2`, `cs6_10_gas_station`, `cs6_01_247_market`,
+         `cs4_03_fastfood`, `id2_03_diner`, `hw1_06_pharmcy_01`, `bh1_07_bank`, `cs1_03_house1..7`,
+         `vb_05_villa06..08`, `bh1_35_campusbuild_01a`, `cs4_10_medicalc`, `po1_08_wareh_03`, etc.)!
+         Streamed cleanly via their REAL ORIGINAL Rockstar `*_strm.ytyp`s in `_manifest.ymf` `<imapDependencies_2>`
+         with exact transform-matched simplified collision hulls (`native_col_cache/*.npz`)!
     """
-    from szio.gta5.native.provider_gen8 import NativeProviderG8
-
-    prov = NativeProviderG8()
     usable: list[dict[str, Any]] = []
     by_arch: dict[str, dict[str, Any]] = {}
     by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
-    # 1. Permanent Rockstar AAA `building_xrefs` (24 models: 15 lf_house_* + 9 db_apart_*)
     lib = json.loads(CURATED_LIB_JSON.read_text(encoding="utf-8"))
+    cat_raw = json.loads((BASE_SI_REPO / "GTA_ASSET_CATALOG.json").read_text(encoding="utf-8"))
+    cat_by_name = {a["name"].lower(): a for a in cat_raw["assets"]}
+    col_cache_dir = BASE_SI_REPO / "build" / "native_col_cache"
+
+    # Visually audited partial fragments / details / wires / signs excluded from sheets 1-8!
+    BAD_EXACT = {
+        "bh1_46b_a_build_d_2", "vb_39_towera_d_2", "po1_04_build_18_1", "cs6_08_house1aw",
+        "cs3_04_motel", "ch1_01_bankdtls", "cs1_04_bank_bb", "sm_16_smbuildsign",
+        "sm_18_build5_ladder", "sm_18_build7_fire_exit", "sm_18_build7rflad",
+        "dt1_06_build2_dtail10", "dt1_06_build2_dtail7", "dt1_06_build2_dtail8",
+        "dt1_11_build_logo", "cs2_11_gasstation_awire", "cs2_11_gasstation_bwire",
+        "cs1_06_substation", "cs1_07_substation", "sc1_17_apt02_step1",
+        "cs4_06_motelroom06", "cs6_01_motel_rm1", "cs6_01_motel_rm2", "cs6_01_motel_rm3",
+        "cs6_01_weldshed008", "cs6_01_weldshed010", "cs4_09_firestation_g001",
+        "cs6_03_gasmc600", "cs6_01_gas_bldng006",
+    }
+
     for b in lib["buildings"]:
-        if not b.get("is_permanent_ityp"):
-            continue
         nm = str(b["name"]).lower()
+        if nm in BAD_EXACT:
+            continue
+        ca = cat_by_name.get(nm, {})
+        is_perm = bool(b.get("is_permanent_ityp") or ca.get("is_permanent_ityp"))
+        ytyp = str(b.get("ytyp") or ca.get("ytyp") or "").lower()
+        npz_p = col_cache_dir / f"{nm}.npz"
+        if (not is_perm) and ((not ytyp) or (not npz_p.is_file())):
+            continue
+        cat_nm = str(b.get("category") or "detached_house_medium")
         rec = {
             "base_name": nm,
-            "place_name": nm,
-            "is_permanent": True,
-            "source_tier": "gta_perm_xref",
-            "category": str(b.get("category") or "detached_house_medium"),
+            "place_name": nm,  # EXACT ORIGINAL ROCKSTAR ARCHETYPE NAME (ZERO si_v3_ref_* aliases!)
+            "is_permanent": is_perm,
+            "ytyp": "" if is_perm else ytyp,
+            "source_tier": "gta_perm_xref" if is_perm else "gta_streamed_aaa",
+            "category": cat_nm,
             "w": float(b.get("mesh_w") or b["width_m"]),
             "d": float(b.get("mesh_d") or b["depth_m"]),
             "h": float(b.get("mesh_h") or b["height_m"]),
             "z_off": float(b.get("mesh_z_offset") or b.get("origin_z_offset_m") or 0.0),
             "cx": float((b.get("center_xy_offset_m") or [0.0, 0.0])[0]),
             "cy": float((b.get("center_xy_offset_m") or [0.0, 0.0])[1]),
-            "col_npz": "",
+            "col_npz": "" if is_perm else str(npz_p),
         }
         usable.append(rec)
         by_arch[nm] = rec
-        by_cat[rec["category"]].append(rec)
+        by_cat[cat_nm].append(rec)
+        if cat_nm == "detached_house_medium" and rec["w"] * rec["d"] <= 195.0:
+            by_cat["detached_house_small"].append(rec)
 
-    # 2. Custom-streamed Visually Verified 3D Meshy Commercial / Civic / High-Rise Landmarks (`atlk_*`)
-    ATLK_CATS: dict[str, list[str]] = {
-        "atlk_si_gas_station":    ["gas_station"],
-        "atlk_si_mcdonalds":      ["fast_food"],
-        "atlk_si_fastfood":       ["fast_food", "commercial_retail"],
-        "atlk_si_diner":          ["fast_food", "commercial_retail"],
-        "atlk_si_supermarket":    ["convenience_market", "commercial_retail"],
-        "atlk_si_bank_corner":    ["bank"],
-        "atlk_si_pharmacy":       ["convenience_market", "commercial_storefront"],
-        "atlk_si_pizzeria_deli":  ["commercial_storefront", "convenience_market"],
-        "atlk_si_auto_repair":    ["auto_garage"],
-        "atlk_si_auto_dealer":    ["auto_garage", "commercial_retail"],
-        "atlk_si_car_wash":       ["auto_garage"],
-        "atlk_si_church":         ["church"],
-        "atlk_si_school":         ["school_civic"],
-        "atlk_si_hospital":       ["hospital_medical"],
-        "atlk_si_fdny_firehouse": ["fire_station"],
-        "atlk_si_nypd_precinct":  ["police_station"],
-        "atlk_clove_condo":       ["apartment_highrise"],
-        "atlk_si_richmond_court": ["civic_courthouse"],
-        "atlk_si_snug_harbor":    ["civic_courthouse", "school_civic"],
-        "atlk_si_borough_hall":   ["civic_courthouse"],
-    }
-    lk_ytyp = ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream" / "atlk_si_landmarks.ytyp"
-    if lk_ytyp.is_file():
-        mt = prov.load_file(lk_ytyp)
-        for a in mt.archetypes:
-            nm = str(a.name).lower()
-            if nm not in ATLK_CATS:
-                continue
-            w = float(a.bb_max.x - a.bb_min.x)
-            d = float(a.bb_max.y - a.bb_min.y)
-            # Subtract subterranean skirt from effective above-ground height (ground is at local Z=0!)
-            h = max(3.5, float(a.bb_max.z))
-            rec = {
-                "base_name": nm,
-                "place_name": nm,
-                "is_permanent": True,  # Embedded BVH collision inside .ydr -> ZERO extra .ybn hulls needed!
-                "source_tier": "meshy_atlk",
-                "category": ATLK_CATS[nm][0],
-                "w": w,
-                "d": d,
-                "h": h,
-                "z_off": 0.0,
-                "cx": 0.0,
-                "cy": 0.0,
-                "col_npz": "",
-            }
-            usable.append(rec)
-            by_arch[nm] = rec
-            for cat in ATLK_CATS[nm]:
-                by_cat[cat].append(rec)
-
-    # 3. Custom-streamed NYC Staten Island Vernacular Buildings (`atvn_*` — narrow lots, garages, shops, warehouses!)
-    ATVN_CATS: dict[str, list[str]] = {
-        "atvn_garage_detached":       ["accessory_garage"],
-        "atvn_rowhouse_narrow":       ["detached_house_small", "detached_house_medium"],
-        "atvn_rowhouse_bow":          ["detached_house_small", "detached_house_medium"],
-        "atvn_townhouse_vinyl":       ["detached_house_small", "detached_house_medium"],
-        "atvn_duplex_brick_vinyl":    ["detached_house_medium"],
-        "atvn_duplex_buff_tan":       ["detached_house_medium"],
-        "atvn_high_ranch":            ["detached_house_medium"],
-        "atvn_colonial_cape":         ["detached_house_small", "detached_house_medium"],
-        "atvn_colonial_2st":          ["detached_house_medium"],
-        "atvn_victorian_porch":       ["detached_house_medium", "detached_house_large"],
-        "atvn_victorian_turret":      ["detached_house_large"],
-        "atvn_shop_small":            ["commercial_storefront", "commercial_retail"],
-        "atvn_bodega_2st":            ["commercial_storefront", "convenience_market"],
-        "atvn_commercial_deli_corner":["commercial_storefront", "convenience_market"],
-        "atvn_bodega_3st":            ["commercial_storefront", "apartment_midrise"],
-        "atvn_apt_prewar_5st":        ["apartment_midrise", "apartment_highrise"],
-        "atvn_strip_plaza":           ["commercial_retail", "commercial_storefront"],
-        "atvn_strip_bay_long":        ["commercial_retail"],
-        "atvn_commercial_bigbox":     ["convenience_market", "commercial_retail"],
-        "atvn_warehouse_industrial":  ["warehouse_industrial", "auto_garage"],
-        "atvn_industrial_hall":       ["warehouse_industrial"],
-        "atvn_civic_brick_lowrise":   ["school_civic", "civic_courthouse", "hospital_medical"],
-    }
-    vn_ytyp = ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "stream" / "atvn_si_vernacular.ytyp"
-    if vn_ytyp.is_file():
-        mt = prov.load_file(vn_ytyp)
-        for a in mt.archetypes:
-            nm = str(a.name).lower()
-            if nm not in ATVN_CATS:
-                continue
-            w = float(a.bb_max.x - a.bb_min.x)
-            d = float(a.bb_max.y - a.bb_min.y)
-            h = max(3.0, float(a.bb_max.z))
-            rec = {
-                "base_name": nm,
-                "place_name": nm,
-                "is_permanent": True,  # Embedded BVH collision inside .ydr -> ZERO extra .ybn hulls needed!
-                "source_tier": "nyc_atvn",
-                "category": ATVN_CATS[nm][0],
-                "w": w,
-                "d": d,
-                "h": h,
-                "z_off": 0.0,
-                "cx": 0.0,
-                "cy": 0.0,
-                "col_npz": "",
-            }
-            usable.append(rec)
-            by_arch[nm] = rec
-            for cat in ATVN_CATS[nm]:
-                by_cat[cat].append(rec)
-
-    n_gta = sum(1 for u in usable if u["source_tier"] == "gta_perm_xref")
-    n_lk = sum(1 for u in usable if u["source_tier"] == "meshy_atlk")
-    n_vn = sum(1 for u in usable if u["source_tier"] == "nyc_atvn")
+    n_perm = sum(1 for x in usable if x["is_permanent"])
+    n_strm = sum(1 for x in usable if not x["is_permanent"])
+    n_yt = len({x["ytyp"] for x in usable if x["ytyp"]})
     print(
-        f"[A+Buildings] Loaded {len(usable)} 100%-VISIBLE built-in-collision buildings "
-        f"({n_gta} permanent Rockstar building_xrefs + {n_lk} Meshy 3D landmarks + {n_vn} NYC vernacular | ZERO si_v3_ref_*!)",
+        f"[RockstarAAA] Loaded {len(usable)} 100% REAL ROCKSTAR GTA V buildings "
+        f"({n_perm} permanent building_xrefs + {n_strm} real-name streamed across {n_yt} Rockstar *_strm.ytyps | "
+        f"0 atvn_* boxes, 0 si_v3_ref_* aliases!)",
         flush=True,
     )
     return usable, by_arch, by_cat
@@ -795,29 +713,11 @@ def generate_golf_nets_and_court_fences(
 
 
 def get_a_plus_hero_landmarks_and_footbridges() -> list[dict[str, Any]]:
-    """Return exact surveyed placements for ALL iconic A+ Zone 1 & Island landmarks + park stone arch footbridges."""
+    """Return exact surveyed placements for ALL iconic unique Staten Island landmarks + park stone arch footbridges.
+    (Note: 1000 & 1100 Clove Rd Condo Towers are now genuine Rockstar AAA high-rises `dt1_23_build1/2` in `atlas_si_streetscape_world`!)"""
     items: list[dict[str, Any]] = []
 
-    # 1. 1000 & 1100 Clove Rd Luxury Condo Upper 9-Story Towers capping our enterable ground-floor Polymorph MLOs!
-    #    Bottom faces & collision start at local z >= 3.55m -> ground-floor MLO doorways remain 100% open & walkable!
-    items.append({
-        "arch": "atlk_clove_condo_upper",
-        "x": 3703.19,
-        "y": 5177.76,
-        "z": 50.91,
-        "yaw": 150.40,
-        "lod_dist": 520.0,
-    })
-    items.append({
-        "arch": "atlk_clove_condo_upper",
-        "x": 3929.01,
-        "y": 5029.37,
-        "z": 41.68,
-        "yaw": 150.60,
-        "lod_dist": 520.0,
-    })
-
-    # 2. The Stone House at Clove Lakes Restaurant (BIN 5112425, exact island peninsula coordinates!)
+    # 1. The Stone House at Clove Lakes Restaurant (BIN 5112425, exact island peninsula coordinates!)
     sh_z = _dem_z_fm(3847.78, 4893.08) or 39.8
     items.append({
         "arch": "atlk_clove_stone_house",

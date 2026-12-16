@@ -213,15 +213,47 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
         assert len(d.get("fences", [])) + len(d.get("props", [])) >= 100, f"Sparse sector tracing in {sj}"
 
     # CRITICAL VISIBILITY REGRESSION: _manifest.ymf MUST NEVER list GTA V permanent ITYPs
-    # (building_xrefs=hash_BEEBC74E, v_trees, v_fences, v_utility, etc.), which stall CMapDataStore!
+    # (building_xrefs=hash_BEEBC74E, v_trees, v_fences, v_utility, etc.) or retired aliases/boxes,
+    # while ALLOWING our custom streamed ITYPs + verified genuine Rockstar streamed `*_strm` ITYPs!
     import subprocess
     import xml.etree.ElementTree as ET
     from atlas_foundation import RAGE_EXE
 
+    def _joaat_hex(s: str) -> str:
+        h = 0
+        for ch in s.lower().encode("ascii"):
+            h = (h + ch) & 0xFFFFFFFF
+            h = (h + (h << 10)) & 0xFFFFFFFF
+            h ^= h >> 6
+        h = (h + (h << 3)) & 0xFFFFFFFF
+        h ^= h >> 11
+        h = (h + (h << 15)) & 0xFFFFFFFF
+        return f"hash_{h:08X}"
+
     allowed_streamed = {
-        "atlk_si_landmarks", "hash_91E99D0B",
-        "atvn_si_vernacular", "hash_1E0555F5",
-        "atbr_nyc_barriers", "hash_872C7FC4",
+        "atlk_si_landmarks", _joaat_hex("atlk_si_landmarks"),
+        "atbr_nyc_barriers", _joaat_hex("atbr_nyc_barriers"),
+    }
+    tile_deps_p = REPORTS_DIR / "rockstar_tile_strm_ytyps.json"
+    assert tile_deps_p.is_file(), "Missing rockstar_tile_strm_ytyps.json"
+    for yt_list in json.loads(tile_deps_p.read_text(encoding="utf-8")).values():
+        for yt in yt_list:
+            assert yt.endswith("_strm"), f"Non-streamed ITYP in rockstar_tile_strm_ytyps.json: {yt}"
+            allowed_streamed.add(yt)
+            allowed_streamed.add(_joaat_hex(yt))
+
+    forbidden_permanent = {
+        "building_xrefs", _joaat_hex("building_xrefs"),
+        "v_trees", _joaat_hex("v_trees"),
+        "v_fences", _joaat_hex("v_fences"),
+        "v_utility", _joaat_hex("v_utility"),
+        "v_bush", _joaat_hex("v_bush"),
+        "v_rooftop", _joaat_hex("v_rooftop"),
+        "v_construction", _joaat_hex("v_construction"),
+        "v_rubbish", _joaat_hex("v_rubbish"),
+        "v_traffic_lights", _joaat_hex("v_traffic_lights"),
+        "si_v3_vanilla_refs", _joaat_hex("si_v3_vanilla_refs"),
+        "atvn_si_vernacular", _joaat_hex("atvn_si_vernacular"),
     }
     for res_nm in ("atlas_si_streetscape_world", "atlas_si_landmarks_world"):
         ymf_p = ATLAS_RESOURCES_DIR / res_nm / "stream" / "_manifest.ymf"
@@ -229,13 +261,14 @@ def test_native_gta_world_flush_curbs_ghost_free_ybns_zero_cemetery_spill_and_8_
         assert r.returncode == 0, f"rage dump failed on {ymf_p}: {r.stderr}"
         root = ET.fromstring(r.stdout)
         deps = {it.text for it in root.findall(".//imapDependencies_2/Item/itypDepArray/Item") if it.text}
-        bad_deps = sorted(d for d in deps if d not in allowed_streamed)
+        bad_deps = sorted(d for d in deps if (d in forbidden_permanent) or (d not in allowed_streamed))
         assert not bad_deps, f"Poisoned permanent/unknown ITYP deps in {res_nm}/_manifest.ymf: {bad_deps}"
 
 
-def test_a_plus_zero_invisible_si_v3_ref_zero_lollipop_hedges_and_zero_orphan_gas_pumps() -> None:
-    """A+ MILITARY-GRADE REGRESSION: Locks in 0 broken `si_v3_ref_*` aliases, 0 lollipop bushes,
-    0 orphan naked gas pumps, and all Zone 1 hero landmarks + 36ft golf safety nets present!"""
+def test_a_plus_zero_invisible_si_v3_ref_zero_atvn_boxes_and_rockstar_landmarks() -> None:
+    """GTA V EXPANSION REGRESSION: Locks in 0 broken `si_v3_ref_*` aliases, 0 retired `atvn_*` boxes,
+    0 lollipop bushes, authentic Rockstar `cs6_10_gas_station`s, twin `dt1_16_build005` Clove towers,
+    and all Zone 1 hero landmarks + 36ft golf safety nets present!"""
     ss_dir = ATLAS_RESOURCES_DIR / "atlas_si_streetscape_world" / "stream"
     lw_dir = ATLAS_RESOURCES_DIR / "atlas_si_landmarks_world" / "stream"
     counts: collections.Counter[str] = collections.Counter()
@@ -245,16 +278,53 @@ def test_a_plus_zero_invisible_si_v3_ref_zero_lollipop_hedges_and_zero_orphan_ga
             nm = str(e.archetype_name.string or "").lower()
             if nm.startswith("si_v3_ref_"):
                 counts["si_v3_ref"] += 1
-            elif nm in ("prop_bush_neat_02", "prop_gas_pump_1a", "atlk_si_gas_station", "atlk_golf_high_net",
-                        "atlk_nyc_privet_hedge", "atlk_clove_condo_upper", "atlk_clove_stone_house",
+            elif nm.startswith("atvn_"):
+                counts["atvn_box"] += 1
+            elif nm in ("prop_bush_neat_02", "cs6_10_gas_station", "dt1_16_build005", "atlk_golf_high_net",
+                        "atlk_nyc_privet_hedge", "atlk_clove_stone_house",
                         "atlk_clove_stone_bridge", "atlk_golf_clubhouse"):
                 counts[nm] += 1
     assert counts["si_v3_ref"] == 0, f"Found {counts['si_v3_ref']} invisible si_v3_ref_* entities!"
+    assert counts["atvn_box"] == 0, f"Found {counts['atvn_box']} retired procedural atvn_* box entities!"
     assert counts["prop_bush_neat_02"] == 0, f"Found {counts['prop_bush_neat_02']} legacy lollipop bushes!"
-    assert counts["prop_gas_pump_1a"] == 0, f"Found {counts['prop_gas_pump_1a']} naked orphan gas pumps!"
-    assert counts["atlk_si_gas_station"] >= 40, f"Expected >=40 full 3D gas stations, got {counts['atlk_si_gas_station']}"
+    assert counts["cs6_10_gas_station"] >= 40, f"Expected >=40 real Rockstar gas stations, got {counts['cs6_10_gas_station']}"
+    assert counts["dt1_16_build005"] >= 2, f"Expected twin 10-story Clove Rd condo towers (dt1_16_build005), got {counts['dt1_16_build005']}"
     assert counts["atlk_golf_high_net"] >= 200, f"Expected >=200 36ft golf safety net segments, got {counts['atlk_golf_high_net']}"
-    assert counts["atlk_clove_condo_upper"] == 2, f"Expected 2 Clove Condo upper towers, got {counts['atlk_clove_condo_upper']}"
     assert counts["atlk_clove_stone_house"] >= 1
     assert counts["atlk_clove_stone_bridge"] >= 3
     assert counts["atlk_golf_clubhouse"] >= 1
+
+
+def test_27_genuine_rockstar_playable_mlos_and_precision_cad_ground() -> None:
+    """Locks in our 27 walk-in Rockstar AAA MLOs (139 rooms, 5,000 props), Precision Civil-CAD roads/curbs/sidewalks,
+    1024px ground PBR YTDs (<5.5 MB), and clean staging server config retiring all bare dark-wooden Polymorph shells!"""
+    rk_dir = ATLAS_RESOURCES_DIR / "atlas_si_rockstar_mlos" / "stream"
+    rk_rep = json.loads((REPORTS_DIR / "atlas_si_rockstar_mlos_report.json").read_text(encoding="utf-8"))
+    assert rk_rep["mlos_placed"] == 27
+    assert rk_rep["total_interior_rooms"] >= 130
+    assert rk_rep["total_interior_props"] >= 4800
+    assert rk_rep["rage_all_ok"] is True
+    assert (rk_dir / "_manifest.ymf").is_file()
+    mlo_ymaps = sorted(p for p in rk_dir.glob("si_rkmlo_*.ymap") if p.stem != "si_rkmlo_exteriors")
+    assert len(mlo_ymaps) == 27
+    for ym in mlo_ymaps:
+        md = gta5.MapData.import_rsc(str(ym)).result
+        assert int(md.content_flags) == 73, f"{ym.name} has wrong contentFlags {md.content_flags} (expected 73)"
+        assert len(md.entities) == 1
+        assert abs(md.entities[0].scale_xy - 1.0) < 1e-4 and abs(md.entities[0].scale_z - 1.0) < 1e-4
+
+    # Precision CAD ground + 1024px PBR YTDs (<5.5 MB)
+    rm_rep = json.loads((REPORTS_DIR / "atlas_si_road_markings_report.json").read_text(encoding="utf-8"))
+    assert rm_rep["ydrs_written"] == 760
+    assert rm_rep["rage_all_ok"] is True
+    assert rm_rep["cad_corridor_totals"]["cad_sidewalk_tris"] > 5_000_000
+    assert rm_rep["cad_corridor_totals"]["cad_curb_tris"] > 8_000_000
+    assert rm_rep["ground_ytd_report"]["ytds_written"] == 6
+    assert rm_rep["ground_ytd_report"]["ytd_size_mb"] < 5.5
+    assert rm_rep["ground_ytd_report"]["rage_ok"] is True
+
+    # Staging cfg must load atlas_si_rockstar_mlos and NEVER load retired bare shells or si_clean_vanilla_refs!
+    cfg = (STAGING_DIR / "staging_world_30132.cfg").read_text(encoding="utf-8")
+    assert "ensure atlas_si_rockstar_mlos" in cfg
+    for retired in ("ensure si_clean_vanilla_refs", "ensure atlas_si_vernacular", "ensure atlas_mlo_clove_condo_1000", "ensure atlas_mlo_mcdonalds_forest"):
+        assert retired not in cfg, f"Retired resource still enabled in staging_world_30132.cfg: {retired}"

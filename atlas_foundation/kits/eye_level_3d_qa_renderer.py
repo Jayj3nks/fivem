@@ -22,7 +22,7 @@ import pyvista as pv
 import pymateria.gta5 as gta5
 import pymateria.gta5.gen8 as gta
 
-from atlas_foundation import ATLAS_RESOURCES_DIR, REPORTS_DIR
+from atlas_foundation import ATLAS_RESOURCES_DIR, REPO_ROOT, REPORTS_DIR
 from atlas_foundation.kits.a_plus_world_enhancements import (
     CompiledGroundMaterialGrid,
     _dem_z_fm,
@@ -30,7 +30,14 @@ from atlas_foundation.kits.a_plus_world_enhancements import (
     NYC_HYDRO_GEOJSON,
 )
 from atlas_foundation.kits.road_paint_fixer import _shader_diffuse_name
+from atlas_foundation.kits.rockstar_ground_textures import (
+    _make_nyc_asphalt_pbr,
+    _make_nyc_curb_pbr,
+    _make_nyc_sidewalk_pbr,
+)
 
+BASE_COL_CACHE = Path(r"C:\Users\Shadow\staten-island-fivem\build\native_col_cache")
+MLO_COL_CACHE = REPO_ROOT / "build" / "atlas-foundation" / "mlo_ext_col_cache"
 SHOWCASE_DIR = Path(r"C:\Users\Shadow\.gemini\antigravity\brain\2eb39bba-1387-404a-b9e5-25c4f2e9bc75\showcase")
 QA_OUT_DIR = REPORTS_DIR / "qa_3d_eye_level"
 
@@ -65,8 +72,8 @@ def _quat_to_rotmat(q) -> np.ndarray:
     ], dtype=np.float64)
 
 
-def _ydr_to_pv_meshes(ydr_path: Path, max_tris_per_geom: int = 12000) -> list[tuple[np.ndarray, np.ndarray, str, np.ndarray | None]]:
-    """Extract `(verts, faces_Nx3, diff_tex_name, rgb_per_vert_or_none)` from a compiled RSC7 `.ydr`."""
+def _ydr_to_pv_meshes(ydr_path: Path, max_tris_per_geom: int = 12000) -> list[tuple[np.ndarray, np.ndarray, str, np.ndarray | None, np.ndarray | None]]:
+    """Extract `(verts, faces_Nx3, diff_tex_name, rgb_per_vert_or_none, uvs_or_none)` from a compiled RSC7 `.ydr`."""
     dr = gta.Drawable.import_rsc(str(ydr_path)).result
     if gta5.LodType.HIGH not in dr.lods:
         return []
@@ -84,22 +91,21 @@ def _ydr_to_pv_meshes(ydr_path: Path, max_tris_per_geom: int = 12000) -> list[tu
                 continue
             dname = _shader_diffuse_name(g.shader)
             vcol = None
+            uvs = g.vb.buffer["TEXTURE0"].astype(np.float32) if "TEXTURE0" in g.vb.buffer.dtype.names else None
             if dname == "si_grass_diff" and "SPECULAR" in g.vb.buffer.dtype.names:
-                # Render actual woodland floor vs manicured golf fairway vs regular park grass!
                 spec = g.vb.buffer["SPECULAR"]
                 diff = g.vb.buffer["DIFFUSE"]
-                rgb = np.tile(np.array([86, 138, 62], dtype=np.uint8), (len(pos), 1))
+                rgb = np.tile(np.array([86, 134, 60], dtype=np.uint8), (len(pos), 1))
                 wood_m = spec[:, 1] > 100
-                rgb[wood_m] = [52, 74, 42]  # Dark oak/pine woodland floor!
+                rgb[wood_m] = [52, 74, 42]
                 fair_m = (~wood_m) & (diff[:, 0] >= 245)
-                rgb[fair_m] = [118, 174, 78]  # Bright manicured golf fairway!
+                rgb[fair_m] = [116, 168, 76]
                 vcol = rgb
             elif dname == "si_dirt_diff" and "DIFFUSE" in g.vb.buffer.dtype.names:
-                # Distinguish bright sand golf bunkers from clay baseball infields!
                 d0 = g.vb.buffer["DIFFUSE"][0]
                 if int(d0[0]) >= 244 and int(d0[1]) >= 220:
-                    dname = "si_flat_white"  # Warm sand bunker!
-            out.append((pos, idx, dname, vcol))
+                    dname = "si_flat_white"
+            out.append((pos, idx, dname, vcol, uvs))
     return out
 
 
@@ -181,22 +187,19 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
     QA_OUT_DIR.mkdir(parents=True, exist_ok=True)
     SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Index ALL custom YDR files across our resources so we render REAL compiled meshes!
+    # 1. Index ALL custom YDR files + REAL Rockstar 3D `.npz` building meshes (`native_col_cache` + `mlo_ext_col_cache`)!
     ydr_lookup: dict[str, Path] = {}
     for res_nm in (
         "atlas_si_landmarks_kit",
-        "atlas_si_vernacular",
         "atlas_si_bridges",
         "atlas_nyc_barriers",
-        "atlas_mlo_clove_condo_1000",
-        "atlas_mlo_clove_condo_1100",
-        "atlas_mlo_clove_medical_1050",
     ):
         rdir = ATLAS_RESOURCES_DIR / res_nm / "stream"
         if rdir.is_dir():
             for p in rdir.rglob("*.ydr"):
                 ydr_lookup[p.stem.lower()] = p
-    ydr_mesh_cache: dict[str, list[tuple[np.ndarray, np.ndarray, str, np.ndarray | None]]] = {}
+    ydr_mesh_cache: dict[str, list[tuple[np.ndarray, np.ndarray, str, np.ndarray | None, np.ndarray | None]]] = {}
+    npz_mesh_cache: dict[str, tuple[np.ndarray, np.ndarray] | None] = {}
 
     def _get_custom_mesh(arch: str):
         al = arch.lower()
@@ -206,9 +209,37 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
             ydr_mesh_cache[al] = _ydr_to_pv_meshes(ydr_lookup[al])
         return ydr_mesh_cache[al]
 
-    # 2. Load ALL Zone 1 compiled YMAP entities (`atlas_si_streetscape_world`, `atlas_si_landmarks_world`,
-    #    `atlas_si_bridges`, plus Clove Condo MLO exteriors!)
-    zone1_tiles = ("t012_013", "t013_013", "t012_014", "t013_014", "t012_015", "t013_015")
+    def _get_rockstar_npz(arch: str):
+        al = arch.lower()
+        if al not in npz_mesh_cache:
+            p = MLO_COL_CACHE / f"{al}.npz"
+            if not p.is_file():
+                p = BASE_COL_CACHE / f"{al}.npz"
+            if p.is_file():
+                d = np.load(p)
+                v, f = d["vertices"].astype(np.float64), d["faces"].astype(np.int32)
+                npz_mesh_cache[al] = (v, f) if len(f) > 0 else None
+            else:
+                npz_mesh_cache[al] = None
+        return npz_mesh_cache[al]
+
+    # Build crisp PyVista PBR textures for ground roads, curbs & NYC concrete sidewalks!
+    sw_d, _, _ = _make_nyc_sidewalk_pbr()
+    cb_d, _, _ = _make_nyc_curb_pbr()
+    as_d, _, _ = _make_nyc_asphalt_pbr(False)
+    aw_d, _, _ = _make_nyc_asphalt_pbr(True)
+    ground_tex_map = {
+        "si_sidewalk_diff": pv.numpy_to_texture(sw_d),
+        "si_curb_diff": pv.numpy_to_texture(cb_d),
+        "si_asphalt_diff": pv.numpy_to_texture(as_d),
+        "si_asphalt_worn_diff": pv.numpy_to_texture(aw_d),
+    }
+    for _t in ground_tex_map.values():
+        _t.repeat = True
+
+    # 2. Load ALL Zone 1 + Forest Ave compiled YMAP entities (`atlas_si_streetscape_world`, `atlas_si_landmarks_world`,
+    #    `atlas_si_bridges`, AND `atlas_si_rockstar_mlos`!)
+    zone1_tiles = ("t012_013", "t013_013", "t012_014", "t013_014", "t012_015", "t013_015", "t012_016", "t013_016")
     ymap_files: list[Path] = []
     sw_s = ATLAS_RESOURCES_DIR / "atlas_si_streetscape_world" / "stream"
     for tid in zone1_tiles:
@@ -219,40 +250,49 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
     for extra in (
         ATLAS_RESOURCES_DIR / "atlas_si_landmarks_world" / "stream" / "atlw_zone1_unique_icons.ymap",
         ATLAS_RESOURCES_DIR / "atlas_si_bridges" / "stream" / "atlas_si_bridges.ymap",
-        ATLAS_RESOURCES_DIR / "atlas_mlo_clove_condo_1000" / "stream" / "exterior" / "atlas_mlo_clove_condo_1000_exterior.ymap",
-        ATLAS_RESOURCES_DIR / "atlas_mlo_clove_condo_1100" / "stream" / "exterior" / "atlas_mlo_clove_condo_1100_exterior.ymap",
+        ATLAS_RESOURCES_DIR / "atlas_si_rockstar_mlos" / "stream" / "si_rkmlo_exteriors.ymap",
     ):
         if extra.is_file():
             ymap_files.append(extra)
 
     all_ents: list[dict[str, Any]] = []
     si_v3_ref_count = 0
+    atvn_box_count = 0
     hydrants_checked = 0
     hydrants_on_tarmac = 0
     gmat = CompiledGroundMaterialGrid(res_m=1.0)
     gas_stations_z1: list[tuple[float, float, float]] = []
 
+    # Build JOAAT hash -> archetype_name map for all Rockstar MLO exterior shells so rage-compiled hash-only
+    # entities (`ch1_01_bank`, `bh1_48_michaels`, etc.) resolve to their full 3D NPZ meshes in QA renders!
+    mlo_hash_to_name: dict[int, str] = {}
+    for _np in MLO_COL_CACHE.glob("*.npz"):
+        _st = _np.stem.lower()
+        mlo_hash_to_name[int(gta5.CombinedHashString(_st).hash)] = _st
+
     for yp in ymap_files:
+        is_mlo_ext = "si_rkmlo_exteriors" in yp.name
         md = gta5.MapData.import_rsc(str(yp)).result
         for e in md.entities:
             arch = str(e.archetype_name.string or "").lower()
-            if not arch and "clove_condo_1000" in yp.name:
-                arch = "atlas_mlo_clove_condo_1000_ext"
-            elif not arch and "clove_condo_1100" in yp.name:
-                arch = "atlas_mlo_clove_condo_1100_ext"
+            if not arch:
+                arch = mlo_hash_to_name.get(int(e.archetype_name.hash), "")
             if arch.startswith("si_v3_ref_"):
                 si_v3_ref_count += 1
+            if arch.startswith("atvn_"):
+                atvn_box_count += 1
             px, py, pz = float(e.position.x), float(e.position.y), float(e.position.z)
-            if not (2800.0 <= px <= 5400.0 and 3600.0 <= py <= 5800.0):
+            if not (2800.0 <= px <= 5400.0 and 3600.0 <= py <= 6450.0):
                 continue
             if "fire_hydrant" in arch:
                 hydrants_checked += 1
                 if gmat.is_on_tarmac_patch(px, py, pad_px=0):
                     hydrants_on_tarmac += 1
-            if arch == "atlk_si_gas_station":
+            if arch == "cs6_10_gas_station":
                 gas_stations_z1.append((px, py, pz))
             all_ents.append({
                 "arch": arch,
+                "is_mlo_ext": is_mlo_ext,
                 "x": px, "y": py, "z": pz,
                 "R": _quat_to_rotmat(e.rotation),
                 "sxy": float(e.scale_xy),
@@ -359,19 +399,40 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
         ),
     ]
 
+    # Append 4 dedicated Playable Rockstar MLO Streetfront QA cameras!
+    mlo_rep_p = REPORTS_DIR / "atlas_si_rockstar_mlos_report.json"
+    mlo_cam_specs = [
+        ("z1_victory_247", "MLO 1. Victory Blvd 24/7 Bodega (v_shop_247, 104 props)", (30.0, -24.0, 9.5)),
+        ("z1_victory_mechanic", "MLO 2. Victory Blvd Auto Repair (v_carmod3, 140 props)", (-28.0, 26.0, 10.5)),
+        ("z1_forest_bank", "MLO 3. Forest Ave Fleeca Bank (v_genbank, 138 props)", (34.0, 28.0, 11.5)),
+        ("z1_clove_residence", "MLO 4. Clove Lakes 2-Story Home (v_michael, 372 props)", (36.0, -28.0, 12.5)),
+    ]
+    if mlo_rep_p.is_file():
+        mlo_by_id = {p["id"]: p for p in json.loads(mlo_rep_p.read_text(encoding="utf-8")).get("placements", [])}
+        for mid, mtitle, (dx, dy, dz) in mlo_cam_specs:
+            mp = mlo_by_id.get(mid)
+            if mp:
+                mx, my, mz = mp["ext_pos"]
+                cameras.append((
+                    f"qa_mlo_{mid}",
+                    mtitle,
+                    (mx + dx, my + dy, mz + dz),
+                    (mx, my, mz + 2.0),
+                    170.0,
+                ))
+
     rendered_paths: list[tuple[str, Path]] = []
     for stem, title, cam_pos, focal_pt, radius in cameras:
         pl = pv.Plotter(off_screen=True, window_size=(1280, 720))
         pl.set_background("#9ec7eb", top="#5b9bd5")
         cx, cy = 0.5 * (cam_pos[0] + focal_pt[0]), 0.5 * (cam_pos[1] + focal_pt[1])
 
-        # Add nearby compiled 9-surface ground quadrants!
+        # Add nearby compiled Precision CAD + 9-surface ground quadrants (with REAL 1024px NYC concrete/curb/asphalt textures!)
         for qstem, ex, ey, ez, ydr_p in gnd_quads:
             if abs(ex - cx) > radius + 280.0 or abs(ey - cy) > radius + 280.0:
                 continue
-            for verts, faces, dname, vcol in _get_gnd(qstem, ydr_p):
+            for verts, faces, dname, vcol, uvs in _get_gnd(qstem, ydr_p):
                 vw = verts + np.array([ex, ey, ez], dtype=np.float64)
-                # Fast local crop for super-fast rendering
                 f_cent = vw[faces].mean(axis=1)
                 mask = (np.abs(f_cent[:, 0] - cx) <= radius + 60.0) & (np.abs(f_cent[:, 1] - cy) <= radius + 60.0)
                 if not np.any(mask):
@@ -382,20 +443,26 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
                 if vcol is not None:
                     pd["rgb"] = vcol[uv]
                     pl.add_mesh(pd, scalars="rgb", rgb=True, smooth_shading=False)
+                elif uvs is not None and dname in ground_tex_map:
+                    uv_sub = uvs[uv].copy()
+                    uv_sub[:, 1] = 1.0 - uv_sub[:, 1]
+                    pd.active_texture_coordinates = uv_sub
+                    pl.add_mesh(pd, texture=ground_tex_map[dname], smooth_shading=False, ambient=0.45, diffuse=0.65)
                 else:
                     col = GROUND_COLORS.get(dname, "#888888")
                     pl.add_mesh(pd, color=col, smooth_shading=False)
 
-        # Add compiled YMAP entities within view radius!
+        # Add compiled YMAP entities within view radius (real custom YDRs + real Rockstar 3D NPZ building meshes!)
         for e in all_ents:
             if abs(e["x"] - cx) > radius or abs(e["y"] - cy) > radius:
                 continue
             arch = e["arch"]
             cmesh = _get_custom_mesh(arch)
+            rmesh = None if cmesh else _get_rockstar_npz(arch)
             pos_v = np.array([e["x"], e["y"], e["z"]], dtype=np.float64)
             R = e["R"]
             if cmesh:
-                for mv, mf, dname, _ in cmesh:
+                for mv, mf, dname, _, _ in cmesh:
                     v_s = mv.copy()
                     v_s[:, 0] *= e["sxy"]
                     v_s[:, 1] *= e["sxy"]
@@ -405,6 +472,27 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
                     col = _custom_ydr_color(arch, dname)
                     opa = 0.55 if "golf_high_net" in arch else 1.0
                     pl.add_mesh(pd, color=col, opacity=opa, smooth_shading=False)
+            elif rmesh is not None:
+                rv, rf = rmesh
+                v_s = rv.copy()
+                v_s[:, 0] *= e["sxy"]
+                v_s[:, 1] *= e["sxy"]
+                v_s[:, 2] *= e["sz"]
+                v_w = (v_s @ R.T) + pos_v
+                pd = _make_pv_polydata(v_w, rf)
+                if e.get("is_mlo_ext"):
+                    rcol = "#d49a5a"  # Warm sandstone/terracotta highlight for real walk-in Rockstar MLOs!
+                elif any(k in arch for k in ("tower", "dt1_", "kt1_", "sm_01")):
+                    rcol = "#b87a62"  # NYC brick condo tower
+                elif "gas_station" in arch:
+                    rcol = "#c94438"  # Gas station canopy + mart
+                elif "house" in arch or "villa" in arch:
+                    pal = ["#d9ccb8", "#c9b59d", "#c4a892", "#d6d0c4", "#b89f86"]
+                    rcol = pal[sum(ord(c) for c in arch) % len(pal)]
+                else:
+                    pal = ["#a88b78", "#b8a898", "#8e8276", "#c2a88c"]
+                    rcol = pal[sum(ord(c) for c in arch) % len(pal)]
+                pl.add_mesh(pd, color=rcol, smooth_shading=False)
             else:
                 col, (w, d, h), kind = _arch_color_and_size(arch)
                 if kind == "house":
@@ -453,17 +541,28 @@ def render_zone1_8_eye_level_views() -> dict[str, Any]:
     # 4. Build crisp 2x4 High-Res Contact Sheet covering ALL 8 screenshots side-by-side!
     cw, ch = 640, 360
     sheet = Image.new("RGB", (cw * 2, ch * 4), (18, 22, 28))
-    for i, (_, p) in enumerate(rendered_paths):
+    for i, (_, p) in enumerate(rendered_paths[:8]):
         im = Image.open(p).resize((cw, ch), Image.Resampling.LANCZOS)
         sheet.paste(im, ((i % 2) * cw, (i // 2) * ch))
     sheet_p = SHOWCASE_DIR / "qa_zone1_all_8_views_sheet.png"
     sheet.save(sheet_p)
 
+    # Also build crisp 2x2 Playable Rockstar MLO Streetfront Contact Sheet!
+    mlo_sheet_p = SHOWCASE_DIR / "qa_rockstar_mlos_streetfront_sheet.png"
+    if len(rendered_paths) > 8:
+        msheet = Image.new("RGB", (cw * 2, ch * 2), (18, 22, 28))
+        for i, (_, p) in enumerate(rendered_paths[8:12]):
+            im = Image.open(p).resize((cw, ch), Image.Resampling.LANCZOS)
+            msheet.paste(im, ((i % 2) * cw, (i // 2) * ch))
+        msheet.save(mlo_sheet_p)
+
     rep = {
         "views_rendered": len(rendered_paths),
         "sheet_png": str(sheet_p),
+        "mlo_sheet_png": str(mlo_sheet_p),
         "zone1_entities_loaded": len(all_ents),
         "si_v3_ref_entities_remaining": si_v3_ref_count,
+        "atvn_box_entities_remaining": atvn_box_count,
         "hydrants_checked_zone1": hydrants_checked,
         "hydrants_on_road_tarmac": hydrants_on_tarmac,
         "gas_stations_full_zone1": len(gas_stations_z1),

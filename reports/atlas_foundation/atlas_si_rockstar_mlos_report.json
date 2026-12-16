@@ -1,0 +1,872 @@
+{
+  "resource_name": "atlas_si_rockstar_mlos",
+  "mlos_placed": 27,
+  "total_interior_props": 5000,
+  "total_interior_rooms": 139,
+  "ymaps_written": 28,
+  "unique_exterior_ytyps": [
+    "beverly_metadata_011_strm",
+    "cityhills_01_metadata_006_strm",
+    "country_01_metadata_015_strm",
+    "country_02_metadata_006_strm",
+    "country_04_metadata_005_strm",
+    "country_04_metadata_008_strm",
+    "country_06_metadata_004_strm",
+    "country_06_metadata_008_strm",
+    "downtown_01_metadata_015_strm",
+    "sunset_metadata_007_strm"
+  ],
+  "unique_interior_ytyps": [
+    "v_int_10",
+    "v_int_20",
+    "v_int_32",
+    "v_int_38",
+    "v_int_41",
+    "v_int_44",
+    "v_int_46",
+    "v_int_51",
+    "v_int_64",
+    "v_int_66"
+  ],
+  "rage_all_ok": true,
+  "rage_failures": [],
+  "placements": [
+    {
+      "id": "z1_victory_247",
+      "label": "Victory Blvd & Clove Rd 24/7 Bodega",
+      "zone": "zone1",
+      "template": "shop_247_main",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs6_01_247_market",
+      "ext_ytyp": "country_06_metadata_008_strm",
+      "ext_pos": [
+        4288.255,
+        5164.027,
+        54.363
+      ],
+      "ext_yaw_deg": 209.35,
+      "mlo_pos": [
+        4292.405,
+        5163.939,
+        50.664
+      ],
+      "mlo_yaw_deg": 36.85,
+      "ext_dims_wdh": [
+        23.25,
+        18.46,
+        7.4
+      ],
+      "excl_radius_m": 23.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_01_247_market.npz"
+    },
+    {
+      "id": "z1_victory_mechanic",
+      "label": "Victory Blvd Auto Repair & Mechanic",
+      "zone": "zone1",
+      "template": "auto_mechanic",
+      "mlo_arch": "v_carmod3",
+      "mlo_ytyp": "v_int_46",
+      "rooms": 3,
+      "props": 140,
+      "ext_arch": "cs6_03_garagemain",
+      "ext_ytyp": "country_06_metadata_004_strm",
+      "ext_pos": [
+        4597.241,
+        5184.758,
+        73.487
+      ],
+      "ext_yaw_deg": 282.91,
+      "mlo_pos": [
+        4597.478,
+        5190.724,
+        69.827
+      ],
+      "mlo_yaw_deg": 102.98,
+      "ext_dims_wdh": [
+        20.3,
+        15.74,
+        7.74
+      ],
+      "excl_radius_m": 21.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_03_garagemain.npz"
+    },
+    {
+      "id": "z1_victory_barber",
+      "label": "Victory Blvd Neighborhood Barbershop",
+      "zone": "zone1",
+      "template": "barbershop",
+      "mlo_arch": "v_barbers",
+      "mlo_ytyp": "v_int_38",
+      "rooms": 2,
+      "props": 80,
+      "ext_arch": "cs4_10_store",
+      "ext_ytyp": "country_04_metadata_005_strm",
+      "ext_pos": [
+        4388.885,
+        5176.367,
+        57.281
+      ],
+      "ext_yaw_deg": 65.71,
+      "mlo_pos": [
+        4382.156,
+        5180.437,
+        53.012
+      ],
+      "mlo_yaw_deg": 95.73,
+      "ext_dims_wdh": [
+        21.55,
+        20.98,
+        5.95
+      ],
+      "excl_radius_m": 23.54,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_10_store.npz"
+    },
+    {
+      "id": "z1_forest_247",
+      "label": "Forest Ave & Broadway 24/7 Market",
+      "zone": "zone1",
+      "template": "shop_247_plaza",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs4_10_247",
+      "ext_ytyp": "country_04_metadata_005_strm",
+      "ext_pos": [
+        3295.368,
+        6020.459,
+        45.412
+      ],
+      "ext_yaw_deg": 334.28,
+      "mlo_pos": [
+        3291.104,
+        6016.563,
+        42.769
+      ],
+      "mlo_yaw_deg": 4.28,
+      "ext_dims_wdh": [
+        25.53,
+        27.77,
+        6.05
+      ],
+      "excl_radius_m": 27.36,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_10_247.npz"
+    },
+    {
+      "id": "z1_forest_bank",
+      "label": "Forest Ave Bank Branch",
+      "zone": "zone1",
+      "template": "fleeca_bank",
+      "mlo_arch": "v_genbank",
+      "mlo_ytyp": "v_int_10",
+      "rooms": 4,
+      "props": 138,
+      "ext_arch": "ch1_01_bank",
+      "ext_ytyp": "cityhills_01_metadata_006_strm",
+      "ext_pos": [
+        3550.288,
+        6066.267,
+        52.1
+      ],
+      "ext_yaw_deg": 153.55,
+      "mlo_pos": [
+        3560.461,
+        6061.222,
+        47.314
+      ],
+      "mlo_yaw_deg": 61.1,
+      "ext_dims_wdh": [
+        37.4,
+        39.44,
+        10.47
+      ],
+      "excl_radius_m": 35.68,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\ch1_01_bank.npz"
+    },
+    {
+      "id": "z1_forest_clothing",
+      "label": "Forest Ave Retail & Clothing",
+      "zone": "zone1",
+      "template": "clothing_store",
+      "mlo_arch": "v_clotheslo",
+      "mlo_ytyp": "v_int_51",
+      "rooms": 3,
+      "props": 96,
+      "ext_arch": "cs2_01_clothshop",
+      "ext_ytyp": "country_02_metadata_006_strm",
+      "ext_pos": [
+        2962.843,
+        6155.362,
+        31.113
+      ],
+      "ext_yaw_deg": 94.34,
+      "mlo_pos": [
+        2962.037,
+        6155.98,
+        28.826
+      ],
+      "mlo_yaw_deg": 11.88,
+      "ext_dims_wdh": [
+        19.08,
+        17.05,
+        6.46
+      ],
+      "excl_radius_m": 21.29,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs2_01_clothshop.npz"
+    },
+    {
+      "id": "z1_forest_tavern",
+      "label": "Forest Ave Neighborhood Tavern",
+      "zone": "zone1",
+      "template": "tavern_bar",
+      "mlo_arch": "v_hicksbar",
+      "mlo_ytyp": "v_int_32",
+      "rooms": 4,
+      "props": 195,
+      "ext_arch": "cs4_14_hickbar",
+      "ext_ytyp": "country_04_metadata_008_strm",
+      "ext_pos": [
+        3848.351,
+        6063.692,
+        56.055
+      ],
+      "ext_yaw_deg": 320.16,
+      "mlo_pos": [
+        3845.261,
+        6065.934,
+        52.002
+      ],
+      "mlo_yaw_deg": 17.94,
+      "ext_dims_wdh": [
+        31.6,
+        22.71,
+        10.67
+      ],
+      "excl_radius_m": 27.96,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_14_hickbar.npz"
+    },
+    {
+      "id": "z1_castleton_deli",
+      "label": "Castleton Ave Deli & Liquor",
+      "zone": "zone1",
+      "template": "corner_liquor_deli",
+      "mlo_arch": "v_gen_liquor",
+      "mlo_ytyp": "v_int_10",
+      "rooms": 3,
+      "props": 289,
+      "ext_arch": "cs6_03_shopsmc03",
+      "ext_ytyp": "country_06_metadata_004_strm",
+      "ext_pos": [
+        3974.56,
+        6450.969,
+        48.214
+      ],
+      "ext_yaw_deg": 201.3,
+      "mlo_pos": [
+        3985.294,
+        6458.812,
+        45.556
+      ],
+      "mlo_yaw_deg": 201.3,
+      "ext_dims_wdh": [
+        45.64,
+        24.78,
+        6.53
+      ],
+      "excl_radius_m": 34.47,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_03_shopsmc03.npz"
+    },
+    {
+      "id": "z1_clove_residence",
+      "label": "Clove Lakes Walk-In Two-Story Home",
+      "zone": "zone1",
+      "template": "luxury_residence",
+      "mlo_arch": "v_michael",
+      "mlo_ytyp": "v_int_44",
+      "rooms": 13,
+      "props": 372,
+      "ext_arch": "bh1_48_michaels",
+      "ext_ytyp": "beverly_metadata_011_strm",
+      "ext_pos": [
+        4127.922,
+        4513.402,
+        47.259
+      ],
+      "ext_yaw_deg": 222.85,
+      "mlo_pos": [
+        4128.725,
+        4516.21,
+        43.017
+      ],
+      "mlo_yaw_deg": 243.85,
+      "ext_dims_wdh": [
+        29.41,
+        37.31,
+        14.86
+      ],
+      "excl_radius_m": 32.25,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\bh1_48_michaels.npz"
+    },
+    {
+      "id": "ns_nypd_120",
+      "label": "NYPD 120th Precinct (St. George)",
+      "zone": "north_shore",
+      "template": "nypd_precinct",
+      "mlo_arch": "v_policehub",
+      "mlo_ytyp": "v_int_20",
+      "rooms": 11,
+      "props": 309,
+      "ext_arch": "dt1_19_lspd02",
+      "ext_ytyp": "downtown_01_metadata_015_strm",
+      "ext_pos": [
+        6067.584,
+        7658.303,
+        63.917
+      ],
+      "ext_yaw_deg": 106.62,
+      "mlo_pos": [
+        6061.213,
+        7640.983,
+        57.712
+      ],
+      "mlo_yaw_deg": 106.62,
+      "ext_dims_wdh": [
+        65.3,
+        59.8,
+        20.31
+      ],
+      "excl_radius_m": 52.77,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\dt1_19_lspd02.npz"
+    },
+    {
+      "id": "ns_stgeorge_club",
+      "label": "St. George Bay St Music Lounge",
+      "zone": "north_shore",
+      "template": "music_venue",
+      "mlo_arch": "v_rockclub",
+      "mlo_ytyp": "v_int_64",
+      "rooms": 13,
+      "props": 367,
+      "ext_arch": "ss1_11_tequilala",
+      "ext_ytyp": "sunset_metadata_007_strm",
+      "ext_pos": [
+        6397.281,
+        7475.847,
+        39.142
+      ],
+      "ext_yaw_deg": 131.44,
+      "mlo_pos": [
+        6396.504,
+        7475.16,
+        30.899
+      ],
+      "mlo_yaw_deg": 126.44,
+      "ext_dims_wdh": [
+        20.73,
+        27.11,
+        15.46
+      ],
+      "excl_radius_m": 25.56,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\ss1_11_tequilala.npz"
+    },
+    {
+      "id": "ns_stapleton_247",
+      "label": "Bay St Stapleton 24/7 Market",
+      "zone": "north_shore",
+      "template": "shop_247_main",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs6_01_247_market",
+      "ext_ytyp": "country_06_metadata_008_strm",
+      "ext_pos": [
+        6620.682,
+        5985.933,
+        6.427
+      ],
+      "ext_yaw_deg": 355.04,
+      "mlo_pos": [
+        6617.303,
+        5988.344,
+        2.728
+      ],
+      "mlo_yaw_deg": 182.54,
+      "ext_dims_wdh": [
+        23.25,
+        18.46,
+        7.4
+      ],
+      "excl_radius_m": 23.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_01_247_market.npz"
+    },
+    {
+      "id": "ns_stapleton_barber",
+      "label": "Bay St Stapleton Barbershop",
+      "zone": "north_shore",
+      "template": "barbershop",
+      "mlo_arch": "v_barbers",
+      "mlo_ytyp": "v_int_38",
+      "rooms": 2,
+      "props": 80,
+      "ext_arch": "cs4_10_store",
+      "ext_ytyp": "country_04_metadata_005_strm",
+      "ext_pos": [
+        6551.329,
+        5856.347,
+        7.567
+      ],
+      "ext_yaw_deg": 198.48,
+      "mlo_pos": [
+        6552.911,
+        5848.643,
+        3.298
+      ],
+      "mlo_yaw_deg": 228.51,
+      "ext_dims_wdh": [
+        21.55,
+        20.98,
+        5.95
+      ],
+      "excl_radius_m": 23.54,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_10_store.npz"
+    },
+    {
+      "id": "ns_portrich_mech",
+      "label": "Port Richmond Ave Auto Repair",
+      "zone": "north_shore",
+      "template": "auto_mechanic",
+      "mlo_arch": "v_carmod3",
+      "mlo_ytyp": "v_int_46",
+      "rooms": 3,
+      "props": 140,
+      "ext_arch": "cs6_03_garagemain",
+      "ext_ytyp": "country_06_metadata_004_strm",
+      "ext_pos": [
+        1738.589,
+        6923.02,
+        15.908
+      ],
+      "ext_yaw_deg": 116.65,
+      "mlo_pos": [
+        1739.776,
+        6917.168,
+        12.249
+      ],
+      "mlo_yaw_deg": 296.72,
+      "ext_dims_wdh": [
+        20.3,
+        15.74,
+        7.74
+      ],
+      "excl_radius_m": 21.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_03_garagemain.npz"
+    },
+    {
+      "id": "ns_mariners_247",
+      "label": "Forest Ave Mariners Harbor 24/7",
+      "zone": "north_shore",
+      "template": "shop_247_main",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs6_01_247_market",
+      "ext_ytyp": "country_06_metadata_008_strm",
+      "ext_pos": [
+        -397.726,
+        6599.311,
+        16.191
+      ],
+      "ext_yaw_deg": 161.04,
+      "mlo_pos": [
+        -395.032,
+        6596.154,
+        12.492
+      ],
+      "mlo_yaw_deg": 348.54,
+      "ext_dims_wdh": [
+        23.25,
+        18.46,
+        7.4
+      ],
+      "excl_radius_m": 23.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_01_247_market.npz"
+    },
+    {
+      "id": "mi_todthill_mansion",
+      "label": "Todt Hill Walk-In Luxury Residence",
+      "zone": "mid_island",
+      "template": "luxury_residence",
+      "mlo_arch": "v_michael",
+      "mlo_ytyp": "v_int_44",
+      "rooms": 13,
+      "props": 372,
+      "ext_arch": "bh1_48_michaels",
+      "ext_ytyp": "beverly_metadata_011_strm",
+      "ext_pos": [
+        4216.638,
+        3351.802,
+        113.738
+      ],
+      "ext_yaw_deg": 301.74,
+      "mlo_pos": [
+        4214.037,
+        3353.13,
+        109.496
+      ],
+      "mlo_yaw_deg": 322.74,
+      "ext_dims_wdh": [
+        29.41,
+        37.31,
+        14.86
+      ],
+      "excl_radius_m": 32.25,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\bh1_48_michaels.npz"
+    },
+    {
+      "id": "es_newdorp_247",
+      "label": "New Dorp Lane 24/7 Market",
+      "zone": "east_shore",
+      "template": "shop_247_main",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs6_01_247_market",
+      "ext_ytyp": "country_06_metadata_008_strm",
+      "ext_pos": [
+        3087.693,
+        -49.083,
+        17.526
+      ],
+      "ext_yaw_deg": 31.33,
+      "mlo_pos": [
+        3083.543,
+        -49.139,
+        13.827
+      ],
+      "mlo_yaw_deg": 218.83,
+      "ext_dims_wdh": [
+        23.25,
+        18.46,
+        7.4
+      ],
+      "excl_radius_m": 23.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_01_247_market.npz"
+    },
+    {
+      "id": "es_newdorp_bank",
+      "label": "Hylan Blvd & New Dorp Bank Branch",
+      "zone": "east_shore",
+      "template": "fleeca_bank",
+      "mlo_arch": "v_genbank",
+      "mlo_ytyp": "v_int_10",
+      "rooms": 4,
+      "props": 138,
+      "ext_arch": "ch1_01_bank",
+      "ext_ytyp": "cityhills_01_metadata_006_strm",
+      "ext_pos": [
+        3530.752,
+        -265.0,
+        12.757
+      ],
+      "ext_yaw_deg": 289.37,
+      "mlo_pos": [
+        3526.973,
+        -254.292,
+        7.972
+      ],
+      "mlo_yaw_deg": 196.91,
+      "ext_dims_wdh": [
+        37.4,
+        39.44,
+        10.47
+      ],
+      "excl_radius_m": 35.68,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\ch1_01_bank.npz"
+    },
+    {
+      "id": "es_newdorp_clothes",
+      "label": "New Dorp Lane Clothing Boutique",
+      "zone": "east_shore",
+      "template": "clothing_store",
+      "mlo_arch": "v_clotheslo",
+      "mlo_ytyp": "v_int_51",
+      "rooms": 3,
+      "props": 96,
+      "ext_arch": "cs2_01_clothshop",
+      "ext_ytyp": "country_02_metadata_006_strm",
+      "ext_pos": [
+        3086.997,
+        57.306,
+        16.453
+      ],
+      "ext_yaw_deg": 211.99,
+      "mlo_pos": [
+        3086.823,
+        56.305,
+        14.167
+      ],
+      "mlo_yaw_deg": 129.53,
+      "ext_dims_wdh": [
+        19.08,
+        17.05,
+        6.46
+      ],
+      "excl_radius_m": 21.29,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs2_01_clothshop.npz"
+    },
+    {
+      "id": "es_hylan_mech",
+      "label": "Hylan Blvd Auto Repair Garage",
+      "zone": "east_shore",
+      "template": "auto_mechanic",
+      "mlo_arch": "v_carmod3",
+      "mlo_ytyp": "v_int_46",
+      "rooms": 3,
+      "props": 140,
+      "ext_arch": "cs6_03_garagemain",
+      "ext_ytyp": "country_06_metadata_004_strm",
+      "ext_pos": [
+        4682.43,
+        1141.205,
+        7.031
+      ],
+      "ext_yaw_deg": 280.62,
+      "mlo_pos": [
+        4682.904,
+        1147.157,
+        3.371
+      ],
+      "mlo_yaw_deg": 100.7,
+      "ext_dims_wdh": [
+        20.3,
+        15.74,
+        7.74
+      ],
+      "excl_radius_m": 21.34,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_03_garagemain.npz"
+    },
+    {
+      "id": "es_hylan_tavern",
+      "label": "Hylan Blvd Neighborhood Tavern",
+      "zone": "east_shore",
+      "template": "tavern_bar",
+      "mlo_arch": "v_hicksbar",
+      "mlo_ytyp": "v_int_32",
+      "rooms": 4,
+      "props": 195,
+      "ext_arch": "cs4_14_hickbar",
+      "ext_ytyp": "country_04_metadata_008_strm",
+      "ext_pos": [
+        5857.702,
+        2159.298,
+        8.395
+      ],
+      "ext_yaw_deg": 295.55,
+      "mlo_pos": [
+        5855.826,
+        2162.623,
+        4.342
+      ],
+      "mlo_yaw_deg": 353.33,
+      "ext_dims_wdh": [
+        31.6,
+        22.71,
+        10.67
+      ],
+      "excl_radius_m": 27.96,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_14_hickbar.npz"
+    },
+    {
+      "id": "es_southbeach_club",
+      "label": "South Beach Lounge & Venue",
+      "zone": "east_shore",
+      "template": "music_venue",
+      "mlo_arch": "v_rockclub",
+      "mlo_ytyp": "v_int_64",
+      "rooms": 13,
+      "props": 367,
+      "ext_arch": "ss1_11_tequilala",
+      "ext_ytyp": "sunset_metadata_007_strm",
+      "ext_pos": [
+        7058.631,
+        2000.493,
+        9.631
+      ],
+      "ext_yaw_deg": 230.45,
+      "mlo_pos": [
+        7059.432,
+        1999.833,
+        1.389
+      ],
+      "mlo_yaw_deg": 225.45,
+      "ext_dims_wdh": [
+        20.73,
+        27.11,
+        15.46
+      ],
+      "excl_radius_m": 25.56,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\ss1_11_tequilala.npz"
+    },
+    {
+      "id": "ss_nypd_122",
+      "label": "NYPD 122nd Precinct (Hylan Blvd)",
+      "zone": "south_shore",
+      "template": "nypd_precinct",
+      "mlo_arch": "v_policehub",
+      "mlo_ytyp": "v_int_20",
+      "rooms": 11,
+      "props": 309,
+      "ext_arch": "dt1_19_lspd02",
+      "ext_ytyp": "downtown_01_metadata_015_strm",
+      "ext_pos": [
+        4028.07,
+        136.854,
+        11.004
+      ],
+      "ext_yaw_deg": 162.57,
+      "mlo_pos": [
+        4038.855,
+        121.878,
+        4.799
+      ],
+      "mlo_yaw_deg": 162.57,
+      "ext_dims_wdh": [
+        65.3,
+        59.8,
+        20.31
+      ],
+      "excl_radius_m": 52.77,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\dt1_19_lspd02.npz"
+    },
+    {
+      "id": "ss_greatkills_247",
+      "label": "Amboy Rd Great Kills 24/7 Market",
+      "zone": "south_shore",
+      "template": "shop_247_plaza",
+      "mlo_arch": "v_shop_247",
+      "mlo_ytyp": "v_int_66",
+      "rooms": 3,
+      "props": 104,
+      "ext_arch": "cs4_10_247",
+      "ext_ytyp": "country_04_metadata_005_strm",
+      "ext_pos": [
+        207.724,
+        -2373.455,
+        24.932
+      ],
+      "ext_yaw_deg": 73.06,
+      "mlo_pos": [
+        212.226,
+        -2377.075,
+        22.289
+      ],
+      "mlo_yaw_deg": 103.06,
+      "ext_dims_wdh": [
+        25.53,
+        27.77,
+        6.05
+      ],
+      "excl_radius_m": 27.36,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_10_247.npz"
+    },
+    {
+      "id": "ss_greatkills_barber",
+      "label": "Great Kills Barbershop",
+      "zone": "south_shore",
+      "template": "barbershop",
+      "mlo_arch": "v_barbers",
+      "mlo_ytyp": "v_int_38",
+      "rooms": 2,
+      "props": 80,
+      "ext_arch": "cs4_10_store",
+      "ext_ytyp": "country_04_metadata_005_strm",
+      "ext_pos": [
+        284.276,
+        -2480.101,
+        24.574
+      ],
+      "ext_yaw_deg": 299.41,
+      "mlo_pos": [
+        291.54,
+        -2477.088,
+        20.305
+      ],
+      "mlo_yaw_deg": 329.43,
+      "ext_dims_wdh": [
+        21.55,
+        20.98,
+        5.95
+      ],
+      "excl_radius_m": 23.54,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs4_10_store.npz"
+    },
+    {
+      "id": "ss_tottenville_deli",
+      "label": "Tottenville Main St Deli & Liquor",
+      "zone": "south_shore",
+      "template": "corner_liquor_deli",
+      "mlo_arch": "v_gen_liquor",
+      "mlo_ytyp": "v_int_10",
+      "rooms": 3,
+      "props": 289,
+      "ext_arch": "cs6_03_shopsmc03",
+      "ext_ytyp": "country_06_metadata_004_strm",
+      "ext_pos": [
+        -8053.647,
+        -6936.034,
+        19.649
+      ],
+      "ext_yaw_deg": 318.66,
+      "mlo_pos": [
+        -8065.546,
+        -6930.105,
+        16.991
+      ],
+      "mlo_yaw_deg": 318.66,
+      "ext_dims_wdh": [
+        45.64,
+        24.78,
+        6.53
+      ],
+      "excl_radius_m": 34.47,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs6_03_shopsmc03.npz"
+    },
+    {
+      "id": "ws_richmond_bank",
+      "label": "Richmond Ave Regional Bank",
+      "zone": "west_shore",
+      "template": "regional_bank",
+      "mlo_arch": "v_bank4",
+      "mlo_ytyp": "v_int_41",
+      "rooms": 4,
+      "props": 184,
+      "ext_arch": "cs1_04_bank",
+      "ext_ytyp": "country_01_metadata_015_strm",
+      "ext_pos": [
+        -658.763,
+        1213.3,
+        22.826
+      ],
+      "ext_yaw_deg": 253.32,
+      "mlo_pos": [
+        -660.484,
+        1207.993,
+        17.218
+      ],
+      "mlo_yaw_deg": 208.32,
+      "ext_dims_wdh": [
+        65.36,
+        56.74,
+        12.19
+      ],
+      "excl_radius_m": 51.78,
+      "col_npz": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\build\\atlas-foundation\\mlo_ext_col_cache\\cs1_04_bank.npz"
+    }
+  ]
+}

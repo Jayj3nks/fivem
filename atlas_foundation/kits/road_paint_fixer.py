@@ -51,6 +51,11 @@ from atlas_foundation.kits.ground_surfaces_9layer import (
     GroundSurfacesIndex,
     apply_9_surfaces_to_quadrant,
 )
+from atlas_foundation.kits.rockstar_cad_roads_sidewalks import (
+    PrecisionCADRoadIndex,
+    build_precision_cad_corridor_for_quadrant,
+)
+from atlas_foundation.kits.rockstar_ground_textures import build_rockstar_ground_ytds
 from atlas_foundation.street_atlas import GPKG_PATH as STREET_GPKG_PATH, ORTHO_DIR
 
 CLEAN_GND_COL_CACHE = REPO_ROOT / "build" / "atlas-foundation" / "clean_ground_ybn_meshes"
@@ -389,14 +394,16 @@ def _emit_quad_list(
     if not quads_world:
         return np.zeros(0, dtype=vb_dtype), np.zeros(0, dtype=np.uint16)
 
-    # Batch KD-tree query on ALL quad corners at once for blazing speed!
+    # Batch KD-tree query on ALL quad corners (k=4 IDW for smooth elevation over 4.5m CAD asphalt triangles!)
     pts = np.asarray([p for q in quads_world for p in q], dtype=np.float64)
-    dists, idxs = asphalt_tree.query(pts, k=1)
-    dists = dists.reshape(-1, 4)
-    idxs = idxs.reshape(-1, 4)
+    k_q = min(4, len(asphalt_z))
+    dists, idxs = asphalt_tree.query(pts, k=k_q)
+    if k_q == 1:
+        dists, idxs = dists[:, None], idxs[:, None]
+    d_min = dists[:, 0].reshape(-1, 4)
 
     # Keep ONLY quads whose ALL 4 corners lie cleanly on/within real rendered asphalt!
-    valid_mask = np.all(dists <= max_asphalt_dist, axis=1)
+    valid_mask = np.all(d_min <= max_asphalt_dist, axis=1)
     valid_indices = np.nonzero(valid_mask)[0]
     if len(valid_indices) == 0:
         return np.zeros(0, dtype=vb_dtype), np.zeros(0, dtype=np.uint16)
@@ -404,6 +411,11 @@ def _emit_quad_list(
     # Cap at 16,000 quads (64,000 verts < uint16 max 65,535!)
     if len(valid_indices) > 15800:
         valid_indices = valid_indices[:15800]
+
+    # Precompute smooth k=4 IDW Z at every corner point
+    w_idw = 1.0 / np.maximum(dists, 0.12) ** 2
+    z_idw = (w_idw * asphalt_z[idxs]).sum(axis=1) / w_idw.sum(axis=1)
+    z_idw = z_idw.reshape(-1, 4)
 
     n_q = len(valid_indices)
     vb = np.zeros(n_q * 4, dtype=vb_dtype)
@@ -414,7 +426,7 @@ def _emit_quad_list(
         q = quads_world[int(qi)]
         for ci in range(4):
             wx, wy = q[ci]
-            wz = float(asphalt_z[int(idxs[qi, ci])]) + z_lift
+            wz = float(z_idw[qi, ci]) + z_lift
             pos[out_i, ci, 0] = wx - ex
             pos[out_i, ci, 1] = wy - ey
             pos[out_i, ci, 2] = wz - ez
@@ -815,6 +827,12 @@ def build_all_road_markings(
         f"{len(crosswalks)} intersection crosswalks ({time.time()-t0:.1f}s)",
         flush=True,
     )
+    print("[RoadPaint] Building Precision Civil-CAD Road/Curb/Sidewalk Index (smooth circular corners & tangent UVs)...", flush=True)
+    cad_idx = PrecisionCADRoadIndex(segs)
+    cad_totals: dict[str, int] = defaultdict(int)
+    print("[RoadPaint] Compiling 1024px Rockstar-grade PBR Ground YTDs (6 districts)...", flush=True)
+    ytd_rep = build_rockstar_ground_ytds(out_stream_dir=stream_dir, save_preview=False)
+    print(f"[RoadPaint] Ground YTDs: {ytd_rep['ytds_written']} districts @ {ytd_rep['ytd_size_mb']} MB (rage_ok={ytd_rep['rage_ok']})", flush=True)
     print("[RoadPaint] Loading 9-Surface Photogrammetric Ground Index (courts, golf, parking, trails, woods)...", flush=True)
     surf_idx = GroundSurfacesIndex()
     surface_totals: dict[str, int] = defaultdict(int)
@@ -907,9 +925,31 @@ def build_all_road_markings(
                 if white_g is not None:
                     total_white_tris_old += len(white_g.ib.indices) // 3
 
+                # Gather crosswalks touching this quadrant FIRST so ADA curb ramps align 1:1 with zebra crosswalks!
                 cws_in_q: list[dict[str, Any]] = []
-                if asphalt_g is None or len(asphalt_g.vb.buffer) < 3:
-                    # No asphalt in this quadrant -> zero out any stray markings!
+                if terrain_g is not None and len(terrain_g.vb.buffer) >= 3:
+                    tpos0 = terrain_g.vb.buffer["POSITION"]
+                    qb_t = (
+                        float(tpos0[:, 0].min()) + ex - 10.0,
+                        float(tpos0[:, 1].min()) + ey - 10.0,
+                        float(tpos0[:, 0].max()) + ex + 10.0,
+                        float(tpos0[:, 1].max()) + ey + 10.0,
+                    )
+                    cw_ids0: set[int] = set()
+                    for gx in range(int(math.floor(qb_t[0] / 250.0)), int(math.floor(qb_t[2] / 250.0)) + 1):
+                        for gy in range(int(math.floor(qb_t[1] / 250.0)), int(math.floor(qb_t[3] / 250.0)) + 1):
+                            cw_ids0.update(cw_grid.get((gx, gy), ()))
+                    cws_in_q = [crosswalks[i] for i in cw_ids0]
+
+                # REPLACE raw jagged V3.2 asphalt/curb/sidewalk scribbles with Precision Civil-CAD Swept Corridors!
+                cad_st = build_precision_cad_corridor_for_quadrant(
+                    cad_idx, terrain_g, asphalt_g, sidewalk_g, curb_g, ex, ey, ez, cws_in_q
+                )
+                for ck, cv in cad_st.items():
+                    cad_totals[ck] += cv
+
+                # Sample NEW Precision CAD asphalt vertices for 0.000m flush NYC DOT street paint & crosswalks!
+                if asphalt_g is None or len(asphalt_g.vb.buffer) < 3 or cad_st["cad_asphalt_tris"] == 0:
                     asphalt_pts_xy = np.zeros((0, 2), dtype=np.float64)
                     asphalt_z = np.zeros(0, dtype=np.float64)
                     y_quads, w_quads = [], []
@@ -922,20 +962,13 @@ def build_all_road_markings(
                     asphalt_z = awz
                     qb = (float(awx.min()) - 2.0, float(awy.min()) - 2.0, float(awx.max()) + 2.0, float(awy.max()) + 2.0)
 
-                    # Gather candidate segments & crosswalks touching this quadrant
                     seg_ids: set[int] = set()
-                    cw_ids: set[int] = set()
                     for gx in range(int(math.floor(qb[0] / 250.0)), int(math.floor(qb[2] / 250.0)) + 1):
                         for gy in range(int(math.floor(qb[1] / 250.0)), int(math.floor(qb[3] / 250.0)) + 1):
                             seg_ids.update(seg_grid.get((gx, gy), ()))
-                            cw_ids.update(cw_grid.get((gx, gy), ()))
 
                     segs_in_q = [segs[i] for i in seg_ids]
-                    cws_in_q = [crosswalks[i] for i in cw_ids]
                     y_quads, w_quads = _generate_quadrant_markings(qb, segs_in_q, cws_in_q)
-
-                # Surgically fix protruding 0.62m-1.07m curbs & hillside sidewalk ledges (zero sawtooth bleed-through!)
-                _fix_sidewalks_and_curbs(terrain_g, asphalt_g, sidewalk_g, curb_g, ex, ey, ez, cws_in_q)
 
                 # Bake ALL 9 Photogrammetric NYC Ground Surfaces (courts, golf greens/bunkers/fairways, parking lots, trails, woods!)
                 extra_col_geoms, extra_white_quads, q_sstats = apply_9_surfaces_to_quadrant(
@@ -976,7 +1009,7 @@ def build_all_road_markings(
                     vb_parts, ib_parts = [], []
                     v_off = 0
                     if asphalt_tree is not None and quads:
-                        v1, i1 = _emit_quad_list(quads, ex, ey, ez, asphalt_tree, asphalt_z, 2.35, z_lift, dt)
+                        v1, i1 = _emit_quad_list(quads, ex, ey, ez, asphalt_tree, asphalt_z, 7.5, z_lift, dt)
                         if len(v1) > 0:
                             vb_parts.append(v1)
                             ib_parts.append(i1.astype(np.int32) + v_off)
@@ -1020,14 +1053,20 @@ def build_all_road_markings(
                     geom.ib.indices = nib
                     return tris
 
-                total_yellow_tris_new += _apply_mark(yellow_g, y_quads, 0.036)
-                total_white_tris_new += _apply_mark(white_g, w_quads, 0.040, extra_terr_quads=extra_white_quads, extra_z_lift=0.088)
+                total_yellow_tris_new += _apply_mark(yellow_g, y_quads, 0.056)
+                total_white_tris_new += _apply_mark(white_g, w_quads, 0.060, extra_terr_quads=extra_white_quads, extra_z_lift=0.135)
 
                 dr.calculate_aabbs()
                 out_p = stream_dir / ydr_p.name
                 gta.Drawable.export_rsc(dr, str(out_p))
                 written_paths.append(out_p)
                 ydrs_written += 1
+                if ydrs_written % 60 == 0:
+                    print(
+                        f"  [RoadPaint] {ydrs_written} quadrants compiled | "
+                        f"cad_sw_tris={cad_totals['cad_sidewalk_tris']:,} elapsed={time.time()-t0:.1f}s",
+                        flush=True,
+                    )
 
     # Write clean fxmanifest.lua (zero YMAPs -> +0 MapDataStore slots!)
     (res_dir / "fxmanifest.lua").write_text(
@@ -1062,6 +1101,8 @@ this_is_a_map 'yes'
         "yellow_tris_new": total_yellow_tris_new,
         "white_tris_old": total_white_tris_old,
         "white_tris_new": total_white_tris_new,
+        "cad_corridor_totals": dict(cad_totals),
+        "ground_ytd_report": ytd_rep,
         "surface_9layer_totals": dict(surface_totals),
         "net_new_mapdatastore_slots": 0,
         "rage_checked": len(to_check),

@@ -68,6 +68,33 @@ def _link_or_copy(src: Path, dst: Path) -> None:
 
 
 def rebuild_deduplicated_v32_staging() -> dict[str, Any]:
+    # 0. Sync `[af]` staging junctions: ensure `atlas_si_rockstar_mlos` is linked AND retire unused bare Polymorph shells & `atlas_si_vernacular`!
+    af_dir = STAGING_RES / "[af]"
+    af_dir.mkdir(parents=True, exist_ok=True)
+    RETIRED_AF = {
+        "atlas_si_vernacular",
+        "atlas_mlo_si_bodega", "atlas_mlo_si_highranch", "atlas_mlo_si_duplex", "atlas_mlo_si_nycha_proto",
+        "atlas_mlo_nypd_120", "atlas_mlo_fdny_e155", "atlas_mlo_mcdonalds_hylan", "atlas_mlo_strip_victory",
+        "atlas_mlo_strip_forest", "atlas_mlo_coned_arthur_kill", "atlas_mlo_dep_wastewater",
+        "atlas_mlo_auto_dealership", "atlas_mlo_construction_site", "atlas_mlo_warehouse_westshore",
+        "atlas_mlo_st_george_theatre", "atlas_mlo_clove_condo_1000", "atlas_mlo_clove_condo_1100",
+        "atlas_mlo_clove_medical_1050", "atlas_mlo_si_zoo_main", "atlas_mlo_mcdonalds_forest",
+        "atlas_mlo_carwash_forest", "atlas_mlo_is27_school", "atlas_mlo_ps45_school",
+    }
+    for rnm in RETIRED_AF:
+        _safe_remove_dir_or_junction(af_dir / rnm)
+    _safe_remove_dir_or_junction(V32_STAGING_DIR / "si_clean_vanilla_refs")
+
+    # Link `atlas_si_rockstar_mlos` into `[af]` cleanly (copy/hardlink so FiveM streams it cleanly with short path!)
+    rk_src = ATLAS_RESOURCES_DIR / "atlas_si_rockstar_mlos"
+    rk_dst = af_dir / "atlas_si_rockstar_mlos"
+    if rk_src.is_dir():
+        _safe_remove_dir_or_junction(rk_dst)
+        rk_dst.mkdir(parents=True, exist_ok=True)
+        for fp in rk_src.rglob("*"):
+            if fp.is_file():
+                _link_or_copy(fp, rk_dst / fp.relative_to(rk_src))
+
     # 1. Collect EVERY stream filename owned by our higher-priority Atlas override resources!
     override_owners: dict[str, str] = {}
     for res_name in ("atlas_si_streetscape_world", "atlas_si_road_markings", "atlas_si_minimap"):

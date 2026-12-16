@@ -44,9 +44,11 @@ import json
 import math
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -104,6 +106,9 @@ from atlas_foundation.kits.kit_placer import _det_guid, _rotated_rect_poly  # no
 from atlas_foundation.kits.road_paint_fixer import (  # noqa: E402
     CLEAN_GND_COL_CACHE,
     RESOURCE_NAME as ROAD_MARKINGS_RES,
+)
+from atlas_foundation.kits.rockstar_playable_mlos import (  # noqa: E402
+    load_rockstar_mlo_exclusions_and_hulls,
 )
 from atlas_foundation.kits.street_image_analyzer import StreetImageCrossReferencer  # noqa: E402
 from atlas_foundation.street_atlas import (  # noqa: E402
@@ -245,48 +250,32 @@ def _place_native_prop_centered(
     }
 
 
-def _load_protected_mlo_zones() -> tuple[set[str], list[Polygon]]:
-    """Collect ALL 24+ Polymorph MLO BINs, 4 Mega-Landmarks, Wave 1/2 Hero BINs, AND actual compiled MLO bounding boxes!"""
-    prot_bins: set[str] = set(POLYMORPH_MLO_BINS) | set(ZONE1_MLO_BINS)
-    if COMMISSIONED_GPKG_PATH.is_file():
-        c = sqlite3.connect(str(COMMISSIONED_GPKG_PATH))
-        for (b,) in c.execute("SELECT nyc_bin FROM buildings WHERE nyc_bin IS NOT NULL"):
-            prot_bins.add(str(b).strip())
-        c.close()
-
+def _load_protected_mlo_zones() -> tuple[set[str], list[Polygon], list[dict[str, Any]]]:
+    """Protect ONLY our 4 finished Mega-Landmarks (Ferry Terminal, Gangways, Ollis Ferry, SI Mall),
+    9/11 Postcards Memorial, AND ALL 27 genuine walk-in Rockstar AAA Playable MLOs!
+    (Unfinished bare dark-wooden Polymorph shells are retired so genuine Rockstar AAA buildings & MLOs fill them!)"""
+    # Protect only Ferry Terminal + Staten Island Mall BINs + Stone House + Golf Clubhouse
+    prot_bins: set[str] = {
+        "5141706",  # St. George Ferry Terminal
+        "5107381", "5113169", "5158970",  # Staten Island Mall complex
+        "5112425",  # The Stone House at Clove Lakes
+        "5156180",  # Silver Lake Golf Clubhouse
+    }
     prot_polys: list[Polygon] = []
-    # 1. Explicit mega-landmark footprints (St. George Ferry, Mall, Gangways, Ollis Ferry, 9/11 Postcards)
+    # 1. Explicit finished mega-landmark footprints (St. George Ferry, Mall, Gangways, Ollis Ferry, 9/11 Postcards)
     for x0, y0, x1, y1 in POLYMORPH_LANDMARK_BOXES.values():
         fx0, fy0, _ = epsg32118_to_fivem(x0, y0, 0.0)
         fx1, fy1, _ = epsg32118_to_fivem(x1, y1, 0.0)
         prot_polys.append(box(min(fx0, fx1), min(fy0, fy1), max(fx0, fx1), max(fy0, fy1)))
 
-    # 2. Actual compiled MLO exterior YMAP bounding boxes across ALL atlas_mlo_* resources (recursive rglob into stream/exterior/)!
-    for rdir in sorted(ATLAS_RESOURCES_DIR.glob("atlas_mlo_*")):
-        sdir = rdir / "stream"
-        if not sdir.is_dir():
-            continue
-        for yp in sdir.rglob("*_exterior.ymap"):
-            try:
-                md = gta5.MapData.import_rsc(str(yp)).result
-                if md.entities:
-                    e = md.entities[0]
-                    hw, hd = 12.0, 12.0
-                    for yt in sdir.rglob("*.ytyp"):
-                        try:
-                            mt = gta5.MapTypes.import_rsc(str(yt)).result
-                            for a in mt.archetypes:
-                                anm = str(a.name.string or "").lower()
-                                if "_ext" in anm or "_shell" in anm:
-                                    hw = max(hw, min(48.0, 0.5 * float(a.bb_max.x - a.bb_min.x) + 1.5))
-                                    hd = max(hd, min(48.0, 0.5 * float(a.bb_max.y - a.bb_min.y) + 1.5))
-                        except Exception:
-                            pass
-                    ex, ey = float(e.position.x), float(e.position.y)
-                    prot_polys.append(box(ex - hw, ey - hd, ex + hw, ey + hd))
-            except Exception:
-                pass
-    return prot_bins, prot_polys
+    # 2. All 27 genuine walk-in Rockstar AAA Playable MLOs (`atlas_si_rockstar_mlos`) + doorway-carved exterior collision hulls!
+    rk_excl, rk_hulls = load_rockstar_mlo_exclusions_and_hulls()
+    prot_polys.extend(rk_excl)
+
+    # 3. Protect Stone House & Silver Lake Golf Clubhouse
+    prot_polys.append(Point(3847.78, 4893.08).buffer(18.0))
+    prot_polys.append(Point(4719.88, 5410.98).buffer(22.0))
+    return prot_bins, prot_polys, rk_hulls
 
 
 def _load_planimetric_and_osm_layers() -> dict[str, Any]:
@@ -768,18 +757,20 @@ def _compile_ghost_free_quadrant_ybn(
         uv = np.zeros((len(v_sub), 2), dtype=np.float32)
         cparts.append(MeshPart(f"gnd_{int(mid)}", v_sub, f_comp, nrm, uv, collidable_override=True, ph_material_override=int(mid)))
 
-    # Add EXACT paired collision hulls ONLY for ACTUAL placed `si_v3_ref_*` streamed buildings in this quadrant!
+    # Add EXACT paired collision hulls for ACTUAL placed real-name streamed Rockstar buildings & doorway-carved MLO exteriors!
     b_vs, b_fs, v_off = [], [], 0
     for pl in streamed_bldgs_in_quad:
         bn = pl["base_name"]
-        if bn not in hull_cache:
-            npz_p = NATIVE_COL_CACHE / f"{bn}.npz"
+        explicit_npz = pl.get("col_npz_override", "")
+        cache_key = explicit_npz if explicit_npz else bn
+        if cache_key not in hull_cache:
+            npz_p = Path(explicit_npz) if explicit_npz else (NATIVE_COL_CACHE / f"{bn}.npz")
             if npz_p.is_file():
                 hd = np.load(npz_p)
-                hull_cache[bn] = (hd["vertices"].astype(np.float32), hd["faces"].astype(np.int32))
+                hull_cache[cache_key] = (hd["vertices"].astype(np.float32), hd["faces"].astype(np.int32))
             else:
-                hull_cache[bn] = (np.zeros((0, 3), dtype=np.float32), np.zeros((0, 3), dtype=np.int32))
-        hv, hf = hull_cache[bn]
+                hull_cache[cache_key] = (np.zeros((0, 3), dtype=np.float32), np.zeros((0, 3), dtype=np.int32))
+        hv, hf = hull_cache[cache_key]
         if len(hv) == 0 or len(hf) == 0:
             continue
         # Match CEntityDef transform exactly: scale -> +yaw_deg CCW -> translate to pos!
@@ -826,12 +817,7 @@ def build_native_gta_precision_world(
     t0 = time.time()
     usable_bldgs, by_arch, by_cat = load_guaranteed_visible_building_library()
     pivots = _load_perm_prop_pivots()
-    prot_bins, prot_polys = _load_protected_mlo_zones()
-    # Protect exact Stone House at Clove Lakes (BIN 5112425) & Silver Lake Golf Clubhouse (BIN 5156180)
-    # so generic non-MLO buildings NEVER stack over our custom hero Meshy landmarks!
-    prot_bins.update({"5112425", "5156180"})
-    prot_polys.append(Point(3847.78, 4893.08).buffer(18.0))
-    prot_polys.append(Point(4719.88, 5410.98).buffer(22.0))
+    prot_bins, prot_polys, rk_mlo_hulls = _load_protected_mlo_zones()
     prot_tree = STRtree(prot_polys) if prot_polys else None
     gis = _load_planimetric_and_osm_layers()
     sector_ov = _load_all_sector_pinned_overrides()
@@ -1148,27 +1134,58 @@ def build_native_gta_precision_world(
     for bx, by in gis["osm"]["bollards"]:
         _add_surveyed_prop("prop_bollard_01a", bx, by, 0.0, same_sep=1.3, any_sep=0.7, tag="osm_bollards", pri=0)
 
-    # Full visually verified 3D Gas Station (`atlk_si_gas_station` — illuminated canopy + brick mart + pumps + drivable open collision!)
-    # Replaces naked orphan `prop_gas_pump_1a` everywhere AND clears generic buildings within 14.5m!
+    # Authentic Rockstar Gas Stations (`cs6_10_gas_station` real canopy + mart + interactive native `prop_gas_pump_1a`!)
     gas_station_excl_polys: list[Polygon] = []
+    gas_bldgs_by_tile: dict[tuple[int, int], list[dict[str, Any]]] = defaultdict(list)
+    gs_asset = by_arch.get("cs6_10_gas_station")
     for gx, gy in gis["osm"]["gas_stations"]:
+        if not _in_active(gx, gy):
+            continue
         yaw_t, ux, uy, hw, dx, dy, dist = _nearest_road_info(gx, gy)
-        # Ensure full 24m x 16m gas station canopy sits cleanly set back off the street apron (`>= hw + 10.5m`)!
-        if dist < hw + 10.5:
-            gx -= dx * (hw + 10.5 - dist)
-            gy -= dy * (hw + 10.5 - dist)
+        # Ensure gas station canopy sits cleanly set back off the street apron (`>= hw + 11.5m`)!
+        if dist < hw + 11.5:
+            gx -= dx * (hw + 11.5 - dist)
+            gy -= dy * (hw + 11.5 - dist)
+        if prot_tree is not None and _hits_tree(Point(gx, gy).buffer(14.0), prot_tree, prot_polys):
+            continue
+        if any(Point(gx, gy).distance(ep) < 16.0 for ep in gas_station_excl_polys):
+            continue
         fz = _dem_z_fivem(gx, gy)
         if fz is None:
             continue
-        # Local +Y of atlk_si_gas_station has the rear brick mart and -Y faces the open drive-in road canopy!
         gs_yaw = _yaw_neg_y_toward(dx, dy)
-        if _add_surveyed_prop(
-            "atlk_si_gas_station", gx, gy, gs_yaw,
-            same_sep=32.0, any_sep=2.0, allow_in_parking=True, allow_near_road_m=0.0,
-            z_override=fz - 0.15, lod_override=380.0, tag="osm_gas_stations_full",
-            skip_bldg_check=True, pri=0,
-        ):
-            gas_station_excl_polys.append(Point(gx, gy).buffer(15.5))
+        if gs_asset is not None:
+            rad = math.radians(gs_yaw)
+            c, s = math.cos(rad), math.sin(rad)
+            px = gx - (gs_asset["cx"] * c - gs_asset["cy"] * s)
+            py = gy - (gs_asset["cx"] * s + gs_asset["cy"] * c)
+            pz = fz + gs_asset["z_off"] - 0.16
+            t_key = _tile_for_fm(gx, gy)
+            gas_bldgs_by_tile[t_key].append({
+                "arch": gs_asset["place_name"],
+                "base_name": gs_asset["base_name"],
+                "is_permanent": False,
+                "ytyp": gs_asset["ytyp"],
+                "x": round(float(px), 3),
+                "y": round(float(py), 3),
+                "z": round(float(pz), 3),
+                "yaw": round(float(gs_yaw), 2),
+                "scale_xy": 1.0,
+                "scale_z": 1.0,
+                "lod_dist": 420.0,
+            })
+            # Place 2 native interactive GTA V gas pumps underneath the canopy (works automatically with ox_fuel!)
+            for p_off in (-3.2, 3.2):
+                ppx = gx + c * p_off
+                ppy = gy + s * p_off
+                _add_surveyed_prop(
+                    "prop_gas_pump_1a", ppx, ppy, gs_yaw,
+                    same_sep=2.2, any_sep=1.0, allow_in_parking=True, allow_near_road_m=0.0,
+                    z_override=fz - 0.04, lod_override=160.0, tag="osm_gas_pumps_native",
+                    skip_bldg_check=True, pri=0,
+                )
+            gas_station_excl_polys.append(Point(gx, gy).buffer(17.0))
+            prop_stats["rockstar_gas_stations"] += 1
     gas_excl_tree = STRtree(gas_station_excl_polys) if gas_station_excl_polys else None
 
     # --- G. REAL SURVEYED OSM BARRIERS (987 Fences, 215 Walls, 215 Retaining Walls, 185 Guardrails, 105 Hedges!) ---
@@ -1429,28 +1446,70 @@ def build_native_gta_precision_world(
     total_ybns = 0
     total_ybn_tris = 0
 
-    print(f"[NativeWorld] Writing 100%-visible building YMAPs, surveyed prop YMAPs & ZERO-ghost-wall YBNs across {len(active_tiles)} tiles...", flush=True)
+    # Explicit Zone 1 & Iconic Hero Rockstar AAA Building Anchors (exact verified BINs replacing retired bare Polymorph shells!)
+    HERO_ROCKSTAR_BINS: dict[str, str] = {
+        "5008970": "dt1_16_build005",  # 1000 Clove Rd (62.6x19.2x32.1m) -> Genuine Rockstar 10-Story Slab Condo Tower!
+        "5008972": "dt1_16_build005",  # 1100 Clove Rd (62.9x19.5x30.9m) -> Genuine Rockstar Twin 10-Story Slab Condo Tower!
+        "5008971": "cs4_10_medicalc",  # 1050 Clove Rd Medical Center -> Genuine Rockstar Clinical Medical Center!
+    }
+
+    # Pre-index doorway-carved Rockstar MLO exterior collision hulls for quadrant YBN merging!
+    mlo_col_specs: list[dict[str, Any]] = []
+    for mh in rk_mlo_hulls:
+        cpath = str(mh.get("col_npz") or "")
+        if cpath and Path(cpath).is_file():
+            ex, ey, ez = mh["ext_pos"]
+            mlo_col_specs.append({
+                "base_name": mh["ext_arch"],
+                "col_npz_override": cpath,
+                "x": float(ex),
+                "y": float(ey),
+                "z": float(ez),
+                "yaw": float(mh["ext_yaw_deg"]),
+                "scale_xy": 1.0,
+                "scale_z": 1.0,
+            })
+
+    tile_streamed_ytyps: dict[str, set[str]] = defaultdict(set)
+
+    print(f"[NativeWorld] Writing 100% REAL ROCKSTAR AAA building YMAPs, surveyed prop YMAPs & paired collision YBNs across {len(active_tiles)} tiles...", flush=True)
     for t_i, (tx, ty) in enumerate(active_tiles, 1):
-        # A. Buildings (100% built-in collision: Rockstar building_xrefs + Meshy atlk_* + NYC atvn_* | ZERO si_v3_ref_*!)
+        # A. 100% Real Rockstar AAA Buildings (24 permanent building_xrefs + 114 real-name streamed Rockstar buildings!)
+        streamed_in_tile: list[dict[str, Any]] = []
         if (tx, ty) in bldg_tile_map:
+            b_stem = bldg_tile_map[(tx, ty)].stem
             tile_ents: list[dict[str, Any]] = []
             placed_polys: list[Polygon] = []
+
+            # Add OSM Rockstar gas stations (`cs6_10_gas_station`) in this tile first!
+            for g_ent in gas_bldgs_by_tile.get((tx, ty), []):
+                tile_ents.append(g_ent)
+                streamed_in_tile.append(g_ent)
+                if g_ent.get("ytyp"):
+                    tile_streamed_ytyps[b_stem].add(g_ent["ytyp"])
+                bldg_counts[g_ent["arch"]] += 1
 
             for br in bldgs_by_tile.get((tx, ty), []):
                 if gas_excl_tree is not None and _hits_tree(Point(br["x"], br["y"]), gas_excl_tree, gas_station_excl_polys):
                     continue
                 pluto = gis["pluto_by_bbl"].get(br["bbl"])
-                asset, yaw, sxy, sz = _choose_native_building_for_footprint(br, pluto, by_cat, usable_bldgs)
+                hero_arch = HERO_ROCKSTAR_BINS.get(str(br.get("bin") or ""))
+                if hero_arch and hero_arch in by_arch:
+                    asset = by_arch[hero_arch]
+                    yaw, sxy, sz = float(br.get("ori") or 0.0), 1.0, 1.0
+                else:
+                    asset, yaw, sxy, sz = _choose_native_building_for_footprint(br, pluto, by_cat, usable_bldgs)
                 eff_w = asset["w"] * sxy
                 eff_d = asset["d"] * sxy
                 fp = _rotated_rect_poly(br["x"], br["y"], eff_w * 0.88, eff_d * 0.88, yaw)
                 # 4-gate clearance: ZERO road, intersection, parking lot center, cemetery, or heavy neighbor overlap!
-                if _hits_tree(fp, road_tree, road_polys) or _hits_tree(fp, int_tree, int_polys):
-                    continue
-                if _hits_tree(Point(br["x"], br["y"]), plot_tree, plot_polys) or _hits_tree(Point(br["x"], br["y"]), cem_tree, cem_polys):
-                    continue
-                if any(pp.intersection(fp).area > 34.0 for pp in placed_polys):
-                    continue
+                if not hero_arch:
+                    if _hits_tree(fp, road_tree, road_polys) or _hits_tree(fp, int_tree, int_polys):
+                        continue
+                    if _hits_tree(Point(br["x"], br["y"]), plot_tree, plot_polys) or _hits_tree(Point(br["x"], br["y"]), cem_tree, cem_polys):
+                        continue
+                    if any(pp.intersection(fp).area > 34.0 for pp in placed_polys):
+                        continue
 
                 # 5-corner downhill DEM Z-snapping so ZERO buildings float on Staten Island hills!
                 rad = math.radians(yaw)
@@ -1466,10 +1525,14 @@ def build_native_gta_precision_world(
                 py = br["y"] - (asset["cx"] * sxy * s + asset["cy"] * sxy * c)
                 pz = low_z + asset["z_off"] * sz - 0.18
 
-                lod_d = 460.0 if asset["category"] in ("apartment_highrise", "civic_courthouse", "church", "hospital_medical", "school_civic") else 420.0
+                lod_d = 480.0 if asset["category"] in ("apartment_highrise", "civic_courthouse", "church", "hospital_medical", "school_civic") else 380.0
+                is_perm = bool(asset.get("is_permanent", True))
+                yt_req = str(asset.get("ytyp") or "")
                 ent = {
                     "arch": asset["place_name"],
                     "base_name": asset["base_name"],
+                    "is_permanent": is_perm,
+                    "ytyp": yt_req,
                     "x": round(float(px), 3),
                     "y": round(float(py), 3),
                     "z": round(float(pz), 3),
@@ -1479,19 +1542,31 @@ def build_native_gta_precision_world(
                     "lod_dist": lod_d,
                 }
                 tile_ents.append(ent)
+                if not is_perm:
+                    streamed_in_tile.append(ent)
+                    if yt_req:
+                        tile_streamed_ytyps[b_stem].add(yt_req)
                 placed_polys.append(fp)
                 bldg_counts[asset["place_name"]] += 1
 
             if len(tile_ents) > MAX_ENTITIES_PER_YMAP:
                 tile_ents = tile_ents[:MAX_ENTITIES_PER_YMAP]
-            ym = _write_ymap_verified(bldg_tile_map[(tx, ty)].stem, tile_ents, stream_dir, lod_pad=340.0)
+            ym = _write_ymap_verified(b_stem, tile_ents, stream_dir, lod_pad=380.0)
             ymap_paths.append(ym)
             total_bldgs += len(tile_ents)
 
-        # B. Pure Ghost-Free Quadrant Ground `.ybn`s (ZERO detached building collision hulls -> ZERO invisible walls!!)
+        # B. Ghost-Free Quadrant `.ybn`s: Clean CAD Ground + Paired Real-Name Streamed Rockstar Hulls + Doorway-Carved MLO Exteriors!
         if rebuild_ybns or smart_ybns:
-            for qstem, _, _ in quad_origins.get((tx, ty), []):
-                ok_y, tris_y = _compile_ghost_free_quadrant_ybn(qstem, [], hull_cache, rm_stream)
+            for qstem, qx, qy in quad_origins.get((tx, ty), []):
+                # Match every streamed Rockstar building + doorway-carved MLO exterior overlapping this 504m quadrant!
+                q_hulls = [
+                    b for b in streamed_in_tile
+                    if abs(b["x"] - qx) <= 275.0 and abs(b["y"] - qy) <= 275.0
+                ]
+                for mh in mlo_col_specs:
+                    if abs(mh["x"] - qx) <= 275.0 and abs(mh["y"] - qy) <= 275.0:
+                        q_hulls.append(mh)
+                ok_y, tris_y = _compile_ghost_free_quadrant_ybn(qstem, q_hulls, hull_cache, rm_stream)
                 if ok_y:
                     total_ybns += 1
                     total_ybn_tris += tris_y
@@ -1525,22 +1600,75 @@ def build_native_gta_precision_world(
                 flush=True,
             )
 
-    # 5. Compile exact binary PSO `_manifest.ymf` declaring ONLY our custom YTYPs (`atlk_si_landmarks`,
-    #    `atvn_si_vernacular`, `atbr_nyc_barriers`) — ZERO `si_v3_vanilla_refs`, ZERO permanent `building_xrefs`/`v_*`!
-    print("[NativeWorld] Compiling binary PSO _manifest.ymf...", flush=True)
+    # 5. Compile exact binary PSO `_manifest.ymf` declaring:
+    #    - Our custom prop YTYPs (`atlk_si_landmarks`, `atbr_nyc_barriers`)
+    #    - EVERY tile's EXACT real original Rockstar `*_strm.ytyp`s inside `<imapDependencies_2>`!
+    #    (ZERO `si_v3_vanilla_refs`, ZERO `atvn_si_vernacular`, ZERO permanent `building_xrefs`/`v_*`!)
+    print("[NativeWorld] Compiling binary PSO _manifest.ymf with exact real Rockstar *_strm.ytyp dependencies...", flush=True)
     all_ymaps_in_stream = sorted(stream_dir.glob("*.ymap"))
+    # Persist/merge per-tile *_strm.ytyp dependency map so partial `--tiles` runs preserve other tiles too!
+    deps_cache_p = REPORTS_DIR / "rockstar_tile_strm_ytyps.json"
+    merged_tile_deps: dict[str, list[str]] = {}
+    if tile_filter is not None and deps_cache_p.is_file():
+        try:
+            merged_tile_deps = json.loads(deps_cache_p.read_text(encoding="utf-8"))
+        except Exception:
+            merged_tile_deps = {}
+    for k_ym, yt_set in tile_streamed_ytyps.items():
+        merged_tile_deps[k_ym] = sorted(yt_set)
+    deps_cache_p.write_text(json.dumps(merged_tile_deps, indent=2), encoding="utf-8")
+
+    rage_exe = BASE_SI_REPO / "tools" / "rage.exe"
     with tempfile.TemporaryDirectory() as td:
-        stg = Path(td) / "stream"
+        tdir = Path(td)
+        stg = tdir / "stream"
         stg.mkdir(parents=True, exist_ok=True)
         for yp in all_ymaps_in_stream:
             shutil.copy2(yp, stg / yp.name)
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_landmarks_kit" / "stream" / "atlk_si_landmarks.ytyp", stg / "atlk_si_landmarks.ytyp")
-        shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_si_vernacular" / "stream" / "atvn_si_vernacular.ytyp", stg / "atvn_si_vernacular.ytyp")
         shutil.copy2(ATLAS_RESOURCES_DIR / "atlas_nyc_barriers" / "stream" / "atbr_nyc_barriers.ytyp", stg / "atbr_nyc_barriers.ytyp")
         ymf_res = generate_manifest_ymf(stg, gta5_exe=None)
         if not ymf_res.get("ok"):
-            raise RuntimeError(f"Failed to compile _manifest.ymf: {ymf_res}")
-        shutil.copy2(stg / "_manifest.ymf", stream_dir / "_manifest.ymf")
+            raise RuntimeError(f"Failed to compile base _manifest.ymf: {ymf_res}")
+
+        # Inject exact real Rockstar *_strm.ytyp dependencies into `<imapDependencies_2>`!
+        xp_in = tdir / "_mf_in.xml"
+        subprocess.run([str(rage_exe), "--no-update-check", "resource", "dump", str(stg / "_manifest.ymf"), "-o", str(xp_in)], check=True, capture_output=True)
+        root_xml = ET.fromstring(xp_in.read_text(encoding="utf-8"))
+        dep2 = root_xml.find("imapDependencies_2")
+        if dep2 is None:
+            dep2 = ET.SubElement(root_xml, "imapDependencies_2", {"itemType": "CImapDependencies"})
+        existing_dep = {it.findtext("imapName", ""): it for it in dep2.findall("Item") if it.findtext("imapName", "")}
+        total_injected_ytyps = 0
+        for ym_stem, yt_list in sorted(merged_tile_deps.items()):
+            if not yt_list:
+                continue
+            if ym_stem in existing_dep:
+                item = existing_dep[ym_stem]
+                arr = item.find("itypDepArray")
+                if arr is None:
+                    arr = ET.SubElement(item, "itypDepArray", {"itemType": "Hash"})
+            else:
+                item = ET.SubElement(dep2, "Item")
+                ET.SubElement(item, "imapName").text = ym_stem
+                ET.SubElement(item, "manifestFlags")
+                arr = ET.SubElement(item, "itypDepArray", {"itemType": "Hash"})
+            have = {x.text for x in arr.findall("Item") if x.text}
+            for yt in yt_list:
+                if yt not in have and not yt.startswith(("v_", "building_xrefs")):
+                    ET.SubElement(arr, "Item").text = yt
+                    have.add(yt)
+                    total_injected_ytyps += 1
+        ET.indent(root_xml, space="  ")
+        xp_out = tdir / "_mf_out.xml"
+        xp_out.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root_xml, encoding="unicode"), encoding="utf-8")
+        rb = subprocess.run([str(rage_exe), "--no-update-check", "resource", "build", str(xp_out), "-o", str(stream_dir / "_manifest.ymf")], capture_output=True, text=True)
+        if rb.returncode != 0:
+            raise RuntimeError(f"Failed rebuilding _manifest.ymf with Rockstar *_strm.ytyp deps: {rb.stderr}")
+        vr_mf = validate_rsc7_with_rage(stream_dir / "_manifest.ymf")
+        if not vr_mf["ok"]:
+            raise RuntimeError(f"rage validation failed on _manifest.ymf: {vr_mf}")
+        print(f"[NativeWorld] _manifest.ymf verified OK ({total_injected_ytyps} real Rockstar *_strm.ytyp links across {len(merged_tile_deps)} tiles!)", flush=True)
 
     (world_dir / "fxmanifest.lua").write_text(
         "fx_version 'cerulean'\n"
@@ -1548,10 +1676,9 @@ def build_native_gta_precision_world(
         "this_is_a_map 'yes'\n"
         "dependencies {\n"
         "    'atlas_si_landmarks_kit',\n"
-        "    'atlas_si_vernacular',\n"
         "    'atlas_nyc_barriers',\n"
         "}\n"
-        "description 'Project Atlas — 100% Visible Rockstar GTA V + Meshy/Vernacular Buildings, Surveyed Streetscape & Ortho Forests'\n",
+        "description 'Project Atlas — 100% Real Rockstar GTA V AAA Buildings, Surveyed Streetscape & Ortho Forests'\n",
         encoding="utf-8",
     )
 
@@ -1604,14 +1731,36 @@ def build_native_gta_precision_world(
         if ymf_lw.get("ok"):
             shutil.copy2(stg / "_manifest.ymf", lw_stream / "_manifest.ymf")
 
+    if tile_filter is not None:
+        # Preserve island-wide summary totals across all compiled YMAPs on disk when doing a fast targeted `--tiles` update!
+        all_b_cnt = 0
+        all_p_cnt = 0
+        for yp_s in all_ymaps_in_stream:
+            md_s = gta5.MapData.import_rsc(str(yp_s)).result
+            if yp_s.stem.endswith("_bldgs"):
+                all_b_cnt += len(md_s.entities)
+            else:
+                all_p_cnt += len(md_s.entities)
+        rep_tiles_compiled = len(all_tiles)
+        rep_ymaps_written = len(all_ymaps_in_stream)
+        rep_bldgs = all_b_cnt
+        rep_props = all_p_cnt
+        rep_ybns = len(list(rm_stream.glob("col_si_v3_t*_q*_gnd.ybn")))
+    else:
+        rep_tiles_compiled = len(active_tiles)
+        rep_ymaps_written = len(ymap_paths)
+        rep_bldgs = total_bldgs
+        rep_props = total_props
+        rep_ybns = total_ybns
+
     summary = {
         "world_resource": WORLD_RES_NAME,
         "mode": "a_plus_100pct_visible_zero_invisible_walls",
-        "tiles_compiled": len(active_tiles),
-        "total_ymaps_written": len(ymap_paths),
-        "total_native_buildings": total_bldgs,
-        "total_surveyed_props": total_props,
-        "total_ghost_free_ybns": total_ybns,
+        "tiles_compiled": rep_tiles_compiled,
+        "total_ymaps_written": rep_ymaps_written,
+        "total_native_buildings": rep_bldgs,
+        "total_surveyed_props": rep_props,
+        "total_ghost_free_ybns": rep_ybns,
         "total_ybn_tris": total_ybn_tris,
         "top_building_archetypes": dict(bldg_counts.most_common(25)),
         "prop_breakdown": dict(prop_stats),

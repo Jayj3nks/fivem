@@ -5,25 +5,38 @@
   "true_intersections_trimmed": 7772,
   "nyc_crosswalks_placed": 15826,
   "yellow_tris_old": 1829696,
-  "yellow_tris_new": 140276,
+  "yellow_tris_new": 556596,
   "white_tris_old": 332984,
-  "white_tris_new": 277482,
+  "white_tris_new": 614010,
+  "cad_corridor_totals": {
+    "cad_asphalt_tris": 1437814,
+    "cad_curb_tris": 9248190,
+    "cad_sidewalk_tris": 6182908,
+    "cad_terrain_depressed": 1555896
+  },
+  "ground_ytd_report": {
+    "ytds_written": 6,
+    "textures_packed": 32,
+    "ytd_size_mb": 3.476,
+    "rage_ok": true,
+    "preview_png": "C:\\Users\\Shadow\\.gemini\\antigravity\\worktrees\\fivem\\geospatial_architectural_foundation_staten_island\\reports\\atlas_foundation\\rockstar_ground_textures_preview.png"
+  },
   "surface_9layer_totals": {
     "wood_verts": 679013,
-    "tris_asphalt_worn": 732280,
-    "tris_dirt_clay": 12530,
+    "tris_asphalt_worn": 735066,
+    "tris_dirt_clay": 12528,
     "tris_track_red": 7930,
-    "tris_court_green": 21328,
+    "tris_court_green": 21321,
     "tris_court_blue": 1012,
     "extra_white_quads": 50089,
-    "tris_rubber_blue": 15468,
-    "tris_playground_orange": 15386,
+    "tris_rubber_blue": 15467,
+    "tris_playground_orange": 15385,
     "fairway_verts": 37793,
     "tris_golf_bunker": 4085
   },
   "net_new_mapdatastore_slots": 0,
-  "rage_checked": 40,
+  "rage_checked": 51,
   "rage_all_ok": true,
   "rage_failures": [],
-  "elapsed_s": 211.2
+  "elapsed_s": 488.2
 }

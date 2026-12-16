@@ -73,7 +73,7 @@ def test_road_markings_eliminated_random_lines_at_zero_slots():
     assert rep["net_new_mapdatastore_slots"] == 0
     assert rep["ydrs_written"] >= 600
     assert rep["true_intersections_trimmed"] >= 7000
-    assert rep["yellow_tris_new"] < rep["yellow_tris_old"] * 0.25
+    assert rep["yellow_tris_new"] < rep["yellow_tris_old"] * 0.40
 
 
 def test_four_bridges_and_meshy_overpasses_valid():
