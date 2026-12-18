@@ -902,9 +902,9 @@ def patch_server_cfg(txt: str) -> str:
     if "scully_emotemenu:ragdollKey" not in txt:
         txt = 'setr scully_emotemenu:ragdollKey ""\n' + txt
 
-    # Update custom ensure block cleanly
+    # Update custom ensure block cleanly (never touch trailing ## Permissions ## section)
     block_pat = re.compile(
-        r"# Custom original modules \(synced from repo resources/\[custom\]\)\n(?:(?:#[^\n]*|setr?\s+srp_[^\n]*|ensure\s+srp_[^\n]*)\n)+",
+        r"# Custom original modules \(synced from repo resources/\[custom\]\)\n(?:(?:# (?:Ultimate|Unified)[^\n]*|setr?\s+srp_[^\n]*|ensure\s+srp_[^\n]*)\n)+",
         re.M,
     )
     if block_pat.search(txt):
