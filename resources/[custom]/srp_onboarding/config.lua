@@ -104,6 +104,6 @@ SRPOnboardingConfig = {
         { key = 'H', action = 'Search for keys (driver seat) / Hands up (on foot)' },
         { key = 'B', action = 'Toggle seatbelt (in vehicle) / Point finger (on foot)' },
         { key = 'L', action = 'Lock / unlock owned vehicle (qbx_vehiclekeys)' },
-        { key = 'T', action = 'Chat: /endshift /guide /keys /rentals /crew /skills /activities /venues /charts /invoice /arcade /sports /events /family /docket /boost /turfs /civic /ticket /streamer' },
+        { key = 'T', action = 'Chat: /guide /keys /pulse /craft /workbench /biz /freight /activities /explore /rentals /crew /skills /certs /venues /charts /league /arcade /sports /events /family /docket /boost /turfs /civic /endshift /ticket' },
     },
 }

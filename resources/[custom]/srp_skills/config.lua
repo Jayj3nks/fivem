@@ -14,7 +14,7 @@ SRPSkillsConfig = {
         { id = 'mining', label = 'Mining', icon = 'gem', desc = 'Improves ore yield payouts and gem discovery.' },
         { id = 'farming', label = 'Farming', icon = 'wheat-awn', desc = 'Improves harvest value at the Farmers Market.' },
         { id = 'hunting', label = 'Hunting', icon = 'paw', desc = 'Improves pelt & prime meat payout values.' },
-        { id = 'crafting', label = 'Venue Crafting', icon = 'utensils', desc = 'Master food, coffee, and mixology crafts.' },
+        { id = 'crafting', label = 'Crafting & Trades', icon = 'hammer', desc = 'Unlocks recipes & masterwork bonus yields across Outfitter, Culinary & venue crafts.' },
         { id = 'music', label = 'Music & Studio', icon = 'music', desc = 'Boosts recording studio reputation and track quality.' },
         { id = 'construction', label = 'Construction', icon = 'helmet-safety', desc = 'Increases site shift payouts and salvage recovery bonuses.' },
         { id = 'criminal', label = 'Underworld', icon = 'mask', desc = 'Unlocks higher-tier vehicle boosting contracts (D -> A).' },

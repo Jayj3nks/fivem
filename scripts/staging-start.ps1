@@ -211,6 +211,8 @@ if ($dbCreated) {
 }
 Write-Output "Applying idempotent expansion migration to '$dbName'..."
 Invoke-SqlFile $dbName (Join-Path $repoRoot 'sql\migrations\2026-12-10-ultimate-expansion.sql')
+Write-Output "Applying idempotent unified economy & crafting migration to '$dbName'..."
+Invoke-SqlFile $dbName (Join-Path $repoRoot 'sql\migrations\2026-12-18-unified-economy-crafting.sql')
 
 if ($Mode -eq 'racing-cw') {
     Write-Output "Applying idempotent cw-racingapp utf8mb4_unicode_ci prep SQL to '$dbName'..."
@@ -364,6 +366,7 @@ set srp_security_enforce "true"
 sv_filterRequestControl 2
 
 # Expansion feature flags (paidTournamentsEnabled ALWAYS stays "false")
+setr srp_flag_craftingEnabled "${flagVal}"
 setr srp_flag_cityPulseEnabled "${flagVal}"
 setr srp_flag_scheduledEventsEnabled "${flagVal}"
 setr srp_flag_civilianExpansionEnabled "${flagVal}"
@@ -402,6 +405,7 @@ ensure srp_onboarding
 ensure srp_dispatch_lite
 ensure srp_reports
 ensure srp_activities
+ensure srp_crafting
 ensure srp_rentals
 ensure srp_venues
 ensure srp_leisure
@@ -413,6 +417,8 @@ ensure srp_city_pulse
 ensure srp_commerce
 ensure srp_exploration
 ensure srp_motorsports
+ensure srp_fitness
+ensure srp_crew
 
 ${racingEnsure}
 ${devToolsBlock}

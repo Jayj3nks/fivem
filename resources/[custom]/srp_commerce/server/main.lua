@@ -28,6 +28,7 @@ local activeTxCount = 0
 local activeBizTx = {}
 local migratingBiz = {}
 local lastFallbackUnix = 0
+local lastShiftUnix = {}
 local txSeq = 0
 local recoveryRunning = false
 local commerceReady = false
@@ -94,6 +95,38 @@ end
 
 local function isValidTreasuryMode(mode)
     return mode == 'internal' or mode == 'society'
+end
+
+local function todayUtcKey()
+    return tostring(os.date('!%Y-%m-%d')):gsub('^!', ''):sub(1, 10)
+end
+
+local function getBusinessTierDef(tier)
+    local t = math.max(1, math.min(#SRPCommerceConfig.businessTiers, math.floor(tonumber(tier) or 1)))
+    return SRPCommerceConfig.businessTiers[t] or SRPCommerceConfig.businessTiers[1]
+end
+
+local function getTaxRateDecimal()
+    local ok, pct = pcall(function()
+        return exports.srp_config and exports.srp_config:Get('economy.taxRatePercent', 6.0)
+    end)
+    local rate = (ok and type(pct) == 'number' and pct >= 0 and pct <= 50) and pct or 6.0
+    return rate / 100.0
+end
+
+local function getBusinessRawItems(bizId)
+    local map = {}
+    for _, recipe in pairs(SRPCommerceConfig.recipes) do
+        if recipe.business == bizId and type(recipe.inputs) == 'table' then
+            for i = 1, #recipe.inputs do
+                local item = recipe.inputs[i].item
+                if SRPCommerceConfig.rawItems[item] then
+                    map[item] = true
+                end
+            end
+        end
+    end
+    return map
 end
 
 local function logAudit(severity, rule, src, details)
@@ -850,7 +883,7 @@ local function recoverPendingTransactions()
                                 end
                             end
                         end
-                    elseif kind == 'pay_wage' and p.bizId and amt > 0 and isValidTreasuryMode(mode) and (not persistedMode or mode == persistedMode) then
+                    elseif (kind == 'pay_wage' or kind == 'withdraw_dividend') and p.bizId and amt > 0 and isValidTreasuryMode(mode) and (not persistedMode or mode == persistedMode) then
                         -- crediting_employee was NOT entered yet, so employee was confirmed not paid.
                         if mode == 'internal' then
                             local okTx = runSqlTx({
@@ -889,10 +922,13 @@ local function recoverPendingTransactions()
 
                 elseif origStatus == 'stock_delivered' then
                     -- DB delivery committed atomically; external payout intent was NOT entered yet.
-                    if amt > 0 and r.citizenid then
-                        local reason = kind == 'supply_distributor' and 'srp-commerce-supply-recovery' or 'srp-freight-recovery'
+                    local payoutCid = (kind == 'transfer_business' and p.fromCid) or r.citizenid
+                    local payoutAmt = (kind == 'transfer_business' and tonumber(p.sellerNet)) or amt
+                    if payoutAmt > 0 and payoutCid then
+                        local reason = kind == 'supply_distributor' and 'srp-commerce-supply-recovery'
+                            or (kind == 'transfer_business' and 'srp-commerce-transfer-recovery' or 'srp-freight-recovery')
                         local okTx = runSqlTx({
-                            qQueueRefund(r.idempotency_key, r.citizenid, 'bank', amt, reason),
+                            qQueueRefund(r.idempotency_key, payoutCid, 'bank', payoutAmt, reason),
                             qJournalStatus(r.idempotency_key, 'refund_queued', 'recovered_delivery_payout_queued'),
                         })
                         if okTx then
@@ -1185,10 +1221,11 @@ local function seedDefaults()
     for bizId, def in pairs(SRPCommerceConfig.businesses) do
         local initMode = isValidTreasuryMode(def.defaultTreasuryMode) and def.defaultTreasuryMode or 'internal'
         MySQL.query.await(
-            'INSERT IGNORE INTO `srp_commerce_businesses` (`business_id`, `label`, `job_name`, `owner_cid`, `owner_name`, `balance`, `treasury_mode`, `tagline`, `reputation`) VALUES (?, ?, ?, NULL, NULL, ?, ?, ?, 0)',
+            'INSERT IGNORE INTO `srp_commerce_businesses` (`business_id`, `label`, `job_name`, `owner_cid`, `owner_name`, `balance`, `treasury_mode`, `tagline`, `reputation`, `tier`) VALUES (?, ?, ?, NULL, NULL, ?, ?, ?, 0, 1)',
             { bizId, def.label, def.job, def.startingBalance or 2000, initMode, def.defaultTagline or 'Fresh locally sourced goods.' }
         )
-        for itemName, _ in pairs(SRPCommerceConfig.rawItems) do
+        local bizRaw = getBusinessRawItems(bizId)
+        for itemName, _ in pairs(bizRaw) do
             MySQL.query.await(
                 'INSERT IGNORE INTO `srp_commerce_stock` (`owner_id`, `item_name`, `quantity`, `unit_price`) VALUES (?, ?, ?, ?)',
                 { bizId, itemName, 0, 0 }
@@ -1226,6 +1263,9 @@ MySQL.ready(function()
         MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `treasury_updated_at` TIMESTAMP NULL DEFAULT NULL')
         MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `tagline` VARCHAR(96) NULL')
         MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `reputation` INT UNSIGNED NOT NULL DEFAULT 0')
+        MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `tier` TINYINT UNSIGNED NOT NULL DEFAULT 1')
+        MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `shift_sales_today` INT UNSIGNED NOT NULL DEFAULT 0')
+        MySQL.query.await('ALTER TABLE `srp_commerce_businesses` ADD COLUMN IF NOT EXISTS `shift_day_key` VARCHAR(16) NULL DEFAULT NULL')
         MySQL.query.await([[
             CREATE TABLE IF NOT EXISTS `srp_commerce_treasury_migrations` (
                 `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1370,7 +1410,7 @@ lib.callback.register('srp_commerce:getOverview', function(source)
     end
     local player = exports.qbx_core:GetPlayer(source)
     local cid = player and player.PlayerData and player.PlayerData.citizenid or nil
-    local bizRows = MySQL.query.await('SELECT `business_id`, `label`, `job_name`, `owner_cid`, `owner_name`, `balance`, `treasury_mode`, `tagline`, `reputation` FROM `srp_commerce_businesses` ORDER BY `business_id` ASC') or {}
+    local bizRows = MySQL.query.await('SELECT `business_id`, `label`, `job_name`, `owner_cid`, `owner_name`, `balance`, `treasury_mode`, `tagline`, `reputation`, `tier`, `shift_sales_today`, `shift_day_key` FROM `srp_commerce_businesses` ORDER BY `business_id` ASC') or {}
     local stockRows = MySQL.query.await('SELECT `owner_id`, `item_name`, `quantity`, `unit_price` FROM `srp_commerce_stock`') or {}
     local stockMap = {}
     for i = 1, #stockRows do
@@ -1383,6 +1423,7 @@ lib.callback.register('srp_commerce:getOverview', function(source)
         local refRows = MySQL.query.await('SELECT `amount` FROM `srp_commerce_pending_refunds` WHERE `citizenid` = ? AND `status` = ?', { cid, 'pending' }) or {}
         for i = 1, #refRows do pendingRefundTotal = pendingRefundTotal + (tonumber(refRows[i].amount) or 0) end
     end
+    local todayKey = todayUtcKey()
     local businesses = {}
     for i = 1, #bizRows do
         local b = bizRows[i]
@@ -1390,13 +1431,24 @@ lib.callback.register('srp_commerce:getOverview', function(source)
         local rank, role = getMemberRoleRank(b.business_id, player, source)
         local authBal, treasuryMode, treasuryAvailable = getAuthoritativeBalance(b.business_id, b.job_name, tonumber(b.balance) or 0, b.treasury_mode)
         local bStock = stockMap[b.business_id] or {}
+        local bizRawMap = getBusinessRawItems(b.business_id)
         local shortages = {}
-        for rawItem, rinfo in pairs(SRPCommerceConfig.rawItems) do
-            local qty = bStock[rawItem] and bStock[rawItem].quantity or 0
-            if qty < (def and def.lowStockThreshold or 6) then
-                shortages[#shortages + 1] = { item = rawItem, label = rinfo.label, quantity = qty }
+        local relevantRaw = {}
+        for rawItem, _ in pairs(bizRawMap) do
+            local rinfo = SRPCommerceConfig.rawItems[rawItem]
+            if rinfo then
+                relevantRaw[#relevantRaw + 1] = rawItem
+                local qty = bStock[rawItem] and bStock[rawItem].quantity or 0
+                if qty < (def and def.lowStockThreshold or 6) then
+                    shortages[#shortages + 1] = { item = rawItem, label = rinfo.label, quantity = qty }
+                end
             end
         end
+        table.sort(relevantRaw)
+        local tierNum = math.max(1, tonumber(b.tier) or 1)
+        local tierDef = getBusinessTierDef(tierNum)
+        local nextTierDef = SRPCommerceConfig.businessTiers[tierNum + 1]
+        local shiftToday = (b.shift_day_key == todayKey) and (tonumber(b.shift_sales_today) or 0) or 0
         local employees = nil
         if rank >= 2 then
             employees = MySQL.query.await('SELECT `citizenid`, `employee_name`, `role`, `wage` FROM `srp_commerce_employees` WHERE `business_id` = ? ORDER BY `role` ASC', { b.business_id }) or {}
@@ -1409,6 +1461,22 @@ lib.callback.register('srp_commerce:getOverview', function(source)
             ownerName = b.owner_name,
             tagline = b.tagline or (def and def.defaultTagline) or 'Locally supplied goods.',
             reputation = tonumber(b.reputation) or 0,
+            tier = tierNum,
+            tierLabel = tierDef.label,
+            maxStaff = tierDef.maxStaff,
+            dailyShiftCap = tierDef.dailyShiftCap,
+            shiftSalesToday = shiftToday,
+            prepBonus = tierDef.prepBonus,
+            nextTier = nextTierDef and {
+                tier = nextTierDef.tier,
+                label = nextTierDef.label,
+                cost = nextTierDef.cost,
+                minRep = nextTierDef.minRep,
+                kits = nextTierDef.kits,
+                maxStaff = nextTierDef.maxStaff,
+                dailyShiftCap = nextTierDef.dailyShiftCap,
+                prepBonus = nextTierDef.prepBonus,
+            } or nil,
             claimPrice = def and def.claimPrice or 15000,
             balance = authBal,
             treasuryMode = treasuryMode,
@@ -1418,6 +1486,7 @@ lib.callback.register('srp_commerce:getOverview', function(source)
             employees = employees,
             stock = bStock,
             shortages = shortages,
+            relevantRawItems = relevantRaw,
             coords = def and { x = def.coords.x, y = def.coords.y, z = def.coords.z } or nil,
         }
     end
@@ -1693,6 +1762,15 @@ lib.callback.register('srp_commerce:setEmployee', function(source, rawBizId, raw
     end
     if rawRole ~= 'manager' and rawRole ~= 'staff' then
         return { ok = false, message = 'Role must be manager, staff, or remove.' }
+    end
+    local existingEmp = MySQL.single.await('SELECT `role` FROM `srp_commerce_employees` WHERE `business_id` = ? AND `citizenid` = ?', { bizId, targetCid })
+    if not existingEmp then
+        local bizTierRow = MySQL.single.await('SELECT `tier` FROM `srp_commerce_businesses` WHERE `business_id` = ?', { bizId })
+        local tierDef = getBusinessTierDef(bizTierRow and bizTierRow.tier or 1)
+        local roster = MySQL.query.await('SELECT `citizenid` FROM `srp_commerce_employees` WHERE `business_id` = ?', { bizId }) or {}
+        if #roster >= (tierDef.maxStaff or 4) then
+            return { ok = false, message = ('Roster limit reached (%d/%d for Tier %d %s). Upgrade your business tier to hire more staff.'):format(#roster, tierDef.maxStaff, tierDef.tier, tierDef.label) }
+        end
     end
     local wage = math.max(0, math.min(SRPCommerceConfig.maxWagePayout or 5000, math.floor(tonumber(rawWage) or 0)))
     local target = exports.qbx_core:GetPlayerByCitizenId(targetCid)
@@ -2180,6 +2258,13 @@ lib.callback.register('srp_commerce:prepareProduct', function(source, rawBizId, 
     end
 
     return withTxLock('prep:' .. bizId, bizId, 'Kitchen prep busy, retry shortly.', function()
+        local bizRow = MySQL.single.await('SELECT `tier` FROM `srp_commerce_businesses` WHERE `business_id` = ?', { bizId })
+        local bizTier = math.max(1, tonumber(bizRow and bizRow.tier) or 1)
+        local minTier = recipe.minTier or 1
+        if bizTier < minTier then
+            return { ok = false, message = ('Requires Business Tier %d to prepare %s (currently Tier %d). Upgrade your business in /biz!'):format(minTier, recipe.label, bizTier) }
+        end
+        local tierDef = getBusinessTierDef(bizTier)
         local stmts = {}
         for i = 1, #recipe.inputs do
             local inp = recipe.inputs[i]
@@ -2190,7 +2275,8 @@ lib.callback.register('srp_commerce:prepareProduct', function(source, rawBizId, 
             end
             stmts[#stmts + 1] = qReserveStockStrict(bizId, inp.item, need)
         end
-        local produced = batches * (recipe.outputQty or 1)
+        local bonusPerBatch = tierDef.prepBonus or 0
+        local produced = batches * ((recipe.outputQty or 1) + bonusPerBatch)
         stmts[#stmts + 1] = qUpsertStock(bizId, itemName, produced, recipe.defaultPrice)
         if not runSqlTx(stmts) then
             return { ok = false, message = 'Not enough ingredients in business storage; prep rolled back cleanly.' }
@@ -2198,10 +2284,11 @@ lib.callback.register('srp_commerce:prepareProduct', function(source, rawBizId, 
         if GetResourceState('srp_skills') == 'started' then
             pcall(function() exports.srp_skills:AddXP(source, 'crafting', batches * 12) end)
         end
+        local bonusNote = bonusPerBatch > 0 and (' [Tier ' .. bizTier .. ' +' .. (bonusPerBatch * batches) .. ' bonus]') or ''
         return {
             ok = true,
             produced = produced,
-            message = ('Prepared %dx %s and stocked the storefront.'):format(produced, recipe.label),
+            message = ('Prepared %dx %s and stocked the storefront%s.'):format(produced, recipe.label, bonusNote),
         }
     end)
 end)
@@ -2551,7 +2638,7 @@ lib.callback.register('srp_commerce:getProfitLoss', function(source, rawBizId)
             revenue = revenue + amt
         elseif rows[i].entry_type == 'wage' then
             wages = wages + math.abs(amt)
-        elseif rows[i].entry_type ~= 'migration' then
+        elseif rows[i].entry_type ~= 'migration' and rows[i].entry_type ~= 'capital' and rows[i].entry_type ~= 'dividend' then
             expenses = expenses + math.abs(amt)
         end
     end
@@ -2567,6 +2654,557 @@ lib.callback.register('srp_commerce:getProfitLoss', function(source, rawBizId)
         net = revenue - expenses - wages,
         entries = rows,
     }
+end)
+
+-- ============================================================================
+-- Unified Economy Extensions:
+--   1. Direct crafted stocking from player pockets onto storefront shelves
+--   2. Bounded walk-in customer counter shifts (solo/low-pop business gameplay)
+--   3. 4-Tier business growth upgrades (consumes srp_upgrade_kit + treasury + rep)
+--   4. Owner capital deposit, taxed profit dividend withdrawal & deed transfer
+-- ============================================================================
+
+-- Stage 4c: Stock finished crafted goods directly from player inventory onto business shelves
+lib.callback.register('srp_commerce:stockFromInventory', function(source, rawBizId, rawItem, rawQty)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    local okI, itemName = exports.srp_security:AssertString(rawItem, 2, 48)
+    local recipe = okI and SRPCommerceConfig.recipes[itemName] or nil
+    if not bdef or not recipe or recipe.business ~= bizId then
+        return { ok = false, message = 'This item cannot be stocked at this storefront.' }
+    end
+    local okQ, qty = exports.srp_security:AssertPositiveInt(tonumber(rawQty) or 1, SRPCommerceConfig.maxDirectStockQty or 20)
+    if not okQ then return { ok = false, message = 'Quantity must be 1–20.' } end
+    if not exports.srp_security:AssertNearCoords(source, bdef.coords, SRPCommerceConfig.interactRadius) then
+        return { ok = false, message = ('Stand inside %s to stock shelves.'):format(bdef.label) }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid or getMemberRoleRank(bizId, player, source) < 1 then
+        return { ok = false, message = 'You must be an employee or owner of this business to stock shelves.' }
+    end
+
+    return withTxLock('dstock:' .. bizId .. ':' .. itemName, bizId, 'Shelf stocking busy, retry shortly.', function()
+        local have = exports.ox_inventory:Search(source, 'count', itemName) or 0
+        if have < qty then
+            return { ok = false, message = ('You only have %dx %s in your pockets.'):format(have, recipe.label) }
+        end
+        local rem = callInventoryRemove(source, itemName, qty)
+        if rem ~= 'ok' then
+            return { ok = false, message = 'Could not remove item from your inventory.' }
+        end
+        local stocked = runSqlTx({
+            qUpsertStock(bizId, itemName, qty, recipe.defaultPrice),
+            { query = 'UPDATE `srp_commerce_businesses` SET `reputation` = `reputation` + ? WHERE `business_id` = ?', values = { qty, bizId } },
+        })
+        if not stocked then
+            pcall(function() exports.ox_inventory:AddItem(source, itemName, qty) end)
+            return { ok = false, message = 'Could not update storefront shelves — items returned to pockets.' }
+        end
+        if GetResourceState('srp_skills') == 'started' then
+            pcall(function() exports.srp_skills:AddXP(source, 'crafting', math.min(40, qty * 4)) end)
+        end
+        return {
+            ok = true,
+            quantity = qty,
+            message = ('Stocked %dx %s onto %s shelves (+%d rep).'):format(qty, recipe.label, bdef.label, qty),
+        }
+    end)
+end)
+
+-- Stage 5b: Serve walk-in NPC customers from REAL storefront stock (bounded by tier daily cap & cooldown)
+lib.callback.register('srp_commerce:runCounterShift', function(source, rawBizId, rawItem, rawQty, clientIdempKey)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    local okI, itemName = exports.srp_security:AssertString(rawItem, 2, 48)
+    local recipe = okI and SRPCommerceConfig.recipes[itemName] or nil
+    if not bdef or not recipe or recipe.business ~= bizId then
+        return { ok = false, message = 'Item is not sold at this storefront.' }
+    end
+    local maxServe = SRPCommerceConfig.shiftMaxQtyPerServe or 3
+    local okQ, qty = exports.srp_security:AssertPositiveInt(tonumber(rawQty) or 1, maxServe)
+    if not okQ then return { ok = false, message = ('Serve 1–%d units per counter shift.'):format(maxServe) } end
+    if not exports.srp_security:AssertNearCoords(source, bdef.coords, SRPCommerceConfig.interactRadius) then
+        return { ok = false, message = ('Stand behind the counter at %s to serve walk-in customers.'):format(bdef.label) }
+    end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid or getMemberRoleRank(bizId, player, source) < 1 then
+        return { ok = false, message = 'Only business owners or employees can run counter shifts.' }
+    end
+
+    local now = os.time()
+    local cd = SRPCommerceConfig.shiftCooldownSec or 60
+    if lastShiftUnix[source] and (now - lastShiftUnix[source]) < cd then
+        return { ok = false, message = ('Next walk-in rush arrives in %ds.'):format(cd - (now - lastShiftUnix[source])) }
+    end
+
+    return withTxLock('shift:' .. bizId, bizId, 'Counter shift busy, retry shortly.', function()
+        local availTreasury, treasuryMode, jobName, _, errMsg = requireAvailableTreasury(bizId)
+        if not availTreasury then
+            return { ok = false, treasuryUnavailable = true, treasuryMode = treasuryMode, message = errMsg }
+        end
+
+        local bizRow = MySQL.single.await('SELECT `tier`, `shift_sales_today`, `shift_day_key` FROM `srp_commerce_businesses` WHERE `business_id` = ?', { bizId })
+        if not bizRow then return { ok = false, message = 'Business record missing.' } end
+        local tierDef = getBusinessTierDef(bizRow.tier)
+        local todayKey = todayUtcKey()
+        local soldToday = (bizRow.shift_day_key == todayKey) and (tonumber(bizRow.shift_sales_today) or 0) or 0
+        local dailyCap = tierDef.dailyShiftCap or 6
+        if (soldToday + qty) > dailyCap then
+            local rem = math.max(0, dailyCap - soldToday)
+            return { ok = false, dailyCapReached = true, remaining = rem, message = ('Daily walk-in customer cap reached (%d/%d for Tier %d). Upgrade tier or sell directly to players!'):format(soldToday, dailyCap, tierDef.tier) }
+        end
+
+        local stockRow = MySQL.single.await('SELECT `quantity`, `unit_price` FROM `srp_commerce_stock` WHERE `owner_id` = ? AND `item_name` = ?', { bizId, itemName })
+        local avail = stockRow and tonumber(stockRow.quantity) or 0
+        if avail < qty then
+            return { ok = false, message = ('Not enough %s stocked on shelves (%d available). Prepare or stock crafted items first!'):format(recipe.label, avail) }
+        end
+        local unitPrice = stockRow and tonumber(stockRow.unit_price) or recipe.defaultPrice
+        if unitPrice < recipe.minPrice or unitPrice > recipe.maxPrice then
+            unitPrice = recipe.defaultPrice
+        end
+        local totalRev = unitPrice * qty
+
+        local idempKey = makeIdempotencyKey('shift', source, clientIdempKey)
+        local payload = { bizId = bizId, job = jobName or bdef.job, stockOwner = bizId, item = itemName, qty = qty, amount = totalRev, treasuryMode = treasuryMode }
+        if not beginJournal(idempKey, 'counter_shift', cid, totalRev, payload) then
+            return { ok = false, duplicate = true, message = 'Duplicate counter shift rejected.' }
+        end
+
+        if treasuryMode == 'internal' then
+            local committed = runSqlTx({
+                qReserveStockStrict(bizId, itemName, qty),
+                qCreditInternal(bizId, totalRev),
+                { query = 'UPDATE `srp_commerce_businesses` SET `reputation` = `reputation` + ?, `shift_sales_today` = ?, `shift_day_key` = ? WHERE `business_id` = ?', values = { qty * 2, soldToday + qty, todayKey, bizId } },
+                qInsertLedger(bizId, 'income', totalRev, cid, ('Walk-in shift: %dx %s @ $%d'):format(qty, recipe.label, unitPrice), 'internal'),
+                qJournalStatus(idempKey, 'committed', 'ok_internal_shift'),
+            })
+            if not committed then
+                updateJournalStep(idempKey, 'compensated', nil, 'shift_stock_race')
+                return { ok = false, message = 'Stock changed before shift completed; retry.' }
+            end
+        else
+            local reserved = runSqlTx({
+                qReserveStockStrict(bizId, itemName, qty),
+                { query = 'UPDATE `srp_commerce_tx_journal` SET `status` = ?, `note` = ? WHERE `idempotency_key` = ? AND `status` = ?', values = { 'stock_reserved', 'shift_stock_reserved', idempKey, 'pending' } },
+            })
+            if not reserved then
+                updateJournalStep(idempKey, 'compensated', nil, 'shift_stock_race')
+                return { ok = false, message = 'Insufficient shelf stock for walk-in shift.' }
+            end
+            if not claimStep(idempKey, 'stock_reserved', 'crediting_treasury', payload, 'attempting_society_shift_credit') then
+                return { ok = false, needsReview = true, message = 'Counter shift state conflict.' }
+            end
+            local cr = callSocietyCredit(jobName, totalRev, 'Walk-In Counter Shift', ('%dx %s'):format(qty, recipe.label), 'Walk-In Customer')
+            if cr == 'declined' then
+                runSqlTx({
+                    qRestoreStock(bizId, itemName, qty),
+                    qJournalStatus(idempKey, 'compensated', 'society_shift_credit_declined_stock_restored'),
+                })
+                return { ok = false, compensated = true, message = 'Society treasury declined walk-in deposit; shelf stock restored.' }
+            elseif cr == 'error' then
+                escalateToReview(idempKey, 'ambiguous_crediting_treasury_exception', source, payload)
+                return { ok = false, needsReview = true, message = 'Society deposit uncertain; flagged for reconciliation.' }
+            end
+            runSqlTx({
+                { query = 'UPDATE `srp_commerce_businesses` SET `reputation` = `reputation` + ?, `shift_sales_today` = ?, `shift_day_key` = ? WHERE `business_id` = ?', values = { qty * 2, soldToday + qty, todayKey, bizId } },
+                qInsertLedger(bizId, 'income', totalRev, cid, ('Walk-in shift: %dx %s @ $%d'):format(qty, recipe.label, unitPrice), 'society'),
+                qJournalStatus(idempKey, 'committed', 'ok_society_shift'),
+            })
+        end
+
+        lastShiftUnix[source] = now
+        logTelemetry('faucet', 'commerce_counter_shift_' .. bizId, totalRev, cid, false)
+        if GetResourceState('srp_civic_rep') == 'started' then
+            pcall(function() exports.srp_civic_rep:RecordPositiveAction(source, 'business_shift', math.min(10, qty * 3)) end)
+        end
+        return {
+            ok = true,
+            revenue = totalRev,
+            shiftSalesToday = soldToday + qty,
+            dailyShiftCap = dailyCap,
+            treasuryMode = treasuryMode,
+            message = ('Served walk-in customers %dx %s for $%d (%s treasury | %d/%d daily cap).'):format(qty, recipe.label, totalRev, treasuryMode, soldToday + qty, dailyCap),
+        }
+    end)
+end)
+
+-- Stage 6: Upgrade business Tier 1 -> 2 -> 3 -> 4 (consumes srp_upgrade_kit + persisted treasury + rep gate)
+lib.callback.register('srp_commerce:upgradeBusiness', function(source, rawBizId, clientIdempKey)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    if not bdef then return { ok = false, message = 'Unknown business.' } end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid or getMemberRoleRank(bizId, player, source) < 3 then
+        return { ok = false, message = 'Only the business owner can authorize a Tier Expansion upgrade.' }
+    end
+
+    return withTxLock('upgrade:' .. bizId, bizId, 'Business upgrade in progress.', function()
+        local availTreasury, treasuryMode, jobName, internalBal, errMsg = requireAvailableTreasury(bizId)
+        if not availTreasury then
+            return { ok = false, treasuryUnavailable = true, treasuryMode = treasuryMode, message = errMsg }
+        end
+        local bizRow = MySQL.single.await('SELECT `tier`, `reputation`, `owner_cid` FROM `srp_commerce_businesses` WHERE `business_id` = ?', { bizId })
+        if not bizRow or not bizRow.owner_cid then
+            return { ok = false, message = 'Business must be claimed before upgrading.' }
+        end
+        local curTier = math.max(1, tonumber(bizRow.tier) or 1)
+        local nextCfg = SRPCommerceConfig.businessTiers[curTier + 1]
+        if not nextCfg then
+            return { ok = false, message = ('%s is already at maximum Tier %d!'):format(bdef.label, curTier) }
+        end
+        local rep = tonumber(bizRow.reputation) or 0
+        if rep < nextCfg.minRep then
+            return { ok = false, message = ('Requires %d business reputation for Tier %d %s (currently %d).'):format(nextCfg.minRep, nextCfg.tier, nextCfg.label, rep) }
+        end
+        local kitItem = SRPCommerceConfig.upgradeKitItem or 'srp_upgrade_kit'
+        local haveKits = exports.ox_inventory:Search(source, 'count', kitItem) or 0
+        if haveKits < nextCfg.kits then
+            return { ok = false, message = ('Requires %dx Business Expansion Crate (have %d). Craft at Alta Fabrication Yard or buy from Cypress Foundry!'):format(nextCfg.kits, haveKits) }
+        end
+        if treasuryMode == 'internal' and (internalBal or 0) < nextCfg.cost then
+            return { ok = false, message = ('Need $%d in business treasury for Tier %d upgrade (have $%d).'):format(nextCfg.cost, nextCfg.tier, internalBal or 0) }
+        end
+
+        local idempKey = makeIdempotencyKey('upg', source, clientIdempKey)
+        local payload = { bizId = bizId, job = jobName or bdef.job, fromTier = curTier, toTier = nextCfg.tier, kits = nextCfg.kits, amount = nextCfg.cost, treasuryMode = treasuryMode }
+        if not beginJournal(idempKey, 'upgrade_business', cid, nextCfg.cost, payload) then
+            return { ok = false, duplicate = true, message = 'Duplicate upgrade request rejected.' }
+        end
+
+        local rem = callInventoryRemove(source, kitItem, nextCfg.kits)
+        if rem ~= 'ok' then
+            updateJournalStep(idempKey, 'compensated', nil, 'kit_remove_failed')
+            return { ok = false, message = 'Could not consume Business Expansion Crate(s).' }
+        end
+
+        if treasuryMode == 'internal' then
+            local okTx = runSqlTx({
+                qDebitInternalStrict(bizId, nextCfg.cost),
+                { query = 'UPDATE `srp_commerce_businesses` SET `tier` = ? WHERE `business_id` = ? AND `tier` = ?', values = { nextCfg.tier, bizId, curTier } },
+                qInsertLedger(bizId, 'upgrade', -nextCfg.cost, cid, ('Upgraded to Tier %d (%s)'):format(nextCfg.tier, nextCfg.label), 'internal'),
+                qJournalStatus(idempKey, 'committed', 'ok_internal_upgrade'),
+            })
+            if not okTx then
+                pcall(function() exports.ox_inventory:AddItem(source, kitItem, nextCfg.kits) end)
+                updateJournalStep(idempKey, 'compensated', nil, 'insufficient_internal_treasury_kits_restored')
+                return { ok = false, compensated = true, message = 'Insufficient business balance; expansion crates returned to inventory.' }
+            end
+        else
+            if not claimStep(idempKey, 'pending', 'debiting_treasury', payload, 'debiting_society_upgrade') then
+                pcall(function() exports.ox_inventory:AddItem(source, kitItem, nextCfg.kits) end)
+                return { ok = false, needsReview = true, message = 'Upgrade state conflict.' }
+            end
+            local dr = callSocietyDebit(jobName, nextCfg.cost, 'Business Tier Upgrade', ('Tier %d %s'):format(nextCfg.tier, nextCfg.label), 'City Commerce Registry')
+            if dr == 'declined' then
+                pcall(function() exports.ox_inventory:AddItem(source, kitItem, nextCfg.kits) end)
+                updateJournalStep(idempKey, 'compensated', nil, 'insufficient_society_treasury_kits_restored')
+                return { ok = false, compensated = true, message = ('Insufficient society balance (need $%d); expansion crates returned.'):format(nextCfg.cost) }
+            elseif dr == 'error' then
+                escalateToReview(idempKey, 'ambiguous_debiting_treasury_exception', source, payload)
+                return { ok = false, needsReview = true, message = 'Society upgrade debit uncertain; flagged for reconciliation.' }
+            end
+            runSqlTx({
+                { query = 'UPDATE `srp_commerce_businesses` SET `tier` = ? WHERE `business_id` = ? AND `tier` = ?', values = { nextCfg.tier, bizId, curTier } },
+                qInsertLedger(bizId, 'upgrade', -nextCfg.cost, cid, ('Upgraded to Tier %d (%s)'):format(nextCfg.tier, nextCfg.label), 'society'),
+                qJournalStatus(idempKey, 'committed', 'ok_society_upgrade'),
+            })
+        end
+
+        logTelemetry('sink', 'commerce_upgrade_t' .. tostring(nextCfg.tier), nextCfg.cost, cid, false)
+        if GetResourceState('srp_civic_rep') == 'started' then
+            pcall(function() exports.srp_civic_rep:RecordPositiveAction(source, 'business_upgrade', 15) end)
+        end
+        return {
+            ok = true,
+            tier = nextCfg.tier,
+            tierLabel = nextCfg.label,
+            treasuryMode = treasuryMode,
+            message = ('Upgraded %s to Tier %d — %s! Unlocked new recipes, %d staff slots & %d daily walk-in cap.'):format(bdef.label, nextCfg.tier, nextCfg.label, nextCfg.maxStaff, nextCfg.dailyShiftCap),
+        }
+    end)
+end)
+
+-- Stage 6b: Owner deposits personal bank capital into persisted authoritative business treasury (overdraft-guarded)
+lib.callback.register('srp_commerce:depositCapital', function(source, rawBizId, rawAmount, clientIdempKey)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    if not bdef then return { ok = false, message = 'Unknown business.' } end
+    local okA, amount = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawAmount) or 0), SRPCommerceConfig.maxCapitalDeposit or 250000)
+    if not okA or amount < 100 then return { ok = false, message = 'Minimum capital deposit is $100.' } end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid or getMemberRoleRank(bizId, player, source) < 3 then
+        return { ok = false, message = 'Only the business owner can deposit operating capital.' }
+    end
+
+    return withTxLock('cap:' .. bizId, bizId, 'Treasury operation busy, retry shortly.', function()
+        local availTreasury, treasuryMode, jobName, _, errMsg = requireAvailableTreasury(bizId)
+        if not availTreasury then
+            return { ok = false, treasuryUnavailable = true, treasuryMode = treasuryMode, message = errMsg }
+        end
+        local idempKey = makeIdempotencyKey('cap', source, clientIdempKey)
+        local payload = { bizId = bizId, job = jobName or bdef.job, amount = amount, treasuryMode = treasuryMode }
+        if not beginJournal(idempKey, 'capital_deposit', cid, amount, payload) then
+            return { ok = false, duplicate = true, message = 'Duplicate capital deposit rejected.' }
+        end
+        if not claimStep(idempKey, 'pending', 'debiting_customer', payload, 'debiting_owner_capital') then
+            return { ok = false, needsReview = true, message = 'Capital deposit state conflict.' }
+        end
+        local deb = callPlayerRemoveMoney(player, 'bank', amount, 'srp-commerce-capital-' .. bizId)
+        if deb == 'declined' then
+            updateJournalStep(idempKey, 'compensated', nil, 'insufficient_owner_bank')
+            return { ok = false, message = ('Need $%d bank to deposit into %s.'):format(amount, bdef.label) }
+        elseif deb == 'error' then
+            escalateToReview(idempKey, 'ambiguous_debiting_customer_exception', source, payload)
+            return { ok = false, needsReview = true, message = 'Bank transfer status uncertain; flagged for reconciliation.' }
+        end
+        claimStep(idempKey, 'debiting_customer', 'customer_debited', payload, 'owner_debited')
+
+        if treasuryMode == 'internal' then
+            local okTx = runSqlTx({
+                qCreditInternal(bizId, amount),
+                qInsertLedger(bizId, 'capital', amount, cid, 'Owner capital injection', 'internal'),
+                qJournalStatus(idempKey, 'committed', 'ok_internal_capital'),
+            })
+            if not okTx then
+                return { ok = false, needsReview = true, message = 'Treasury credit delayed; queued for recovery.' }
+            end
+        else
+            if not claimStep(idempKey, 'customer_debited', 'crediting_treasury', payload, 'crediting_society_capital') then
+                return { ok = false, needsReview = true, message = 'Capital state conflict.' }
+            end
+            local cr = callSocietyCredit(jobName, amount, 'Owner Capital Deposit', 'Operating capital', getCharName(player, source))
+            if cr == 'declined' then
+                local out = settlePlayerPayoutGuarded({
+                    idempKey = idempKey, srcHint = source, citizenid = cid, account = 'bank', amount = amount,
+                    reason = 'srp-commerce-capital-refund', fromStatus = 'crediting_treasury',
+                    intentStatus = 'refunding_customer', paidStatus = 'compensated', queuedStatus = 'refund_queued',
+                    notePrefix = 'capital_soc_declined', payload = payload,
+                })
+                return { ok = false, refundOutcome = out, message = 'Society account declined deposit; bank funds refunded/queued.' }
+            elseif cr == 'error' then
+                escalateToReview(idempKey, 'ambiguous_crediting_treasury_exception', source, payload)
+                return { ok = false, needsReview = true, message = 'Society credit uncertain; flagged for review.' }
+            end
+            runSqlTx({
+                qInsertLedger(bizId, 'capital', amount, cid, 'Owner capital injection', 'society'),
+                qJournalStatus(idempKey, 'committed', 'ok_society_capital'),
+            })
+        end
+        return { ok = true, amount = amount, treasuryMode = treasuryMode, message = ('Deposited $%d operating capital into %s (%s treasury).'):format(amount, bdef.label, treasuryMode) }
+    end)
+end)
+
+-- Stage 6c: Owner withdraws profits to personal bank (applies city corporate tax sink from srp_config)
+lib.callback.register('srp_commerce:withdrawDividend', function(source, rawBizId, rawAmount, clientIdempKey)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    if not bdef then return { ok = false, message = 'Unknown business.' } end
+    local okA, amount = exports.srp_security:AssertPositiveInt(math.floor(tonumber(rawAmount) or 0), SRPCommerceConfig.maxDividendWithdraw or 100000)
+    if not okA or amount < 100 then return { ok = false, message = 'Minimum dividend withdrawal is $100.' } end
+    local player = exports.qbx_core:GetPlayer(source)
+    local cid = player and player.PlayerData and player.PlayerData.citizenid
+    if not cid or getMemberRoleRank(bizId, player, source) < 3 then
+        return { ok = false, message = 'Only the business owner can withdraw profit dividends.' }
+    end
+
+    return withTxLock('div:' .. bizId, bizId, 'Dividend payout busy, retry shortly.', function()
+        local availTreasury, treasuryMode, jobName, internalBal, errMsg = requireAvailableTreasury(bizId)
+        if not availTreasury then
+            return { ok = false, treasuryUnavailable = true, treasuryMode = treasuryMode, message = errMsg }
+        end
+        if treasuryMode == 'internal' and (internalBal or 0) < amount then
+            return { ok = false, message = ('Insufficient business balance (have $%d).'):format(internalBal or 0) }
+        end
+
+        local taxRate = getTaxRateDecimal()
+        local taxAmt = math.floor((amount * taxRate) + 0.5)
+        local netPayout = math.max(1, amount - taxAmt)
+        local idempKey = makeIdempotencyKey('div', source, clientIdempKey)
+        local payload = { bizId = bizId, job = jobName or bdef.job, amount = amount, tax = taxAmt, netPayout = netPayout, treasuryMode = treasuryMode }
+        if not beginJournal(idempKey, 'withdraw_dividend', cid, amount, payload) then
+            return { ok = false, duplicate = true, message = 'Duplicate dividend withdrawal rejected.' }
+        end
+
+        if treasuryMode == 'internal' then
+            local debOk = runSqlTx({
+                qDebitInternalStrict(bizId, amount),
+                { query = 'UPDATE `srp_commerce_tx_journal` SET `status` = ?, `note` = ? WHERE `idempotency_key` = ? AND `status` = ?', values = { 'treasury_debited', 'internal_dividend_debited', idempKey, 'pending' } },
+            })
+            if not debOk then
+                updateJournalStep(idempKey, 'compensated', nil, 'insufficient_treasury')
+                return { ok = false, message = 'Insufficient business balance.' }
+            end
+        else
+            if not claimStep(idempKey, 'pending', 'debiting_treasury', payload, 'debiting_society_dividend') then
+                return { ok = false, needsReview = true, message = 'Dividend state conflict.' }
+            end
+            local dr = callSocietyDebit(jobName, amount, 'Owner Dividend', 'Profit withdrawal', getCharName(player, source))
+            if dr == 'declined' then
+                updateJournalStep(idempKey, 'compensated', nil, 'insufficient_society_treasury')
+                return { ok = false, message = 'Insufficient society business balance.' }
+            elseif dr == 'error' then
+                escalateToReview(idempKey, 'ambiguous_debiting_treasury_exception', source, payload)
+                return { ok = false, needsReview = true, message = 'Society withdrawal uncertain; flagged for reconciliation.' }
+            end
+            claimStep(idempKey, 'debiting_treasury', 'treasury_debited', payload, 'society_dividend_debited')
+        end
+
+        if not claimStep(idempKey, 'treasury_debited', 'crediting_employee', payload, 'crediting_owner_dividend') then
+            return { ok = false, needsReview = true, message = 'Dividend state conflict.' }
+        end
+        local cr = callPlayerAddMoney(player, 'bank', netPayout, 'srp-commerce-dividend-' .. bizId)
+        if cr == 'declined' then
+            if treasuryMode == 'internal' then
+                runSqlTx({ qCreditInternal(bizId, amount), qJournalStatus(idempKey, 'compensated', 'dividend_declined_internal_restored') })
+                return { ok = false, compensated = true, message = 'Bank deposit declined; business treasury restored.' }
+            end
+            claimStep(idempKey, 'crediting_employee', 'refunding_treasury', payload, 'dividend_declined_reversing_society')
+            local rr = callSocietyCredit(jobName, amount, 'Dividend Reversal', 'Failed payout ' .. idempKey, 'System')
+            if rr == 'ok' then
+                updateJournalStep(idempKey, 'compensated', nil, 'dividend_declined_society_restored')
+                return { ok = false, compensated = true, message = 'Bank deposit declined; society treasury restored.' }
+            end
+            escalateToReview(idempKey, 'dividend_society_restore_' .. rr, source, payload)
+            return { ok = false, needsReview = true, message = 'Dividend reversal flagged for review.' }
+        elseif cr == 'error' then
+            escalateToReview(idempKey, 'ambiguous_crediting_employee_exception', source, payload)
+            return { ok = false, needsReview = true, message = 'Dividend payout uncertain; flagged for reconciliation.' }
+        end
+
+        runSqlTx({
+            qInsertLedger(bizId, 'dividend', -amount, cid, ('Owner dividend ($%d net, $%d city tax)'):format(netPayout, taxAmt), treasuryMode),
+            qJournalStatus(idempKey, 'committed', 'ok_dividend'),
+        })
+        if taxAmt > 0 then
+            logTelemetry('sink', 'commerce_dividend_tax', taxAmt, cid, false)
+        end
+        return {
+            ok = true,
+            gross = amount,
+            tax = taxAmt,
+            net = netPayout,
+            treasuryMode = treasuryMode,
+            message = ('Withdrew $%d dividend ($%d net to bank after $%d city tax).'):format(amount, netPayout, taxAmt),
+        }
+    end)
+end)
+
+-- Stage 6d: Transfer business ownership deed to another online player (optional taxed bank buyout)
+lib.callback.register('srp_commerce:transferBusiness', function(source, rawBizId, rawTargetCid, rawBuyoutPrice, clientIdempKey)
+    if not isEnabled() then return { ok = false, message = 'Commerce supply chain is currently disabled.' } end
+    if not exports.srp_security:CheckRateLimit(source, 'commerce:action') then return { ok = false, message = 'Slow down a moment.' } end
+    local okB, bizId = exports.srp_security:AssertString(rawBizId, 2, 32)
+    local bdef = okB and SRPCommerceConfig.businesses[bizId] or nil
+    if not bdef then return { ok = false, message = 'Unknown business.' } end
+    local okC, targetCid = exports.srp_security:AssertString(rawTargetCid, 3, 50)
+    if not okC then return { ok = false, message = 'Invalid buyer Citizen ID.' } end
+    local buyout = math.floor(tonumber(rawBuyoutPrice) or 0)
+    if buyout < 0 or buyout > (SRPCommerceConfig.maxTransferBuyout or 500000) then
+        return { ok = false, message = 'Buyout price must be between $0 and $500,000.' }
+    end
+
+    local seller = exports.qbx_core:GetPlayer(source)
+    local sellerCid = seller and seller.PlayerData and seller.PlayerData.citizenid
+    if not sellerCid or getMemberRoleRank(bizId, seller, source) < 3 then
+        return { ok = false, message = 'Only the business owner can transfer the deed.' }
+    end
+    if targetCid == sellerCid then
+        return { ok = false, message = 'You already own this business.' }
+    end
+    local buyer = findOnlinePlayer(nil, targetCid)
+    if not buyer then
+        return { ok = false, message = 'New owner must be online to sign the business deed transfer.' }
+    end
+    local buyerName = getCharName(buyer, buyer.PlayerData and buyer.PlayerData.source or 0)
+
+    return withTxLock('xfer:' .. bizId, bizId, 'Deed transfer in progress.', function()
+        local row = MySQL.single.await('SELECT `owner_cid` FROM `srp_commerce_businesses` WHERE `business_id` = ?', { bizId })
+        if not row or (row.owner_cid ~= sellerCid and not exports.srp_security:AssertAdmin(source, 'admin')) then
+            return { ok = false, message = 'Ownership mismatch; transfer aborted.' }
+        end
+
+        local taxRate = getTaxRateDecimal()
+        local stampTax = buyout > 0 and math.floor((buyout * taxRate) + 0.5) or 0
+        local sellerNet = math.max(0, buyout - stampTax)
+        local idempKey = makeIdempotencyKey('xfer', source, clientIdempKey)
+        local payload = { bizId = bizId, fromCid = sellerCid, toCid = targetCid, buyout = buyout, tax = stampTax, sellerNet = sellerNet }
+        if not beginJournal(idempKey, 'transfer_business', targetCid, buyout, payload) then
+            return { ok = false, duplicate = true, message = 'Duplicate deed transfer rejected.' }
+        end
+
+        if buyout > 0 then
+            if not claimStep(idempKey, 'pending', 'debiting_customer', payload, 'debiting_buyer_buyout') then
+                return { ok = false, needsReview = true, message = 'Transfer state conflict.' }
+            end
+            local deb = callPlayerRemoveMoney(buyer, 'bank', buyout, 'srp-commerce-buyout-' .. bizId)
+            if deb == 'declined' then
+                updateJournalStep(idempKey, 'compensated', nil, 'buyer_insufficient_bank')
+                return { ok = false, message = ('Buyer needs $%d bank to complete this deed buyout.'):format(buyout) }
+            elseif deb == 'error' then
+                escalateToReview(idempKey, 'ambiguous_debiting_customer_exception', source, payload)
+                return { ok = false, needsReview = true, message = 'Buyout debit uncertain; flagged for reconciliation.' }
+            end
+            claimStep(idempKey, 'debiting_customer', 'customer_debited', payload, 'buyer_debited')
+        end
+
+        local okTx = runSqlTx({
+            { query = 'UPDATE `srp_commerce_businesses` SET `owner_cid` = ?, `owner_name` = ? WHERE `business_id` = ?', values = { targetCid, buyerName, bizId } },
+            { query = 'DELETE FROM `srp_commerce_employees` WHERE `business_id` = ? AND `citizenid` = ?', values = { bizId, sellerCid } },
+            { query = 'INSERT INTO `srp_commerce_employees` (`business_id`, `citizenid`, `employee_name`, `role`, `wage`) VALUES (?, ?, ?, ?, 0) ON DUPLICATE KEY UPDATE `role` = VALUES(`role`)', values = { bizId, targetCid, buyerName, 'owner' } },
+            qInsertLedger(bizId, 'migration', 0, sellerCid, ('Deed transferred %s -> %s ($%d)'):format(sellerCid, targetCid, buyout), 'internal'),
+            qJournalStatus(idempKey, buyout > 0 and 'stock_delivered' or 'committed', 'deed_transferred', payload),
+        })
+        if not okTx then
+            if buyout > 0 then
+                settlePlayerPayoutGuarded({
+                    idempKey = idempKey, srcHint = buyer.PlayerData and buyer.PlayerData.source, citizenid = targetCid, account = 'bank',
+                    amount = buyout, reason = 'srp-commerce-buyout-refund', fromStatus = 'customer_debited',
+                    intentStatus = 'refunding_customer', paidStatus = 'compensated', queuedStatus = 'refund_queued',
+                    notePrefix = 'deed_tx_failed', payload = payload,
+                })
+            else
+                updateJournalStep(idempKey, 'compensated', nil, 'deed_tx_failed')
+            end
+            return { ok = false, message = 'Failed to record deed transfer (funds safely reversed).' }
+        end
+
+        if sellerNet > 0 then
+            settlePlayerPayoutGuarded({
+                idempKey = idempKey, srcHint = source, citizenid = sellerCid, account = 'bank',
+                amount = sellerNet, reason = 'srp-commerce-sale-' .. bizId, fromStatus = 'stock_delivered',
+                intentStatus = 'crediting_employee', paidStatus = 'committed', queuedStatus = 'refund_queued',
+                notePrefix = 'seller_buyout', payload = payload,
+            })
+        end
+        if stampTax > 0 then
+            logTelemetry('sink', 'commerce_deed_tax', stampTax, targetCid, false)
+        end
+        return {
+            ok = true,
+            newOwnerCid = targetCid,
+            buyout = buyout,
+            tax = stampTax,
+            sellerNet = sellerNet,
+            message = buyout > 0
+                and ('Transferred %s deed to %s for $%d ($%d net after $%d transfer tax).'):format(bdef.label, buyerName, buyout, sellerNet, stampTax)
+                or ('Transferred %s deed to %s.'):format(bdef.label, buyerName),
+        }
+    end)
 end)
 
 AddEventHandler('QBCore:Server:PlayerLoaded', function(player)
@@ -2587,9 +3225,14 @@ AddEventHandler('QBCore:Server:PlayerLoaded', function(player)
     end
 end)
 
+AddEventHandler('playerDropped', function()
+    lastShiftUnix[source] = nil
+end)
+
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     inFlightLocks = {}
+    lastShiftUnix = {}
     activeTxCount = 0
     activeBizTx = {}
     migratingBiz = {}

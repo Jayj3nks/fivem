@@ -40,6 +40,13 @@ SRPCivicRepConfig = {
             minDistinctActions = 3,
             fee = 400,
         },
+        master_artisan = {
+            label = 'Master Artisan License',
+            description = 'Grants +10% masterwork bonus-yield chance across all /craft stations & Home Benches.',
+            minPoints = 55,
+            minDistinctActions = 2,
+            fee = 550,
+        },
     },
 
     -- Weekly verified professional contract grant (deduped once/week; requires earned cert)
@@ -48,6 +55,7 @@ SRPCivicRepConfig = {
         arts_grant = { label = 'City Arts & Culture Grant', requiredCert = 'event_promoter', minPoints = 75, rewardBank = 850 },
         marine_grant = { label = 'Coastal Heritage Survey Grant', requiredCert = 'dive_salvage', minPoints = 55, rewardBank = 700 },
         safety_grant = { label = 'Neighborhood Readiness Grant', requiredCert = 'civic_safety', minPoints = 120, rewardBank = 1000 },
+        artisan_grant = { label = 'Municipal Trade Guild Grant', requiredCert = 'master_artisan', minPoints = 70, rewardBank = 800 },
     },
 
     tiers = {

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- Shared configuration for srp_commerce (Workstreams B & D).
+-- Shared configuration for srp_commerce (Workstreams B & D + Unified Multi-Industry Economy).
 -- Preserves all existing ox_inventory shops, dealerships, qbx_management, Renewed-Banking, and qbx_truckerjob.
--- All item keys are verified present in resources/[ox]/ox_inventory/data/items.lua.
+-- All item keys are verified present in resources/[ox]/ox_inventory/data/items.lua or config/srp-items-addon.lua.
 
 SRPCommerceConfig = {
     featureFlag = 'commerceSupplyChainEnabled',
@@ -12,7 +12,15 @@ SRPCommerceConfig = {
     maxOrderQty = 40,
     maxPurchaseQty = 10,
     maxBatchPrep = 10,
+    maxDirectStockQty = 20,
     maxWagePayout = 5000,
+    maxCapitalDeposit = 250000,
+    maxDividendWithdraw = 100000,
+    maxTransferBuyout = 500000,
+
+    -- Solo / low-pop walk-in customer counter shift controls (bounded & requires real retail stock)
+    shiftCooldownSec = 60,
+    shiftMaxQtyPerServe = 3,
 
     -- Bounded NPC fallback replenishment strictly for low-population resilience
     lowPopMaxPlayers = 4,
@@ -20,8 +28,18 @@ SRPCommerceConfig = {
     fallbackCooldownSec = 300,
     fallbackSurchargeMult = 1.35,
 
+    -- 4-Tier business progression (unlocks flagship recipes, prep batch bonuses, higher staff & daily shift caps)
+    businessTiers = {
+        [1] = { tier = 1, label = 'Startup Co-op',      cost = 0,     minRep = 0,   kits = 0, maxStaff = 4,  dailyShiftCap = 6,  prepBonus = 0 },
+        [2] = { tier = 2, label = 'Local Brand',        cost = 10000, minRep = 40,  kits = 1, maxStaff = 7,  dailyShiftCap = 12, prepBonus = 0 },
+        [3] = { tier = 3, label = 'Regional Franchise', cost = 25000, minRep = 140, kits = 2, maxStaff = 10, dailyShiftCap = 18, prepBonus = 1 },
+        [4] = { tier = 4, label = 'City Flagship',      cost = 50000, minRep = 320, kits = 4, maxStaff = 15, dailyShiftCap = 26, prepBonus = 2 },
+    },
+
+    upgradeKitItem = 'srp_upgrade_kit',
+
     distributor = {
-        label = 'Grapeseed Regional Food Distributor',
+        label = 'Grapeseed Regional Commodity Distributor',
         coords = vec3(1708.5, 4786.2, 42.0),
         heading = 210.0,
         pedModel = 's_m_m_gardener_01',
@@ -46,24 +64,49 @@ SRPCommerceConfig = {
 
     -- Driver fleet tiers derived from persistent completed freight runs
     driverTiers = {
-        { minRuns = 0, label = 'Independent Hauler', repBonusMult = 1.00 },
-        { minRuns = 5, label = 'Regional Contractor', repBonusMult = 1.08 },
+        { minRuns = 0,  label = 'Independent Hauler',   repBonusMult = 1.00 },
+        { minRuns = 5,  label = 'Regional Contractor',  repBonusMult = 1.08 },
         { minRuns = 15, label = 'Fleet Logistics Lead', repBonusMult = 1.15 },
     },
 
-    -- Raw farmer-supplied commodities flowing into the regional distributor
+    -- 22 Raw & refined player-supplied commodities across farming, fishing, hunting, mining, construction, salvage & auto
     rawItems = {
-        srp_wheat = { label = 'Wheat Bundle', farmBuyPrice = 44, wholesalePrice = 52 },
-        srp_tomato = { label = 'Heirloom Tomatoes', farmBuyPrice = 62, wholesalePrice = 74 },
-        srp_corn = { label = 'Sweet Corn', farmBuyPrice = 72, wholesalePrice = 86 },
+        -- Farming (original baseline prices preserved verbatim)
+        srp_wheat         = { label = 'Wheat Bundle',          farmBuyPrice = 44,  wholesalePrice = 52 },
+        srp_tomato        = { label = 'Heirloom Tomatoes',     farmBuyPrice = 62,  wholesalePrice = 74 },
+        srp_corn          = { label = 'Sweet Corn',            farmBuyPrice = 72,  wholesalePrice = 86 },
+        srp_pumpkin       = { label = 'Prize Pumpkin',         farmBuyPrice = 165, wholesalePrice = 195 },
+        -- Fishing
+        srp_bass          = { label = 'Largemouth Bass',       farmBuyPrice = 72,  wholesalePrice = 88 },
+        srp_salmon        = { label = 'Pacific Salmon',        farmBuyPrice = 148, wholesalePrice = 178 },
+        -- Hunting
+        srp_venison       = { label = 'Raw Venison',           farmBuyPrice = 94,  wholesalePrice = 112 },
+        srp_pelt          = { label = 'Quality Pelt',          farmBuyPrice = 158, wholesalePrice = 188 },
+        srp_prime_meat    = { label = 'Prime Cut Meat',        farmBuyPrice = 225, wholesalePrice = 265 },
+        -- Mining
+        srp_iron_ore      = { label = 'Iron Ore',              farmBuyPrice = 104, wholesalePrice = 124 },
+        srp_copper_ore    = { label = 'Copper Ore',            farmBuyPrice = 82,  wholesalePrice = 98 },
+        srp_silver_ore    = { label = 'Silver Ore',            farmBuyPrice = 190, wholesalePrice = 225 },
+        srp_uncut_diamond = { label = 'Uncut Diamond',         farmBuyPrice = 510, wholesalePrice = 590 },
+        -- Construction
+        srp_concrete_bag  = { label = 'Mixed Concrete Pack',   farmBuyPrice = 58,  wholesalePrice = 70 },
+        srp_rebar_bundle  = { label = 'Rebar Bundle',          farmBuyPrice = 80,  wholesalePrice = 96 },
+        srp_wiring_kit    = { label = 'Electrical Wiring Kit', farmBuyPrice = 138, wholesalePrice = 165 },
+        srp_steel_beam    = { label = 'Reinforced Steel Brace',farmBuyPrice = 285, wholesalePrice = 340 },
+        -- Salvage, refined ingots & auto parts
+        srp_car_parts     = { label = 'Stripped Auto Parts',   farmBuyPrice = 320, wholesalePrice = 385 },
+        steel             = { label = 'Tempered Steel',        farmBuyPrice = 145, wholesalePrice = 175 },
+        aluminum          = { label = 'Cast Aluminum',         farmBuyPrice = 135, wholesalePrice = 165 },
+        copper            = { label = 'Refined Copper',        farmBuyPrice = 110, wholesalePrice = 135 },
+        goldchain         = { label = 'Salvaged Gold Chain',   farmBuyPrice = 260, wholesalePrice = 310 },
     },
 
-    -- Initial additive storefronts seeded non-destructively (INSERT IGNORE)
+    -- 8 Diverse player-ownable industry co-ops seeded non-destructively (INSERT IGNORE)
     businesses = {
         burgershot = {
             id = 'burgershot',
             label = 'BurgerShot Supply Co-op',
-            defaultTagline = 'Farm-to-grill burgers sourced from Grapeseed.',
+            defaultTagline = 'Farm-to-grill burgers & smoked venison sourced locally.',
             job = 'burgershot',
             defaultTreasuryMode = 'internal', -- Persisted on first seed; migrate explicitly via srp_commerce:migrateTreasury
             claimPrice = 15000,
@@ -78,9 +121,9 @@ SRPCommerceConfig = {
         beanmachine = {
             id = 'beanmachine',
             label = 'Bean Machine Roastery Co-op',
-            defaultTagline = 'Locally roasted espresso & fresh harvest sandwiches.',
+            defaultTagline = 'Locally roasted espresso, sandwiches & Grapeseed harvest pies.',
             job = 'beanmachine',
-            defaultTreasuryMode = 'internal', -- Persisted on first seed; migrate explicitly via srp_commerce:migrateTreasury
+            defaultTreasuryMode = 'internal',
             claimPrice = 12000,
             startingBalance = 2000,
             coords = vec3(120.8, -1038.4, 29.3),
@@ -107,8 +150,8 @@ SRPCommerceConfig = {
         },
         vinewoodtap = {
             id = 'vinewoodtap',
-            label = 'West Vinewood Tap & Roastery',
-            defaultTagline = 'House-brewed ales & single-origin coffee.',
+            label = 'West Vinewood Tap & Smokehouse',
+            defaultTagline = 'House-brewed ales, coastal seafood platters & single-origin coffee.',
             job = 'vinewoodtap',
             defaultTreasuryMode = 'internal',
             claimPrice = 20000,
@@ -120,13 +163,75 @@ SRPCommerceConfig = {
             blip = { sprite = 93, color = 27, scale = 0.70 },
             lowStockThreshold = 6,
         },
+        cypress_foundry = {
+            id = 'cypress_foundry',
+            label = 'Cypress Foundry & Hardware Co-op',
+            defaultTagline = 'Forged gathering tools, tradesman kits & business expansion crates.',
+            job = 'cypress_foundry',
+            defaultTreasuryMode = 'internal',
+            claimPrice = 22000,
+            startingBalance = 3500,
+            coords = vec3(1088.4, -2002.6, 30.9),
+            heading = 220.0,
+            pedModel = 's_m_y_construct_01',
+            scenario = 'WORLD_HUMAN_CLIPBOARD',
+            blip = { sprite = 566, color = 47, scale = 0.72 },
+            lowStockThreshold = 5,
+        },
+        ls_auto_depot = {
+            id = 'ls_auto_depot',
+            label = 'LS Auto Parts & Performance Depot',
+            defaultTagline = 'Crafted vehicle repair kits, harnesses & motorsport tuning gear.',
+            job = 'ls_auto_depot',
+            defaultTreasuryMode = 'internal',
+            claimPrice = 25000,
+            startingBalance = 4000,
+            coords = vec3(-339.8, -136.8, 39.0),
+            heading = 160.0,
+            pedModel = 's_m_y_xmech_01',
+            scenario = 'WORLD_HUMAN_CLIPBOARD',
+            blip = { sprite = 446, color = 38, scale = 0.72 },
+            lowStockThreshold = 5,
+        },
+        vespucci_jewelers = {
+            id = 'vespucci_jewelers',
+            label = 'Vespucci Jewelry & Luxury Exchange',
+            defaultTagline = 'Refined bullion bars, hand-set diamond rings & luxury timepieces.',
+            job = 'vespucci_jewelers',
+            defaultTreasuryMode = 'internal',
+            claimPrice = 32000,
+            startingBalance = 4500,
+            coords = vec3(-622.4, -230.8, 38.1),
+            heading = 215.0,
+            pedModel = 'a_f_y_business_02',
+            scenario = 'WORLD_HUMAN_STAND_IMPATIENT',
+            blip = { sprite = 617, color = 46, scale = 0.72 },
+            lowStockThreshold = 4,
+        },
+        pillbox_wellness = {
+            id = 'pillbox_wellness',
+            label = 'Pillbox Wellness & Outfitter Co-op',
+            defaultTagline = 'Field trauma kits, reinforced leather packs & protective gear.',
+            job = 'pillbox_wellness',
+            defaultTreasuryMode = 'internal',
+            claimPrice = 18000,
+            startingBalance = 2800,
+            coords = vec3(308.6, -592.4, 43.3),
+            heading = 70.0,
+            pedModel = 's_f_y_scrubs_01',
+            scenario = 'WORLD_HUMAN_CLIPBOARD',
+            blip = { sprite = 153, color = 2, scale = 0.72 },
+            lowStockThreshold = 5,
+        },
     },
 
-    -- Recipes converting business raw stock into finished retail stock
+    -- Recipes converting business raw stock into finished retail stock (also stockable directly from /craft!)
     recipes = {
+        -- BurgerShot Supply Co-op
         srp_gourmet_burger = {
             label = 'Gourmet Burger',
             business = 'burgershot',
+            minTier = 1,
             inputs = { { item = 'srp_wheat', qty = 1 }, { item = 'srp_tomato', qty = 1 } },
             outputQty = 2,
             defaultPrice = 115,
@@ -136,15 +241,29 @@ SRPCommerceConfig = {
         burger = {
             label = 'Classic Burger',
             business = 'burgershot',
+            minTier = 1,
             inputs = { { item = 'srp_wheat', qty = 1 } },
             outputQty = 2,
             defaultPrice = 65,
             minPrice = 35,
             maxPrice = 160,
         },
+        srp_venison_steak = {
+            label = 'Smoked Venison Steak',
+            business = 'burgershot',
+            minTier = 2,
+            inputs = { { item = 'srp_venison', qty = 1 }, { item = 'srp_wheat', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 185,
+            minPrice = 100,
+            maxPrice = 380,
+        },
+
+        -- Bean Machine Roastery Co-op
         sandwich = {
             label = 'Harvest Sandwich',
             business = 'beanmachine',
+            minTier = 1,
             inputs = { { item = 'srp_wheat', qty = 1 }, { item = 'srp_corn', qty = 1 } },
             outputQty = 2,
             defaultPrice = 110,
@@ -154,15 +273,29 @@ SRPCommerceConfig = {
         srp_espresso = {
             label = 'Artisan Roast Espresso',
             business = 'beanmachine',
+            minTier = 1,
             inputs = { { item = 'srp_corn', qty = 1 } },
             outputQty = 2,
             defaultPrice = 75,
             minPrice = 40,
             maxPrice = 180,
         },
+        srp_harvest_pie = {
+            label = 'Grapeseed Harvest Pie',
+            business = 'beanmachine',
+            minTier = 2,
+            inputs = { { item = 'srp_pumpkin', qty = 1 }, { item = 'srp_wheat', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 195,
+            minPrice = 110,
+            maxPrice = 390,
+        },
+
+        -- Vinewood Up-n-Atom Bottling Co-op
         sprunk = {
             label = 'Craft Citrus Sprunk',
             business = 'upnatom',
+            minTier = 1,
             inputs = { { item = 'srp_corn', qty = 1 } },
             outputQty = 3,
             defaultPrice = 45,
@@ -172,15 +305,19 @@ SRPCommerceConfig = {
         cola = {
             label = 'House Reserve Cola',
             business = 'upnatom',
+            minTier = 1,
             inputs = { { item = 'srp_wheat', qty = 1 } },
             outputQty = 3,
             defaultPrice = 45,
             minPrice = 20,
             maxPrice = 110,
         },
+
+        -- West Vinewood Tap & Smokehouse
         coffee = {
             label = 'Single-Origin Coffee',
             business = 'vinewoodtap',
+            minTier = 1,
             inputs = { { item = 'srp_corn', qty = 1 } },
             outputQty = 3,
             defaultPrice = 50,
@@ -190,11 +327,220 @@ SRPCommerceConfig = {
         beer = {
             label = 'Harvest House Ale',
             business = 'vinewoodtap',
+            minTier = 1,
             inputs = { { item = 'srp_wheat', qty = 1 }, { item = 'srp_tomato', qty = 1 } },
             outputQty = 3,
             defaultPrice = 85,
             minPrice = 45,
             maxPrice = 200,
+        },
+        srp_seafood_platter = {
+            label = 'Coastal Seafood Platter',
+            business = 'vinewoodtap',
+            minTier = 2,
+            inputs = { { item = 'srp_bass', qty = 2 }, { item = 'srp_corn', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 210,
+            minPrice = 120,
+            maxPrice = 420,
+        },
+
+        -- Cypress Foundry & Hardware Co-op
+        srp_fishingrod = {
+            label = 'Fiberglass Fishing Rod',
+            business = 'cypress_foundry',
+            minTier = 1,
+            inputs = { { item = 'copper', qty = 1 }, { item = 'srp_rebar_bundle', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 340,
+            minPrice = 200,
+            maxPrice = 620,
+        },
+        srp_pickaxe = {
+            label = 'Mining Pickaxe',
+            business = 'cypress_foundry',
+            minTier = 1,
+            inputs = { { item = 'srp_iron_ore', qty = 2 }, { item = 'srp_rebar_bundle', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 420,
+            minPrice = 260,
+            maxPrice = 750,
+        },
+        srp_huntingknife = {
+            label = 'Skinning Knife',
+            business = 'cypress_foundry',
+            minTier = 1,
+            inputs = { { item = 'steel', qty = 1 }, { item = 'srp_pelt', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 380,
+            minPrice = 220,
+            maxPrice = 700,
+        },
+        radio = {
+            label = 'Crew Radio',
+            business = 'cypress_foundry',
+            minTier = 1,
+            inputs = { { item = 'copper', qty = 1 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 480,
+            minPrice = 280,
+            maxPrice = 900,
+        },
+        srp_tool_bundle = {
+            label = 'Master Tradesman Toolset',
+            business = 'cypress_foundry',
+            minTier = 2,
+            inputs = { { item = 'steel', qty = 2 }, { item = 'srp_rebar_bundle', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 690,
+            minPrice = 420,
+            maxPrice = 1350,
+        },
+        srp_upgrade_kit = {
+            label = 'Business Expansion Crate',
+            business = 'cypress_foundry',
+            minTier = 2,
+            inputs = { { item = 'srp_concrete_bag', qty = 2 }, { item = 'srp_rebar_bundle', qty = 2 }, { item = 'srp_steel_beam', qty = 1 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 1650,
+            minPrice = 950,
+            maxPrice = 3200,
+        },
+        srp_home_bench_kit = {
+            label = 'Home Workshop Bench Kit',
+            business = 'cypress_foundry',
+            minTier = 3,
+            inputs = { { item = 'srp_steel_beam', qty = 2 }, { item = 'steel', qty = 2 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 2400,
+            minPrice = 1400,
+            maxPrice = 4800,
+        },
+
+        -- LS Auto Parts & Performance Depot
+        cleaningkit = {
+            label = 'Detailing Kit',
+            business = 'ls_auto_depot',
+            minTier = 1,
+            inputs = { { item = 'srp_pelt', qty = 1 }, { item = 'copper', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 220,
+            minPrice = 120,
+            maxPrice = 450,
+        },
+        repairkit = {
+            label = 'Vehicle Repair Kit',
+            business = 'ls_auto_depot',
+            minTier = 1,
+            inputs = { { item = 'steel', qty = 2 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 680,
+            minPrice = 380,
+            maxPrice = 1300,
+        },
+        harness = {
+            label = 'Racing Safety Harness',
+            business = 'ls_auto_depot',
+            minTier = 2,
+            inputs = { { item = 'srp_pelt', qty = 2 }, { item = 'steel', qty = 1 }, { item = 'srp_car_parts', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 1250,
+            minPrice = 750,
+            maxPrice = 2400,
+        },
+        advancedrepairkit = {
+            label = 'Advanced Overhaul Kit',
+            business = 'ls_auto_depot',
+            minTier = 3,
+            inputs = { { item = 'aluminum', qty = 2 }, { item = 'steel', qty = 2 }, { item = 'srp_car_parts', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 1600,
+            minPrice = 950,
+            maxPrice = 3100,
+        },
+        nitrous = {
+            label = 'Motorsport Nitrous Bottle',
+            business = 'ls_auto_depot',
+            minTier = 4,
+            inputs = { { item = 'aluminum', qty = 2 }, { item = 'srp_car_parts', qty = 2 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 2350,
+            minPrice = 1400,
+            maxPrice = 4500,
+        },
+
+        -- Vespucci Jewelry & Luxury Exchange
+        diamond_ring = {
+            label = 'Hand-Set Diamond Ring',
+            business = 'vespucci_jewelers',
+            minTier = 1,
+            inputs = { { item = 'srp_uncut_diamond', qty = 1 }, { item = 'srp_silver_ore', qty = 2 } },
+            outputQty = 1,
+            defaultPrice = 1450,
+            minPrice = 850,
+            maxPrice = 2800,
+        },
+        goldbar = {
+            label = 'Refined Gold Bullion Bar',
+            business = 'vespucci_jewelers',
+            minTier = 2,
+            inputs = { { item = 'goldchain', qty = 3 }, { item = 'srp_silver_ore', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 1750,
+            minPrice = 1050,
+            maxPrice = 3400,
+        },
+        rolex = {
+            label = 'Mastercraft Luxury Watch',
+            business = 'vespucci_jewelers',
+            minTier = 3,
+            inputs = { { item = 'goldchain', qty = 2 }, { item = 'srp_uncut_diamond', qty = 1 }, { item = 'srp_wiring_kit', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 2600,
+            minPrice = 1550,
+            maxPrice = 5200,
+        },
+
+        -- Pillbox Wellness & Outfitter Co-op
+        srp_leather_pack = {
+            label = 'Reinforced Leather Pack',
+            business = 'pillbox_wellness',
+            minTier = 1,
+            inputs = { { item = 'srp_pelt', qty = 2 }, { item = 'srp_iron_ore', qty = 1 } },
+            outputQty = 1,
+            defaultPrice = 560,
+            minPrice = 320,
+            maxPrice = 1100,
+        },
+        srp_med_kit = {
+            label = 'Field Trauma Kit',
+            business = 'pillbox_wellness',
+            minTier = 1,
+            inputs = { { item = 'srp_pelt', qty = 1 }, { item = 'srp_tomato', qty = 1 }, { item = 'srp_corn', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 340,
+            minPrice = 180,
+            maxPrice = 680,
+        },
+        firstaid = {
+            label = 'First Aid Kit',
+            business = 'pillbox_wellness',
+            minTier = 2,
+            inputs = { { item = 'srp_pelt', qty = 1 }, { item = 'srp_prime_meat', qty = 1 } },
+            outputQty = 2,
+            defaultPrice = 440,
+            minPrice = 240,
+            maxPrice = 880,
+        },
+        armour = {
+            label = 'Reinforced Body Armor',
+            business = 'pillbox_wellness',
+            minTier = 3,
+            inputs = { { item = 'steel', qty = 3 }, { item = 'srp_pelt', qty = 2 } },
+            outputQty = 1,
+            defaultPrice = 1650,
+            minPrice = 950,
+            maxPrice = 3200,
         },
     },
 

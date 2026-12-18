@@ -57,6 +57,8 @@ SRPSecurityConfig = {
         ['underworld:contract'] = { maxHits = 6, windowMs = 20000 },
         ['civic:cert'] = { maxHits = 8, windowMs = 15000 },
         ['motorsports:action'] = { maxHits = 8, windowMs = 15000 },
+        ['crafting:craft'] = { maxHits = 10, windowMs = 20000 },
+        ['crafting:bench'] = { maxHits = 6, windowMs = 20000 },
     },
 
     -- Hard cap on distinct rate-limit bucket keys tracked per connected source

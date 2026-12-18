@@ -12,6 +12,7 @@ SRPCityPulseCatalog = {
         { resource = 'srp_activities', title = 'Hunting trip', description = 'Requires a hunting knife (srp_huntingknife).', command = 'hunt', requiredItem = 'srp_huntingknife', coords = { x = -769.2, y = 5595.6, z = 33.5 } },
         { resource = 'srp_commerce', flag = 'commerceSupplyChainEnabled', title = 'Haul freight contract', description = 'Browse live supply-chain delivery contracts; convoy bonus applies with a crew.', command = 'freight', coords = { x = 1208.6, y = -3115.2, z = 5.5 } },
         { resource = 'srp_commerce', flag = 'commerceSupplyChainEnabled', title = 'Manage or supply a business', description = 'Check wholesale stock, storefronts, and business operations.', command = 'commerce', coords = { x = 1708.5, y = 4786.2, z = 42.0 } },
+        { resource = 'srp_crafting', flag = 'craftingEnabled', title = 'Craft & refine trade goods', description = 'Smelt ore, build tools, auto parts, meals, and Business Expansion Crates.', command = 'craft', coords = { x = 1110.2, y = -2006.5, z = 31.0 } },
         { resource = 'srp_civic_rep', flag = 'civicOpportunitiesEnabled', title = 'Civic certifications & offers', description = 'Review verified civic certifications and career opportunities at City Hall.', command = 'certs', coords = { x = -265.0, y = -963.6, z = 31.2 } },
     },
     explore = {
@@ -22,6 +23,7 @@ SRPCityPulseCatalog = {
         { resource = 'srp_exploration', flag = 'explorationEnabled', title = 'Salvage & treasure trails', description = 'Check shipwreck crates, clue trails, and rare collectible codex.', command = 'explore', coords = { x = -1664.2, y = -1126.5, z = 13.0 } },
         { resource = 'srp_exploration', flag = 'explorationEnabled', title = 'Shoreline metal detecting', description = 'Sweep shoreline zones with hot/cold detector pings for buried finds.', command = 'detect', coords = { x = -1355.4, y = -1580.2, z = 4.2 } },
         { resource = 'srp_motorsports', flag = 'motorsportLeaguesEnabled', title = 'Motorsport league & time trials', description = 'Meet the Del Perro Race Marshal for car clubs and drive-through trials.', command = 'league', coords = { x = -1655.6, y = -1066.3, z = 12.2 } },
+        { resource = 'srp_crafting', flag = 'craftingEnabled', title = 'Home Workshop Benches', description = 'Install and upgrade a private crafting bench inside your owned property.', command = 'workbench', coords = { x = -151.2, y = -1031.5, z = 27.3 } },
     },
     social = {
         { resource = 'srp_leisure', title = 'Community event board', description = 'Browse player-hosted community events; attendance is shown truthfully.', command = 'events', coords = { x = 198.4, y = -935.2, z = 30.7 } },

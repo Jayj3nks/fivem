@@ -114,7 +114,12 @@ local mockDb = {
     msClubs = {},
     msStandings = {},
     msTrials = {},
+    properties = {},
+    craftingBenches = {},
+    craftingStats = {},
 }
+local mockRoutingBuckets = {}
+function GetPlayerRoutingBucket(src) return mockRoutingBuckets[src] or 0 end
 function GetPlayers()
     local out = {}
     for s in pairs(mockPlayers) do out[#out + 1] = tostring(s) end
@@ -489,7 +494,7 @@ MySQL = {
                 return out
             elseif sql:find('INSERT IGNORE INTO `srp_commerce_businesses`', 1, true) then
                 if not mockDb.commerceBiz[params[1]] then
-                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4], treasury_mode = params[5] or 'internal', tagline = params[6], reputation = 0 }
+                    mockDb.commerceBiz[params[1]] = { business_id = params[1], label = params[2], job_name = params[3], owner_cid = nil, owner_name = nil, balance = params[4], treasury_mode = params[5] or 'internal', tagline = params[6], reputation = 0, tier = 1, shift_sales_today = 0, shift_day_key = nil }
                 end
             elseif sql:find('INSERT INTO `srp_commerce_tx_journal`', 1, true) then
                 if mockDb.commerceJournal[params[1]] then error('duplicate idempotency_key') end
@@ -629,6 +634,36 @@ MySQL = {
                 return out
             elseif sql:find('FROM `srp_motorsport_clubs`', 1, true) then
                 return mockDb.msClubs
+            elseif sql:find('FROM `properties` WHERE `owner`', 1, true) then
+                local out = {}
+                local cid = params[1]
+                for _, p in pairs(mockDb.properties) do
+                    if p.owner == cid or (type(p.keyholders) == 'string' and p.keyholders:find(cid, 1, true)) then
+                        out[#out + 1] = p
+                    end
+                end
+                return out
+            elseif sql:find('FROM `srp_crafting_benches` WHERE `owner_cid`', 1, true) then
+                local out = {}
+                for _, b in pairs(mockDb.craftingBenches) do
+                    if b.owner_cid == params[1] then out[#out + 1] = b end
+                end
+                return out
+            elseif sql:find('INSERT INTO `srp_crafting_stats`', 1, true) then
+                local k = params[1] .. ':' .. params[2]
+                local cur = mockDb.craftingStats[k]
+                if cur then
+                    cur.crafts_completed = cur.crafts_completed + params[3]
+                    cur.bonus_yields = cur.bonus_yields + params[4]
+                else
+                    mockDb.craftingStats[k] = { citizenid = params[1], discipline = params[2], crafts_completed = params[3], bonus_yields = params[4] }
+                end
+            elseif sql:find('FROM `srp_crafting_stats` WHERE `citizenid`', 1, true) then
+                local out = {}
+                for _, s in pairs(mockDb.craftingStats) do
+                    if s.citizenid == params[1] then out[#out + 1] = s end
+                end
+                return out
             end
             return {}
         end,
@@ -723,6 +758,10 @@ MySQL = {
                 return nil
             elseif sql:find('FROM `srp_motorsport_clubs` WHERE `id`', 1, true) then
                 return mockDb.msClubs[params[1]]
+            elseif sql:find('FROM `properties` WHERE `id`', 1, true) then
+                return mockDb.properties[params[1]]
+            elseif sql:find('FROM `srp_crafting_benches` WHERE `property_id`', 1, true) then
+                return mockDb.craftingBenches[params[1]]
             end
             return nil
         end,
@@ -969,6 +1008,19 @@ MySQL = {
                 local f = mockDb.commerceFreight[params[2]]
                 if not f or f.status ~= 'accepted' or f.driver_cid ~= params[1] then error('Column status cannot be null') end
                 f.status = 'completed'; return 1
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `reputation` = `reputation` + ?, `shift_sales_today`', 1, true) then
+                local b = mockDb.commerceBiz[params[4]]
+                if b then
+                    b.reputation = (b.reputation or 0) + params[1]
+                    b.shift_sales_today = params[2]
+                    b.shift_day_key = params[3]
+                    return 1
+                end
+                return 0
+            elseif sql:find('UPDATE `srp_commerce_businesses` SET `tier` = ? WHERE `business_id` = ? AND `tier` = ?', 1, true) then
+                local b = mockDb.commerceBiz[params[2]]
+                if b and (b.tier or 1) == params[3] then b.tier = params[1]; return 1 end
+                return 0
             elseif sql:find('UPDATE `srp_commerce_businesses` SET `reputation`', 1, true) then
                 local b = mockDb.commerceBiz[params[2]]
                 if b then b.reputation = (b.reputation or 0) + params[1]; return 1 end
@@ -987,8 +1039,13 @@ MySQL = {
                 return 0
             elseif sql:find('UPDATE `srp_commerce_businesses` SET `owner_cid`', 1, true) then
                 local b = mockDb.commerceBiz[params[3]]
-                if b and b.owner_cid == nil then b.owner_cid = params[1]; b.owner_name = params[2]; return 1 end
-                return 0
+                if sql:find('IS NULL', 1, true) then
+                    if b and b.owner_cid == nil then b.owner_cid = params[1]; b.owner_name = params[2]; return 1 end
+                    return 0
+                else
+                    if b then b.owner_cid = params[1]; b.owner_name = params[2]; return 1 end
+                    return 0
+                end
             elseif sql:find('UPDATE `srp_commerce_businesses` SET `balance` = `balance` - ?', 1, true) then
                 local b = mockDb.commerceBiz[params[2]]
                 if b and b.balance >= params[3] then b.balance = b.balance - params[1]; return 1 end
@@ -1015,8 +1072,13 @@ MySQL = {
                 return 0
             elseif sql:find('DELETE FROM `srp_commerce_employees`', 1, true) then
                 local k = params[1] .. ':' .. params[2]
-                if mockDb.commerceEmp[k] and mockDb.commerceEmp[k].role ~= 'owner' then mockDb.commerceEmp[k] = nil; return 1 end
-                return 0
+                if sql:find('<>', 1, true) then
+                    if mockDb.commerceEmp[k] and mockDb.commerceEmp[k].role ~= 'owner' then mockDb.commerceEmp[k] = nil; return 1 end
+                    return 0
+                else
+                    if mockDb.commerceEmp[k] then mockDb.commerceEmp[k] = nil; return 1 end
+                    return 0
+                end
             elseif sql:find('INSERT IGNORE INTO `srp_exploration_codex`', 1, true) then
                 local k = params[1] .. ':' .. params[2]
                 if mockDb.codex[k] then return 0 end
@@ -1122,6 +1184,14 @@ MySQL = {
             elseif sql:find('UPDATE `srp_motorsport_clubs` SET `sponsor_job`', 1, true) then
                 local c = mockDb.msClubs[params[3]]
                 if c then c.sponsor_job = params[1]; c.sponsor_pledge = c.sponsor_pledge + params[2]; return 1 end
+                return 0
+            elseif sql:find('INSERT IGNORE INTO `srp_crafting_benches`', 1, true) then
+                if mockDb.craftingBenches[params[1]] then return 0 end
+                mockDb.craftingBenches[params[1]] = { property_id = params[1], owner_cid = params[2], property_name = params[3], coords_x = params[4], coords_y = params[5], coords_z = params[6], bench_tier = 1 }
+                return 1
+            elseif sql:find('UPDATE `srp_crafting_benches` SET `bench_tier` = 2', 1, true) then
+                local b = mockDb.craftingBenches[params[1]]
+                if b and b.owner_cid == params[2] and b.bench_tier == 1 then b.bench_tier = 2; return 1 end
                 return 0
             end
             return 0
@@ -1825,6 +1895,7 @@ assertTrue(esIdle.ok, 'endShift succeeds cleanly with no active work vehicle')
 -- 10. srp_civic_rep tests
 -- ============================================================================
 origPrint('--- Suite 10: srp_civic_rep ---')
+mockDb.civic['CID50'] = nil
 mockGameTimer = 700000
 local cBankBefore = wBank[50]
 local r1 = exports.srp_civic_rep:RecordPositiveAction(50, 'help', 15, { bypassCooldown = true, rollValue = 0.01 })
@@ -2002,6 +2073,11 @@ mockResourceStates.srp_commerce = 'started'
 mockResourceStates.srp_exploration = 'started'
 mockResourceStates.srp_motorsports = 'started'
 mockResourceStates.srp_underworld = 'started'
+loadResource('srp_crafting', {
+    'resources/[custom]/srp_crafting/config.lua',
+    'resources/[custom]/srp_crafting/server/main.lua',
+})
+mockResourceStates.srp_crafting = 'started'
 
 -- ============================================================================
 -- 16. Expansion feature flags default-OFF & preservation checks
@@ -2723,6 +2799,180 @@ assertTrue(odSport.ok == false and tostring(odSport.message):find('Need %$', 1) 
 -- Bank debt must remain untouched (-250) after all rejected overdraft attempts
 assertEq(odBank, -250, 'bank balance untouched after all rejected voluntary overdraft attempts')
 mockPlayers[77] = nil
+end
+
+-- ============================================================================
+-- 29. Unified Crafting (srp_crafting) & Owned Property Home Workbenches
+-- ============================================================================
+do -- Suite 29 scope
+origPrint('--- Suite 29: srp_crafting (5 Disciplines & Property Home Benches) ---')
+mockGameTimer = 2800000
+assertEq(mockExports.srp_crafting.IsReady(), true, 'srp_crafting marks ready on boot')
+-- Remote crafting rejected when far from matching public station & no home bench
+mockPeds[50] = vector3(0.0, 0.0, 0.0)
+mockInventory[50] = { srp_iron_ore = 6, srp_stone = 4, srp_concrete_bag = 4, srp_rebar_bundle = 4, srp_steel_beam = 4, srp_wiring_kit = 4, steel = 6, iron = 6, srp_bass = 4, srp_corn = 4 }
+assertEq(mockCallbacks['srp_crafting:craft'](50, 'smelt_iron', 1).ok, false, 'rejects remote smelting far from foundry')
+-- Smelting at Cypress Foundry succeeds & awards mining XP
+mockPeds[50] = SRPCraftingConfig.stations.smelting.coords
+local smRes = mockCallbacks['srp_crafting:craft'](50, 'smelt_iron', 2, 0.99)
+assertTrue(smRes.ok and smRes.quantity == 4 and smRes.accessMode == 'public', 'smelted 2 batches of iron (4x iron) at public foundry')
+assertEq(mockInventory[50].srp_iron_ore, 2, 'consumed exact 4x srp_iron_ore')
+assertEq(mockInventory[50].iron, 10, 'added exact 4x iron to inventory')
+-- Atomic rollback on output AddItem failure restores 100% of consumed inputs
+mockGameTimer = mockGameTimer + 6000
+mockFailAddItemName = 'steel'
+local ironBeforeFail = mockInventory[50].iron
+local stoneBeforeFail = mockInventory[50].srp_stone
+local failSm = mockCallbacks['srp_crafting:craft'](50, 'smelt_steel', 1, 0.99)
+mockFailAddItemName = nil
+assertEq(failSm.ok, false, 'craft fails gracefully when AddItem declines')
+assertEq(mockInventory[50].iron, ironBeforeFail, 'atomic rollback restores consumed iron on AddItem failure')
+assertEq(mockInventory[50].srp_stone, stoneBeforeFail, 'atomic rollback restores consumed stone on AddItem failure')
+-- Skill-level gate enforced on higher-tier Industrial recipe (fab_home_bench_kit requires construction Lv 3)
+mockGameTimer = mockGameTimer + 6000
+mockPeds[50] = SRPCraftingConfig.stations.industrial.coords
+mockDb.skills['CID50:construction'] = { xp = 0, level = 1 }
+assertEq(mockCallbacks['srp_crafting:craft'](50, 'fab_home_bench_kit', 1, 0.99).ok, false, 'blocks Tier 3 industrial craft below construction Lv 3')
+-- Raise construction to Lv 3 (250 XP) -> crafts BOTH srp_upgrade_kit & srp_home_bench_kit!
+mockDb.skills['CID50:construction'] = { xp = 300, level = 3 }
+local kitRes = mockCallbacks['srp_crafting:craft'](50, 'fab_upgrade_kit', 1, 0.99)
+assertTrue(kitRes.ok and kitRes.output == 'srp_upgrade_kit', 'crafted Business Expansion Crate at Alta Fabrication Yard')
+mockGameTimer = mockGameTimer + 6000
+local benchKitRes = mockCallbacks['srp_crafting:craft'](50, 'fab_home_bench_kit', 1, 0.99)
+assertTrue(benchKitRes.ok and benchKitRes.output == 'srp_home_bench_kit', 'crafted Home Workshop Bench Kit at construction Lv 3')
+-- Property ownership check & permanent Home Workbench installation
+mockDb.properties[101] = { id = 101, property_name = 'Alta Apt #4', coords = json.encode({ x = -270.0, y = -958.0, z = 31.2 }), owner = 'CID50', keyholders = json.encode({ 'CID51' }) }
+-- Non-owner (CID51, keyholder only) blocked from installing bench
+mockPeds[51] = vector3(-270.0, -958.0, 31.2)
+mockInventory[51] = { srp_home_bench_kit = 1, srp_bass = 4, srp_corn = 4 }
+assertEq(mockCallbacks['srp_crafting:installHomeBench'](51, 101).ok, false, 'blocks non-owner keyholder from installing property bench')
+-- Owner installs Tier 1 Home Bench while at property
+mockPeds[50] = vector3(-270.0, -958.0, 31.2)
+local inst = mockCallbacks['srp_crafting:installHomeBench'](50, 101)
+assertTrue(inst.ok and inst.benchTier == 1 and mockExports.srp_crafting.HasHomeBench(50) == true, 'owner installed permanent Tier 1 Home Workshop Bench')
+assertEq(mockInventory[50].srp_home_bench_kit, 0, 'consumed 1x srp_home_bench_kit on installation')
+-- Keyholder CAN craft culinary at owner's Tier 1 home bench, while Industrial remains locked until Tier 2!
+mockGameTimer = mockGameTimer + 6000
+local homeCook = mockCallbacks['srp_crafting:craft'](51, 'cook_seafood_platter', 1, 0.99)
+assertTrue(homeCook.ok and homeCook.accessMode == 'home_bench' and homeCook.output == 'srp_seafood_platter', 'keyholder crafted Seafood Platter at Tier 1 home bench')
+mockGameTimer = mockGameTimer + 6000
+assertEq(mockCallbacks['srp_crafting:craft'](50, 'fab_upgrade_kit', 1, 0.99).ok, false, 'Tier 1 home bench blocks Industrial crafting until upgraded to Tier 2')
+-- Owner upgrades Home Bench to Tier 2 (consumes 1x srp_upgrade_kit) -> unlocks Industrial + +8% masterwork yield!
+local upgB = mockCallbacks['srp_crafting:upgradeHomeBench'](50, 101)
+assertTrue(upgB.ok and upgB.benchTier == 2, 'owner upgraded Home Workshop Bench to Tier 2')
+mockGameTimer = mockGameTimer + 6000
+mockInventory[50].srp_concrete_bag = 4
+mockInventory[50].srp_rebar_bundle = 4
+mockInventory[50].srp_steel_beam = 4
+mockInventory[50].srp_wiring_kit = 4
+-- Even inside a property routing bucket (bucket 101, coords at interior shell), Tier 2 home bench allows Industrial + masterwork crit (roll=0.01)!
+mockRoutingBuckets[50] = 101
+mockPeds[50] = vector3(-785.0, 323.0, 211.0)
+local homeInd = mockCallbacks['srp_crafting:craft'](50, 'fab_upgrade_kit', 1, 0.01)
+mockRoutingBuckets[50] = 0
+assertTrue(homeInd.ok and homeInd.accessMode == 'home_bench' and homeInd.bonusQty == 1 and homeInd.quantity == 2, 'Tier 2 home bench works inside property interior bucket & triggers +1 masterwork bonus yield')
+end
+
+-- ============================================================================
+-- 30. Multi-Industry Business Growth, Direct Stocking, Counter Shifts & Owner Finance
+-- ============================================================================
+do -- Suite 30 scope
+origPrint('--- Suite 30: srp_commerce 8-Industry Growth, Shifts & Owner Finance ---')
+mockGameTimer = 2900000
+mockTimeOffset = mockTimeOffset + 300
+-- Verify all 8 diverse industries seeded cleanly
+local ov = mockCallbacks['srp_commerce:getOverview'](50)
+assertTrue(ov.enabled and #ov.businesses == 8, 'all 8 diverse player-ownable industry co-ops seeded')
+-- Claim Cypress Foundry & Hardware Co-op (internal treasury)
+wBank[50] = 80000
+wBank[51] = 80000
+assertTrue(mockCallbacks['srp_commerce:claimBusiness'](50, 'cypress_foundry', 'claim_cf_1').ok, 'player 50 claimed Cypress Foundry & Hardware Co-op')
+-- Owner stocks crafted srp_upgrade_kit straight from pockets onto Cypress Foundry shelves!
+mockPeds[50] = SRPCommerceConfig.businesses.cypress_foundry.coords
+local stkRes = mockCallbacks['srp_commerce:stockFromInventory'](50, 'cypress_foundry', 'srp_upgrade_kit', 2)
+assertTrue(stkRes.ok and stkRes.quantity == 2, 'owner stocked 2x crafted Business Expansion Crate from pockets')
+assertEq(mockDb.commerceStock['cypress_foundry:srp_upgrade_kit'].quantity, 2, 'storefront shelf holds exact 2x srp_upgrade_kit')
+-- Tier 2 recipe prepareProduct blocked while business is still Tier 1!
+assertEq(mockCallbacks['srp_commerce:prepareProduct'](50, 'cypress_foundry', 'srp_upgrade_kit', 1).ok, false, 'blocks Tier 2 batch prep while business is Tier 1')
+-- Walk-in counter shift serves real shelf stock, credits persisted internal treasury, and enforces daily cap & cooldown!
+local balBeforeShift = mockDb.commerceBiz.cypress_foundry.balance
+local sh1 = mockCallbacks['srp_commerce:runCounterShift'](50, 'cypress_foundry', 'srp_upgrade_kit', 2, 'shift_cf_1')
+assertTrue(sh1.ok and sh1.revenue == 3300 and sh1.shiftSalesToday == 2, 'counter shift sold 2x Expansion Crate to walk-ins for $3300')
+assertEq(mockDb.commerceBiz.cypress_foundry.balance, balBeforeShift + 3300, 'business internal treasury credited exact $3300')
+assertEq(mockDb.commerceStock['cypress_foundry:srp_upgrade_kit'].quantity, 0, 'counter shift consumed exact 2x shelf stock')
+assertEq(mockCallbacks['srp_commerce:runCounterShift'](50, 'cypress_foundry', 'srp_upgrade_kit', 1, 'shift_cf_cd').ok, false, 'counter shift enforces 60s cooldown')
+-- Deposit personal bank capital ($12,000) into Cypress Foundry treasury
+local p50PreCap = wBank[50]
+local balPreCap = mockDb.commerceBiz.cypress_foundry.balance
+local depRes = mockCallbacks['srp_commerce:depositCapital'](50, 'cypress_foundry', 12000, 'cap_cf_1')
+assertTrue(depRes.ok and wBank[50] == p50PreCap - 12000 and mockDb.commerceBiz.cypress_foundry.balance == balPreCap + 12000, 'owner deposited $12,000 operating capital into internal treasury')
+-- Upgrade Cypress Foundry Tier 1 -> Tier 2 (requires 40 rep, $10,000 treasury, 1x srp_upgrade_kit)
+assertEq(mockCallbacks['srp_commerce:upgradeBusiness'](50, 'cypress_foundry', 'upg_cf_lowrep').ok, false, 'blocks Tier 2 upgrade below 40 reputation')
+mockDb.commerceBiz.cypress_foundry.reputation = 50
+mockInventory[50].srp_upgrade_kit = 1
+local balPreUpg = mockDb.commerceBiz.cypress_foundry.balance
+local upgRes = mockCallbacks['srp_commerce:upgradeBusiness'](50, 'cypress_foundry', 'upg_cf_2')
+assertTrue(upgRes.ok and upgRes.tier == 2 and mockDb.commerceBiz.cypress_foundry.tier == 2, 'upgraded Cypress Foundry to Tier 2 Local Brand')
+assertEq(mockDb.commerceBiz.cypress_foundry.balance, balPreUpg - 10000, 'upgrade debited exact $10,000 from treasury')
+assertEq(mockInventory[50].srp_upgrade_kit, 0, 'upgrade consumed exact 1x srp_upgrade_kit')
+-- Owner withdraws $2,000 profit dividend -> 6% city tax sink ($120) -> $1,880 net bank!
+local p50PreDiv = wBank[50]
+local balPreDiv = mockDb.commerceBiz.cypress_foundry.balance
+local divRes = mockCallbacks['srp_commerce:withdrawDividend'](50, 'cypress_foundry', 2000, 'div_cf_1')
+assertTrue(divRes.ok and divRes.tax == 120 and divRes.net == 1880, 'owner dividend applies 6% corporate tax ($120 sink -> $1880 net)')
+assertEq(wBank[50], p50PreDiv + 1880, 'owner bank credited exact $1880 net dividend')
+assertEq(mockDb.commerceBiz.cypress_foundry.balance, balPreDiv - 2000, 'business treasury debited exact $2000 gross dividend')
+-- Deed transfer from CID50 -> CID51 for $15,000 buyout (6% stamp tax = $900, seller net = $14,100)
+local p50PreXfer, p51PreXfer = wBank[50], wBank[51]
+local xfer = mockCallbacks['srp_commerce:transferBusiness'](50, 'cypress_foundry', 'CID51', 15000, 'xfer_cf_1')
+assertTrue(xfer.ok and xfer.newOwnerCid == 'CID51' and xfer.tax == 900 and xfer.sellerNet == 14100, 'deed transferred to CID51 with 6% stamp tax ($900)')
+assertEq(wBank[51], p51PreXfer - 15000, 'buyer bank debited exact $15,000 buyout')
+assertEq(wBank[50], p50PreXfer + 14100, 'seller bank credited exact $14,100 net after stamp tax')
+assertEq(mockDb.commerceBiz.cypress_foundry.owner_cid, 'CID51', 'business owner_cid atomically updated to CID51')
+-- Daily counter shift cap guard at Tier 2 (cap = 12)
+mockTimeOffset = mockTimeOffset + 120
+mockDb.commerceBiz.cypress_foundry.shift_sales_today = 12
+mockDb.commerceStock['cypress_foundry:srp_fishingrod'].quantity = 5
+mockPeds[51] = SRPCommerceConfig.businesses.cypress_foundry.coords
+local capRes = mockCallbacks['srp_commerce:runCounterShift'](51, 'cypress_foundry', 'srp_fishingrod', 1, 'shift_cf_cap')
+assertTrue(capRes.ok == false and capRes.dailyCapReached == true, 'enforces Tier 2 daily walk-in customer cap (12/12)')
+end
+
+-- ============================================================================
+-- 31. End-to-End Closed Game Loop Integration (Gather -> Craft -> Commerce -> City Pulse)
+-- ============================================================================
+do -- Suite 31 scope
+origPrint('--- Suite 31: Closed Economy Loop & Master Artisan Integration ---')
+mockGameTimer = 3000000
+-- Verify Master Artisan certification grants +10% bonus yield on /craft
+mockDb.civic['CID50'] = { citizenid = 'CID50', points = 90, positive_actions = 6, bonus_day_key = '2026-12-18', bonus_count_today = 0, total_bonuses_earned = 0 }
+mockExports.srp_civic_rep.RecordPositiveAction(50, 'craft_smelting', 5, { bypassCooldown = true, rollValue = 0.99 })
+mockExports.srp_civic_rep.RecordPositiveAction(50, 'business_upgrade', 10, { bypassCooldown = true, rollValue = 0.99 })
+local artCert = mockCallbacks['srp_civic_rep:earnCertification'](50, 'master_artisan')
+assertTrue(artCert.ok and mockExports.srp_civic_rep.HasCertification(50, 'master_artisan') == true, 'player 50 earned Master Artisan License via diverse crafting + business actions')
+-- Verify City Pulse surfaces /craft and /workbench when craftingEnabled = true
+local pulseList = SRPCityPulseListEligible(1, function() return true end, function(fl) return fl == 'craftingEnabled' end)
+local foundCraft, foundBench = false, false
+for _, e in ipairs(pulseList) do
+    if e.command == 'craft' then foundCraft = true end
+    if e.command == 'workbench' then foundBench = true end
+end
+assertTrue(foundCraft and foundBench, 'City Pulse surfaces both /craft and /workbench when craftingEnabled is true')
+-- Verify Gather (Fishing) -> Craft (Seafood Platter) -> Claim (Vinewood Tap) -> Stock -> Buy loop
+mockPeds[50] = SRPActivitiesConfig.activities.fishing.zones[1].coords
+mockInventory[50] = { srp_fishingrod = 1, srp_bass = 2, srp_corn = 1 }
+local fishRes = mockCallbacks['srp_activities:completeGather'](50, 'fishing')
+assertTrue(fishRes.ok, 'closed loop step 1: fishing gather succeeds')
+mockPeds[50] = SRPCraftingConfig.stations.culinary.coords
+mockGameTimer = mockGameTimer + 6000
+local mealRes = mockCallbacks['srp_crafting:craft'](50, 'cook_seafood_platter', 1, 0.99)
+assertTrue(mealRes.ok and mealRes.output == 'srp_seafood_platter', 'closed loop step 2: culinary craft converts fish + corn -> Seafood Platter')
+assertTrue(mockCallbacks['srp_commerce:claimBusiness'](50, 'vinewoodtap', 'claim_vt_loop').ok, 'closed loop step 3: claimed West Vinewood Tap & Smokehouse')
+mockPeds[50] = SRPCommerceConfig.businesses.vinewoodtap.coords
+assertTrue(mockCallbacks['srp_commerce:stockFromInventory'](50, 'vinewoodtap', 'srp_seafood_platter', 1).ok, 'closed loop step 4: stocked crafted Seafood Platter onto storefront')
+mockPeds[51] = SRPCommerceConfig.businesses.vinewoodtap.coords
+local buyMeal = mockCallbacks['srp_commerce:buyFromStorefront'](51, 'vinewoodtap', 'srp_seafood_platter', 1, 'buy_vt_loop')
+assertTrue(buyMeal.ok and buyMeal.totalCost == 210, 'closed loop step 5: player customer purchased crafted Seafood Platter ($210 -> business treasury)')
 end
 
 origPrint(string.format('\n=== SUMMARY: %d passed, %d failed ===', passed, failed))

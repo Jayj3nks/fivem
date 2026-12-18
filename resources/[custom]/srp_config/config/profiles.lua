@@ -23,6 +23,7 @@ SRPProfiles = {
         musicIndustry = true,          -- Recording studios, track catalog, royalty charts (toggle via ConVar)
         civicReputation = true,        -- Positive civic actions + subtle capped Good Samaritan rebates (srp_civic_rep)
         telemetryEnabled = true,       -- srp_telemetry faucet/sink & retention logging
+        craftingEnabled = true,        -- srp_crafting multi-discipline stations & owned property home workbenches
         -- Ultimate City Expansion flags (ALL disabled by default until staged gameplay verification passes)
         cityPulseEnabled = false,             -- Workstream J: srp_city_pulse unified read-only activity discovery
         scheduledEventsEnabled = false,       -- Workstream K: srp_leisure unified calendar, City Cup & safe drills

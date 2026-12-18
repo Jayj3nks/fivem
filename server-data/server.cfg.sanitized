@@ -99,6 +99,19 @@ ensure npwd
 # Custom original modules (synced from repo resources/[custom])
 setr srp_economy_profile "balanced_community"
 set srp_security_enforce "true"
+# Unified RP economy, crafting & city expansion feature flags (paidTournamentsEnabled stays OFF)
+setr srp_flag_craftingEnabled "true"
+setr srp_flag_cityPulseEnabled "true"
+setr srp_flag_scheduledEventsEnabled "true"
+setr srp_flag_civilianExpansionEnabled "true"
+setr srp_flag_commerceSupplyChainEnabled "true"
+setr srp_flag_explorationEnabled "true"
+setr srp_flag_musicIndustryExpansionEnabled "true"
+setr srp_flag_competitiveTournamentsEnabled "true"
+setr srp_flag_paidTournamentsEnabled "false"
+setr srp_flag_underworldExpansionEnabled "true"
+setr srp_flag_civicOpportunitiesEnabled "true"
+setr srp_flag_motorsportLeaguesEnabled "true"
 ensure srp_config
 ensure srp_security
 ensure srp_telemetry
@@ -110,12 +123,19 @@ ensure srp_dispatch_lite
 ensure srp_reports
 ensure srp_rentals
 ensure srp_activities
+ensure srp_crafting
 ensure srp_venues
 ensure srp_leisure
 ensure srp_sports
 ensure srp_underworld
 ensure srp_doj
 ensure srp_families
+ensure srp_city_pulse
+ensure srp_commerce
+ensure srp_exploration
+ensure srp_motorsports
+ensure srp_fitness
+ensure srp_crew
 
 ## Permissions ##
 # Grant owner ACE principals here (or link txAdmin via SSH tunnel)

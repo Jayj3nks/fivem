@@ -142,6 +142,19 @@ def patch_voice_cfg(txt: str) -> str:
 SRP_ENSURE_BLOCK = """# Custom original modules (synced from repo resources/[custom])
 setr srp_economy_profile "balanced_community"
 set srp_security_enforce "true"
+# Unified RP economy, crafting & city expansion feature flags (paidTournamentsEnabled stays OFF)
+setr srp_flag_craftingEnabled "true"
+setr srp_flag_cityPulseEnabled "true"
+setr srp_flag_scheduledEventsEnabled "true"
+setr srp_flag_civilianExpansionEnabled "true"
+setr srp_flag_commerceSupplyChainEnabled "true"
+setr srp_flag_explorationEnabled "true"
+setr srp_flag_musicIndustryExpansionEnabled "true"
+setr srp_flag_competitiveTournamentsEnabled "true"
+setr srp_flag_paidTournamentsEnabled "false"
+setr srp_flag_underworldExpansionEnabled "true"
+setr srp_flag_civicOpportunitiesEnabled "true"
+setr srp_flag_motorsportLeaguesEnabled "true"
 ensure srp_config
 ensure srp_security
 ensure srp_telemetry
@@ -153,12 +166,19 @@ ensure srp_dispatch_lite
 ensure srp_reports
 ensure srp_rentals
 ensure srp_activities
+ensure srp_crafting
 ensure srp_venues
 ensure srp_leisure
 ensure srp_sports
 ensure srp_underworld
 ensure srp_doj
 ensure srp_families
+ensure srp_city_pulse
+ensure srp_commerce
+ensure srp_exploration
+ensure srp_motorsports
+ensure srp_fitness
+ensure srp_crew
 """
 
 
@@ -837,6 +857,11 @@ def patch_ox_cfg(txt: str) -> str:
     )
 
 
+def patch_ox_crafting_lua(txt: str) -> str:
+    # Fix upstream ox_inventory sample crafting recipe referencing nonexistent 'scrapmetal' instead of 'metalscrap'
+    return txt.replace("scrapmetal = ", "metalscrap = ")
+
+
 def patch_npwd_bundle(txt: str) -> str:
     # Fix NPWD 3.15.1-beta.2/3.16.0 Vite federation loader injecting ESM remoteEntry.js as classic script
     old_loader = 'o.src=i,o.type="text/javascript",o.async=!0,document.head.appendChild(o),o.onload=()=>{t(!0)},o.onerror=s=>{o.parentElement.removeChild(o),n(s)}})},a=k6(async i=>{try{const t=`https://cfx-nui-${i}/web/dist/remoteEntry.js`'
@@ -879,7 +904,7 @@ def patch_server_cfg(txt: str) -> str:
 
     # Update custom ensure block cleanly
     block_pat = re.compile(
-        r"# Custom original modules \(synced from repo resources/\[custom\]\)\n(?:(?:setr?\s+srp_|ensure\s+srp_)[^\n]*\n)+",
+        r"# Custom original modules \(synced from repo resources/\[custom\]\)\n(?:(?:#[^\n]*|setr?\s+srp_[^\n]*|ensure\s+srp_[^\n]*)\n)+",
         re.M,
     )
     if block_pat.search(txt):
@@ -932,6 +957,7 @@ def main() -> int:
             npwd_patched = True
     if npwd_assets.is_dir() and not npwd_patched:
         raise RuntimeError(f"Could not find NPWD index-*.js external app loader in {npwd_assets}")
+    changed += int(patch_file(res / "[ox]" / "ox_inventory" / "data" / "crafting.lua", patch_ox_crafting_lua, "ox_inventory crafting scrapmetal -> metalscrap"))
     changed += int(patch_file(sd / "ox.cfg", patch_ox_cfg, "ox_inventory hotbar key F6"))
     changed += int(patch_file(sd / "voice.cfg", patch_voice_cfg, "pma-voice radio key"))
     changed += int(patch_file(sd / "server.cfg", patch_server_cfg, "server.cfg hardening & srp_* ensure order"))

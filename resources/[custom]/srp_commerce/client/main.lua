@@ -78,12 +78,17 @@ local function openDistributorMenu(distStock, lowPopOk)
             onSelect = function() setGps(SRPCommerceConfig.distributor.coords, SRPCommerceConfig.distributor.label) end,
         },
     }
-    for itemName, info in pairs(SRPCommerceConfig.rawItems) do
+    local rawKeys = {}
+    for itemName in pairs(SRPCommerceConfig.rawItems) do rawKeys[#rawKeys + 1] = itemName end
+    table.sort(rawKeys)
+    for i = 1, #rawKeys do
+        local itemName = rawKeys[i]
+        local info = SRPCommerceConfig.rawItems[itemName]
         local qty = distStock[itemName] and distStock[itemName].quantity or 0
         local highDemand = qty < 6
         options[#options + 1] = {
             title = ('Supply %s (Pool: %d) — $%d ea%s'):format(info.label, qty, info.farmBuyPrice, highDemand and ' [HIGH DEMAND +15%]' or ''),
-            description = 'Carry harvested crop crates into the regional distributor bay.',
+            description = 'Deliver gathered, refined, or salvaged crates into the regional distributor bay.',
             icon = 'wheat-awn',
             iconColor = highDemand and '#fab005' or '#40c057',
             onSelect = function()
@@ -109,7 +114,7 @@ local function openDistributorMenu(distStock, lowPopOk)
             }
         end
     end
-    lib.registerContext({ id = 'srp_commerce_dist', title = 'Regional Food Distributor', menu = 'srp_commerce_main', options = options })
+    lib.registerContext({ id = 'srp_commerce_dist', title = 'Regional Commodity Distributor', menu = 'srp_commerce_main', options = options })
     lib.showContext('srp_commerce_dist')
 end
 
@@ -156,16 +161,80 @@ local function openRosterMenu(biz)
     lib.showContext('srp_commerce_roster_' .. biz.id)
 end
 
+local function openOwnerFinanceMenu(biz)
+    local tLabel = biz.treasuryMode == 'society' and 'Renewed-Banking Society' or 'Co-op Treasury'
+    local tAvail = biz.treasuryAvailable ~= false
+    local options = {
+        {
+            title = ('Deposit Operating Capital -> %s'):format(tLabel),
+            description = 'Inject personal bank funds into your business treasury to fund wholesale or tier upgrades.',
+            icon = 'money-bill-transfer',
+            iconColor = '#40c057',
+            disabled = not tAvail,
+            onSelect = function()
+                local inp = lib.inputDialog('Deposit Capital — ' .. biz.label, {
+                    { type = 'number', label = 'Amount ($ bank)', default = 2500, min = 100, max = SRPCommerceConfig.maxCapitalDeposit or 250000, required = true },
+                })
+                if not inp then return end
+                local r = lib.callback.await('srp_commerce:depositCapital', false, biz.id, inp[1], makeClientTxKey('cap'))
+                if r and r.ok then playSfx('LOCAL_PLYR_CASH_COUNTER_COMPLETE', 'DLC_HEISTS_GENERAL_FRONTEND_SOUNDS') end
+                lib.notify({ title = 'Owner Finance', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+            end,
+        },
+        {
+            title = ('Withdraw Profit Dividend <- %s'):format(tLabel),
+            description = 'Draw business profits to your personal bank (city corporate tax applies).',
+            icon = 'hand-holding-dollar',
+            iconColor = '#fab005',
+            disabled = not tAvail,
+            onSelect = function()
+                local inp = lib.inputDialog('Withdraw Dividend — ' .. biz.label, {
+                    { type = 'number', label = 'Gross Amount ($)', default = 1000, min = 100, max = SRPCommerceConfig.maxDividendWithdraw or 100000, required = true },
+                })
+                if not inp then return end
+                local r = lib.callback.await('srp_commerce:withdrawDividend', false, biz.id, inp[1], makeClientTxKey('div'))
+                if r and r.ok then playSfx('LOCAL_PLYR_CASH_COUNTER_COMPLETE', 'DLC_HEISTS_GENERAL_FRONTEND_SOUNDS') end
+                lib.notify({ title = 'Owner Finance', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7000 })
+            end,
+        },
+        {
+            title = 'Transfer Business Deed to Another Player',
+            description = 'Sell or gift ownership to an online citizen (optional bank buyout with deed transfer tax).',
+            icon = 'file-signature',
+            iconColor = '#fa5252',
+            onSelect = function()
+                local inp = lib.inputDialog('Transfer Deed — ' .. biz.label, {
+                    { type = 'input', label = 'Buyer Citizen ID (online)', placeholder = 'e.g. V1ME879S', min = 3, max = 50, required = true },
+                    { type = 'number', label = 'Buyout Price ($ bank, 0 = gift)', default = 0, min = 0, max = SRPCommerceConfig.maxTransferBuyout or 500000, required = true },
+                })
+                if not inp then return end
+                local r = lib.callback.await('srp_commerce:transferBusiness', false, biz.id, inp[1], inp[2], makeClientTxKey('xfer'))
+                lib.notify({ title = 'Deed Transfer', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 8000 })
+            end,
+        },
+    }
+    lib.registerContext({ id = 'srp_commerce_fin_' .. biz.id, title = biz.label .. ' — Owner Finance', menu = 'srp_commerce_biz_' .. biz.id, options = options })
+    lib.showContext('srp_commerce_fin_' .. biz.id)
+end
+
 local function openBusinessDetail(biz)
     local tLabel = biz.treasuryMode == 'society' and 'Renewed-Banking Society' or 'Co-op Treasury'
     local tAvail = biz.treasuryAvailable ~= false
     local balText = tAvail and ('$%d'):format(tonumber(biz.balance) or 0) or 'UNAVAILABLE (paused)'
     local rep = tonumber(biz.reputation) or 0
-    local repTier = rep >= 200 and 'City Favorite' or (rep >= 60 and 'Local Staple' or 'Neighborhood Co-op')
+    local tierNum = tonumber(biz.tier) or 1
+    local tierLabel = biz.tierLabel or 'Startup Co-op'
     local options = {
         {
-            title = biz.ownerName and ('Owner: %s | %s: %s'):format(biz.ownerName, tLabel, balText) or ('Unowned — Claim for $%d bank'):format(biz.claimPrice),
-            description = ('"%s" | %s (%d rep) | Role: %s%s'):format(biz.tagline or '', repTier, rep, biz.role or 'customer', tAvail and '' or ' | Society banking offline — purchases, wholesale & payroll paused'),
+            title = biz.ownerName and ('Owner: %s | Tier %d (%s) | %s: %s'):format(biz.ownerName, tierNum, tierLabel, tLabel, balText) or ('Unowned — Claim for $%d bank'):format(biz.claimPrice),
+            description = ('"%s" | %d rep | Walk-in cap: %d/%d | Role: %s%s'):format(
+                biz.tagline or '',
+                rep,
+                tonumber(biz.shiftSalesToday) or 0,
+                tonumber(biz.dailyShiftCap) or 6,
+                biz.role or 'customer',
+                tAvail and '' or ' | Society banking offline — financial ops paused'
+            ),
             icon = 'store',
             readOnly = biz.ownerName ~= nil,
             onSelect = (not biz.ownerName) and function()
@@ -180,10 +249,30 @@ local function openBusinessDetail(biz)
         },
     }
 
+    if (biz.roleRank or 0) >= 3 and biz.nextTier then
+        local nt = biz.nextTier
+        options[#options + 1] = {
+            title = ('Upgrade to Tier %d: %s ($%d + %dx Expansion Crate)'):format(nt.tier, nt.label, nt.cost, nt.kits),
+            description = ('Requires %d rep (have %d) | Unlocks Tier %d products, %d staff & %d daily walk-ins (+%d prep bonus).'):format(
+                nt.minRep, rep, nt.tier, nt.maxStaff, nt.dailyShiftCap, nt.prepBonus or 0
+            ),
+            icon = 'arrow-up-right-dots',
+            iconColor = '#fab005',
+            disabled = not tAvail,
+            onSelect = function()
+                local r = lib.callback.await('srp_commerce:upgradeBusiness', false, biz.id, makeClientTxKey('upg'))
+                if r and r.ok then playSfx('LOCAL_PLYR_CASH_COUNTER_COMPLETE', 'DLC_HEISTS_GENERAL_FRONTEND_SOUNDS') end
+                lib.notify({ title = 'Business Expansion', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 8000 })
+            end,
+        }
+    end
+
     for itemName, recipe in pairs(SRPCommerceConfig.recipes) do
         if recipe.business == biz.id then
             local st = biz.stock[itemName] or { quantity = 0, unitPrice = recipe.defaultPrice }
             local price = (st.unitPrice and st.unitPrice > 0) and st.unitPrice or recipe.defaultPrice
+            local reqTier = recipe.minTier or 1
+            local tierLocked = tierNum < reqTier
             options[#options + 1] = {
                 title = ('Buy %s — $%d (%d ready)'):format(recipe.label, price, st.quantity or 0),
                 description = tAvail and nil or 'Paused while society banking is offline.',
@@ -201,9 +290,10 @@ local function openBusinessDetail(biz)
             }
             if (biz.roleRank or 0) >= 1 then
                 options[#options + 1] = {
-                    title = ('Prepare %s (+%d/batch)'):format(recipe.label, recipe.outputQty),
-                    description = 'Step to the counter, pass prep timing check, and stock fresh items (+crafting XP).',
+                    title = ('Prepare %s (+%d/batch)%s'):format(recipe.label, (recipe.outputQty or 1) + (biz.prepBonus or 0), tierLocked and (' [Tier ' .. reqTier .. ']') or ''),
+                    description = tierLocked and ('Upgrade business to Tier ' .. reqTier .. ' to unlock on-site batch prep.') or 'Use raw business storage to craft fresh stock (+crafting XP).',
                     icon = 'kitchen-set',
+                    disabled = tierLocked,
                     onSelect = function()
                         local inp = lib.inputDialog('Prepare ' .. recipe.label, {
                             { type = 'number', label = 'Batches', default = 1, min = 1, max = SRPCommerceConfig.maxBatchPrep, required = true },
@@ -224,16 +314,61 @@ local function openBusinessDetail(biz)
                             }) == true
                         else
                             playSfx('CHECKPOINT_MISSED', 'HUD_MINI_GAME_SOUNDSET')
-                            lib.notify({ title = 'Kitchen Prep', description = 'Missed the station timing — ingredients untouched.', type = 'error' })
+                            lib.notify({ title = 'Storefront Prep', description = 'Missed the station timing — ingredients untouched.', type = 'error' })
                         end
                         ClearPedTasks(ped)
                         busy = false
                         if not done then return end
                         local r = lib.callback.await('srp_commerce:prepareProduct', false, biz.id, itemName, inp[1])
                         if r and r.ok then playSfx('CHECKPOINT_NORMAL', 'HUD_MINI_GAME_SOUNDSET') end
-                        lib.notify({ title = 'Kitchen Prep', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                        lib.notify({ title = 'Storefront Prep', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
                     end,
                 }
+                options[#options + 1] = {
+                    title = ('Stock Crafted %s from Pockets'):format(recipe.label),
+                    description = 'Place items you crafted via /craft straight onto your storefront shelves (+rep & XP).',
+                    icon = 'boxes-packing',
+                    iconColor = '#40c057',
+                    onSelect = function()
+                        local inp = lib.inputDialog('Stock ' .. recipe.label, {
+                            { type = 'number', label = 'Quantity from inventory', default = 1, min = 1, max = SRPCommerceConfig.maxDirectStockQty or 20, required = true },
+                        })
+                        if not inp then return end
+                        local r = lib.callback.await('srp_commerce:stockFromInventory', false, biz.id, itemName, inp[1])
+                        if r and r.ok then playSfx('CHECKPOINT_NORMAL', 'HUD_MINI_GAME_SOUNDSET') end
+                        lib.notify({ title = 'Shelf Stocking', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error' })
+                    end,
+                }
+                if (st.quantity or 0) > 0 then
+                    options[#options + 1] = {
+                        title = ('Run Counter Shift: Serve %s (%d/%d daily cap)'):format(recipe.label, tonumber(biz.shiftSalesToday) or 0, tonumber(biz.dailyShiftCap) or 6),
+                        description = 'Sell stocked goods to walk-in customers during quiet hours (credits business treasury).',
+                        icon = 'cash-register',
+                        iconColor = '#339af0',
+                        disabled = (not tAvail) or ((tonumber(biz.shiftSalesToday) or 0) >= (tonumber(biz.dailyShiftCap) or 6)),
+                        onSelect = function()
+                            local maxQ = math.min(SRPCommerceConfig.shiftMaxQtyPerServe or 3, st.quantity or 1)
+                            local inp = lib.inputDialog('Counter Shift — ' .. recipe.label, {
+                                { type = 'number', label = 'Walk-in units to serve', default = 1, min = 1, max = maxQ, required = true },
+                            })
+                            if not inp or busy then return end
+                            busy = true
+                            local done = lib.progressBar({
+                                duration = 3200,
+                                label = ('Serving walk-in order (%dx %s)...'):format(inp[1], recipe.label),
+                                useWhileDead = false,
+                                canCancel = true,
+                                disable = { move = true, car = true, combat = true },
+                                anim = { dict = 'mp_common', clip = 'givetake1_a' },
+                            }) == true
+                            busy = false
+                            if not done then return end
+                            local r = lib.callback.await('srp_commerce:runCounterShift', false, biz.id, itemName, inp[1], makeClientTxKey('shift'))
+                            if r and r.ok then playSfx('LOCAL_PLYR_CASH_COUNTER_COMPLETE', 'DLC_HEISTS_GENERAL_FRONTEND_SOUNDS') end
+                            lib.notify({ title = 'Counter Shift', description = (r and r.message) or 'Done.', type = (r and r.ok) and 'success' or 'error', duration = 7000 })
+                        end,
+                    }
+                end
             end
             if (biz.roleRank or 0) >= 2 then
                 options[#options + 1] = {
@@ -260,9 +395,21 @@ local function openBusinessDetail(biz)
             disabled = not tAvail,
             onSelect = function()
                 local opts = {}
-                for k, v in pairs(SRPCommerceConfig.rawItems) do
-                    local cur = biz.stock[k] and biz.stock[k].quantity or 0
-                    opts[#opts + 1] = { value = k, label = ('%s ($%d wholesale | in store: %d)'):format(v.label, v.wholesalePrice, cur) }
+                local rawKeys = (biz.relevantRawItems and #biz.relevantRawItems > 0) and biz.relevantRawItems or nil
+                if rawKeys then
+                    for i = 1, #rawKeys do
+                        local k = rawKeys[i]
+                        local v = SRPCommerceConfig.rawItems[k]
+                        if v then
+                            local cur = biz.stock[k] and biz.stock[k].quantity or 0
+                            opts[#opts + 1] = { value = k, label = ('%s ($%d wholesale | in store: %d)'):format(v.label, v.wholesalePrice, cur) }
+                        end
+                    end
+                else
+                    for k, v in pairs(SRPCommerceConfig.rawItems) do
+                        local cur = biz.stock[k] and biz.stock[k].quantity or 0
+                        opts[#opts + 1] = { value = k, label = ('%s ($%d wholesale | in store: %d)'):format(v.label, v.wholesalePrice, cur) }
+                    end
                 end
                 local inp = lib.inputDialog('Wholesale Freight Order', {
                     { type = 'select', label = 'Commodity', options = opts, required = true },
@@ -274,12 +421,21 @@ local function openBusinessDetail(biz)
             end,
         }
         options[#options + 1] = {
-            title = 'Staff Roster & Payroll',
+            title = ('Staff Roster & Payroll (Max %d staff)'):format(tonumber(biz.maxStaff) or 4),
             description = 'Hire, promote, remove staff, and issue wages.',
             icon = 'users-gear',
             arrow = true,
             onSelect = function() openRosterMenu(biz) end,
         }
+        if (biz.roleRank or 0) >= 3 then
+            options[#options + 1] = {
+                title = 'Owner Finance (Capital / Dividend / Deed Transfer)',
+                description = 'Deposit operating funds, draw taxed profit dividends, or sell your business deed.',
+                icon = 'building-columns',
+                arrow = true,
+                onSelect = function() openOwnerFinanceMenu(biz) end,
+            }
+        end
         options[#options + 1] = {
             title = 'Edit Storefront Tagline',
             description = biz.tagline or 'Customize branding displayed to shoppers.',
@@ -344,8 +500,8 @@ local function openCommerceMenu(focusBizId)
         }
     end
     options[#options + 1] = {
-        title = 'Regional Food Distributor (Farmer Supply)',
-        description = 'Deliver harvested wheat, tomatoes, or corn into the wholesale network.',
+        title = 'Regional Commodity Distributor (Gatherer Supply)',
+        description = 'Deliver crops, fish, game, ore, construction mats, salvage & parts into the wholesale network.',
         icon = 'warehouse',
         arrow = true,
         onSelect = function() openDistributorMenu(data.distributorStock or {}, data.lowPopFallbackEligible == true) end,
@@ -361,7 +517,7 @@ local function openCommerceMenu(focusBizId)
         local b = data.businesses[i]
         local shortageText = (#(b.shortages or {}) > 0) and (' | ' .. #b.shortages .. ' low raw item(s)') or ' | Stock healthy'
         options[#options + 1] = {
-            title = b.label,
+            title = ('%s [Tier %d]'):format(b.label, tonumber(b.tier) or 1),
             description = (b.ownerName and ('Owner: ' .. b.ownerName) or 'Available to claim') .. shortageText,
             icon = 'store',
             arrow = true,

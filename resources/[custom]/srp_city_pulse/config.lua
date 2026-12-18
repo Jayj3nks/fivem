@@ -33,5 +33,7 @@ SRPCityPulseConfig = {
         contracts = true,
         certs = true,
         league = true,
+        craft = true,
+        workbench = true,
     },
 }

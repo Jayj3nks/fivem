@@ -44,6 +44,7 @@ set mysql_slow_query_warning 200
 # SRP Custom Config Profile ('balanced_community' | 'pressure_economy' | 'casual_social')
 setr srp_economy_profile "balanced_community"
 set srp_security_enforce "true"
+setr srp_flag_craftingEnabled "true"
 
 # Ultimate City Expansion feature flags (ALL default to "false" — flip in staging only after verification)
 # setr srp_flag_cityPulseEnabled "false"
@@ -91,6 +92,7 @@ set npwd:framework "qbx"
 # ensure srp_reports
 # ensure srp_rentals
 # ensure srp_activities
+# ensure srp_crafting
 # ensure srp_venues
 # ensure srp_leisure
 # ensure srp_sports
