@@ -864,6 +864,54 @@ def patch_ox_crafting_lua(txt: str) -> str:
 
 def patch_xt_prison_client_cfg(txt: str) -> str:
     txt = re.sub(r"RemoveJob\s*=\s*true", "RemoveJob = false", txt, count=1)
+    # Vanilla GTA V has NO Gabz Prison MLO: move Freedom, Spawns, CheckOut, Canteen, Doctor & Roster
+    # out of sealed MLO building shells onto 100% open-air Bolingbroke yard & front parking lot!
+    txt = re.sub(
+        r"Freedom\s*=\s*vec4\([^\)]+\)",
+        "Freedom = vec4(1855.0, 2586.0, 45.67, 270.0)",
+        txt,
+        count=1,
+    )
+    txt = re.sub(
+        r"CheckOut\s*=\s*\{[^}]*\}",
+        "CheckOut = {\n        coords = vec3(1690.0, 2536.5, 45.56),\n        size = vec3(2.2, 2.2, 2.2),\n        rotation = 0.0,\n    }",
+        txt,
+        count=1,
+        flags=re.S,
+    )
+    txt = re.sub(
+        r"Spawns\s*=\s*\{.*?\n    \},",
+        """Spawns = {
+        { coords = vec4(1690.8, 2565.5, 45.56, 180.0), emote = 'pushup' },
+        { coords = vec4(1676.4, 2552.0, 45.56, 270.0), emote = 'pushup' },
+        { coords = vec4(1702.5, 2550.2, 45.56, 90.0),  emote = 'weights' },
+        { coords = vec4(1686.2, 2582.4, 45.56, 180.0), emote = 'lean' },
+    },""",
+        txt,
+        count=1,
+        flags=re.S,
+    )
+    txt = re.sub(
+        r"(CanteenPed\s*=\s*\{[^}]*coords\s*=\s*)vector4\([^\)]+\)",
+        r"\1vector4(1698.5, 2545.0, 45.56, 135.0)",
+        txt,
+        count=1,
+        flags=re.S,
+    )
+    txt = re.sub(
+        r"(PrisonDoctor\s*=\s*\{[^}]*coords\s*=\s*)vector4\([^\)]+\)",
+        r"\1vector4(1681.5, 2545.0, 45.56, 225.0)",
+        txt,
+        count=1,
+        flags=re.S,
+    )
+    txt = re.sub(
+        r"(RosterLocation\s*=\s*\{[^}]*coords\s*=\s*)vec3\([^\)]+\)",
+        r"\1vec3(1851.5, 2586.5, 45.67)",
+        txt,
+        count=1,
+        flags=re.S,
+    )
     txt = txt.replace(
         "-- TriggerEvent('illenium-appearance:client:reloadSkin', true)",
         "TriggerEvent('illenium-appearance:client:reloadSkin', true)",
@@ -974,7 +1022,8 @@ end)"""
 
 XT_PRISON_SV_RETURN_NEW = """-- Return Items on Exit (srp:xt_prison_v2: DB-backed recovery, survives relogs/restarts, zero dupes) --
 local returningItems = {}
-local PRISON_CENTER_VEC = vec3(1757.0, 2500.0, 45.6)
+local PRISON_YARD_CENTER_VEC = vec3(1690.0, 2570.0, 45.56)
+local SEALED_RECEPTION_VEC = vec3(1839.0, 2583.0, 45.8)
 
 local function returnConfiscatedItems(src)
     local cid = getCharID(src)
@@ -1048,8 +1097,12 @@ lib.callback.register('xt-prison:server:hasPendingRelease', function(source)
     local raw = MySQL.scalar.await(db.GET_ITEMS, { cid })
     if raw and raw ~= '' then return true end
     local ped = GetPlayerPed(source)
-    if ped ~= 0 and #(GetEntityCoords(ped) - PRISON_CENTER_VEC) <= 145.0 then
-        return true
+    if ped ~= 0 then
+        local pPos = GetEntityCoords(ped)
+        -- Inside inner fenced prison yard/cellblocks (<=125m) OR accidentally clipped inside sealed vanilla reception shell (<=13m)
+        if #(pPos - PRISON_YARD_CENTER_VEC) <= 125.0 or #(pPos - SEALED_RECEPTION_VEC) <= 13.0 then
+            return true
+        end
     end
     return false
 end)
@@ -1077,6 +1130,15 @@ end)"""
 def patch_xt_prison_server_main(txt: str) -> str:
     txt = require_replace(txt, XT_PRISON_SV_SAVE_OLD, XT_PRISON_SV_SAVE_NEW, "srp:xt_prison_v2: never call nonexistent ReturnInventory", "xt-prison/server/sv_main.lua save")
     txt = require_replace(txt, XT_PRISON_SV_RETURN_OLD, XT_PRISON_SV_RETURN_NEW, "xt-prison:server:hasPendingRelease", "xt-prison/server/sv_main.lua returnItems")
+    # Upgrade already-patched v2 server to tighter inner-yard + sealed-reception radius so open parking lot (1855,2586) never re-triggers
+    txt = txt.replace(
+        "local PRISON_CENTER_VEC = vec3(1757.0, 2500.0, 45.6)",
+        "local PRISON_YARD_CENTER_VEC = vec3(1690.0, 2570.0, 45.56)\nlocal SEALED_RECEPTION_VEC = vec3(1839.0, 2583.0, 45.8)",
+    )
+    txt = txt.replace(
+        "    if ped ~= 0 and #(GetEntityCoords(ped) - PRISON_CENTER_VEC) <= 145.0 then\n        return true\n    end",
+        "    if ped ~= 0 then\n        local pPos = GetEntityCoords(ped)\n        if #(pPos - PRISON_YARD_CENTER_VEC) <= 125.0 or #(pPos - SEALED_RECEPTION_VEC) <= 13.0 then\n            return true\n        end\n    end",
+    )
     txt = txt.replace("charHasJob(src, config.policeJobs)", "charHasJob(src, config.PoliceJobs)")
     return txt
 
@@ -1335,8 +1397,8 @@ function prisonModules.createCheckoutLocation()
         })
     end
 
-    -- Accessible In-Yard Release Guard right beside Bolingbroke cellblock spawns
-    local yCoords = vec4(1763.8, 2492.5, 45.74, 28.0)
+    -- Accessible In-Yard Release Guard right in the open-air Bolingbroke exercise yard
+    local yCoords = vec4(1690.0, 2536.5, 45.56, 0.0)
     YardCheckoutBlip = utils.createBlip('Prison Release Officer', vec3(yCoords.x, yCoords.y, yCoords.z), 280, 0.80, 2)
     YardCheckoutPoint = lib.points.new({
         coords = vec3(yCoords.x, yCoords.y, yCoords.z),
@@ -1538,6 +1600,10 @@ def patch_xt_prison_client_prison(txt: str) -> str:
         "    if PrisonZone then PrisonZone:remove(); PrisonZone = nil end",
     )
     txt = require_replace(txt, XT_PRISON_CL_SET_OLD, XT_PRISON_CL_SET_NEW, "srp:xt_prison_cl_v2", "xt-prison/client/modules/prison.lua checkout")
+    txt = txt.replace(
+        "local yCoords = vec4(1763.8, 2492.5, 45.74, 28.0)",
+        "local yCoords = vec4(1690.0, 2536.5, 45.56, 0.0)",
+    )
     txt = require_replace(txt, XT_PRISON_CL_EXIT_OLD, XT_PRISON_CL_EXIT_NEW, "Releasing you to Bolingbroke front gate in 5 seconds", "xt-prison/client/modules/prison.lua exit+loop")
     return txt
 
