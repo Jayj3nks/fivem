@@ -1,13 +1,19 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- San Andreas-style street NPC recruitment ([E] near any street NPC + ox_target addGlobalPed).
+-- Unified Gang Crew Recruiter NPCs (blips + [E] + ox_target) + San Andreas walk-up street recruiting.
 -- Preserves non-droppable gear, ignores script/job NPCs & cops, and integrates with /squad orders.
 
-local members = {} -- { { id, label, ped, blip } }
+local members = {} -- { { id, label, ped, blip, spawned } }
 local orderMode = 'follow' -- 'follow' | 'guard'
 local defensiveMode = true
 local streetPromptEnabled = true
 local cachedMaxSlots = 2
 local squadGroupHash = nil
+
+local recruiterBlips = {}
+local recruiterPoints = {}
+local recruiterPeds = {}
+local activeRecruiterPrompt = nil
+
 local promptTargetPed = nil
 local promptShowing = false
 
@@ -26,6 +32,15 @@ local function hideStreetPrompt()
         promptShowing = false
     end
     promptTargetPed = nil
+end
+
+local function hideRecruiterPrompt(key)
+    if key == nil or activeRecruiterPrompt == key then
+        if activeRecruiterPrompt ~= nil then
+            lib.hideTextUI()
+            activeRecruiterPrompt = nil
+        end
+    end
 end
 
 local function ensureRelGroup()
@@ -118,8 +133,13 @@ local function dismissMember(index, notifyServer)
         RemovePedFromGroup(m.ped)
         Entity(m.ped).state:set('srpCrewMember', nil, false)
         RemoveAllPedWeapons(m.ped, true)
-        SetEntityAsNoLongerNeeded(m.ped)
-        TaskWanderStandard(m.ped, 10.0, 10)
+        if m.spawned then
+            SetEntityAsMissionEntity(m.ped, true, true)
+            DeleteEntity(m.ped)
+        else
+            SetEntityAsNoLongerNeeded(m.ped)
+            TaskWanderStandard(m.ped, 10.0, 10)
+        end
     end
     table.remove(members, index)
     if notifyServer then
@@ -147,22 +167,7 @@ local function requestPedControl(ped)
     return NetworkHasControlOfEntity(ped)
 end
 
-local function recruitExistingPed(ped, info)
-    if not ped or not DoesEntityExist(ped) or IsPedDeadOrDying(ped, true) then
-        lib.callback('srp_crew:release', false, function() end, info.id)
-        return
-    end
-
-    requestPedControl(ped)
-    SetEntityAsMissionEntity(ped, true, true)
-    ClearPedTasks(ped)
-    TaskTurnPedToFaceEntity(ped, cache.ped, 650)
-
-    if lib.requestAnimDict('gestures@m@standing@casual', 3000) then
-        TaskPlayAnim(ped, 'gestures@m@standing@casual', 'gesture_hello', 3.0, -3.0, 1100, 48, 0, false, false, false)
-        TaskPlayAnim(cache.ped, 'gestures@m@standing@casual', 'gesture_hello', 3.0, -3.0, 1100, 48, 0, false, false, false)
-    end
-
+local function configureCrewPed(ped, info, spawned)
     SetPedDropsWeaponsWhenDead(ped, false)
     SetPedCanSwitchWeapon(ped, true)
     SetPedMaxHealth(ped, info.health or 200)
@@ -188,7 +193,76 @@ local function recruitExistingPed(ped, info)
     local idx = #members + 1
     applyStance(ped)
     applyOrder(ped, idx)
-    members[idx] = { id = info.id, label = info.label, ped = ped, blip = blip }
+    members[idx] = { id = info.id, label = info.label, ped = ped, blip = blip, spawned = spawned == true }
+end
+
+local function spawnGangMember(info)
+    local hash = joaat(info.model or 'g_m_y_famfor_01')
+    if not lib.requestModel(hash, 8000) then
+        lib.callback('srp_crew:release', false, function() end, info.id)
+        return
+    end
+    local pPos = GetEntityCoords(cache.ped)
+    local idx = #members + 1
+    local offset = GetOffsetFromEntityInWorldCoords(cache.ped, (idx % 2 == 0 and 1.8 or -1.8), 1.8, 0.0)
+    local ped = CreatePed(4, hash, offset.x, offset.y, pPos.z, GetEntityHeading(cache.ped) + 180.0, false, true)
+    SetModelAsNoLongerNeeded(hash)
+    if not ped or ped == 0 or not DoesEntityExist(ped) then
+        lib.callback('srp_crew:release', false, function() end, info.id)
+        return
+    end
+    SetEntityAsMissionEntity(ped, true, true)
+    configureCrewPed(ped, info, true)
+end
+
+local function recruitExistingPed(ped, info)
+    if not ped or not DoesEntityExist(ped) or IsPedDeadOrDying(ped, true) then
+        lib.callback('srp_crew:release', false, function() end, info.id)
+        return
+    end
+    requestPedControl(ped)
+    SetEntityAsMissionEntity(ped, true, true)
+    ClearPedTasks(ped)
+    TaskTurnPedToFaceEntity(ped, cache.ped, 650)
+
+    if lib.requestAnimDict('gestures@m@standing@casual', 3000) then
+        TaskPlayAnim(ped, 'gestures@m@standing@casual', 'gesture_hello', 3.0, -3.0, 1100, 48, 0, false, false, false)
+        TaskPlayAnim(cache.ped, 'gestures@m@standing@casual', 'gesture_hello', 3.0, -3.0, 1100, 48, 0, false, false, false)
+    end
+    configureCrewPed(ped, info, false)
+end
+
+local function openGangRecruiterMenu(recruiter)
+    hideRecruiterPrompt(nil)
+    hideStreetPrompt()
+    local st = refreshMaxSlots() or { criminalLevel = 1, maxSlots = cachedMaxSlots }
+    local options = {
+        {
+            title = ('Squad Slots: %d / %d (Criminal Lvl %d)'):format(#members, st.maxSlots, st.criminalLevel),
+            description = 'Hire loyal gang crew right here, or press [E] / Left Alt near any street NPC.',
+            icon = 'users',
+            readOnly = true,
+        },
+    }
+    for i = 1, #SRPCrewConfig.roles do
+        local r = SRPCrewConfig.roles[i]
+        options[#options + 1] = {
+            title = ('Recruit %s — $%d'):format(r.label, r.cost),
+            description = r.description,
+            icon = r.icon or 'user-plus',
+            disabled = #members >= st.maxSlots or st.criminalLevel < (r.minLevel or 1),
+            onSelect = function()
+                local res = lib.callback.await('srp_crew:hire', false, r.id, recruiter.id)
+                if res and res.ok and res.member then
+                    if res.maxSlots then cachedMaxSlots = res.maxSlots end
+                    spawnGangMember(res.member)
+                end
+                lib.notify({ title = recruiter.label, description = (res and res.message) or 'Done.', type = (res and res.ok) and 'success' or 'error' })
+            end,
+        }
+    end
+    lib.registerContext({ id = 'srp_crew_gang_recruit_' .. recruiter.id, title = recruiter.label, options = options })
+    lib.showContext('srp_crew_gang_recruit_' .. recruiter.id)
 end
 
 local function openStreetRecruitMenu(targetPed)
@@ -234,21 +308,36 @@ local function openCrewMenu()
     local options = {
         {
             title = ('Squad: %d / %d | Order: %s | Stance: %s'):format(#members, st.maxSlots, orderMode:upper(), defensiveMode and 'DEFENSIVE' or 'PASSIVE'),
-            description = 'Walk up to any street NPC and press [E] (or Left Alt) to recruit them right off the block.',
+            description = 'Recruit at any Gang Recruiter blip OR press [E] / Left Alt near street NPCs.',
             icon = 'users',
             readOnly = true,
         },
         {
             title = streetPromptEnabled and 'Sidewalk [E] Recruit Prompt: ON' or 'Sidewalk [E] Recruit Prompt: OFF',
-            description = 'Toggle the automatic [E] popup when walking past street NPCs (Left Alt always works).',
+            description = 'Toggle the automatic [E] popup when walking past street NPCs (Left Alt & Gang Recruiters always work).',
             icon = streetPromptEnabled and 'toggle-on' or 'toggle-off',
             onSelect = function()
                 streetPromptEnabled = not streetPromptEnabled
                 if not streetPromptEnabled then hideStreetPrompt() end
-                lib.notify({ title = 'Street Squad', description = streetPromptEnabled and 'Sidewalk [E] prompt enabled.' or 'Sidewalk [E] prompt hidden (use Left Alt).', type = 'inform' })
+                lib.notify({ title = 'Street Squad', description = streetPromptEnabled and 'Sidewalk [E] prompt enabled.' or 'Sidewalk [E] prompt hidden (use Left Alt or Gang Recruiters).', type = 'inform' })
             end,
         },
     }
+
+    -- GPS shortcuts to all 3 Gang Recruiters
+    for i = 1, #(SRPCrewConfig.recruiters or {}) do
+        local rec = SRPCrewConfig.recruiters[i]
+        options[#options + 1] = {
+            title = 'Set GPS -> ' .. rec.label,
+            description = 'Visit to hire gang Lookouts, Corner Muscle, or Heavy Enforcers.',
+            icon = 'location-dot',
+            iconColor = '#40c057',
+            onSelect = function()
+                SetNewWaypoint(rec.coords.x + 0.0, rec.coords.y + 0.0)
+                lib.notify({ title = 'GPS Set', description = rec.label, type = 'inform' })
+            end,
+        }
+    end
 
     if #members > 0 then
         options[#options + 1] = {
@@ -300,12 +389,12 @@ local function openCrewMenu()
         }
     end
 
-    lib.registerContext({ id = 'srp_crew_main', title = 'Street Squad Manager', options = options })
+    lib.registerContext({ id = 'srp_crew_main', title = 'Gang & Street Squad Manager', options = options })
     lib.showContext('srp_crew_main')
 end
 
 RegisterCommand(SRPCrewConfig.command, openCrewMenu, false)
-TriggerEvent('chat:addSuggestion', '/' .. SRPCrewConfig.command, 'Order your street squad or toggle sidewalk [E] recruit prompts')
+TriggerEvent('chat:addSuggestion', '/' .. SRPCrewConfig.command, 'Manage your gang & street squad or locate Gang Recruiters')
 
 lib.onCache('vehicle', function(veh)
     if veh and orderMode == 'follow' and #members > 0 then
@@ -315,6 +404,91 @@ end)
 
 AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
     SetTimeout(1200, refreshMaxSlots)
+end)
+
+local function cleanupRecruiter(id)
+    local ped = recruiterPeds[id]
+    if ped and DoesEntityExist(ped) then
+        pcall(function() exports.ox_target:removeLocalEntity(ped) end)
+        DeleteEntity(ped)
+    end
+    recruiterPeds[id] = nil
+end
+
+-- Register 3 Gang Crew Recruiters (blips + lib.points lazy ped streaming + [E] + ox_target)
+CreateThread(function()
+    for i = 1, #(SRPCrewConfig.recruiters or {}) do
+        local rec = SRPCrewConfig.recruiters[i]
+        local b = AddBlipForCoord(rec.coords.x, rec.coords.y, rec.coords.z)
+        SetBlipSprite(b, (rec.blip and rec.blip.sprite) or 487)
+        SetBlipColour(b, (rec.blip and rec.blip.color) or 2)
+        SetBlipScale(b, (rec.blip and rec.blip.scale) or 0.78)
+        SetBlipAsShortRange(b, true)
+        BeginTextCommandSetBlipName('STRING')
+        AddTextComponentSubstringPlayerName(rec.label)
+        EndTextCommandSetBlipName(b)
+        recruiterBlips[#recruiterBlips + 1] = b
+
+        local pt = lib.points.new({
+            coords = rec.coords,
+            distance = 65.0,
+            onEnter = function()
+                if recruiterPeds[rec.id] and DoesEntityExist(recruiterPeds[rec.id]) then return end
+                local hash = joaat(rec.model or 'g_m_y_famfor_01')
+                if lib.requestModel(hash, 5000) then
+                    local ped = CreatePed(4, hash, rec.coords.x, rec.coords.y, rec.coords.z - 1.0, rec.heading or 0.0, false, true)
+                    SetEntityAsMissionEntity(ped, true, false)
+                    FreezeEntityPosition(ped, true)
+                    SetEntityInvincible(ped, true)
+                    SetBlockingOfNonTemporaryEvents(ped, true)
+                    if rec.scenario then TaskStartScenarioInPlace(ped, rec.scenario, 0, true) end
+                    SetModelAsNoLongerNeeded(hash)
+                    exports.ox_target:addLocalEntity(ped, {
+                        {
+                            name = 'srp_crew_recruiter_' .. rec.id,
+                            icon = 'fa-solid fa-users',
+                            label = 'Recruit Gang Crew (' .. rec.label .. ')',
+                            distance = 3.0,
+                            onSelect = function() openGangRecruiterMenu(rec) end,
+                        },
+                        {
+                            name = 'srp_crew_recruiter_mgr_' .. rec.id,
+                            icon = 'fa-solid fa-shield',
+                            label = 'Manage Squad (/squad)',
+                            distance = 3.0,
+                            onSelect = openCrewMenu,
+                        },
+                    })
+                    recruiterPeds[rec.id] = ped
+                end
+            end,
+            nearby = function(self)
+                if self.currentDistance > 12.0 then
+                    hideRecruiterPrompt(rec.id)
+                    return
+                end
+                DrawMarker(2, rec.coords.x, rec.coords.y, rec.coords.z + 0.15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.25, 0.2, 64, 192, 87, 200, false, true, 2, false, nil, nil, false)
+                if self.currentDistance <= 2.6 and not IsNuiFocused() and not IsPauseMenuActive() and not IsPedInAnyVehicle(cache.ped, false) then
+                    if activeRecruiterPrompt ~= rec.id then
+                        hideStreetPrompt()
+                        activeRecruiterPrompt = rec.id
+                        lib.showTextUI(('[E] - %s'):format(rec.label), { icon = 'users' })
+                    end
+                    if IsControlJustReleased(0, 38) then
+                        hideRecruiterPrompt(rec.id)
+                        openGangRecruiterMenu(rec)
+                    end
+                else
+                    hideRecruiterPrompt(rec.id)
+                end
+            end,
+            onExit = function()
+                hideRecruiterPrompt(rec.id)
+                cleanupRecruiter(rec.id)
+            end,
+        })
+        recruiterPoints[#recruiterPoints + 1] = pt
+    end
 end)
 
 -- Register Left Alt (ox_target) global ped recruiting + lightweight sidewalk [E] prompt.
@@ -340,7 +514,8 @@ CreateThread(function()
 
     local maxDist = SRPCrewConfig.streetPromptDistance or 2.4
     while true do
-        if not streetPromptEnabled
+        if activeRecruiterPrompt ~= nil
+            or not streetPromptEnabled
             or not LocalPlayer.state.isLoggedIn
             or #members >= cachedMaxSlots
             or LocalPlayer.state.isDead
@@ -405,13 +580,18 @@ CreateThread(function()
 end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+    hideRecruiterPrompt(nil)
     hideStreetPrompt()
     dismissAll(false)
 end)
 
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
+    hideRecruiterPrompt(nil)
     hideStreetPrompt()
+    for id in pairs(recruiterPeds) do cleanupRecruiter(id) end
+    for i = 1, #recruiterPoints do pcall(function() recruiterPoints[i]:remove() end) end
+    for i = 1, #recruiterBlips do if DoesBlipExist(recruiterBlips[i]) then RemoveBlip(recruiterBlips[i]) end end
     pcall(function() exports.ox_target:removeGlobalPed('srp_crew_street_recruit') end)
     dismissAll(false)
 end)

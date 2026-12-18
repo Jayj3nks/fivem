@@ -862,6 +862,710 @@ def patch_ox_crafting_lua(txt: str) -> str:
     return txt.replace("scrapmetal = ", "metalscrap = ")
 
 
+def patch_xt_prison_client_cfg(txt: str) -> str:
+    txt = re.sub(r"RemoveJob\s*=\s*true", "RemoveJob = false", txt, count=1)
+    txt = txt.replace(
+        "-- TriggerEvent('illenium-appearance:client:reloadSkin', true)",
+        "TriggerEvent('illenium-appearance:client:reloadSkin', true)",
+    )
+    txt = txt.replace(
+        "-- TriggerEvent('qbx_medical:client:playerRevived')",
+        "TriggerEvent('qbx_medical:client:playerRevived')",
+    )
+    return txt
+
+
+def patch_xt_prison_server_cfg(txt: str) -> str:
+    old = """    PoliceJobs = {                              -- Police jobs
+        'police',
+        'lspd',
+    },"""
+    new = """    PoliceJobs = {                              -- Police jobs
+        'police',
+        'lspd',
+        'bcso',
+        'sasp',
+        'sheriff',
+        'highway',
+    },"""
+    return require_replace(txt, old, new, "'bcso',", "xt-prison/configs/server.lua PoliceJobs")
+
+
+XT_PRISON_SV_SAVE_OLD = """    if confiscated[cid] then
+        ox_inventory:ReturnInventory(src)
+        confiscated[cid] = nil
+    end"""
+
+XT_PRISON_SV_SAVE_NEW = """    -- srp:xt_prison_v2: never call nonexistent ReturnInventory; keep items persisted in xt_prison_items
+    confiscated[cid] = nil"""
+
+XT_PRISON_SV_RETURN_OLD = """-- Return Items on Exit --
+RegisterNetEvent('xt-prison:server:returnItems', function()
+    local src = source
+    local cid = getCharID(src)
+    if not cid then return end
+
+    if Player(src).state.jailTime > 0 then
+        utils.banPlayer(src, cid)
+        return
+    end
+
+    if not confiscated[cid] then return end
+
+    local prisonInventory = ox_inventory:GetInventoryItems(src) -- items picked up while jailed
+    local rawConfiscated = MySQL.scalar.await(db.GET_ITEMS, { cid })
+    local confiscatedItems = rawConfiscated and json.decode(rawConfiscated) or {}
+
+    ox_inventory:ClearInventory(src) -- wipe prison inventory; re-add allowed items
+
+    local failedItems = {}
+
+    if confiscatedItems and next(confiscatedItems) then
+        for _, info in pairs(confiscatedItems) do
+            local success, response = ox_inventory:AddItem(src, info.name, info.count, info.metadata)
+            if not success then
+                failedItems[#failedItems + 1] = info
+            end
+        end
+    end
+
+    if #failedItems > 0 then
+        MySQL.query.await(db.UPDATE_CONFISCATED_ITEMS, { json.encode(failedItems), cid })
+
+        lib.notify(src, {
+            title = locale('notify.return_partial_failure'),
+            icon = 'fas fa-triangle-exclamation',
+            type = 'error'
+        })
+    else
+        MySQL.query.await(db.CLEAR_CONFISCATED_ITEMS, { cid })
+
+        lib.notify(src, {
+            title = locale('notify.returned_items'),
+            icon = 'fas fa-hand-holding-heart',
+            type = 'success'
+        })
+    end
+
+    confiscated[cid] = nil
+
+    for _, info in pairs(prisonInventory) do -- Return allowed prison items
+        if config.AllowedToKeepItems[info.name] then
+            ox_inventory:AddItem(src, info.name, info.count, info.metadata)
+        end
+    end
+end)
+
+-- Set Jail Time --
+lib.callback.register('xt-prison:server:setJailStatus', function(source, setTime)
+    local src = source
+    local playerState = Player(src)?.state
+    if not playerState then return end
+
+    local jailTime = playerState.jailTime
+    if jailTime == setTime then
+        return true
+    end
+
+    setJailTime(src, ((setTime < 0) and 0 or setTime))
+
+    return true
+end)"""
+
+XT_PRISON_SV_RETURN_NEW = """-- Return Items on Exit (srp:xt_prison_v2: DB-backed recovery, survives relogs/restarts, zero dupes) --
+local returningItems = {}
+local PRISON_CENTER_VEC = vec3(1757.0, 2500.0, 45.6)
+
+local function returnConfiscatedItems(src)
+    local cid = getCharID(src)
+    if not cid then return false end
+    if (tonumber(Player(src).state.jailTime) or 0) > 0 then
+        utils.banPlayer(src, cid)
+        return false
+    end
+    if returningItems[cid] then return false end
+    returningItems[cid] = true
+
+    local okCall, res = pcall(function()
+        local rawConfiscated = MySQL.scalar.await(db.GET_ITEMS, { cid })
+        if not rawConfiscated or rawConfiscated == '' then
+            confiscated[cid] = nil
+            return false
+        end
+        local confiscatedItems = json.decode(rawConfiscated) or {}
+        -- Atomically clear DB row before granting items so concurrent triggers can never duplicate
+        local cleared = MySQL.update.await(db.CLEAR_CONFISCATED_ITEMS, { cid })
+        if (tonumber(cleared) or 0) ~= 1 then
+            confiscated[cid] = nil
+            return false
+        end
+
+        local failedItems = {}
+        if type(confiscatedItems) == 'table' and next(confiscatedItems) then
+            for _, info in pairs(confiscatedItems) do
+                if info and info.name and (tonumber(info.count) or 0) > 0 then
+                    local success = ox_inventory:AddItem(src, info.name, info.count, info.metadata)
+                    if not success then
+                        failedItems[#failedItems + 1] = info
+                    end
+                end
+            end
+        end
+
+        if #failedItems > 0 then
+            MySQL.insert.await(db.CONFISCATE_ITEMS, { cid, json.encode(failedItems) })
+            lib.notify(src, {
+                title = 'Some belongings could not fit — free pocket space and use /release to claim the rest.',
+                icon = 'fas fa-triangle-exclamation',
+                type = 'error'
+            })
+        else
+            lib.notify(src, {
+                title = locale('notify.returned_items'),
+                icon = 'fas fa-hand-holding-heart',
+                type = 'success'
+            })
+        end
+
+        confiscated[cid] = nil
+        return true
+    end)
+
+    returningItems[cid] = nil
+    return okCall and res == true
+end
+
+RegisterNetEvent('xt-prison:server:returnItems', function()
+    returnConfiscatedItems(source)
+end)
+
+-- Check if a player spawned stuck inside Bolingbroke or still has held items after sentence = 0
+lib.callback.register('xt-prison:server:hasPendingRelease', function(source)
+    local cid = getCharID(source)
+    if not cid then return false end
+    local jt = tonumber(Player(source).state.jailTime) or 0
+    if jt > 0 then return false end
+    local raw = MySQL.scalar.await(db.GET_ITEMS, { cid })
+    if raw and raw ~= '' then return true end
+    local ped = GetPlayerPed(source)
+    if ped ~= 0 and #(GetEntityCoords(ped) - PRISON_CENTER_VEC) <= 145.0 then
+        return true
+    end
+    return false
+end)
+
+-- Set Jail Time (persist immediately to DB so restarts never lose served time) --
+lib.callback.register('xt-prison:server:setJailStatus', function(source, setTime)
+    local src = source
+    local playerState = Player(src)?.state
+    if not playerState then return false end
+
+    local cleanTime = math.max(0, math.floor(tonumber(setTime) or 0))
+    local cid = getCharID(src)
+    if cid then
+        MySQL.insert.await(db.UPDATE_JAILTIME, { cid, cleanTime })
+    end
+    if playerState.jailTime == cleanTime then
+        return true
+    end
+
+    setJailTime(src, cleanTime)
+    return true
+end)"""
+
+
+def patch_xt_prison_server_main(txt: str) -> str:
+    txt = require_replace(txt, XT_PRISON_SV_SAVE_OLD, XT_PRISON_SV_SAVE_NEW, "srp:xt_prison_v2: never call nonexistent ReturnInventory", "xt-prison/server/sv_main.lua save")
+    txt = require_replace(txt, XT_PRISON_SV_RETURN_OLD, XT_PRISON_SV_RETURN_NEW, "xt-prison:server:hasPendingRelease", "xt-prison/server/sv_main.lua returnItems")
+    txt = txt.replace("charHasJob(src, config.policeJobs)", "charHasJob(src, config.PoliceJobs)")
+    return txt
+
+
+XT_PRISON_CMD_UNJAIL_OLD = """    lib.addCommand('unjail', {
+        help = locale('commands.unjail'),
+        params = {{
+            name = 'id',
+            type = 'playerId',
+            help = locale('commands.playerid')
+        }}
+    }, function(source, args)
+        if not utils.isCop(source) then return end
+
+        local targetPlayer = getPlayer(args.id)
+        if not targetPlayer then
+            return lib.notify(source, {
+                title = locale('notify.invalid_player'),
+                type = 'error'
+            })
+        end
+
+        local state = Player(args.id).state
+        if state and state.jailTime <= 0 then
+            return
+        end
+
+        local released = lib.callback.await('xt-prison:client:exitJail', args.id, true)
+        if released then
+            lib.notify(source, {
+                title = (locale('notify.player_released')):format(getCharName(args.id)),
+                icon = 'fas fa-lock',
+                type = 'success',
+                duration = 5000
+            })
+        end
+    end)"""
+
+XT_PRISON_CMD_UNJAIL_NEW = """    -- srp:xt_prison_cmd_v2: allow /release for finished prisoners & admin/cop /unjail even at 0 months
+    lib.addCommand('release', {
+        help = 'Complete prison release & reclaim confiscated items when sentence is 0',
+        params = {},
+        restricted = false
+    }, function(source)
+        local jt = tonumber(Player(source).state.jailTime) or 0
+        if jt > 0 then
+            return lib.notify(source, {
+                title = locale('notify.jail_time'),
+                description = (locale('notify.time_left')):format(jt),
+                type = 'error'
+            })
+        end
+        local released = lib.callback.await('xt-prison:client:exitJail', source, true)
+        if released then
+            lib.notify(source, { title = locale('notify.freedom'), type = 'success', duration = 5000 })
+        end
+    end)
+
+    lib.addCommand('unjail', {
+        help = locale('commands.unjail'),
+        params = {{
+            name = 'id',
+            type = 'playerId',
+            help = locale('commands.playerid')
+        }}
+    }, function(source, args)
+        local isAdmin = source == 0 or IsPlayerAceAllowed(source, 'command') or IsPlayerAceAllowed(source, 'group.admin')
+        if not isAdmin and not utils.isCop(source) then return end
+
+        local targetPlayer = getPlayer(args.id)
+        if not targetPlayer then
+            if source > 0 then
+                lib.notify(source, { title = locale('notify.invalid_player'), type = 'error' })
+            end
+            return
+        end
+
+        setJailTime(args.id, 0)
+        local released = lib.callback.await('xt-prison:client:exitJail', args.id, true)
+        if released and source > 0 then
+            lib.notify(source, {
+                title = (locale('notify.player_released')):format(getCharName(args.id)),
+                icon = 'fas fa-lock',
+                type = 'success',
+                duration = 5000
+            })
+        end
+    end)"""
+
+
+def patch_xt_prison_server_commands(txt: str) -> str:
+    return require_replace(txt, XT_PRISON_CMD_UNJAIL_OLD, XT_PRISON_CMD_UNJAIL_NEW, "srp:xt_prison_cmd_v2", "xt-prison/server/sv_commands.lua")
+
+
+XT_PRISON_CL_SET_OLD = """-- Set Jail Time --
+function prisonModules.setJailTime(jailTime)
+    if playerState.jailTime == jailTime then
+        return true
+    end
+
+    playerState:set('jailTime', jailTime, true)
+
+    while playerState.jailTime ~= jailTime do
+        Wait(1)
+    end
+
+    return (playerState.jailTime == jailTime)
+end
+
+-- Create Checkout Location --
+function prisonModules.createCheckoutLocation()
+    if resources.xt_prisonjobs then return end
+
+    local checkoutInfo = config.CheckOut
+    if resources.qb_target then
+        CheckOutZone = exports['qb-target']:AddBoxZone("CheckOutZone", checkoutInfo.coords, checkoutInfo.size[1], checkoutInfo.size[2], {
+            name = "CheckOutZone",
+            heading = checkoutInfo.rotation,
+            debugPoly = config.DebugPoly,
+            minZ = checkoutInfo.minZ,
+            maxZ = checkoutInfo.maxZ,
+        }, {
+            options = {
+                {
+                    type = "client",
+                    event = "checkTime",
+                    icon = "fas fa-hourglass-start",
+                    label = locale('input.check_time'),
+                    action = function()
+                        local timeLeft = lib.callback.await('xt-prison:server:checkJailTime', false)
+                        if timeLeft <= 0 then
+                            prisonModules.exitPrison(true)
+                        end
+                    end
+                },
+            },
+            distance = 2.5
+        })
+    else
+        CheckOutZone = exports.ox_target:addBoxZone({
+            coords = checkoutInfo.coords,
+            size = checkoutInfo.size,
+            rotation = checkoutInfo.rotation,
+            debug = config.DebugPoly,
+            drawsprite = true,
+            options = {
+                {
+                    label = locale('input.check_time'),
+                    icon = 'fas fa-hourglass-start',
+                    onSelect = function()
+                        local timeLeft = lib.callback.await('xt-prison:server:checkJailTime', false)
+                        if timeLeft and timeLeft <= 0 then
+                            prisonModules.exitPrison(true)
+                        end
+                    end
+                }
+            }
+        })
+    end
+end
+
+-- Remove Checkout Location --
+function prisonModules.removeCheckoutLocation()
+    if resources.xt_prisonjobs then return end
+
+    if resources.qb_target then
+        exports['qb-target']:RemoveZone("CheckOutZone")
+    else
+        exports.ox_target:removeZone(CheckOutZone)
+    end
+end"""
+
+XT_PRISON_CL_SET_NEW = """-- srp:xt_prison_cl_v2: authoritative server-synced jailTime + accessible In-Yard Release Guard ([E] + ox_target + blip)
+local YardCheckoutPoint = nil
+local YardCheckoutPed = nil
+local YardCheckoutBlip = nil
+local yardPromptOpen = false
+
+local function cleanupYardCheckout()
+    if yardPromptOpen then
+        lib.hideTextUI()
+        yardPromptOpen = false
+    end
+    if YardCheckoutPoint then
+        pcall(function() YardCheckoutPoint:remove() end)
+        YardCheckoutPoint = nil
+    end
+    if YardCheckoutPed and DoesEntityExist(YardCheckoutPed) then
+        pcall(function() exports.ox_target:removeLocalEntity(YardCheckoutPed) end)
+        DeleteEntity(YardCheckoutPed)
+        YardCheckoutPed = nil
+    end
+    if YardCheckoutBlip and DoesBlipExist(YardCheckoutBlip) then
+        RemoveBlip(YardCheckoutBlip)
+        YardCheckoutBlip = nil
+    end
+end
+
+-- Set Jail Time (server-authoritative callback; never hangs on statebag sync) --
+function prisonModules.setJailTime(jailTime)
+    local clean = math.max(0, math.floor(tonumber(jailTime) or 0))
+    local ok = lib.callback.await('xt-prison:server:setJailStatus', false, clean)
+    if ok then
+        pcall(function() playerState:set('jailTime', clean, true) end)
+        return true
+    end
+    return false
+end
+
+-- Create Checkout Location (BOTH Reception Desk AND Accessible Yard Release Officer) --
+function prisonModules.createCheckoutLocation()
+    if resources.xt_prisonjobs then return end
+    prisonModules.removeCheckoutLocation()
+
+    local function handleCheckoutInteract()
+        local timeLeft = lib.callback.await('xt-prison:server:checkJailTime', false)
+        if timeLeft and timeLeft <= 0 then
+            prisonModules.exitPrison(true)
+        end
+    end
+
+    local checkoutInfo = config.CheckOut
+    if resources.qb_target then
+        CheckOutZone = exports['qb-target']:AddBoxZone("CheckOutZone", checkoutInfo.coords, checkoutInfo.size[1], checkoutInfo.size[2], {
+            name = "CheckOutZone",
+            heading = checkoutInfo.rotation,
+            debugPoly = config.DebugPoly,
+            minZ = checkoutInfo.minZ,
+            maxZ = checkoutInfo.maxZ,
+        }, {
+            options = {
+                {
+                    type = "client",
+                    event = "checkTime",
+                    icon = "fas fa-hourglass-start",
+                    label = locale('input.check_time'),
+                    action = handleCheckoutInteract
+                },
+            },
+            distance = 2.5
+        })
+    else
+        CheckOutZone = exports.ox_target:addBoxZone({
+            coords = checkoutInfo.coords,
+            size = checkoutInfo.size,
+            rotation = checkoutInfo.rotation,
+            debug = config.DebugPoly,
+            drawsprite = true,
+            options = {
+                {
+                    label = 'Check Sentence / Request Release',
+                    icon = 'fas fa-hourglass-start',
+                    onSelect = handleCheckoutInteract
+                }
+            }
+        })
+    end
+
+    -- Accessible In-Yard Release Guard right beside Bolingbroke cellblock spawns
+    local yCoords = vec4(1763.8, 2492.5, 45.74, 28.0)
+    YardCheckoutBlip = utils.createBlip('Prison Release Officer', vec3(yCoords.x, yCoords.y, yCoords.z), 280, 0.80, 2)
+    YardCheckoutPoint = lib.points.new({
+        coords = vec3(yCoords.x, yCoords.y, yCoords.z),
+        distance = 60.0,
+        onEnter = function()
+            if YardCheckoutPed and DoesEntityExist(YardCheckoutPed) then return end
+            local model = joaat('s_m_m_prisguard_01')
+            if lib.requestModel(model, 5000) then
+                local ped = CreatePed(4, model, yCoords.x, yCoords.y, yCoords.z - 1.0, yCoords.w, false, true)
+                SetEntityAsMissionEntity(ped, true, false)
+                FreezeEntityPosition(ped, true)
+                SetEntityInvincible(ped, true)
+                SetBlockingOfNonTemporaryEvents(ped, true)
+                TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_CLIPBOARD', 0, true)
+                SetModelAsNoLongerNeeded(model)
+                exports.ox_target:addLocalEntity(ped, {
+                    {
+                        name = 'xt_prison_yard_release',
+                        icon = 'fa-solid fa-door-open',
+                        label = 'Check Sentence / Release to Gate',
+                        distance = 3.0,
+                        onSelect = handleCheckoutInteract
+                    }
+                })
+                YardCheckoutPed = ped
+            end
+        end,
+        nearby = function(self)
+            if self.currentDistance <= 2.8 and not IsNuiFocused() and not IsPauseMenuActive() then
+                if not yardPromptOpen then
+                    yardPromptOpen = true
+                    lib.showTextUI('[E] - Check Sentence / Release (or /release)', { icon = 'door-open' })
+                end
+                if IsControlJustReleased(0, 38) then
+                    lib.hideTextUI()
+                    yardPromptOpen = false
+                    handleCheckoutInteract()
+                end
+            elseif yardPromptOpen then
+                lib.hideTextUI()
+                yardPromptOpen = false
+            end
+        end,
+        onExit = function()
+            if yardPromptOpen then
+                lib.hideTextUI()
+                yardPromptOpen = false
+            end
+            if YardCheckoutPed and DoesEntityExist(YardCheckoutPed) then
+                pcall(function() exports.ox_target:removeLocalEntity(YardCheckoutPed) end)
+                DeleteEntity(YardCheckoutPed)
+                YardCheckoutPed = nil
+            end
+        end
+    })
+end
+
+-- Remove Checkout Location --
+function prisonModules.removeCheckoutLocation()
+    if resources.xt_prisonjobs then return end
+    cleanupYardCheckout()
+    if CheckOutZone then
+        if resources.qb_target then
+            pcall(function() exports['qb-target']:RemoveZone("CheckOutZone") end)
+        else
+            pcall(function() exports.ox_target:removeZone(CheckOutZone) end)
+        end
+        CheckOutZone = nil
+    end
+end"""
+
+XT_PRISON_CL_EXIT_OLD = """-- Exiting Prison --
+function prisonModules.exitPrison(isUnjailed)
+    if playerState.jailTime > 0 and not isUnjailed then
+        lib.notify({ title = (locale('notify.time_left')):format(playerState.jailTime), type = 'error' })
+        return false
+\telseif playerState.jailTime <= 0 or isUnjailed then
+        local setJailTime = prisonModules.setJailTime(0)
+        if setJailTime then
+            inJail = false
+
+            DoScreenFadeOut(2000)
+            while not IsScreenFadedOut() do Wait(25) end
+
+            if config.EnablePrisonOutfits then
+                config.ResetClothing()
+            end
+
+            prisonModules.setPlayerCoords(config.Freedom)
+            prisonModules.removeCheckoutLocation()
+
+            Wait(500)
+            DoScreenFadeIn(2000)
+            while not IsScreenFadedIn() do Wait(25) end
+
+            TriggerServerEvent('xt-prison:server:returnItems')
+
+            if resources.xt_prisonjobs then
+                exports['xt-prisonjobs']:CleanupPrisonJob()
+            end
+
+            return true
+        end
+\tend
+
+    return false
+end
+
+-- Reduce Jail Time Loop --
+function prisonModules.timeReductionLoop()
+    CreateThread(function()
+        while inJail do
+            if playerState.jailTime > 0 then
+                local newTime = (playerState.jailTime - 1)
+                prisonModules.setJailTime(newTime)
+            elseif playerState.jailTime <= 0 then
+                lib.notify({
+                    title = locale('notify.checkout'),
+                    icon = 'fas fa-unlock',
+                    type = 'success'
+                })
+                break
+            end
+            Wait(60000)
+        end
+    end)
+end"""
+
+XT_PRISON_CL_EXIT_NEW = """-- Exiting Prison --
+function prisonModules.exitPrison(isUnjailed)
+    local curTime = tonumber(playerState.jailTime) or 0
+    if curTime > 0 and not isUnjailed then
+        lib.notify({ title = (locale('notify.time_left')):format(curTime), type = 'error' })
+        return false
+    elseif curTime <= 0 or isUnjailed then
+        local okZero = prisonModules.setJailTime(0)
+        if okZero then
+            inJail = false
+
+            DoScreenFadeOut(1500)
+            while not IsScreenFadedOut() do Wait(25) end
+
+            if config.EnablePrisonOutfits then
+                config.ResetClothing()
+            end
+
+            prisonModules.setPlayerCoords(config.Freedom)
+            prisonModules.removeCheckoutLocation()
+
+            Wait(500)
+            DoScreenFadeIn(1500)
+            while not IsScreenFadedIn() do Wait(25) end
+
+            TriggerServerEvent('xt-prison:server:returnItems')
+
+            if resources.xt_prisonjobs then
+                exports['xt-prisonjobs']:CleanupPrisonJob()
+            end
+
+            return true
+        end
+    end
+
+    return false
+end
+
+-- Reduce Jail Time Loop (auto-releases cleanly when sentence reaches 0) --
+function prisonModules.timeReductionLoop()
+    CreateThread(function()
+        while inJail do
+            Wait(60000)
+            if not inJail then break end
+            local cur = tonumber(playerState.jailTime) or 0
+            if cur > 1 then
+                prisonModules.setJailTime(cur - 1)
+            else
+                prisonModules.setJailTime(0)
+                lib.notify({
+                    title = 'Sentence Complete!',
+                    description = 'Releasing you to Bolingbroke front gate in 5 seconds (or use /release)...',
+                    icon = 'fas fa-unlock',
+                    type = 'success',
+                    duration = 5500
+                })
+                Wait(5000)
+                if inJail then
+                    prisonModules.exitPrison(true)
+                end
+                break
+            end
+        end
+    end)
+end"""
+
+
+def patch_xt_prison_client_prison(txt: str) -> str:
+    txt = txt.replace(
+        "    PrisonZone:remove()",
+        "    if PrisonZone then PrisonZone:remove(); PrisonZone = nil end",
+    )
+    txt = require_replace(txt, XT_PRISON_CL_SET_OLD, XT_PRISON_CL_SET_NEW, "srp:xt_prison_cl_v2", "xt-prison/client/modules/prison.lua checkout")
+    txt = require_replace(txt, XT_PRISON_CL_EXIT_OLD, XT_PRISON_CL_EXIT_NEW, "Releasing you to Bolingbroke front gate in 5 seconds", "xt-prison/client/modules/prison.lua exit+loop")
+    return txt
+
+
+XT_PRISON_CL_MAIN_OLD = """    local jailTime = lib.callback.await('xt-prison:server:initJailTime', false)
+    if jailTime and jailTime ~= 0 and jailTime > 0 then
+        prisonModules.enterPrison(jailTime)
+    end"""
+
+XT_PRISON_CL_MAIN_NEW = """    -- srp:xt_prison_main_v2: auto-release players stuck inside Bolingbroke or with held items when jailTime == 0
+    local jailTime = lib.callback.await('xt-prison:server:initJailTime', false)
+    if jailTime and jailTime ~= 0 and jailTime > 0 then
+        prisonModules.enterPrison(jailTime)
+    elseif lib.callback.await('xt-prison:server:hasPendingRelease', false) then
+        lib.notify({
+            title = 'Prison Release',
+            description = 'Your sentence is complete — transporting to the front gate & returning your items.',
+            type = 'success',
+            duration = 6000
+        })
+        prisonModules.exitPrison(true)
+    end"""
+
+
+def patch_xt_prison_client_main(txt: str) -> str:
+    return require_replace(txt, XT_PRISON_CL_MAIN_OLD, XT_PRISON_CL_MAIN_NEW, "srp:xt_prison_main_v2", "xt-prison/client/cl_main.lua")
+
+
 def patch_npwd_bundle(txt: str) -> str:
     # Fix NPWD 3.15.1-beta.2/3.16.0 Vite federation loader injecting ESM remoteEntry.js as classic script
     old_loader = 'o.src=i,o.type="text/javascript",o.async=!0,document.head.appendChild(o),o.onload=()=>{t(!0)},o.onerror=s=>{o.parentElement.removeChild(o),n(s)}})},a=k6(async i=>{try{const t=`https://cfx-nui-${i}/web/dist/remoteEntry.js`'
@@ -949,6 +1653,12 @@ def main() -> int:
     changed += int(patch_file(res / "[qbx]" / "qbx_smallresources" / "qbx_crouch" / "client.lua", patch_crouch_client, "qbx_crouch unbind K"))
     changed += int(patch_file(res / "[qbx]" / "qbx_vehiclekeys" / "client" / "main.lua", patch_vehiclekeys_client, "qbx_vehiclekeys toggleengine default G"))
     changed += int(patch_file(res / "[standalone]" / "scully_emotemenu" / "shared" / "data" / "config.lua", patch_scully_config, "scully_emotemenu unbind default ragdoll U"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "configs" / "client.lua", patch_xt_prison_client_cfg, "xt-prison keep job & enable clothing/heal hooks"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "configs" / "server.lua", patch_xt_prison_server_cfg, "xt-prison expand PoliceJobs"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "server" / "sv_main.lua", patch_xt_prison_server_main, "xt-prison DB-backed item return & auto-release check"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "server" / "sv_commands.lua", patch_xt_prison_server_commands, "xt-prison /release & admin /unjail"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "client" / "modules" / "prison.lua", patch_xt_prison_client_prison, "xt-prison yard release guard & auto-release loop"))
+    changed += int(patch_file(res / "[standalone]" / "xt-prison" / "client" / "cl_main.lua", patch_xt_prison_client_main, "xt-prison stuck-prisoner login recovery"))
     npwd_assets = res / "[npwd]" / "npwd" / "dist" / "html" / "assets"
     npwd_patched = False
     for bundle in sorted(npwd_assets.glob("index-*.js")) if npwd_assets.is_dir() else []:
